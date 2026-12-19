@@ -4,10 +4,10 @@ import { ALL_CONCEPTS, FOUNDATION_ITEMS, FOUNDATION_BANKS } from '../src/bank/in
 import { validateFoundationItems } from '../src/item-bank.js';
 
 describe('foundation bank integration', () => {
-  it('contains 1597 uniquely identified items across twenty-nine packs', () => {
+  it('contains 2332 uniquely identified items across twenty-nine packs', () => {
     expect(FOUNDATION_BANKS).toHaveLength(29);
-    expect(FOUNDATION_ITEMS).toHaveLength(1597);
-    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(1597);
+    expect(FOUNDATION_ITEMS).toHaveLength(2332);
+    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(2332);
   });
 
   it('validates every item against the concept graph', () => {
@@ -16,19 +16,19 @@ describe('foundation bank integration', () => {
 
   it('splits assessment and practice coverage', () => {
     const assessment = FOUNDATION_ITEMS.filter((item) => item.tags.includes('assessment'));
-    expect(assessment).toHaveLength(200);
+    expect(assessment).toHaveLength(458);
     const expectedByLevel: Record<string, number> = {
-      A1: 25,
-      A2: 25,
-      B1: 50,
-      B2: 50,
-      C1: 50,
+      A1: 69,
+      A2: 74,
+      B1: 137,
+      B2: 92,
+      C1: 86,
     };
     for (const [level, count] of Object.entries(expectedByLevel)) {
       expect(assessment.filter((item) => item.cefrLevel === level)).toHaveLength(count);
     }
     const practice = FOUNDATION_ITEMS.filter((item) => !item.tags.includes('assessment'));
-    expect(practice).toHaveLength(1397);
+    expect(practice).toHaveLength(1874);
     const covered = new Set(practice.map((item) => item.conceptId));
     expect(covered.size).toBe(128);
     for (const conceptId of covered) {
@@ -47,7 +47,7 @@ describe('foundation bank integration', () => {
     );
     expect(missing).toHaveLength(0);
     const listening = FOUNDATION_ITEMS.filter((item) => item.skill === 'listening');
-    expect(listening).toHaveLength(313);
+    expect(listening).toHaveLength(398);
     expect(
       listening.every((item) => typeof item.audioText === 'string' && item.audioText.length > 0),
     ).toBe(true);
