@@ -1,7 +1,7 @@
-import type { CefrLevel, SkillDomain } from '@loqua/core';
-
 import type { FoundationItem, FoundationItemPack } from '../item-bank.js';
 import type { Concept } from '../knowledge-graph.js';
+
+import { createPackBuilder } from './builder.js';
 
 // Everyday-conversation pack: the words, chunks and listening situations a learner needs to
 // hold a normal conversation (small talk, feelings, opinions, plans, clarification). Several
@@ -110,137 +110,12 @@ export const CONVERSATION_CONCEPTS: readonly Concept[] = [
   },
 ];
 
-const LEVEL_DIFFICULTY: Record<CefrLevel, number> = {
-  A1: -2,
-  A2: -1,
-  B1: 0,
-  B2: 1,
-  C1: 2,
-};
-
-const OPTION_IDS = ['a', 'b', 'c', 'd', 'e'] as const;
-
-interface ConceptRef {
-  readonly id: string;
-  readonly skill: SkillDomain;
-  readonly level: CefrLevel;
-  readonly key: string;
-}
-
-function concept(id: string, key: string): ConceptRef {
-  const found = CONVERSATION_CONCEPTS.find((entry) => entry.id === id);
-  if (!found) throw new Error(`unknown conversation concept ${id}`);
-  return { id, skill: found.domain, level: found.level, key };
-}
-
-// The correct answer rotates through positions so it is not always the first option.
-function options(answers: readonly string[], index: number) {
-  const position = index % answers.length;
-  const ordered = [...answers.slice(1)];
-  ordered.splice(position, 0, answers[0] ?? '');
-  const mapped = ordered.map((text, i) => ({ id: OPTION_IDS[i] ?? `o${i}`, text }));
-  return { options: mapped, correctOptionId: OPTION_IDS[position] ?? 'a' };
-}
-
-function base(ref: ConceptRef, index: number, offset: number, topic: string, tags: string[]) {
-  return {
-    id: `bank.conv.${ref.key}.${index + 1}`,
-    conceptId: ref.id,
-    skill: ref.skill,
-    cefrLevel: ref.level,
-    difficultyB: LEVEL_DIFFICULTY[ref.level] + offset,
-    topic,
-    register: 'casual' as const,
-    tags: ['practice', 'conversation', ...tags],
-  };
-}
-
-interface ChoiceSpec {
-  readonly prompt: string;
-  /** First entry is the correct answer. */
-  readonly answers: readonly string[];
-  readonly explanation: string;
-  readonly topic: string;
-  readonly offset?: number;
-}
-
-function choices(
-  ref: ConceptRef,
-  type: 'cloze' | 'reading_mcq',
-  specs: readonly ChoiceSpec[],
-): FoundationItem[] {
-  return specs.map((spec, index) => ({
-    ...base(ref, index, spec.offset ?? 0, spec.topic, [type]),
-    type,
-    prompt: spec.prompt,
-    ...options(spec.answers, index),
-    explanation: spec.explanation,
-  }));
-}
-
-interface ListenSpec {
-  readonly audio: string;
-  readonly question: string;
-  readonly answers: readonly string[];
-  readonly explanation: string;
-  readonly topic: string;
-  readonly offset?: number;
-}
-
-function listening(ref: ConceptRef, specs: readonly ListenSpec[]): FoundationItem[] {
-  return specs.map((spec, index) => ({
-    ...base(ref, index, spec.offset ?? 0, spec.topic, ['listening_mcq']),
-    type: 'listening_mcq',
-    prompt: spec.question,
-    audioText: spec.audio,
-    ...options(spec.answers, index),
-    explanation: spec.explanation,
-  }));
-}
-
-interface TextSpec {
-  readonly sentence: string;
-  /** Short context shown in the prompt; also keeps prompts unique. */
-  readonly hint: string;
-  readonly explanation: string;
-  readonly topic: string;
-  readonly offset?: number;
-}
-
-function dictations(ref: ConceptRef, start: number, specs: readonly TextSpec[]): FoundationItem[] {
-  return specs.map((spec, index) => ({
-    ...base(ref, start + index, spec.offset ?? 0.3, spec.topic, ['dictation']),
-    type: 'dictation',
-    prompt: `Listen and write what you hear: ${spec.hint}.`,
-    audioText: spec.sentence,
-    answerMode: 'text',
-    options: [{ id: 'a', text: spec.sentence }],
-    correctOptionId: 'a',
-    explanation: spec.explanation,
-  }));
-}
-
-// Deterministic scramble: reverse, then rotate by one, so the bank never shows the answer order.
-function scramble(words: readonly string[]): string[] {
-  const reversed = [...words].reverse();
-  return [...reversed.slice(1), reversed[0] ?? ''];
-}
-
-function wordOrders(ref: ConceptRef, start: number, specs: readonly TextSpec[]): FoundationItem[] {
-  return specs.map((spec, index) => {
-    const words = spec.sentence.replace(/[.?!]$/, '').split(' ');
-    return {
-      ...base(ref, start + index, spec.offset ?? 0.2, spec.topic, ['word_order']),
-      type: 'word_order',
-      prompt: `Put the words in order: ${spec.hint}.`,
-      answerMode: 'order',
-      wordBank: scramble(words),
-      options: [{ id: 'a', text: spec.sentence }],
-      correctOptionId: 'a',
-      explanation: spec.explanation,
-    };
-  });
-}
+const { concept, choices, listening, dictations, wordOrders } = createPackBuilder({
+  idPrefix: 'bank.conv',
+  tag: 'conversation',
+  register: 'casual',
+  concepts: CONVERSATION_CONCEPTS,
+});
 
 const smallTalk = concept('en.vocab.conv.small_talk', 'small_talk');
 const feelings = concept('en.vocab.conv.feelings', 'feelings');
