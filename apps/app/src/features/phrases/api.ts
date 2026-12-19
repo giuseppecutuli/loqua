@@ -1,11 +1,15 @@
-import { savedPhraseSchema, type SavedPhrase } from '@loqua/core';
+import { savedPhraseSchema, type SavedPhrase, type SavedPhraseSource } from '@loqua/core';
 
 import { field, request } from '../../lib/http';
 
-export async function savePhrase(text: string, sourceRef?: string): Promise<void> {
+export async function savePhrase(
+  text: string,
+  sourceRef?: string,
+  source: SavedPhraseSource = 'exercise',
+): Promise<void> {
   await request('/v1/phrases', {
     method: 'POST',
-    body: JSON.stringify({ text, source: 'exercise', sourceRef: sourceRef ?? null }),
+    body: JSON.stringify({ text, source, sourceRef: sourceRef ?? null }),
   });
 }
 
