@@ -87,10 +87,9 @@ describe('runGenerationBatch', () => {
     const second = provider.requests[1]?.user ?? '';
     const first = batch.items[0]?.item.prompt ?? 'missing';
     expect(second).toContain(JSON.stringify(first).slice(1, -1));
-    // The same recorded drafts come back, so the second call only adds duplicates.
-    expect(batch.rejected.filter((entry) => entry.reason === 'duplicate').length).toBe(
-      batch.items.length,
-    );
+    // The same recorded drafts come back, so the second call adds nothing new.
+    const single = await run(new RecordedProvider(), [spec]);
+    expect(batch.items).toHaveLength(single.items.length);
   });
 
   it('stops before the cost cap instead of overspending', async () => {

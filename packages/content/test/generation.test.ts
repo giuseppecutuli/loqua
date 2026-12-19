@@ -167,6 +167,34 @@ describe('acceptGeneratedDrafts', () => {
     expect(listening.accepted[0]?.audioText).toContain('Kim');
   });
 
+  it('keeps listening items with a shared generic question by adding the situation', () => {
+    const listening = (audio: string) =>
+      draft({
+        type: 'listening_mcq',
+        prompt: 'What does the speaker mean?',
+        audioText: audio,
+        answers: ['She is tired', 'She is happy', 'She is late', 'She is lost'],
+        topic: 'small talk',
+      });
+    const { accepted, rejected } = acceptGeneratedDrafts({
+      drafts: [
+        listening('Honestly, I’m shattered.'),
+        listening('I’m dead on my feet, to be honest.'),
+        listening('I could sleep for a week.'),
+      ],
+      spec: { ...spec, conceptId: listeningB2.id, types: ['listening_mcq'] },
+      concept: listeningB2,
+      existing: [],
+    });
+    expect(accepted.map((item) => item.prompt)).toEqual([
+      'What does the speaker mean?',
+      'Small talk: What does the speaker mean?',
+      '"I could sleep for a…" What does the speaker mean?',
+    ]);
+    expect(rejected).toEqual([]);
+    expect(validateFoundationItems(accepted, [listeningB2])).toEqual([]);
+  });
+
   it('drops duplicates of the bank and inside the batch, ignoring case and punctuation', () => {
     const existing = FOUNDATION_ITEMS[0];
     if (!existing) throw new Error('bank is empty');

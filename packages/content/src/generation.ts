@@ -393,6 +393,31 @@ function checkDraft(
   return null;
 }
 
+function bankPromptKey(prompt: string): string {
+  return prompt.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+/**
+ * The bank needs unique prompts. Listening items may legitimately share a generic question
+ * over different audio, so a taken prompt gets its situation as a prefix before giving up.
+ */
+export function disambiguatePrompt(
+  prompt: string,
+  topic: string,
+  used: ReadonlySet<string>,
+  audioText?: string,
+): string | null {
+  const trimmed = prompt.trim();
+  const label = topic.trim();
+  const opening = audioText?.trim().split(/\s+/).slice(0, 5).join(' ');
+  const candidates = [
+    trimmed,
+    ...(label ? [`${label.charAt(0).toUpperCase()}${label.slice(1)}: ${trimmed}`] : []),
+    ...(opening ? [`"${opening}…" ${trimmed}`] : []),
+  ];
+  return candidates.find((candidate) => !used.has(bankPromptKey(candidate))) ?? null;
+}
+
 export function acceptGeneratedDrafts(input: {
   readonly drafts: readonly GeneratedDraft[];
   readonly spec: GenerationSpec;
@@ -401,6 +426,7 @@ export function acceptGeneratedDrafts(input: {
 }): DraftAcceptance {
   const { spec, concept } = input;
   const seen = new Set(input.existing.map(generationDedupeKey));
+  const usedPrompts = new Set(input.existing.map((item) => bankPromptKey(item.prompt)));
   const accepted: FoundationItem[] = [];
   const rejected: DraftRejection[] = [];
 
@@ -414,7 +440,10 @@ export function acceptGeneratedDrafts(input: {
       prompt: draft.prompt,
       ...(draft.audioText ? { audioText: draft.audioText } : {}),
     });
-    if (seen.has(key)) {
+    const prompt = seen.has(key)
+      ? null
+      : disambiguatePrompt(draft.prompt, draft.topic, usedPrompts, draft.audioText ?? undefined);
+    if (prompt === null) {
       rejected.push({ prompt: draft.prompt, reason: 'duplicate' });
       continue;
     }
@@ -428,7 +457,7 @@ export function acceptGeneratedDrafts(input: {
       skill: concept.domain,
       cefrLevel: concept.level,
       type,
-      prompt: draft.prompt.trim(),
+      prompt,
       ...(draft.audioText ? { audioText: draft.audioText.trim() } : {}),
       ...(mode !== 'mcq' ? { answerMode: mode } : {}),
       ...(mode === 'order' ? { wordBank: shuffledWordBank(draft.answers[0] ?? '', hash) } : {}),
@@ -445,6 +474,7 @@ export function acceptGeneratedDrafts(input: {
       continue;
     }
     seen.add(key);
+    usedPrompts.add(bankPromptKey(prompt));
     accepted.push(item);
   }
   return { accepted, rejected };
