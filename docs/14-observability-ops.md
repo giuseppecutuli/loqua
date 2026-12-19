@@ -65,8 +65,15 @@ Rules:
   tables, never prompts or learner text.
 - Retention: `pnpm ops:retention` is a dry-run; `pnpm ops:retention --apply` clears audio
   references after 48 h, deletes conversation turns after 90 days, expires shown media
-  recommendations after 14 days, and retires private generated items after their TTL. Run it
-  daily from the scheduler and alert on a non-zero exit.
+  recommendations after 14 days, retires private generated items after their TTL, and deletes
+  the AI call log after 90 days. The same SQL lives in `public.run_retention()`, which pg_cron
+  runs hourly (`loqua-retention`) on Supabase; the script is for manual runs and checks.
+- Hosted deploy (ADR-026): `pnpm edge:build` then `supabase functions deploy api`; secrets
+  with `supabase secrets set` (DEEPSEEK_API_KEY, ASSEMBLYAI_API_KEY, CORS_ORIGIN,
+  AI_DAILY_BUDGET_USD, AI_GLOBAL_DAILY_BUDGET_USD). `SUPABASE_URL` and `SUPABASE_DB_URL` are
+  injected by the platform. Migrations: `DATABASE_URL=<cloud> node
+  packages/db/postgres/scripts/migrate.mjs --remote`, then `pnpm seed:content`.
+  `pnpm web:cloud` runs the web app against the cloud project; it ignores `.env.local`.
 
 ## 2. SLOs
 

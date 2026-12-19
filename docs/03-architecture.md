@@ -11,8 +11,8 @@
 +-----------------------------+-------------------------------+
                               | HTTPS + Supabase JWT
    +--------------------------v-------------------------------+
-   | Hono API (Node 26): all user data, AI gateway,           |
-   | export/delete, admin, device revoke                      |
+   | Hono API: Supabase Edge Function in production (ADR-026), |
+   | Node 26 locally. User data, AI gateway, export/delete     |
    +--------------------------+-------------------------------+
                               |
    +--------------------------v-------------------------------+

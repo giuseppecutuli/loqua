@@ -120,6 +120,13 @@
       "when": 1793741637092,
       "tag": "0022_media_xp_reasons",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797705621339,
+      "tag": "0023_ai_usage",
+      "breakpoints": true
     }
   ]
 }

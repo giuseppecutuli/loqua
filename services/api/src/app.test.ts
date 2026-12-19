@@ -22,7 +22,7 @@ import {
 
 import { createApp } from './app.js';
 import type { JwtVerifier } from './auth.js';
-import type { StreamingTranscriberLike } from './services/conversation/streaming.js';
+import type { StreamingTokenIssuer } from './services/conversation/streaming.js';
 import { InMemoryAccountRepository } from './repos/account.js';
 import { InMemoryAssessmentRepository } from './repos/assessment.js';
 import { InMemoryProductEventStore } from './repos/events.js';
@@ -383,17 +383,12 @@ function createTestApp(
   const ai = createGateway({ provider: new ScriptedProvider(), costSink: costs });
   const notifications = new InMemoryNotificationStore();
   const events = new InMemoryProductEventStore();
-  const streamingOptions = options.streaming
-    ? {
-        streamSecret: 'test-stream-secret',
-        createStreamingTranscriber: (): StreamingTranscriberLike => ({
-          connect: async () => undefined,
-          sendAudio: () => {},
-          on: () => {},
-          close: async () => {},
-        }),
-      }
-    : {};
+  const streaming: StreamingTokenIssuer = {
+    issueToken: async ({ expiresInSeconds }) => `temp-token-${expiresInSeconds}`,
+    url: ({ token, sampleRate, languageCode }) =>
+      `wss://stt.example.test/v3/ws?sample_rate=${sampleRate}&lang=${languageCode}&token=${token}`,
+  };
+  const streamingOptions = options.streaming ? { streaming } : {};
   const app = createApp({
     ai,
     auth: verifier,
@@ -1617,7 +1612,7 @@ describe('placement assessment API', () => {
     });
   });
 
-  it('issues a short-lived streaming ticket for an active conversation', async () => {
+  it('issues a short-lived direct streaming token for an active conversation', async () => {
     const { app } = createTestApp({ withProfile: true, streaming: true });
     const started = await app.request('/v1/conversations', {
       method: 'POST',
@@ -1630,18 +1625,21 @@ describe('placement assessment API', () => {
       .parse(await started.json()).session;
 
     const response = await app.request(
-      `/v1/conversations/${session.id}/stream-ticket`,
+      `/v1/conversations/${session.id}/stream-token`,
       { method: 'POST', headers: authHeaders },
     );
     expect(response.status).toBe(200);
-    const ticket = z
-      .object({ ticket: z.string().min(16), expiresAt: z.iso.datetime() })
+    const stream = z
+      .object({ url: z.string(), sampleRate: z.number(), expiresAt: z.iso.datetime() })
       .parse(await response.json());
-    expect(ticket.ticket.split('.')).toHaveLength(2);
-    expect(new Date(ticket.expiresAt).getTime()).toBeGreaterThan(now.getTime());
+    expect(stream.url).toBe(
+      'wss://stt.example.test/v3/ws?sample_rate=16000&lang=en&token=temp-token-60',
+    );
+    expect(stream.sampleRate).toBe(16_000);
+    expect(new Date(stream.expiresAt).getTime()).toBeGreaterThan(now.getTime());
   });
 
-  it('rejects streaming tickets for finished conversations', async () => {
+  it('rejects streaming tokens for finished conversations', async () => {
     const { app } = createTestApp({ withProfile: true, streaming: true });
     const started = await app.request('/v1/conversations', {
       method: 'POST',
@@ -1660,14 +1658,14 @@ describe('placement assessment API', () => {
     expect(completed.status).toBe(200);
 
     const response = await app.request(
-      `/v1/conversations/${sessionId}/stream-ticket`,
+      `/v1/conversations/${sessionId}/stream-token`,
       { method: 'POST', headers: authHeaders },
     );
     expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: { code: 'session_finished' } });
   });
 
-  it('rejects streaming tickets without voice consent', async () => {
+  it('rejects streaming tokens without voice consent', async () => {
     const { app } = createTestApp({
       withProfile: true,
       streaming: true,
@@ -1684,7 +1682,7 @@ describe('placement assessment API', () => {
       .parse(await started.json()).session.id;
 
     const response = await app.request(
-      `/v1/conversations/${sessionId}/stream-ticket`,
+      `/v1/conversations/${sessionId}/stream-token`,
       { method: 'POST', headers: authHeaders },
     );
     expect(response.status).toBe(403);
@@ -1704,7 +1702,7 @@ describe('placement assessment API', () => {
       .parse(await started.json()).session.id;
 
     const response = await app.request(
-      `/v1/conversations/${sessionId}/stream-ticket`,
+      `/v1/conversations/${sessionId}/stream-token`,
       { method: 'POST', headers: authHeaders },
     );
     expect(response.status).toBe(503);

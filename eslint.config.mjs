@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/.turbo/**',
       '**/.verify/**',
       '**/.tamagui/**',
+      'supabase/functions/api/api.bundle.mjs',
       '**/tamagui.generated.css',
       '**/src/generated/**',
       '.opencode/**',

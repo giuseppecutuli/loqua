@@ -26,6 +26,7 @@ export * from './saved-phrases.js';
 export * from './schemas.js';
 export * from './session-dto.js';
 export * from './session.js';
+export * from './streaming-transcript.js';
 export * from './session-summary.js';
 export * from './production.js';
 export * from './level-fit.js';

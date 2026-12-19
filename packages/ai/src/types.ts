@@ -108,6 +108,7 @@ export interface CostSink {
 }
 
 export interface BudgetGuard {
-  canSpend(estimatedUsd: number): Promise<boolean> | boolean;
-  record(costUsd: number): Promise<void> | void;
+  /** userId is null for calls not made on behalf of a learner (offline batches, evals). */
+  canSpend(estimatedUsd: number, userId?: string | null): Promise<boolean> | boolean;
+  record(costUsd: number, userId?: string | null): Promise<void> | void;
 }

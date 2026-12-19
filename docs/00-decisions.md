@@ -718,6 +718,30 @@ limited to web and Android. Store, test, and ops docs no longer mention iOS/desk
 learner segment.
 
 ---
+## ADR-026 - Serverless deploy: the Hono API runs as a Supabase Edge Function
+
+**Context.** The learner wants no dedicated server to run. Supabase already hosts Auth, Postgres
+and Storage. The Hono API was a long-running Node process (Docker + Caddy) that also relayed
+microphone audio over a WebSocket and kept the AI budget in memory.
+
+**Decision.**
+
+- Production runs the same Hono app as the Supabase Edge Function `api`
+  (`https://<ref>.supabase.co/functions/v1/api`). `services/api/src/bootstrap.ts` builds the
+  app from environment variables for both runtimes; `edge.ts` mounts it under `/api` and
+  `pnpm edge:build` bundles it for Deno. The Node server and Docker stay for local dev.
+- Live speech streams from the client straight to AssemblyAI with a 60-second temporary token
+  from `POST /v1/conversations/:id/stream-token`; the final transcript is sent as a normal text
+  turn. The API no longer relays audio and keeps no socket open.
+- The AI budget and cost log live in Postgres (`ai_usage_daily`, `ai_calls`), per user and
+  global, so every isolate shares them.
+- Retention runs hourly in the database (`public.run_retention()` via pg_cron).
+- The function sets `verify_jwt = false`: the API verifies Supabase JWTs itself (JWKS).
+
+**Consequences.** Edge limits apply: 150 s wall clock on Free (400 s on Pro), 2 s CPU per
+request, 256 MB memory. Free projects pause after 7 days without activity; Pro avoids it.
+Batch voice transcription still polls AssemblyAI inside the request and is the fallback only.
+
 ## Technical choices summary
 
 | Layer                 | Technology                                                                       | Reason                                           |

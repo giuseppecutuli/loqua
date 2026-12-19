@@ -4,7 +4,37 @@
     {
       "name": "loqua-web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@loqua/app", "exec", "node", "../../tools/env/run.mjs", "expo", "start", "--web", "--port", "8081"],
+      "runtimeArgs": [
+        "--filter",
+        "@loqua/app",
+        "exec",
+        "node",
+        "../../tools/env/run.mjs",
+        "expo",
+        "start",
+        "--web",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "loqua-web-cloud",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@loqua/app",
+        "exec",
+        "node",
+        "../../tools/env/run.mjs",
+        "--cloud",
+        "expo",
+        "start",
+        "--web",
+        "--port",
+        "8081",
+        "--clear"
+      ],
       "port": 8081
     }
   ]

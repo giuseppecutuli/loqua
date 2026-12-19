@@ -8,12 +8,25 @@ import { androidPaths } from '../android/sdk.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
-for (const file of ['.env.local', '.env']) {
+// --cloud (or LOQUA_TARGET=cloud) skips the local overrides and talks to Supabase Cloud, where
+// the API is the Edge Function `api` (ADR-026).
+const cliArgs = process.argv.slice(2);
+const cloud = cliArgs[0] === '--cloud' || process.env.LOQUA_TARGET === 'cloud';
+if (cliArgs[0] === '--cloud') cliArgs.shift();
+for (const file of cloud ? ['.env'] : ['.env.local', '.env']) {
   try {
     process.loadEnvFile(path.join(root, file));
   } catch {
     // Optional override files.
   }
+}
+if (cloud) {
+  const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  if (!supabaseUrl || /127\.0\.0\.1|localhost/.test(supabaseUrl)) {
+    console.error('--cloud needs EXPO_PUBLIC_SUPABASE_URL for the cloud project in .env');
+    process.exit(2);
+  }
+  process.env.EXPO_PUBLIC_API_URL = `${supabaseUrl.replace(/\/$/, '')}/functions/v1/api`;
 }
 
 function prependPath(directories) {
@@ -47,7 +60,7 @@ function configureAndroidEnv() {
 
 configureAndroidEnv();
 
-const [command, ...args] = process.argv.slice(2);
+const [command, ...args] = cliArgs;
 if (!command) {
   console.error('usage: node tools/env/run.mjs <command> [...args]');
   process.exit(2);

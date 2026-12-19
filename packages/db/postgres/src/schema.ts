@@ -784,6 +784,51 @@ export const productEvents = pgTable(
   ],
 ).enableRLS();
 
+// Append-only AI call log: metadata only (no prompts, no learner text), for cost and latency.
+export const aiCalls = pgTable(
+  'ai_calls',
+  {
+    id: text('id').primaryKey(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+    promptId: text('prompt_id').notNull(),
+    promptVersion: integer('prompt_version').notNull(),
+    provider: text('provider').notNull(),
+    model: text('model').notNull(),
+    tier: text('tier').notNull(),
+    status: text('status').notNull(),
+    tokensIn: integer('tokens_in').notNull(),
+    tokensOut: integer('tokens_out').notNull(),
+    costUsd: real('cost_usd').notNull(),
+    latencyMs: integer('latency_ms').notNull(),
+    cached: boolean('cached').notNull(),
+    repairs: integer('repairs').notNull(),
+    inputHash: text('input_hash').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
+  },
+  (table) => [
+    index('idx_ai_calls_user_time').on(table.userId, table.createdAt),
+    index('idx_ai_calls_time').on(table.createdAt),
+    check('ai_calls_cost_check', sql`${table.costUsd} >= 0`),
+  ],
+).enableRLS();
+
+// Derived daily spend, checked before every AI call. scope is a user id or 'global'.
+export const aiUsageDaily = pgTable(
+  'ai_usage_daily',
+  {
+    day: text('day').notNull(),
+    scope: text('scope').notNull(),
+    costUsd: real('cost_usd').notNull().default(0),
+    calls: integer('calls').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.day, table.scope] }),
+    check('ai_usage_daily_cost_check', sql`${table.costUsd} >= 0`),
+  ],
+).enableRLS();
+
 export const srsCards = pgTable(
   'srs_cards',
   {

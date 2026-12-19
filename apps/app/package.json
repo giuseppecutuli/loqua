@@ -9,6 +9,7 @@
     "android:build": "node ../../tools/android/build.mjs",
     "android:dev": "node ../../tools/env/run.mjs expo start --dev-client",
     "web": "node ../../tools/env/run.mjs expo start --web",
+    "web:cloud": "node ../../tools/env/run.mjs --cloud expo start --web --clear",
     "build:web": "node ../../tools/env/run.mjs expo export -p web",
     "smoke:supabase": "node scripts/smoke-supabase.mjs",
     "seed:demo": "node scripts/seed-demo.mjs",
@@ -49,6 +50,7 @@
   "devDependencies": {
     "@tamagui/cli": "3.1.10",
     "@types/react": "19.3.0",
+    "babel-preset-expo": "~58.0.23",
     "typescript": "6.0.3"
   }
 }
