@@ -12,7 +12,11 @@
       "bundleIdentifier": "app.loqua.mobile"
     },
     "android": {
-      "package": "app.loqua.mobile"
+      "package": "app.loqua.mobile",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "bundler": "metro",

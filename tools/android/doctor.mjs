@@ -9,7 +9,15 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { androidPaths, exe, findJavaHome, run } from './sdk.mjs';
+import { checkApiFreshness } from '../infra/api-freshness.mjs';
+import {
+  androidPaths,
+  exe,
+  findJavaHome,
+  findLongPathCmake,
+  MIN_LONG_PATH_CMAKE,
+  run,
+} from './sdk.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -63,9 +71,13 @@ add(
   'NDK 27.1.12297006',
   ndk.join(', ') || 'none (needed only for pnpm android:build)',
 );
+const longPathCmake = findLongPathCmake(sdk);
+const cmakeReady = process.platform === 'win32' ? longPathCmake !== null : cmake.includes('3.30.5');
 add(
-  cmake.includes('3.30.5') ? 'PASS' : 'WARN',
-  'CMake 3.30.5',
+  cmakeReady ? 'PASS' : 'WARN',
+  process.platform === 'win32'
+    ? `CMake >= ${MIN_LONG_PATH_CMAKE} (ninja long paths)`
+    : 'CMake 3.30.5',
   cmake.join(', ') || 'none (needed only for pnpm android:build)',
 );
 
@@ -131,6 +143,9 @@ if (existsSync(envFile)) {
   add('WARN', '.env.local', 'copy .env.example to .env.local for local services');
 }
 
+const api = checkApiFreshness();
+add(api.status, 'API image up to date', api.detail);
+
 for (const result of results) {
   const detail = result.detail ? ` - ${result.detail}` : '';
   console.log(`${result.status.padEnd(4)} ${result.label}${detail}`);
@@ -139,7 +154,7 @@ for (const result of results) {
 const failed = results.filter((result) => result.status === 'FAIL');
 console.log('');
 const devBuildMissing =
-  !buildTools.includes('37.0.0') || !ndk.includes('27.1.12297006') || !cmake.includes('3.30.5');
+  !buildTools.includes('37.0.0') || !ndk.includes('27.1.12297006') || !cmakeReady;
 if (failed.length === 0) {
   console.log(`ready: ${avds.length} AVD(s), ${devices.length} connected device(s)`);
   console.log(
@@ -147,7 +162,9 @@ if (failed.length === 0) {
   );
   if (devBuildMissing) {
     console.log('dev build packages missing (Expo Go still works):');
-    console.log('  sdkmanager "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.30.5"');
+    console.log(
+      `  sdkmanager "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;${process.platform === 'win32' ? '3.31.6' : '3.30.5'}"`,
+    );
   }
 } else {
   console.log(`blocked: ${failed.length} missing prerequisite(s)`);

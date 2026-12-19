@@ -1,3 +1,4 @@
+import '../src/lib/crypto-polyfill';
 import '../tamagui.generated.css';
 
 import { colors } from '@loqua/ui';

@@ -9,6 +9,7 @@ import {
   createTranslator,
   formatMessage,
   pseudoLocalize,
+  selectPluralCategory,
 } from './translate.js';
 
 describe('i18n catalogs', () => {
@@ -33,6 +34,13 @@ describe('i18n catalogs', () => {
     expect(formatMessage(CATALOGS.it['common.minutes'], { count: 1 }, 'it')).toBe('1 minuto');
     expect(formatMessage(CATALOGS.it['common.minutes'], { count: 5 }, 'it')).toBe('5 minuti');
     expect(formatMessage(CATALOGS.en['common.minutes'], { count: 1 }, 'en')).toBe('1 minute');
+  });
+
+  it('selects plural categories without Intl.PluralRules (Hermes on Android)', () => {
+    expect(selectPluralCategory(1, 'it-IT', null)).toBe('one');
+    expect(selectPluralCategory(0, 'it-IT', null)).toBe('other');
+    expect(selectPluralCategory(5, 'en-US', null)).toBe('other');
+    expect(selectPluralCategory(1.5, 'en-US', null)).toBe('other');
   });
 
   it('interpolates simple parameters', () => {
