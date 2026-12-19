@@ -99,6 +99,32 @@ try {
              'media.guide', 1, now())
      ON CONFLICT (id) DO NOTHING`,
   );
+  // Supabase exposes every public table through its Data API; none may skip RLS.
+  const unprotected = await client.query(
+    `SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity`,
+  );
+  check(
+    `every public table has RLS${unprotected.rows.length ? ` (missing: ${unprotected.rows.map((r) => r.relname).join(', ')})` : ''}`,
+    unprotected.rows.length === 0,
+  );
+  // AI usage is written by the API's server role, never by learners.
+  await client.query(
+    `INSERT INTO ai_calls
+       (id, user_id, prompt_id, prompt_version, provider, model, tier, status, tokens_in,
+        tokens_out, cost_usd, latency_ms, cached, repairs, input_hash, created_at)
+     VALUES ('ai-call-rls-a', $1, 'conversation.turn', 1, 'deepseek', 'deepseek-chat', 'cheap',
+             'ok', 10, 10, 0.0001, 100, false, 0, 'hash', now())
+     ON CONFLICT (id) DO NOTHING`,
+    [userA],
+  );
+  await client.query(
+    `INSERT INTO ai_usage_daily (day, scope, cost_usd, calls, created_at, updated_at)
+     VALUES (to_char(now(), 'YYYY-MM-DD'), $1, 0.0001, 1, now(), now()),
+            (to_char(now(), 'YYYY-MM-DD'), 'global', 0.0001, 1, now(), now())
+     ON CONFLICT (day, scope) DO NOTHING`,
+    [userA],
+  );
 
   await asUser(userA);
   await client.query(
@@ -329,8 +355,28 @@ try {
     'user A cannot update append-only product events',
     `UPDATE product_events SET name = 'other' WHERE id = 'event-rls-a'`,
   );
+  const ownAiCalls = await client.query('SELECT count(*)::int AS n FROM ai_calls');
+  check('user A reads own AI call log', ownAiCalls.rows[0].n === 1);
+  const ownAiUsage = await client.query('SELECT count(*)::int AS n FROM ai_usage_daily');
+  check('user A reads own AI usage, not the global budget row', ownAiUsage.rows[0].n === 1);
+  await expectFailure(
+    'user A cannot write AI usage (budget is server-side)',
+    `UPDATE ai_usage_daily SET cost_usd = 0 WHERE scope = $1`,
+    [userA],
+  );
+  await expectFailure(
+    'user A cannot insert AI calls',
+    `INSERT INTO ai_calls (id, prompt_id, prompt_version, provider, model, tier, status,
+       tokens_in, tokens_out, cost_usd, latency_ms, cached, repairs, input_hash, created_at)
+     VALUES ('ai-call-forged', 'x', 1, 'x', 'x', 'cheap', 'ok', 0, 0, 0, 0, false, 0, 'h', now())`,
+  );
+  await expectFailure('user A cannot run retention', 'SELECT public.run_retention(true)');
 
   await asUser(userB);
+  const otherAiCalls = await client.query('SELECT count(*)::int AS n FROM ai_calls');
+  check('user B cannot read user A AI calls', otherAiCalls.rows[0].n === 0);
+  const otherAiUsage = await client.query('SELECT count(*)::int AS n FROM ai_usage_daily');
+  check('user B cannot read user A AI usage', otherAiUsage.rows[0].n === 0);
   const otherProfiles = await client.query('SELECT count(*)::int AS n FROM learner_profiles');
   check('user B cannot read user A profiles', otherProfiles.rows[0].n === 0);
   const otherDevices = await client.query('SELECT count(*)::int AS n FROM devices');
