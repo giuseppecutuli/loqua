@@ -68,6 +68,136 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'error_spotting', 'A1'],
   },
   {
+    id: 'gen.gram_article_a_an_jobs.116b9d05',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: 'My flatmate is ___ architect, so she draws plans for new buildings.',
+    options: [
+      {
+        id: 'a',
+        text: 'a',
+      },
+      {
+        id: 'b',
+        text: 'the',
+      },
+      {
+        id: 'c',
+        text: 'no article',
+      },
+      {
+        id: 'd',
+        text: 'an',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "We use 'an' before a job that starts with a vowel sound, like 'architect'.",
+    difficultyB: -2.4,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.22ceac65',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'error_spotting',
+    prompt: 'Talking about a job on a trip: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The man at the desk is tour guide.',
+      },
+      {
+        id: 'b',
+        text: 'The man at the desk is an tour guide.',
+      },
+      {
+        id: 'c',
+        text: 'The man at the desk is a tour guide.',
+      },
+      {
+        id: 'd',
+        text: 'The man at the desk is the tour guide.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "We say 'a tour guide' because 'tour guide' starts with a consonant sound and it is one of many tour guides.",
+    difficultyB: -2.4,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.3d2f9fd4',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: 'At the airport, my cousin works as ___ pilot for a small airline.',
+    options: [
+      {
+        id: 'a',
+        text: 'an',
+      },
+      {
+        id: 'b',
+        text: 'the',
+      },
+      {
+        id: 'c',
+        text: 'no article',
+      },
+      {
+        id: 'd',
+        text: 'a',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "We say 'a pilot' because 'pilot' starts with a consonant sound and it is one of many pilots.",
+    difficultyB: -2.4,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.468a2fd0',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'error_spotting',
+    prompt: 'A friend tells you about her new job. Which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'She is engineer.',
+      },
+      {
+        id: 'b',
+        text: 'She is a engineer.',
+      },
+      {
+        id: 'c',
+        text: 'She is an engineer.',
+      },
+      {
+        id: 'd',
+        text: 'She is the engineer.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "We use 'an' before a job that starts with a vowel sound.",
+    difficultyB: -2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'A1'],
+  },
+  {
     id: 'gen.gram_article_a_an_jobs.5451082d',
     conceptId: 'en.gram.article.a_an_jobs',
     skill: 'grammar',
@@ -111,6 +241,60 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'transformation', 'A1'],
   },
   {
+    id: 'gen.gram_article_a_an_jobs.5fb4ecb8',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'error_spotting',
+    prompt: 'Talking about a new colleague at work: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'My new colleague is a receptionist at the hotel.',
+      },
+      {
+        id: 'b',
+        text: 'My new colleague is receptionist at the hotel.',
+      },
+      {
+        id: 'c',
+        text: 'My new colleague is an receptionist at the hotel.',
+      },
+      {
+        id: 'd',
+        text: 'My new colleague is the receptionist at the hotel.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We use 'a' before a job that starts with a consonant sound, like 'receptionist'.",
+    difficultyB: -2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.847b2c45',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'word_order',
+    prompt: 'Put the words in order: talking about a job at the airport.',
+    answerMode: 'order',
+    wordBank: ['uncle', 'is', 'a', 'pilot', 'My'],
+    options: [
+      {
+        id: 'a',
+        text: 'My uncle is a pilot.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "After 'is' we put 'a' before the job 'pilot'.",
+    difficultyB: -2.4,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'A1'],
+  },
+  {
     id: 'gen.gram_article_a_an_jobs.a3e688fe',
     conceptId: 'en.gram.article.a_an_jobs',
     skill: 'grammar',
@@ -139,6 +323,123 @@ const items: FoundationItem[] = [
     explanation: "We use 'a' before a job that starts with a consonant sound.",
     difficultyB: -2.2,
     topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.b2b87b90',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: 'During the trip, our guide told us that her sister is ___ engineer in a car factory.',
+    options: [
+      {
+        id: 'a',
+        text: 'an',
+      },
+      {
+        id: 'b',
+        text: 'a',
+      },
+      {
+        id: 'c',
+        text: 'the',
+      },
+      {
+        id: 'd',
+        text: 'no article',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Engineer' starts with a vowel sound, so we say 'an engineer'.",
+    difficultyB: -2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.b8e5c109',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'transformation',
+    prompt: 'Rewrite the sentence with the correct article: "My sister is dentist."',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'My sister is a dentist.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We need 'a' before the job 'dentist'.",
+    difficultyB: -2.4,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.c7a5db24',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'error_spotting',
+    prompt: 'At a party, someone introduces a friend. Which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'He is artist.',
+      },
+      {
+        id: 'b',
+        text: 'He is an artist.',
+      },
+      {
+        id: 'c',
+        text: 'He is a artist.',
+      },
+      {
+        id: 'd',
+        text: 'He is the artist.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "We use 'an' before a job that starts with a vowel sound.",
+    difficultyB: -2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_a_an_jobs.e85b641d',
+    conceptId: 'en.gram.article.a_an_jobs',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'error_spotting',
+    prompt: "Describing a friend's job: which sentence is correct?",
+    options: [
+      {
+        id: 'a',
+        text: 'My friend is accountant in a small office.',
+      },
+      {
+        id: 'b',
+        text: 'My friend is a accountant in a small office.',
+      },
+      {
+        id: 'c',
+        text: 'My friend is the accountant in a small office.',
+      },
+      {
+        id: 'd',
+        text: 'My friend is an accountant in a small office.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Accountant' starts with a vowel sound, so we say 'an accountant'.",
+    difficultyB: -2.2,
+    topic: 'friends',
     register: 'neutral',
     tags: ['assessment', 'generated', 'error_spotting', 'A1'],
   },
@@ -507,6 +808,70 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'error_spotting', 'A2'],
   },
   {
+    id: 'gen.gram_article_zero.298ff452',
+    conceptId: 'en.gram.article.zero',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: 'My flat is small, but I have ___ in every room.',
+    options: [
+      {
+        id: 'a',
+        text: 'a plants',
+      },
+      {
+        id: 'b',
+        text: 'the plants',
+      },
+      {
+        id: 'c',
+        text: 'an plants',
+      },
+      {
+        id: 'd',
+        text: 'plants',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: 'We use no article before a plural noun when we talk about things in general.',
+    difficultyB: -2.4,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_zero.2b31ab28',
+    conceptId: 'en.gram.article.zero',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: "I don't drink ___ with dinner.",
+    options: [
+      {
+        id: 'a',
+        text: 'a coffee',
+      },
+      {
+        id: 'b',
+        text: 'coffee',
+      },
+      {
+        id: 'c',
+        text: 'the coffee',
+      },
+      {
+        id: 'd',
+        text: 'an coffee',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'We use no article before an uncountable noun when we talk about it in general.',
+    difficultyB: -2.4,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A1'],
+  },
+  {
     id: 'gen.gram_article_zero.7815c6c4',
     conceptId: 'en.gram.article.zero',
     skill: 'grammar',
@@ -624,6 +989,38 @@ const items: FoundationItem[] = [
       'We use no article before activities like hiking when we talk about them in general.',
     difficultyB: -2.4,
     topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A1'],
+  },
+  {
+    id: 'gen.gram_article_zero.c01a7022',
+    conceptId: 'en.gram.article.zero',
+    skill: 'grammar',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: "At the supermarket, the assistant asks: 'Do you need ___ for the soup?'",
+    options: [
+      {
+        id: 'a',
+        text: 'a carrots',
+      },
+      {
+        id: 'b',
+        text: 'the carrots',
+      },
+      {
+        id: 'c',
+        text: 'carrots',
+      },
+      {
+        id: 'd',
+        text: 'an carrots',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'We use no article before a plural noun when we talk about things in general.',
+    difficultyB: -2.4,
+    topic: 'shopping',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'A1'],
   },
@@ -1670,6 +2067,222 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.gram_future_will_going_to.237ba049',
+    conceptId: 'en.gram.future.will_going_to',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'error_spotting',
+    prompt: 'At the train station: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The train will arrives in ten minutes.',
+      },
+      {
+        id: 'b',
+        text: 'The train is going to arriving in ten minutes.',
+      },
+      {
+        id: 'c',
+        text: 'The train going to arrive in ten minutes.',
+      },
+      {
+        id: 'd',
+        text: 'The train will arrive in ten minutes.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Will' is followed by the base verb: 'will arrive'. 'Going to' also needs 'be': 'is going to arrive'.",
+    difficultyB: -1.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'A2'],
+  },
+  {
+    id: 'gen.gram_future_will_going_to.50f8a39b',
+    conceptId: 'en.gram.future.will_going_to',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt:
+      "At the airport, the agent says: 'Your flight is delayed. We ___ announce a new departure time soon.'",
+    options: [
+      {
+        id: 'a',
+        text: 'will',
+      },
+      {
+        id: 'b',
+        text: 'are going to',
+      },
+      {
+        id: 'c',
+        text: 'go to',
+      },
+      {
+        id: 'd',
+        text: 'will be going to',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We use 'will' for a decision or announcement made at the moment of speaking.",
+    difficultyB: -1.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A2'],
+  },
+  {
+    id: 'gen.gram_future_will_going_to.ab9edef1',
+    conceptId: 'en.gram.future.will_going_to',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'error_spotting',
+    prompt: 'At the office: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: "I'm going to calling the client after lunch.",
+      },
+      {
+        id: 'b',
+        text: 'I will to call the client after lunch.',
+      },
+      {
+        id: 'c',
+        text: "I'm going to call the client after lunch.",
+      },
+      {
+        id: 'd',
+        text: 'I go to call the client after lunch.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Going to' is followed by the base verb: 'going to call'. 'Will' is also followed by the base verb without 'to'.",
+    difficultyB: -1.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'A2'],
+  },
+  {
+    id: 'gen.gram_future_will_going_to.d686050e',
+    conceptId: 'en.gram.future.will_going_to',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'word_order',
+    prompt: 'Put the words in order: making a plan with a friend for the weekend.',
+    answerMode: 'order',
+    wordBank: ['a', 'barbecue', 'to', 'going', 'are', 'have', 'We'],
+    options: [
+      {
+        id: 'a',
+        text: 'We are going to have a barbecue',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "For a plan, we use 'be going to' + base verb: 'We are going to have a barbecue'.",
+    difficultyB: -1.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'A2'],
+  },
+  {
+    id: 'gen.gram_future_will_going_to.da156880',
+    conceptId: 'en.gram.future.will_going_to',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt:
+      'My colleague and I have already booked the meeting room. We ___ present the new plan on Friday.',
+    options: [
+      {
+        id: 'a',
+        text: 'will',
+      },
+      {
+        id: 'b',
+        text: 'are going to',
+      },
+      {
+        id: 'c',
+        text: 'go to',
+      },
+      {
+        id: 'd',
+        text: 'are going',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "'Are going to' is used for a plan or intention decided before speaking.",
+    difficultyB: -1.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A2'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.0ada58ea',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence so that it begins with 'Never'. Keep the same meaning: I have never tasted such a delicious soup.",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Never have I tasted such a delicious soup.',
+      },
+      {
+        id: 'b',
+        text: 'Never have I tasted such delicious soup.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "After 'Never' at the start, we invert the subject and auxiliary: 'have I tasted'.",
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.1634a54b',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'word_order',
+    prompt: 'Put the words in order: a shopper describing a sale.',
+    answerMode: 'order',
+    wordBank: [
+      'the',
+      'shop',
+      'had',
+      'ended',
+      'the',
+      'I',
+      'sooner',
+      'than',
+      'No',
+      'sale',
+      'entered',
+    ],
+    options: [
+      {
+        id: 'a',
+        text: 'No sooner had I entered the shop than the sale ended',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "With 'No sooner' at the beginning, we invert 'had I entered', and the second part uses 'than'.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'C1'],
+  },
+  {
     id: 'gen.gram_inversion_negative.186292b6',
     conceptId: 'en.gram.inversion.negative',
     skill: 'grammar',
@@ -1769,6 +2382,75 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'error_spotting', 'C1'],
   },
   {
+    id: 'gen.gram_inversion_negative.2854e9e6',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'word_order',
+    prompt: 'Put the words in order: a neighbour describing the new cycle lane.',
+    answerMode: 'order',
+    wordBank: [
+      'when',
+      'look',
+      'did',
+      'the',
+      'council',
+      'safe',
+      'it',
+      'the',
+      'Only',
+      'lane',
+      'repainted',
+    ],
+    options: [
+      {
+        id: 'a',
+        text: 'Only when the council repainted it did the lane look safe',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Only when' introduces the condition, then the auxiliary 'did' comes before the subject 'the lane'.",
+    difficultyB: 2.4,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.31931e97',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The new swimming pool was packed on Saturday. Not only ___ we have to queue for twenty minutes, but the changing rooms were also closed.',
+    options: [
+      {
+        id: 'a',
+        text: 'had',
+      },
+      {
+        id: 'b',
+        text: 'were',
+      },
+      {
+        id: 'c',
+        text: 'do',
+      },
+      {
+        id: 'd',
+        text: 'did',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "After 'Not only' at the start of a sentence, the auxiliary comes before the subject: 'Not only did we have to queue'.",
+    difficultyB: 2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.gram_inversion_negative.3712fbb4',
     conceptId: 'en.gram.inversion.negative',
     skill: 'grammar',
@@ -1800,6 +2482,40 @@ const items: FoundationItem[] = [
     topic: 'travel',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.4c3b6e39',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'I went to the new shopping centre, but ___ did I know that the sales had started the day before.',
+    options: [
+      {
+        id: 'a',
+        text: 'few',
+      },
+      {
+        id: 'b',
+        text: 'seldom',
+      },
+      {
+        id: 'c',
+        text: 'never',
+      },
+      {
+        id: 'd',
+        text: 'little',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Little did I know' is a fixed expression meaning 'I didn't know at all'. The other options don't fit this pattern.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.gram_inversion_negative.4dcf3f45',
@@ -1835,6 +2551,29 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.gram_inversion_negative.63025be0',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence so that it begins with 'Never'. Keep the same meaning: I have never felt so tired after a workout.",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Never have I felt so tired after a workout.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "When 'Never' starts the sentence, the auxiliary 'have' comes before the subject 'I'.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
     id: 'gen.gram_inversion_negative.7115e8e4',
     conceptId: 'en.gram.inversion.negative',
     skill: 'grammar',
@@ -1866,6 +2605,40 @@ const items: FoundationItem[] = [
     topic: 'technology',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.733cc219',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'At the restaurant, the waiter was so attentive that ___ had we sat down when he brought the menus.',
+    options: [
+      {
+        id: 'a',
+        text: 'hardly',
+      },
+      {
+        id: 'b',
+        text: 'scarcely',
+      },
+      {
+        id: 'c',
+        text: 'no sooner',
+      },
+      {
+        id: 'd',
+        text: 'barely',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "After 'hardly' we use 'had ... when'. 'No sooner' would need 'than', and 'scarcely' and 'barely' are less natural here.",
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.gram_inversion_negative.75a77f33',
@@ -1901,6 +2674,39 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'error_spotting', 'C1'],
   },
   {
+    id: 'gen.gram_inversion_negative.8058f8e4',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'At the supermarket checkout: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'Not only was the queue long, but the till also broke down.',
+      },
+      {
+        id: 'b',
+        text: 'Not only the queue was long, but the till also broke down.',
+      },
+      {
+        id: 'c',
+        text: 'Not only was the queue long, but the till broke down also.',
+      },
+      {
+        id: 'd',
+        text: 'Not only the queue was long, but also the till broke down.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "After 'Not only' at the start of a sentence, we put the auxiliary verb before the subject: 'was the queue'. The other sentences don't invert.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
     id: 'gen.gram_inversion_negative.80b767f5',
     conceptId: 'en.gram.inversion.negative',
     skill: 'grammar',
@@ -1922,6 +2728,40 @@ const items: FoundationItem[] = [
     topic: 'travel',
     register: 'neutral',
     tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.90ae8b30',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The flat was perfect, but ___ had we signed the contract than the landlord raised the rent.',
+    options: [
+      {
+        id: 'a',
+        text: 'hardly',
+      },
+      {
+        id: 'b',
+        text: 'scarcely',
+      },
+      {
+        id: 'c',
+        text: 'no sooner',
+      },
+      {
+        id: 'd',
+        text: 'rarely',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'No sooner ... than' is the correct fixed pair for two events happening one right after the other.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.gram_inversion_negative.948658ad',
@@ -1957,6 +2797,28 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'error_spotting', 'C1'],
   },
   {
+    id: 'gen.gram_inversion_negative.9bdcbac8',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence so that it begins with 'Never'. Keep the same meaning: I had never felt so relaxed after a massage.",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Never had I felt so relaxed after a massage.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "With 'Never' first, the auxiliary 'had' moves before the subject 'I'.",
+    difficultyB: 2.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
     id: 'gen.gram_inversion_negative.9c21ee1d',
     conceptId: 'en.gram.inversion.negative',
     skill: 'grammar',
@@ -1990,6 +2852,120 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'error_spotting', 'C1'],
   },
   {
+    id: 'gen.gram_inversion_negative.a35c9db7',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The restaurant was so busy that we waited an hour for a table. ___ had we sat down when the waiter brought the wrong menu.',
+    options: [
+      {
+        id: 'a',
+        text: 'Hardly',
+      },
+      {
+        id: 'b',
+        text: 'Scarcely',
+      },
+      {
+        id: 'c',
+        text: 'No sooner',
+      },
+      {
+        id: 'd',
+        text: 'Rarely',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "We use 'Hardly had ... when ...' to show one thing happened immediately after another. 'No sooner' goes with 'than', not 'when'.",
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.a38fd93a',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'We had a great time at the festival. Not only ___ the bands play for free, but the food was also excellent.',
+    options: [
+      {
+        id: 'a',
+        text: 'do',
+      },
+      {
+        id: 'b',
+        text: 'were',
+      },
+      {
+        id: 'c',
+        text: 'have',
+      },
+      {
+        id: 'd',
+        text: 'did',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "After 'Not only' at the start of a clause, we use question word order: auxiliary + subject + verb. The past simple needs 'did'.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.a430d8a8',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence so that it begins with 'Not only'. Keep the same meaning: She not only cooked dinner but also cleaned the kitchen.",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Not only did she cook dinner, but she also cleaned the kitchen.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "After 'Not only' at the start, we invert the subject and auxiliary: 'did she cook'. The second part uses 'but ... also'.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.a6221116',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'word_order',
+    prompt: 'Put the words in order: a neighbour complaining about the city centre.',
+    answerMode: 'order',
+    wordBank: ['Nowhere', 'the', 'a', 'find', 'can', 'café', 'quiet', 'you', 'in', 'city'],
+    options: [
+      {
+        id: 'a',
+        text: 'Nowhere in the city can you find a quiet café',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "After 'Nowhere' at the start, the auxiliary 'can' comes before the subject 'you'.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'C1'],
+  },
+  {
     id: 'gen.gram_inversion_negative.adffce37',
     conceptId: 'en.gram.inversion.negative',
     skill: 'grammar',
@@ -2011,6 +2987,227 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['practice', 'generated', 'word_order', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.b5d1ec3a',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The new park is lovely. Only after the council cleaned the lake ___ we see any fish.',
+    options: [
+      {
+        id: 'a',
+        text: 'can',
+      },
+      {
+        id: 'b',
+        text: 'could',
+      },
+      {
+        id: 'c',
+        text: 'did',
+      },
+      {
+        id: 'd',
+        text: 'were',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "After 'Only after...' at the start, the auxiliary comes before the subject. The past tense needs 'could'.",
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.bdf270d6',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'Talking about a meal at home: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'Under no circumstances you should leave the oven on.',
+      },
+      {
+        id: 'b',
+        text: 'Under no circumstances should you to leave the oven on.',
+      },
+      {
+        id: 'c',
+        text: 'Under no circumstances should you leave the oven on.',
+      },
+      {
+        id: 'd',
+        text: 'Under no circumstances you should to leave the oven on.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "After 'Under no circumstances' we invert the subject and modal verb: 'should you'. The other sentences keep normal word order or add 'to' wrongly.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.c9156bb3',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I've been trying to sleep better, but no sooner ___ my head touch the pillow than my phone starts buzzing.",
+    options: [
+      {
+        id: 'a',
+        text: 'did',
+      },
+      {
+        id: 'b',
+        text: 'does',
+      },
+      {
+        id: 'c',
+        text: 'has',
+      },
+      {
+        id: 'd',
+        text: 'is',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'No sooner ... than' needs an inverted auxiliary before the subject; the present routine takes 'does'.",
+    difficultyB: 2.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.dc24b322',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'A friend is describing a hiking trip. Which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'Hardly had we started the hike when it began to rain.',
+      },
+      {
+        id: 'b',
+        text: 'Hardly we had started the hike when it began to rain.',
+      },
+      {
+        id: 'c',
+        text: 'Hardly had started we the hike when it began to rain.',
+      },
+      {
+        id: 'd',
+        text: 'Hardly we started the hike when it began to rain.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "After 'Hardly' at the start, the auxiliary 'had' comes before the subject 'we'.",
+    difficultyB: 2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.dca1b81f',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'A friend is talking about a gym class. Which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'Rarely she misses a gym class.',
+      },
+      {
+        id: 'b',
+        text: 'Rarely does she miss a gym class.',
+      },
+      {
+        id: 'c',
+        text: 'Rarely misses she a gym class.',
+      },
+      {
+        id: 'd',
+        text: 'Rarely she does miss a gym class.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "After 'Rarely' at the start, we use question word order: auxiliary 'does' + subject 'she' + verb 'miss'.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.e16399b8',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence so that it begins with 'Rarely'. Keep the same meaning: The city centre is so quiet on Sunday mornings.",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Rarely is the city centre so quiet on Sunday mornings.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "After 'Rarely' at the start, 'is' comes before the subject 'the city centre'.",
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
+    id: 'gen.gram_inversion_negative.e6a50585',
+    conceptId: 'en.gram.inversion.negative',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The kitchen was so small that ___ could we fit a table, nor could we open the oven door fully.',
+    options: [
+      {
+        id: 'a',
+        text: 'either',
+      },
+      {
+        id: 'b',
+        text: 'neither',
+      },
+      {
+        id: 'c',
+        text: 'nor',
+      },
+      {
+        id: 'd',
+        text: 'not',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Neither' at the start of a clause causes inversion: 'neither could we fit'. 'Nor' would also invert but is less natural with 'nor' later in the sentence.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.gram_inversion_negative.fa9c372b',
@@ -2075,6 +3272,39 @@ const items: FoundationItem[] = [
     topic: 'travel',
     register: 'neutral',
     tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.221674aa',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "My colleague's desk is covered in empty coffee cups. She ___ have been working all night.",
+    options: [
+      {
+        id: 'a',
+        text: "can't",
+      },
+      {
+        id: 'b',
+        text: 'might not',
+      },
+      {
+        id: 'c',
+        text: 'must',
+      },
+      {
+        id: 'd',
+        text: "shouldn't",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The empty cups are strong evidence, so 'must' shows certainty.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.gram_modals_deduction.25406e88',
@@ -2177,6 +3407,38 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.gram_modals_deduction.4b88fec9',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "My friend hasn't answered my calls all morning. She ___ have left her phone at home.",
+    options: [
+      {
+        id: 'a',
+        text: 'could',
+      },
+      {
+        id: 'b',
+        text: 'must',
+      },
+      {
+        id: 'c',
+        text: "can't",
+      },
+      {
+        id: 'd',
+        text: 'should',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Could have' suggests a possible explanation, but we are not sure.",
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.gram_modals_deduction.594d5fb7',
     conceptId: 'en.gram.modals.deduction',
     skill: 'grammar',
@@ -2241,6 +3503,99 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['practice', 'generated', 'error_spotting', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.78336dd0',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "The client's email is full of spelling mistakes. She ___ have written it in a hurry.",
+    options: [
+      {
+        id: 'a',
+        text: "can't",
+      },
+      {
+        id: 'b',
+        text: 'might not',
+      },
+      {
+        id: 'c',
+        text: "shouldn't",
+      },
+      {
+        id: 'd',
+        text: 'must',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The mistakes are strong evidence, so we are almost sure she wrote it quickly. 'Must have' expresses that certainty.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.7bf7fa52',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence using a modal of deduction so it means the same: 'I'm sure the neighbours are not at home because their car is gone.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: "The neighbours can't be at home because their car is gone.",
+      },
+      {
+        id: 'b',
+        text: 'The neighbours cannot be at home because their car is gone.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Can't be' expresses that something is impossible, which matches the certainty that they are not at home.",
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.8eb02362',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'The gym is always packed at six in the evening, so the new yoga class ___ be very popular.',
+    options: [
+      {
+        id: 'a',
+        text: 'must',
+      },
+      {
+        id: 'b',
+        text: "can't",
+      },
+      {
+        id: 'c',
+        text: 'might not',
+      },
+      {
+        id: 'd',
+        text: "couldn't",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "The crowded gym is strong evidence, so we are almost certain: 'must'.",
+    difficultyB: 0.8,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.gram_modals_deduction.9783f1df',
@@ -2325,6 +3680,32 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'word_order', 'B2'],
   },
   {
+    id: 'gen.gram_modals_deduction.b2eaad59',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence using a modal of deduction so it means the same: 'I'm sure the hotel is fully booked because it's the holiday season.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: "The hotel must be fully booked because it's the holiday season.",
+      },
+      {
+        id: 'b',
+        text: 'The hotel must be fully booked because it is the holiday season.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Must be' expresses a strong logical conclusion from the evidence.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
     id: 'gen.gram_modals_deduction.b79622a7',
     conceptId: 'en.gram.modals.deduction',
     skill: 'grammar',
@@ -2389,6 +3770,87 @@ const items: FoundationItem[] = [
     topic: 'health',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.bed83e45',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence using a modal of deduction so it means the same: 'I'm sure the train is delayed because of the snow.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'The train must be delayed because of the snow.',
+      },
+      {
+        id: 'b',
+        text: 'The train must be delayed due to the snow.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Must' expresses certainty about the present situation.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.db2b8377',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'The hotel reception is empty and the lights are off. The staff ___ have gone home already.',
+    options: [
+      {
+        id: 'a',
+        text: "can't",
+      },
+      {
+        id: 'b',
+        text: 'might not',
+      },
+      {
+        id: 'c',
+        text: "shouldn't",
+      },
+      {
+        id: 'd',
+        text: 'must',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "The dark, empty reception is strong evidence, so 'must' shows certainty.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_modals_deduction.e102c757',
+    conceptId: 'en.gram.modals.deduction',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'word_order',
+    prompt: "Put the words in order: making a deduction about a friend's silence.",
+    answerMode: 'order',
+    wordBank: ['be', 'busy', 'might', 'She', 'her', 'new', 'job', 'with'],
+    options: [
+      {
+        id: 'a',
+        text: 'She might be busy with her new job',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Might' shows possibility, which fits a guess about why she is silent.",
+    difficultyB: 0.8,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'B2'],
   },
   {
     id: 'gen.gram_modals_deduction.fe701cfb',
@@ -3929,6 +5391,60 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'error_spotting', 'B1'],
   },
   {
+    id: 'gen.gram_preposition_depend_on.157d87ff',
+    conceptId: 'en.gram.preposition.depend_on',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: 'At the gym, the trainer said my back pain is connected ___ sitting at a desk all day.',
+    options: [
+      {
+        id: 'a',
+        text: 'with',
+      },
+      {
+        id: 'b',
+        text: 'to',
+      },
+      {
+        id: 'c',
+        text: 'for',
+      },
+      {
+        id: 'd',
+        text: 'of',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'We say something is connected to something else.',
+    difficultyB: -0.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.gram_preposition_depend_on.17781478',
+    conceptId: 'en.gram.preposition.depend_on',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'word_order',
+    prompt: 'Put the words in order: talking about a healthy diet.',
+    answerMode: 'order',
+    wordBank: ['diet', 'for', 'A', 'your', 'good', 'is', 'health', 'good'],
+    options: [
+      {
+        id: 'a',
+        text: 'A good diet is good for your health.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'We say something is good for your health.',
+    difficultyB: -0.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'B1'],
+  },
+  {
     id: 'gen.gram_preposition_depend_on.26a36925',
     conceptId: 'en.gram.preposition.depend_on',
     skill: 'grammar',
@@ -3983,6 +5499,28 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.gram_preposition_depend_on.35d63ad2',
+    conceptId: 'en.gram.preposition.depend_on',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'transformation',
+    prompt:
+      "Rewrite the sentence using the word in brackets, keeping the same meaning: 'The new park is near my house.' (close)",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'The new park is close to my house.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'We say something is close to a place.',
+    difficultyB: -0.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B1'],
+  },
+  {
     id: 'gen.gram_preposition_depend_on.3c5d9564',
     conceptId: 'en.gram.preposition.depend_on',
     skill: 'grammar',
@@ -4013,6 +5551,38 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.gram_preposition_depend_on.3dce6d18',
+    conceptId: 'en.gram.preposition.depend_on',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: 'The city council is planning to invest ___ more bike lanes next year.',
+    options: [
+      {
+        id: 'a',
+        text: 'on',
+      },
+      {
+        id: 'b',
+        text: 'for',
+      },
+      {
+        id: 'c',
+        text: 'in',
+      },
+      {
+        id: 'd',
+        text: 'at',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'We invest in something, like a project or a service.',
+    difficultyB: -0.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
     id: 'gen.gram_preposition_depend_on.6356bbd4',
@@ -4077,6 +5647,38 @@ const items: FoundationItem[] = [
     topic: 'travel',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.gram_preposition_depend_on.7db7902b',
+    conceptId: 'en.gram.preposition.depend_on',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: 'My sister is really enthusiastic ___ trying the new climbing gym this weekend.',
+    options: [
+      {
+        id: 'a',
+        text: 'for',
+      },
+      {
+        id: 'b',
+        text: 'with',
+      },
+      {
+        id: 'c',
+        text: 'on',
+      },
+      {
+        id: 'd',
+        text: 'about',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: 'We say someone is enthusiastic about something.',
+    difficultyB: -0.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
     id: 'gen.gram_preposition_depend_on.8678f71a',
@@ -5771,6 +7373,39 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'A1'],
   },
   {
+    id: 'gen.gram_question_indirect.175e83f6',
+    conceptId: 'en.gram.question.indirect',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'error_spotting',
+    prompt: 'At a family dinner, asking about a new laptop: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'Can you tell me how much does the new laptop cost?',
+      },
+      {
+        id: 'b',
+        text: 'Can you tell me how much costs the new laptop?',
+      },
+      {
+        id: 'c',
+        text: 'Can you tell me how much the new laptop costs?',
+      },
+      {
+        id: 'd',
+        text: 'Can you tell me how much the new laptop does cost?',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "After 'Can you tell me', use normal word order and no 'does': 'how much the new laptop costs'.",
+    difficultyB: 0,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'B1'],
+  },
+  {
     id: 'gen.gram_question_indirect.2a0778d0',
     conceptId: 'en.gram.question.indirect',
     skill: 'grammar',
@@ -5924,6 +7559,39 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.gram_question_indirect.54e58342',
+    conceptId: 'en.gram.question.indirect',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'At the bank, asking about an account: "Can you tell me how much ___ to open a savings account?"',
+    options: [
+      {
+        id: 'a',
+        text: 'does it cost',
+      },
+      {
+        id: 'b',
+        text: 'it costs',
+      },
+      {
+        id: 'c',
+        text: 'cost it',
+      },
+      {
+        id: 'd',
+        text: 'is costing',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "After 'Can you tell me', use normal word order: subject + verb, with no 'does'.",
+    difficultyB: 0,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
     id: 'gen.gram_question_indirect.5b374cc3',
     conceptId: 'en.gram.question.indirect',
     skill: 'grammar',
@@ -6046,6 +7714,51 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'error_spotting', 'B1'],
   },
   {
+    id: 'gen.gram_question_indirect.a9ca829c',
+    conceptId: 'en.gram.question.indirect',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'transformation',
+    prompt:
+      'Make this question more polite using \'Do you know\': "How much does the new phone cost?"',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Do you know how much the new phone costs?',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "After 'Do you know', use normal word order and no 'does': 'how much the new phone costs'.",
+    difficultyB: 0,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B1'],
+  },
+  {
+    id: 'gen.gram_question_indirect.b20ec4bd',
+    conceptId: 'en.gram.question.indirect',
+    skill: 'grammar',
+    cefrLevel: 'B1',
+    type: 'word_order',
+    prompt: 'Put the words in order: asking a family member about a bank card.',
+    answerMode: 'order',
+    wordBank: ['I', 'bank', 'my', 'card', 'is', 'wonder', 'where'],
+    options: [
+      {
+        id: 'a',
+        text: 'I wonder where my bank card is',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "After 'I wonder', use normal word order: subject + verb, with no 'does'.",
+    difficultyB: -0.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'B1'],
+  },
+  {
     id: 'gen.gram_question_indirect.bcdf956f',
     conceptId: 'en.gram.question.indirect',
     skill: 'grammar',
@@ -6134,6 +7847,94 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'transformation', 'B1'],
   },
   {
+    id: 'gen.gram_relative_clauses.1103aa79',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The new café on the corner, ___ opened last month, serves excellent breakfasts.',
+    options: [
+      {
+        id: 'a',
+        text: 'who',
+      },
+      {
+        id: 'b',
+        text: 'that',
+      },
+      {
+        id: 'c',
+        text: 'whose',
+      },
+      {
+        id: 'd',
+        text: 'which',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "We use 'which' for a thing in a non-defining clause after a comma. 'That' is not used in non-defining clauses.",
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.15c13cce',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Combine the two sentences using a relative clause: 'I have a colleague. His laptop was stolen on the train.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'I have a colleague whose laptop was stolen on the train.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Whose' connects the colleague to his laptop, showing possession.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.169f9d34',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'error_spotting',
+    prompt: 'Feedback on a home renovation: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The flat, that we bought last year, needs a new kitchen.',
+      },
+      {
+        id: 'b',
+        text: 'The flat, who we bought last year, needs a new kitchen.',
+      },
+      {
+        id: 'c',
+        text: 'The flat, whose we bought last year, needs a new kitchen.',
+      },
+      {
+        id: 'd',
+        text: 'The flat, which we bought last year, needs a new kitchen.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "In a non-defining clause about a thing, we use 'which', not 'that', 'who' or 'whose'.",
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'B2'],
+  },
+  {
     id: 'gen.gram_relative_clauses.197cf28c',
     conceptId: 'en.gram.relative_clauses',
     skill: 'grammar',
@@ -6167,6 +7968,74 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.gram_relative_clauses.35d4366b',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The hotel ___ we stayed in last summer had a beautiful view of the sea.',
+    options: [
+      {
+        id: 'a',
+        text: 'which',
+      },
+      {
+        id: 'b',
+        text: 'who',
+      },
+      {
+        id: 'c',
+        text: 'whose',
+      },
+      {
+        id: 'd',
+        text: 'where',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "We need a relative pronoun for the hotel, and 'where' cannot be followed by 'we stayed in'.",
+    difficultyB: 0.8,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.47389685',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'word_order',
+    prompt: 'Put the words in order: talking about a new phone.',
+    answerMode: 'order',
+    wordBank: [
+      'a',
+      'great',
+      'that',
+      'has',
+      'bought',
+      'last',
+      'camera',
+      'phone',
+      'The',
+      'I',
+      'week',
+    ],
+    options: [
+      {
+        id: 'a',
+        text: 'The phone that I bought last week has a great camera',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'That I bought last week' tells us which phone, and the main verb 'has' comes after the clause.",
+    difficultyB: 0.8,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'B2'],
+  },
+  {
     id: 'gen.gram_relative_clauses.50107dcb',
     conceptId: 'en.gram.relative_clauses',
     skill: 'grammar',
@@ -6195,6 +8064,161 @@ const items: FoundationItem[] = [
     explanation: "We use 'that' for a thing (the recipe) in a defining clause.",
     difficultyB: 0.8,
     topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.51d2bcdf',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'error_spotting',
+    prompt: 'Feedback on a shopping trip: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The assistant which served me was very helpful.',
+      },
+      {
+        id: 'b',
+        text: 'The assistant whose served me was very helpful.',
+      },
+      {
+        id: 'c',
+        text: 'The assistant who served me was very helpful.',
+      },
+      {
+        id: 'd',
+        text: 'The assistant, that served me, was very helpful.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "We use 'who' for a person in a defining relative clause. 'Which' is for things, and 'that' is not used after a comma.",
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.66692bb0',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'My brother, ___ job involves a lot of travel, is rarely at home.',
+    options: [
+      {
+        id: 'a',
+        text: 'who',
+      },
+      {
+        id: 'b',
+        text: 'whose',
+      },
+      {
+        id: 'c',
+        text: 'which',
+      },
+      {
+        id: 'd',
+        text: 'that',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "We use 'whose' to show that the job belongs to my brother.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.7466c77f',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Combine the two sentences using a relative clause: 'I have a friend. His father is a financial adviser.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'I have a friend whose father is a financial adviser.',
+      },
+      {
+        id: 'b',
+        text: "I have a friend whose father's a financial adviser.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We use 'whose' to show that the father belongs to the friend.",
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.820f71ef',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'My best friend, ___ I met at university, is moving to Canada next month.',
+    options: [
+      {
+        id: 'a',
+        text: 'which',
+      },
+      {
+        id: 'b',
+        text: 'whose',
+      },
+      {
+        id: 'c',
+        text: 'that',
+      },
+      {
+        id: 'd',
+        text: 'who',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "We use 'who' for people, and 'that' is not used in this non-defining clause.",
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.834668c5',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The app ___ I use to track my spending is free, but it shows ads.',
+    options: [
+      {
+        id: 'a',
+        text: 'who',
+      },
+      {
+        id: 'b',
+        text: 'whose',
+      },
+      {
+        id: 'c',
+        text: 'which',
+      },
+      {
+        id: 'd',
+        text: 'where',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Which' refers to the app, a thing, and is the object of 'use'.",
+    difficultyB: 0.8,
+    topic: 'money',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B2'],
   },
@@ -6231,6 +8255,38 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'error_spotting', 'B2'],
   },
   {
+    id: 'gen.gram_relative_clauses.92100e68',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'error_spotting',
+    prompt: 'Feedback on a team meeting: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The manager who I spoke to was very helpful.',
+      },
+      {
+        id: 'b',
+        text: 'The manager which I spoke to was very helpful.',
+      },
+      {
+        id: 'c',
+        text: 'The manager whose I spoke to was very helpful.',
+      },
+      {
+        id: 'd',
+        text: 'The manager who I spoke to was very helpful, that was nice.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We use 'who' for people, and the sentence needs no extra clause at the end.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'B2'],
+  },
+  {
     id: 'gen.gram_relative_clauses.a30509f8',
     conceptId: 'en.gram.relative_clauses',
     skill: 'grammar',
@@ -6253,6 +8309,129 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'transformation', 'B2'],
   },
   {
+    id: 'gen.gram_relative_clauses.c4bd9931',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Combine the two sentences using a relative clause: 'I have a cousin. She works as a nurse in London.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'I have a cousin who works as a nurse in London.',
+      },
+      {
+        id: 'b',
+        text: 'I have a cousin that works as a nurse in London.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We use 'who' or 'that' to add information about a person.",
+    difficultyB: 0.8,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.cc93f150',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'error_spotting',
+    prompt: 'Feedback on a family dinner: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'My aunt, that lives in Rome, is visiting us next week.',
+      },
+      {
+        id: 'b',
+        text: 'My aunt, which lives in Rome, is visiting us next week.',
+      },
+      {
+        id: 'c',
+        text: 'My aunt, who she lives in Rome, is visiting us next week.',
+      },
+      {
+        id: 'd',
+        text: 'My aunt, who lives in Rome, is visiting us next week.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "After a comma we use 'who' for people, not 'that' or 'which', and we don't repeat 'she'.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.d1575cf3',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The bank ___ I applied for a loan has closed my account.',
+    options: [
+      {
+        id: 'a',
+        text: 'which',
+      },
+      {
+        id: 'b',
+        text: 'that',
+      },
+      {
+        id: 'c',
+        text: 'who',
+      },
+      {
+        id: 'd',
+        text: 'where',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Where' refers to a place, the bank.",
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.d3ed9af5',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The chef ___ recipe won the competition is opening a restaurant in town.',
+    options: [
+      {
+        id: 'a',
+        text: 'who',
+      },
+      {
+        id: 'b',
+        text: 'whose',
+      },
+      {
+        id: 'c',
+        text: 'which',
+      },
+      {
+        id: 'd',
+        text: 'that',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "We use 'whose' to show that the recipe belongs to the chef.",
+    difficultyB: 1.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.gram_relative_clauses.d9d8545d',
     conceptId: 'en.gram.relative_clauses',
     skill: 'grammar',
@@ -6273,6 +8452,125 @@ const items: FoundationItem[] = [
     topic: 'shopping',
     register: 'neutral',
     tags: ['practice', 'generated', 'word_order', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.e41d32a5',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The client ___ contract we signed last month has already asked for changes.',
+    options: [
+      {
+        id: 'a',
+        text: 'who',
+      },
+      {
+        id: 'b',
+        text: 'whose',
+      },
+      {
+        id: 'c',
+        text: 'which',
+      },
+      {
+        id: 'd',
+        text: 'that',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "We use 'whose' to show that the contract belongs to the client.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.e4e020f0',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'transformation',
+    prompt:
+      "Combine the two sentences using a relative clause: 'My cousin has started a small business. Her shop sells handmade bags.'",
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'My cousin, whose shop sells handmade bags, has started a small business.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Whose' shows that the shop belongs to my cousin, and commas are needed because the information is extra.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.ece6a517',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'error_spotting',
+    prompt: 'Planning a trip with friends: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The friend who car we borrowed is very generous.',
+      },
+      {
+        id: 'b',
+        text: 'The friend which car we borrowed is very generous.',
+      },
+      {
+        id: 'c',
+        text: 'The friend whose car we borrowed is very generous.',
+      },
+      {
+        id: 'd',
+        text: 'The friend whose car we borrowed is very generous, that is true.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "We use 'whose' to show that the car belongs to the friend.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'B2'],
+  },
+  {
+    id: 'gen.gram_relative_clauses.ffc30ee8',
+    conceptId: 'en.gram.relative_clauses',
+    skill: 'grammar',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I finally paid back the money ___ I borrowed from my brother last month.',
+    options: [
+      {
+        id: 'a',
+        text: 'who',
+      },
+      {
+        id: 'b',
+        text: 'whose',
+      },
+      {
+        id: 'c',
+        text: 'what',
+      },
+      {
+        id: 'd',
+        text: 'that',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "We use 'that' (or 'which') for a thing, and here it is the object of 'borrowed'.",
+    difficultyB: 0.8,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.gram_reporting_verbs.0b2c8b95',
@@ -6340,6 +8638,107 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'transformation', 'C1'],
   },
   {
+    id: 'gen.gram_reporting_verbs.22be6f98',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The bank manager ___ that the new fees were fair, but most customers disagreed.',
+    options: [
+      {
+        id: 'a',
+        text: 'suggested',
+      },
+      {
+        id: 'b',
+        text: 'admitted',
+      },
+      {
+        id: 'c',
+        text: 'claimed',
+      },
+      {
+        id: 'd',
+        text: 'denied',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Claimed' fits because the manager stated something that others disagreed with.",
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.2ae21ce2',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'word_order',
+    prompt: 'Put the words in order: a neighbour reporting a problem with the heating.',
+    answerMode: 'order',
+    wordBank: [
+      'weeks',
+      'The',
+      'neighbour',
+      'claimed',
+      'heating',
+      'for',
+      'the',
+      'had',
+      'been',
+      'broken',
+      'that',
+    ],
+    options: [
+      {
+        id: 'a',
+        text: 'The neighbour claimed that the heating had been broken for weeks',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '“Claimed” is followed by a that-clause, and the past perfect shows the problem started before the report.',
+    difficultyB: 2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.338ddaa3',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'At the running club, the coach ___ that we warm up for ten minutes before every session.',
+    options: [
+      {
+        id: 'a',
+        text: 'suggested',
+      },
+      {
+        id: 'b',
+        text: 'insisted',
+      },
+      {
+        id: 'c',
+        text: 'claimed',
+      },
+      {
+        id: 'd',
+        text: 'argued',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "After 'insisted' we use 'that' + subject + base verb (warm up). The other verbs do not take this pattern.",
+    difficultyB: 2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.gram_reporting_verbs.33b009a5',
     conceptId: 'en.gram.reporting_verbs',
     skill: 'grammar',
@@ -6372,6 +8771,65 @@ const items: FoundationItem[] = [
     topic: 'money',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.37082cea',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'A conversation about a new gym: which sentence has a reporting verb pattern mistake?',
+    options: [
+      {
+        id: 'a',
+        text: 'The manager suggested us to try a free trial.',
+      },
+      {
+        id: 'b',
+        text: 'The manager suggested that we try a free trial.',
+      },
+      {
+        id: 'c',
+        text: 'The manager suggested trying a free trial.',
+      },
+      {
+        id: 'd',
+        text: 'The manager advised us to try a free trial.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Suggest' cannot be followed by an object + infinitive; use 'suggest that' or 'suggest + -ing'.",
+    difficultyB: 2.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.373f8091',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      'Rewrite the sentence using the reporting verb in brackets: "The doctor said that I should avoid running for a month." (advise)',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'The doctor advised me to avoid running for a month.',
+      },
+      {
+        id: 'b',
+        text: 'The doctor advised me against running for a month.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Advise' takes an object + infinitive or 'against + -ing'.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
   },
   {
     id: 'gen.gram_reporting_verbs.4721d536',
@@ -6407,6 +8865,65 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'error_spotting', 'C1'],
   },
   {
+    id: 'gen.gram_reporting_verbs.478dbd52',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      'Rewrite the sentence using the reporting verb in brackets: “The shop assistant said that the shoes were too expensive.” (complain)',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'The shop assistant complained that the shoes were too expensive.',
+      },
+      {
+        id: 'b',
+        text: 'The shop assistant complained the shoes were too expensive.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Complain” reports a negative comment and is followed by a that-clause.',
+    difficultyB: 2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.5c475851',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'A chat about a health app: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'My friend admitted to forget taking her medicine.',
+      },
+      {
+        id: 'b',
+        text: 'My friend admitted to have forgotten taking her medicine.',
+      },
+      {
+        id: 'c',
+        text: 'My friend admitted forget to take her medicine.',
+      },
+      {
+        id: 'd',
+        text: 'My friend admitted forgetting to take her medicine.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Admit' is followed by an -ing form: 'admit doing something' or 'admit to doing something'.",
+    difficultyB: 2.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
     id: 'gen.gram_reporting_verbs.6376990f',
     conceptId: 'en.gram.reporting_verbs',
     skill: 'grammar',
@@ -6438,6 +8955,237 @@ const items: FoundationItem[] = [
     topic: 'travel',
     register: 'neutral',
     tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.66d9f097',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The city council ___ that the new bike lanes had reduced traffic in the centre.',
+    options: [
+      {
+        id: 'a',
+        text: 'suggested',
+      },
+      {
+        id: 'b',
+        text: 'claimed',
+      },
+      {
+        id: 'c',
+        text: 'insisted',
+      },
+      {
+        id: 'd',
+        text: 'warned',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Claimed' fits because the council is stating something as true, and the pattern 'claimed that + past perfect' is correct. 'Suggested' and 'insisted' would need a different structure, and 'warned' needs an object.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.6cb48d91',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt:
+      'A discussion about a new bus route: which sentence has a reporting verb pattern mistake?',
+    options: [
+      {
+        id: 'a',
+        text: 'The driver denied to have seen the new sign.',
+      },
+      {
+        id: 'b',
+        text: 'The driver denied having seen the new sign.',
+      },
+      {
+        id: 'c',
+        text: 'The driver denied seeing the new sign.',
+      },
+      {
+        id: 'd',
+        text: 'The driver claimed to have seen the new sign.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Deny' is followed by an -ing form, not 'to + infinitive'. We say 'denied having seen' or 'denied seeing'.",
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.6e82f996',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "At the residents' meeting, the chair ___ that the new parking rules be postponed until the summer.",
+    options: [
+      {
+        id: 'a',
+        text: 'insisted',
+      },
+      {
+        id: 'b',
+        text: 'claimed',
+      },
+      {
+        id: 'c',
+        text: 'suggested',
+      },
+      {
+        id: 'd',
+        text: 'argued',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "Only 'suggested' is followed by 'that ... be' with a subjunctive; the other verbs need different patterns.",
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.8f43a84b',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'My aunt ___ me to read the loan contract carefully before signing it.',
+    options: [
+      {
+        id: 'a',
+        text: 'insisted',
+      },
+      {
+        id: 'b',
+        text: 'promised',
+      },
+      {
+        id: 'c',
+        text: 'agreed',
+      },
+      {
+        id: 'd',
+        text: 'advised',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Advised' is followed by an object and a to-infinitive, which fits the sentence.",
+    difficultyB: 2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.967470a2',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The local paper ___ that the new cycle lane had reduced traffic in the city centre, but the figures were later questioned.',
+    options: [
+      {
+        id: 'a',
+        text: 'claimed',
+      },
+      {
+        id: 'b',
+        text: 'admitted',
+      },
+      {
+        id: 'c',
+        text: 'denied',
+      },
+      {
+        id: 'd',
+        text: 'refused',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Claimed' fits reporting something that may be doubted; the other verbs do not match the meaning.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.9cf557f8',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt:
+      'A conversation about a gym membership: which sentence has a reporting verb pattern mistake?',
+    options: [
+      {
+        id: 'a',
+        text: 'The receptionist suggested that I try the new yoga class.',
+      },
+      {
+        id: 'b',
+        text: 'The receptionist suggested me to try the new yoga class.',
+      },
+      {
+        id: 'c',
+        text: 'The receptionist suggested trying the new yoga class.',
+      },
+      {
+        id: 'd',
+        text: 'The receptionist advised me to try the new yoga class.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Suggest' is not followed by 'someone to do something'. We say 'suggest that someone do something' or 'suggest doing something'.",
+    difficultyB: 2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.ac192735',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      'Rewrite the sentence using the reporting verb in brackets: "My brother said that he had forgotten to pay the rent." (admit)',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'My brother admitted having forgotten to pay the rent.',
+      },
+      {
+        id: 'b',
+        text: 'My brother admitted that he had forgotten to pay the rent.',
+      },
+      {
+        id: 'c',
+        text: 'My brother admitted forgetting to pay the rent.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Admit' can be followed by a gerund or a that-clause to report a confession.",
+    difficultyB: 2.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
   },
   {
     id: 'gen.gram_reporting_verbs.aeaff2ae',
@@ -6507,6 +9255,39 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'word_order', 'C1'],
   },
   {
+    id: 'gen.gram_reporting_verbs.b3691ded',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'A discussion about a new flat: which sentence has a reporting verb pattern mistake?',
+    options: [
+      {
+        id: 'a',
+        text: 'The agent suggested signing the contract the next day.',
+      },
+      {
+        id: 'b',
+        text: 'The agent suggested to sign the contract the next day.',
+      },
+      {
+        id: 'c',
+        text: 'The agent suggested that we sign the contract the next day.',
+      },
+      {
+        id: 'd',
+        text: 'The agent advised us to sign the contract the next day.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '“Suggest” is not followed by to + infinitive; use suggest + -ing or suggest that + clause.',
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'C1'],
+  },
+  {
     id: 'gen.gram_reporting_verbs.b8b34f89',
     conceptId: 'en.gram.reporting_verbs',
     skill: 'grammar',
@@ -6538,6 +9319,39 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['assessment', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.b8cef4c9',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The doctor ___ me against doing any heavy lifting for two weeks.',
+    options: [
+      {
+        id: 'a',
+        text: 'suggested',
+      },
+      {
+        id: 'b',
+        text: 'claimed',
+      },
+      {
+        id: 'c',
+        text: 'warned',
+      },
+      {
+        id: 'd',
+        text: 'argued',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Warn someone against doing something' is the correct pattern here. The other verbs do not take 'against' + -ing.",
+    difficultyB: 2.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.gram_reporting_verbs.c6c96c00',
@@ -6671,6 +9485,135 @@ const items: FoundationItem[] = [
     topic: 'family',
     register: 'neutral',
     tags: ['practice', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.e1110b25',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'transformation',
+    prompt:
+      'Rewrite the sentence using the reporting verb in brackets: "My cousin said that he had forgotten to book the tickets." (admit)',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'My cousin admitted forgetting to book the tickets.',
+      },
+      {
+        id: 'b',
+        text: 'My cousin admitted that he had forgotten to book the tickets.',
+      },
+      {
+        id: 'c',
+        text: 'My cousin admitted having forgotten to book the tickets.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Admit' can be followed by '-ing', 'having + past participle', or 'that + clause'.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.e7b5de99',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'error_spotting',
+    prompt: 'A conversation about a restaurant bill: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'The customer accused the waiter to add an extra item to the bill.',
+      },
+      {
+        id: 'b',
+        text: 'The customer accused the waiter of adding an extra item to the bill.',
+      },
+      {
+        id: 'c',
+        text: 'The customer accused the waiter for adding an extra item to the bill.',
+      },
+      {
+        id: 'd',
+        text: 'The customer accused the waiter adding an extra item to the bill.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '“Accuse” is followed by someone of doing something: accused the waiter of adding.',
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.ed11aa81',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The landlord ___ us to read the contract carefully before signing.',
+    options: [
+      {
+        id: 'a',
+        text: 'suggested',
+      },
+      {
+        id: 'b',
+        text: 'advised',
+      },
+      {
+        id: 'c',
+        text: 'claimed',
+      },
+      {
+        id: 'd',
+        text: 'argued',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: '“Advised” is followed by an object and a to-infinitive: advised us to read.',
+    difficultyB: 2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.gram_reporting_verbs.fc05b84d',
+    conceptId: 'en.gram.reporting_verbs',
+    skill: 'grammar',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The chef ___ that the soup needed more salt, but the waiter disagreed.',
+    options: [
+      {
+        id: 'a',
+        text: 'suggested',
+      },
+      {
+        id: 'b',
+        text: 'argued',
+      },
+      {
+        id: 'c',
+        text: 'claimed',
+      },
+      {
+        id: 'd',
+        text: 'insisted',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '“Argued” fits because the chef expressed an opinion that someone else disagreed with.',
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.gram_syntax_subject.0fe70eaa',
@@ -7712,6 +10655,171 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['assessment', 'generated', 'error_spotting', 'B1'],
+  },
+  {
+    id: 'gen.gram_tense_present_perfect_form.29b67d6c',
+    conceptId: 'en.gram.tense.present_perfect_form',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'word_order',
+    prompt: 'Put the words in order: talking about a new sofa.',
+    answerMode: 'order',
+    wordBank: ['not', 'chosen', 'We', 'yet', 'a', 'have', 'sofa', 'new'],
+    options: [
+      {
+        id: 'a',
+        text: 'We have not chosen a new sofa yet',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The present perfect negative is have + not + past participle, and yet goes at the end.',
+    difficultyB: -1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'word_order', 'A2'],
+  },
+  {
+    id: 'gen.gram_tense_present_perfect_form.2be13626',
+    conceptId: 'en.gram.tense.present_perfect_form',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'transformation',
+    prompt: 'Rewrite the sentence as a question: "You have paid the electricity bill."',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'Have you paid the electricity bill?',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'For a present perfect question, put have before the subject.',
+    difficultyB: -1.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'A2'],
+  },
+  {
+    id: 'gen.gram_tense_present_perfect_form.6b84c906',
+    conceptId: 'en.gram.tense.present_perfect_form',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt: "The milk ___ gone bad, so don't drink it.",
+    options: [
+      {
+        id: 'a',
+        text: 'has',
+      },
+      {
+        id: 'b',
+        text: 'have',
+      },
+      {
+        id: 'c',
+        text: 'is',
+      },
+      {
+        id: 'd',
+        text: 'was',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'The milk is singular, so use has + gone.',
+    difficultyB: -1.4,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A2'],
+  },
+  {
+    id: 'gen.gram_tense_present_perfect_form.92ff10ed',
+    conceptId: 'en.gram.tense.present_perfect_form',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'transformation',
+    prompt: 'Rewrite the sentence in the negative: "He has bought the bread."',
+    answerMode: 'text',
+    options: [
+      {
+        id: 'a',
+        text: 'He has not bought the bread.',
+      },
+      {
+        id: 'b',
+        text: "He hasn't bought the bread.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'Put not after has to make the negative.',
+    difficultyB: -1.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'transformation', 'A2'],
+  },
+  {
+    id: 'gen.gram_tense_present_perfect_form.e3069814',
+    conceptId: 'en.gram.tense.present_perfect_form',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt: 'I ___ the shopping list, so we can go to the supermarket now.',
+    options: [
+      {
+        id: 'a',
+        text: 'has written',
+      },
+      {
+        id: 'b',
+        text: 'have wrote',
+      },
+      {
+        id: 'c',
+        text: 'have written',
+      },
+      {
+        id: 'd',
+        text: 'has write',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'Use have + past participle with I. The past participle of write is written.',
+    difficultyB: -1.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A2'],
+  },
+  {
+    id: 'gen.gram_tense_present_perfect_form.ea37d0dc',
+    conceptId: 'en.gram.tense.present_perfect_form',
+    skill: 'grammar',
+    cefrLevel: 'A2',
+    type: 'error_spotting',
+    prompt: 'Shopping feedback: which sentence is correct?',
+    options: [
+      {
+        id: 'a',
+        text: 'I has already paid for the groceries.',
+      },
+      {
+        id: 'b',
+        text: 'I have already pay for the groceries.',
+      },
+      {
+        id: 'c',
+        text: 'I already have paid for the groceries.',
+      },
+      {
+        id: 'd',
+        text: 'I have already paid for the groceries.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: 'Use have + past participle: have paid. Already goes between have and paid.',
+    difficultyB: -1.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'error_spotting', 'A2'],
   },
   {
     id: 'gen.gram_tense_present_perfect_vs_past_simple.0ee8ee2e',
@@ -10498,6 +13606,345 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'A1'],
   },
   {
+    id: 'gen.list_conv_natural_speech.000343af',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"I\'ve got a lot on…" What does the speaker mean?',
+    audioText: "I've got a lot on my plate this week, so I'll have to take a rain check on dinner.",
+    options: [
+      {
+        id: 'a',
+        text: 'They will bring a dish to the dinner.',
+      },
+      {
+        id: 'b',
+        text: 'They want to change the restaurant.',
+      },
+      {
+        id: 'c',
+        text: 'They will arrive later than planned.',
+      },
+      {
+        id: 'd',
+        text: "They can't come to dinner this time.",
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'Taking a rain check means politely saying no now and maybe doing it another time.',
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.00bc8872',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"The market\'s great for fresh…" What does the speaker mean?',
+    audioText:
+      "The market's great for fresh veg, though you'd better get there early if you don't want to be left with the leftovers.",
+    options: [
+      {
+        id: 'a',
+        text: 'The best produce sells out early.',
+      },
+      {
+        id: 'b',
+        text: 'The market is always empty.',
+      },
+      {
+        id: 'c',
+        text: 'The vegetables are poor quality.',
+      },
+      {
+        id: 'd',
+        text: 'The market opens late in the day.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'You'd better get there early' and 'left with the leftovers' mean the good produce goes quickly.",
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.0da39218',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'City: What does the speaker mean?',
+    audioText:
+      "The new bike lane's a nice idea in theory, but try using it at rush hour and you'll see what I mean.",
+    options: [
+      {
+        id: 'a',
+        text: "It's the best bike lane in the city.",
+      },
+      {
+        id: 'b',
+        text: "It's only open at rush hour.",
+      },
+      {
+        id: 'c',
+        text: "They haven't tried it yet.",
+      },
+      {
+        id: 'd',
+        text: 'It works badly in practice.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Nice in theory, but try using it' implies the bike lane doesn't work well in real life.",
+    difficultyB: 1.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.0f672904',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"We were supposed to meet…" What does the speaker mean?',
+    audioText: "We were supposed to meet at eight, but he didn't show up until half past.",
+    options: [
+      {
+        id: 'a',
+        text: 'He arrived thirty minutes early.',
+      },
+      {
+        id: 'b',
+        text: 'He cancelled the meeting.',
+      },
+      {
+        id: 'c',
+        text: 'He arrived at exactly eight.',
+      },
+      {
+        id: 'd',
+        text: 'He arrived thirty minutes late.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Didn't show up until half past' means he arrived at 8:30, so he was late.",
+    difficultyB: 0.8,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.0feb374f',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"The new app\'s not bad,…" What does the speaker mean?',
+    audioText: "The new app's not bad, but I wouldn't say it's worth the subscription.",
+    options: [
+      {
+        id: 'a',
+        text: 'The app is excellent and worth the money.',
+      },
+      {
+        id: 'b',
+        text: 'The app is terrible and should be avoided.',
+      },
+      {
+        id: 'c',
+        text: "The speaker hasn't tried the app yet.",
+      },
+      {
+        id: 'd',
+        text: 'The app is okay but not worth paying for.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Not bad' means it's okay, but 'I wouldn't say it's worth the subscription' means it's not worth paying for.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.17f4436c',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker think of the cycling club?',
+    audioText:
+      "The cycling club's alright, I suppose. I mean, it's not like I'd rearrange my whole weekend for it.",
+    options: [
+      {
+        id: 'a',
+        text: "They're not very enthusiastic about it.",
+      },
+      {
+        id: 'b',
+        text: 'They love it and go every weekend.',
+      },
+      {
+        id: 'c',
+        text: "They think it's too dangerous.",
+      },
+      {
+        id: 'd',
+        text: "They've never heard of it.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'It's not like I'd rearrange my whole weekend' shows low enthusiasm, said indirectly.",
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.33742dc7',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Money: What does the speaker mean?',
+    audioText: "My brother said he'd pay me back by Friday, but I'm not counting on it.",
+    options: [
+      {
+        id: 'a',
+        text: 'The speaker doubts the brother will pay on time.',
+      },
+      {
+        id: 'b',
+        text: 'The speaker is sure the brother will pay on Friday.',
+      },
+      {
+        id: 'c',
+        text: 'The speaker has already been paid back.',
+      },
+      {
+        id: 'd',
+        text: "The speaker doesn't want the money back.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'I'm not counting on it' means the speaker doesn't expect it to happen.",
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.53468800',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Family: What does the speaker mean?',
+    audioText: "My parents offered to help with the deposit. I'm not going to say no, am I?",
+    options: [
+      {
+        id: 'a',
+        text: 'The speaker will refuse the offer.',
+      },
+      {
+        id: 'b',
+        text: 'The speaker is unsure whether to accept.',
+      },
+      {
+        id: 'c',
+        text: 'The speaker will accept the offer.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker thinks the offer is too small.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The question 'I'm not going to say no, am I?' means the speaker will definitely accept.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.614f4d30',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"The hotel was fine, but…" What does the speaker mean?',
+    audioText: 'The hotel was fine, but the breakfast was nothing to write home about.',
+    options: [
+      {
+        id: 'a',
+        text: 'The breakfast was excellent.',
+      },
+      {
+        id: 'b',
+        text: 'The breakfast was very expensive.',
+      },
+      {
+        id: 'c',
+        text: 'The breakfast was not included.',
+      },
+      {
+        id: 'd',
+        text: 'The breakfast was not especially good.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Nothing to write home about' means it was ordinary or disappointing.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.6923e874',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"I\'m not going to say…" What does the speaker mean?',
+    audioText: "I'm not going to say the presentation was perfect, but it certainly did the job.",
+    options: [
+      {
+        id: 'a',
+        text: 'It was completely perfect.',
+      },
+      {
+        id: 'b',
+        text: 'It was a total failure.',
+      },
+      {
+        id: 'c',
+        text: 'It was too long for the audience.',
+      },
+      {
+        id: 'd',
+        text: 'It was good enough for its purpose.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Did the job' means it was acceptable and worked, even if not perfect.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_conv_natural_speech.720b6f38',
     conceptId: 'en.list.conv.natural_speech',
     skill: 'listening',
@@ -10527,6 +13974,39 @@ const items: FoundationItem[] = [
     explanation: "'I won't hold my breath' means the speaker doesn't expect it to happen.",
     difficultyB: 1.2,
     topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.8150faee',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"The flight was delayed, so…" What does the speaker mean?',
+    audioText: 'The flight was delayed, so we ended up staying an extra night.',
+    options: [
+      {
+        id: 'a',
+        text: 'They stayed one more night than planned.',
+      },
+      {
+        id: 'b',
+        text: 'They cancelled the extra night.',
+      },
+      {
+        id: 'c',
+        text: 'They arrived a night earlier.',
+      },
+      {
+        id: 'd',
+        text: 'They stayed in a different hotel.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Ended up staying an extra night' means the delay caused one more night.",
+    difficultyB: 0.8,
+    topic: 'travel',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -10565,6 +14045,110 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
   {
+    id: 'gen.list_conv_natural_speech.986b0b08',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Technology: What does the speaker mean?',
+    audioText:
+      "I was going to get the new phone, but then I saw the price. Let's just say I'll be sticking with my old one for a while.",
+    options: [
+      {
+        id: 'a',
+        text: 'The new phone is not available yet.',
+      },
+      {
+        id: 'b',
+        text: 'The old phone is better than the new one.',
+      },
+      {
+        id: 'c',
+        text: 'The speaker has already bought the new phone.',
+      },
+      {
+        id: 'd',
+        text: 'The new phone is too expensive.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The speaker says the price changed their mind, so they won't buy it. 'Sticking with my old one' means keeping the old phone.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.a4a78cc7',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"I\'d rather not say anything…" What does the speaker mean?',
+    audioText:
+      "I'd rather not say anything about the new schedule until I've checked with my manager.",
+    options: [
+      {
+        id: 'a',
+        text: 'They strongly disagree with the schedule.',
+      },
+      {
+        id: 'b',
+        text: 'They have already approved the schedule.',
+      },
+      {
+        id: 'c',
+        text: 'They think the manager made a mistake.',
+      },
+      {
+        id: 'd',
+        text: 'They want to avoid giving an opinion for now.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'I'd rather not say' is an indirect way of refusing to comment for now.",
+    difficultyB: 0.8,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.cdc9bd4f',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"I\'ve been meaning to sort…" What does the speaker mean?',
+    audioText:
+      "I've been meaning to sort out my savings, but what with one thing and another, it just hasn't happened.",
+    options: [
+      {
+        id: 'a',
+        text: 'The speaker has already sorted out their savings.',
+      },
+      {
+        id: 'b',
+        text: "The speaker hasn't organised their savings yet.",
+      },
+      {
+        id: 'c',
+        text: "The speaker doesn't want to save money.",
+      },
+      {
+        id: 'd',
+        text: 'The speaker is saving money for something specific.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'What with one thing and another' means because of various things, so the speaker hasn't done it yet.",
+    difficultyB: 1.2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_conv_natural_speech.cfc7bbb9',
     conceptId: 'en.list.conv.natural_speech',
     skill: 'listening',
@@ -10595,6 +14179,41 @@ const items: FoundationItem[] = [
       "'Don't get me wrong' softens the criticism: the soup was fine, but not worth repeating.",
     difficultyB: 1.2,
     topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.d5bbb3a5',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"I was gonna sign up…" What does the speaker mean?',
+    audioText:
+      'I was gonna sign up for the evening yoga class, but by the time I got round to it, it was fully booked.',
+    options: [
+      {
+        id: 'a',
+        text: "They decided yoga wasn't for them.",
+      },
+      {
+        id: 'b',
+        text: 'They signed up but then cancelled.',
+      },
+      {
+        id: 'c',
+        text: 'They found the class too expensive.',
+      },
+      {
+        id: 'd',
+        text: 'They waited too long and missed the class.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'By the time I got round to it' means they acted too late, so the class was full.",
+    difficultyB: 1,
+    topic: 'health',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -10632,6 +14251,41 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
   {
+    id: 'gen.list_conv_natural_speech.de45c6d1',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"Honestly, the new gym\'s fine,…" What does the speaker mean?',
+    audioText:
+      "Honestly, the new gym's fine, but I'm not sure I'd bother going all the way across town for it.",
+    options: [
+      {
+        id: 'a',
+        text: 'They love the new gym.',
+      },
+      {
+        id: 'b',
+        text: "It's not worth the trip for them.",
+      },
+      {
+        id: 'c',
+        text: 'They go there every day.',
+      },
+      {
+        id: 'd',
+        text: 'They think the gym is too expensive.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'I'm not sure I'd bother' is an understated way of saying it isn't worth the effort.",
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_conv_natural_speech.e1fdd09b',
     conceptId: 'en.list.conv.natural_speech',
     skill: 'listening',
@@ -10662,6 +14316,76 @@ const items: FoundationItem[] = [
       'Seeing the price tag stopped the speaker from buying it, so it was too expensive.',
     difficultyB: 1,
     topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.eb7d8830',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: '"My sister\'s coming to stay…" What does the speaker mean?',
+    audioText:
+      "My sister's coming to stay for the weekend. Don't get me wrong, I love seeing her, but I've got a lot on.",
+    options: [
+      {
+        id: 'a',
+        text: "The speaker doesn't want her sister to visit.",
+      },
+      {
+        id: 'b',
+        text: 'The speaker is happy to see her sister but is busy.',
+      },
+      {
+        id: 'c',
+        text: 'The speaker has plenty of free time this weekend.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker is annoyed with her sister.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Don't get me wrong' introduces a positive point, but 'I've got a lot on' means the speaker is very busy.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_conv_natural_speech.f4913bb4',
+    conceptId: 'en.list.conv.natural_speech',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Free time: What does the speaker mean?',
+    audioText:
+      "I've been meaning to try that new climbing wall, but what with one thing and another, I just haven't got round to it.",
+    options: [
+      {
+        id: 'a',
+        text: "They've tried it and didn't like it.",
+      },
+      {
+        id: 'b',
+        text: "They haven't tried it yet, despite wanting to.",
+      },
+      {
+        id: 'c',
+        text: 'They go there every week.',
+      },
+      {
+        id: 'd',
+        text: "They've decided not to go.",
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'I haven't got round to it' means they still haven't done it, even though they wanted to.",
+    difficultyB: 1,
+    topic: 'free time',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -10976,6 +14700,285 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'C1'],
   },
   {
+    id: 'gen.list_implicit_meaning.2be643c6',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the hotel?',
+    audioText:
+      'The hotel was fine. The bed was comfortable, the shower was hot, and the view was... well, if you like car parks, it was spectacular.',
+    options: [
+      {
+        id: 'a',
+        text: 'The view was the best part.',
+      },
+      {
+        id: 'b',
+        text: 'The hotel was terrible overall.',
+      },
+      {
+        id: 'c',
+        text: 'The view was disappointing.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker loves car parks.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The pause and the conditional 'if you like car parks' show the view was not good.",
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.4082b569',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the update?',
+    audioText:
+      "The update was supposed to fix the bugs. It fixed two and introduced five. I've gone back to the old version.",
+    options: [
+      {
+        id: 'a',
+        text: 'It solved all the problems.',
+      },
+      {
+        id: 'b',
+        text: 'It was never installed.',
+      },
+      {
+        id: 'c',
+        text: 'It made things worse.',
+      },
+      {
+        id: 'd',
+        text: 'It was faster than before.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The update fixed two bugs but created five new ones, and the speaker returned to the old version, so it made things worse.',
+    difficultyB: 2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.5232002f',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker mean about the trip?',
+    audioText:
+      "We saw the airport, the hotel lobby, and the inside of a very nice taxi. Next time I'll check the dates before booking.",
+    options: [
+      {
+        id: 'a',
+        text: 'The trip was relaxing and well planned.',
+      },
+      {
+        id: 'b',
+        text: 'The speaker enjoyed the taxi more than the destination.',
+      },
+      {
+        id: 'c',
+        text: 'The trip was mostly spent travelling and waiting.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker forgot to book a hotel.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'Listing only the airport, lobby and taxi, plus the joke about checking dates, implies the trip was wasted on travel and waiting.',
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.528ff124',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What does the speaker mean about the friend's message?",
+    audioText:
+      "She said she'd 'definitely' come to dinner. She also said that last time, and the time before that. I've bought extra food just in case, but I'm not holding my breath.",
+    options: [
+      {
+        id: 'a',
+        text: 'She will definitely come this time.',
+      },
+      {
+        id: 'b',
+        text: 'She is too busy to reply.',
+      },
+      {
+        id: 'c',
+        text: 'She has already arrived.',
+      },
+      {
+        id: 'd',
+        text: "She probably won't come.",
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'I'm not holding my breath' means the speaker does not expect her to come.",
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.6b1fecf5',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's attitude towards the new app?",
+    audioText:
+      "The app's great — when it works. It saved me an hour yesterday, and then it logged me out three times this morning.",
+    options: [
+      {
+        id: 'a',
+        text: 'Completely enthusiastic about it.',
+      },
+      {
+        id: 'b',
+        text: 'Strongly against using it.',
+      },
+      {
+        id: 'c',
+        text: 'Indifferent to whether it works.',
+      },
+      {
+        id: 'd',
+        text: 'Positive but frustrated by its reliability.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The speaker praises the app but complains that it keeps failing, so the attitude is positive but frustrated.',
+    difficultyB: 2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.70b8603f',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What does the speaker suggest about the friend's invitation?",
+    audioText:
+      "Oh, he said he'd come to the party, and he said that last time too. I've bought extra drinks just in case, but I'm not counting on it.",
+    options: [
+      {
+        id: 'a',
+        text: "The friend probably won't come.",
+      },
+      {
+        id: 'b',
+        text: 'The friend is definitely coming this time.',
+      },
+      {
+        id: 'c',
+        text: 'The friend has already arrived at the party.',
+      },
+      {
+        id: 'd',
+        text: 'The friend is bringing the drinks.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker says he said that last time and is not counting on it, so she doubts he will come.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.73f1b52e',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's attitude towards the new software?",
+    audioText:
+      "The new software is brilliant. It's cut our admin time in half. Of course, it crashes every Tuesday afternoon, but who needs to work on Tuesdays?",
+    options: [
+      {
+        id: 'a',
+        text: 'He genuinely thinks the software is perfect.',
+      },
+      {
+        id: 'b',
+        text: 'He is being sarcastic about the software.',
+      },
+      {
+        id: 'c',
+        text: 'He is angry and wants to stop using it.',
+      },
+      {
+        id: 'd',
+        text: 'He is confused about how it works.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The speaker praises the software but then makes a joke about it crashing, so the praise is ironic.',
+    difficultyB: 2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.753dd449',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "Work: What is the speaker's attitude towards the new software?",
+    audioText:
+      "It's brilliant, honestly. It's cut our admin time in half. Of course, it crashes every Tuesday afternoon, but who needs to work on Tuesdays?",
+    options: [
+      {
+        id: 'a',
+        text: 'Completely negative and ready to stop using it.',
+      },
+      {
+        id: 'b',
+        text: 'Positive overall, but annoyed by the crashes.',
+      },
+      {
+        id: 'c',
+        text: 'Neutral and uninterested in the software.',
+      },
+      {
+        id: 'd',
+        text: 'Confused about how the software works.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The speaker praises the time saved but jokes sarcastically about the weekly crashes, so the attitude is mostly positive with irritation.',
+    difficultyB: 2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
     id: 'gen.list_implicit_meaning.81cc4207',
     conceptId: 'en.list.implicit_meaning',
     skill: 'listening',
@@ -11046,6 +15049,146 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'C1'],
   },
   {
+    id: 'gen.list_implicit_meaning.973c5454',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker suggest about the meeting?',
+    audioText:
+      'That was a very productive meeting. We agreed on the date, the budget, and the venue. We also agreed to have another meeting to discuss what we agreed.',
+    options: [
+      {
+        id: 'a',
+        text: 'The meeting was unnecessary.',
+      },
+      {
+        id: 'b',
+        text: 'The meeting was too short.',
+      },
+      {
+        id: 'c',
+        text: 'The meeting was very productive.',
+      },
+      {
+        id: 'd',
+        text: 'The meeting was badly organised.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker calls the meeting productive but then says they need another meeting to discuss what they agreed, which is ironic.',
+    difficultyB: 2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.aee7da5a',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What does the speaker imply about the colleague's offer?",
+    audioText:
+      "Oh, Tom's offered to help with the move, which is lovely. He's also offered to help with the painting, the packing, and the driving. I'm starting to wonder if he's ever actually going to turn up.",
+    options: [
+      {
+        id: 'a',
+        text: "He is grateful for Tom's many offers.",
+      },
+      {
+        id: 'b',
+        text: 'He thinks Tom is too busy to help.',
+      },
+      {
+        id: 'c',
+        text: 'He wants Tom to help with everything.',
+      },
+      {
+        id: 'd',
+        text: 'He doubts Tom will actually help.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The speaker lists many offers but then doubts Tom will 'ever actually turn up', so he is sceptical.",
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.b63b96f2',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the flight?',
+    audioText:
+      "The flight was delayed by three hours. The airline gave us a voucher for a coffee. I'm saving it for my retirement.",
+    options: [
+      {
+        id: 'a',
+        text: 'The coffee was very expensive.',
+      },
+      {
+        id: 'b',
+        text: 'The speaker is retiring soon.',
+      },
+      {
+        id: 'c',
+        text: 'The flight was cancelled.',
+      },
+      {
+        id: 'd',
+        text: 'The voucher was not generous.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'Saying he will save the coffee voucher for retirement is a joke about how small it is.',
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.bb4f08c1',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker mean about the subscription?',
+    audioText:
+      "I signed up for the free trial and forgot to cancel. Now it's forty pounds a month for a service I've opened twice.",
+    options: [
+      {
+        id: 'a',
+        text: 'They are getting good value for money.',
+      },
+      {
+        id: 'b',
+        text: 'They cancelled the subscription in time.',
+      },
+      {
+        id: 'c',
+        text: 'They plan to use it more often.',
+      },
+      {
+        id: 'd',
+        text: 'They are paying for something they barely use.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The speaker forgot to cancel and now pays monthly for a service used only twice, so it is money poorly spent.',
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
     id: 'gen.list_implicit_meaning.ca7a2388',
     conceptId: 'en.list.implicit_meaning',
     skill: 'listening',
@@ -11077,6 +15220,180 @@ const items: FoundationItem[] = [
       "The speaker says the seats are so close that you can hear the next table's conversation, implying the café is crowded and lacks privacy.",
     difficultyB: 2,
     topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.d428f0b9',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the holiday?',
+    audioText:
+      "The holiday was lovely. We saw the airport, the hotel lobby, and the inside of a very nice taxi. Next time I'll check the dates before booking.",
+    options: [
+      {
+        id: 'a',
+        text: 'It did not go as planned.',
+      },
+      {
+        id: 'b',
+        text: 'It was the best trip ever.',
+      },
+      {
+        id: 'c',
+        text: 'It was too expensive.',
+      },
+      {
+        id: 'd',
+        text: 'It was cancelled at the last minute.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker lists only airport, lobby and taxi, and says to check the dates next time, so the trip went wrong.',
+    difficultyB: 2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.d9bcf6f3',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the car?',
+    audioText:
+      "We bought the car because it was cheap. It's been cheap ever since, too — new clutch, new brakes, and the mechanic knows my voice now.",
+    options: [
+      {
+        id: 'a',
+        text: 'It has cost more than expected.',
+      },
+      {
+        id: 'b',
+        text: 'It was a good bargain overall.',
+      },
+      {
+        id: 'c',
+        text: 'It is still worth a lot of money.',
+      },
+      {
+        id: 'd',
+        text: 'It has never needed any repairs.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker says it was cheap to buy but has needed many repairs, so the low price did not save money.',
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.e2670213',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What does the speaker imply about the friend's offer to help?",
+    audioText:
+      "He's offered to help with the move, which is lovely. He's also offered to help with the painting, the packing, and the driving. I'm starting to wonder if he'll ever actually turn up.",
+    options: [
+      {
+        id: 'a',
+        text: 'He is very reliable and will help with everything.',
+      },
+      {
+        id: 'b',
+        text: 'He has already helped with the move.',
+      },
+      {
+        id: 'c',
+        text: 'He is too busy to offer any help.',
+      },
+      {
+        id: 'd',
+        text: "He talks about helping but probably won't do it.",
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The long list of offers followed by doubt about him turning up suggests he promises a lot but may not follow through.',
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.ea54f021',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'Travel: What does the speaker imply about the hotel?',
+    audioText:
+      'The room was clean, the staff were lovely, and the view was... well, if you enjoy looking at a car park, it was spectacular.',
+    options: [
+      {
+        id: 'a',
+        text: 'The view was disappointing.',
+      },
+      {
+        id: 'b',
+        text: 'The view was the best part of the hotel.',
+      },
+      {
+        id: 'c',
+        text: 'The hotel was dirty and the staff were rude.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker loves looking at car parks.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'The pause and the joke about car parks show that the view was actually poor.',
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_implicit_meaning.f23200fa',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What does the speaker suggest about the brother's offer?",
+    audioText:
+      "My brother said he'd help with the deposit. He's said that before, mind you. I'll believe it when the money's in my account.",
+    options: [
+      {
+        id: 'a',
+        text: 'He has already paid the money.',
+      },
+      {
+        id: 'b',
+        text: 'He does not know how much is needed.',
+      },
+      {
+        id: 'c',
+        text: 'He is unlikely to actually pay.',
+      },
+      {
+        id: 'd',
+        text: 'He wants to borrow money instead.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The speaker has heard the promise before and will only believe it when the money arrives, so the brother probably will not pay.',
+    difficultyB: 2,
+    topic: 'family',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'C1'],
   },
@@ -11116,6 +15433,179 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'C1'],
   },
   {
+    id: 'gen.list_implicit_meaning.fee3cc67',
+    conceptId: 'en.list.implicit_meaning',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the new colleague?',
+    audioText:
+      "She's got a great CV, and she's clearly very bright. I just wish she'd ask a question now and then instead of guessing and then fixing it later.",
+    options: [
+      {
+        id: 'a',
+        text: 'She is not intelligent enough for the role.',
+      },
+      {
+        id: 'b',
+        text: 'She asks too many questions and slows the team down.',
+      },
+      {
+        id: 'c',
+        text: "She is very good at fixing other people's mistakes.",
+      },
+      {
+        id: 'd',
+        text: 'She would rather work things out alone than ask for help.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The speaker says she guesses instead of asking, so she prefers to work things out alone.',
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.00857bcf',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker say about the new cycling lane?',
+    audioText:
+      "Honestly, the new cycle lane's a bit of a nightmare — drivers just don't seem to know what to do with it, and it's caused no end of trouble at the junction.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is too narrow for cyclists',
+      },
+      {
+        id: 'b',
+        text: 'It has caused problems for drivers',
+      },
+      {
+        id: 'c',
+        text: 'It is not used enough by cyclists',
+      },
+      {
+        id: 'd',
+        text: 'It has made the junction safer',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'A bit of a nightmare' and 'no end of trouble' both mean it has caused a lot of problems.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.00e2db38',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'Money: What does the speaker want to do?',
+    audioText: 'I’m a bit short this month, so could you spot me a twenty till payday?',
+    options: [
+      {
+        id: 'a',
+        text: 'Lend the speaker twenty pounds until payday.',
+      },
+      {
+        id: 'b',
+        text: 'Give the speaker twenty pounds as a gift.',
+      },
+      {
+        id: 'c',
+        text: 'Borrow twenty pounds until they get paid.',
+      },
+      {
+        id: 'd',
+        text: 'Pay the speaker back twenty pounds they owe.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Spot me a twenty” means lend me twenty pounds, and “till payday” means until the speaker is paid.',
+    difficultyB: 2.2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.035f1827',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker think about the restaurant?',
+    audioText:
+      "The food was lovely, don't get me wrong, but the service was so slow we nearly walked out — we'd been waiting the best part of an hour.",
+    options: [
+      {
+        id: 'a',
+        text: 'Both the food and the service were poor',
+      },
+      {
+        id: 'b',
+        text: 'The food was disappointing but the service was fast',
+      },
+      {
+        id: 'c',
+        text: 'They left before the food arrived',
+      },
+      {
+        id: 'd',
+        text: 'The food was good but the service was too slow',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Don't get me wrong' introduces a contrast: the food was good, but the service was very slow.",
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.07a36407',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker mean about the weekend plans?',
+    audioText:
+      "We were gonna go for a walk on Sunday, but the weather's meant to be awful, so we might just play it by ear.",
+    options: [
+      {
+        id: 'a',
+        text: 'They have cancelled the walk completely',
+      },
+      {
+        id: 'b',
+        text: 'They will go for a walk whatever the weather',
+      },
+      {
+        id: 'c',
+        text: 'They have already booked something else',
+      },
+      {
+        id: 'd',
+        text: 'They will decide later depending on the weather',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Play it by ear' means to decide later, depending on how things turn out.",
+    difficultyB: 2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
     id: 'gen.list_life_fast_speech.09f6aa5e',
     conceptId: 'en.list.life.fast_speech',
     skill: 'listening',
@@ -11145,6 +15635,278 @@ const items: FoundationItem[] = [
     correctOptionId: 'c',
     explanation:
       "'Spot me a tenner' means lend me ten pounds, and 'till Friday' shows when it will be paid back.",
+    difficultyB: 2.2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.1c2f9fa5',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker say about the bus?',
+    audioText: 'The bus was packed, so I got off a stop early and walked the rest.',
+    options: [
+      {
+        id: 'a',
+        text: 'It was running late.',
+      },
+      {
+        id: 'b',
+        text: 'It broke down.',
+      },
+      {
+        id: 'c',
+        text: 'It was empty.',
+      },
+      {
+        id: 'd',
+        text: 'It was very crowded.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Packed' means full of people, so the speaker got off early.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.3b43acf1',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker suggest about the running club?',
+    audioText:
+      "I've been meaning to join that running club for ages, but to be honest I keep chickening out — I'm worried I won't be able to keep up.",
+    options: [
+      {
+        id: 'a',
+        text: 'The speaker has already joined the club',
+      },
+      {
+        id: 'b',
+        text: 'The speaker thinks the club is too expensive',
+      },
+      {
+        id: 'c',
+        text: 'The speaker has stopped running completely',
+      },
+      {
+        id: 'd',
+        text: 'The speaker is nervous about joining',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Chickening out' means avoiding something because of fear or nerves, and the speaker worries about keeping up.",
+    difficultyB: 2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.3fa64fd6',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: '"I\'ve been meaning to get…" What does the speaker mean?',
+    audioText: "I've been meaning to get back into running, but I keep putting it off.",
+    options: [
+      {
+        id: 'a',
+        text: 'They have already started running again.',
+      },
+      {
+        id: 'b',
+        text: 'They have given up running for good.',
+      },
+      {
+        id: 'c',
+        text: 'They want to start running again but keep delaying it.',
+      },
+      {
+        id: 'd',
+        text: 'They are training for a race.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Putting it off' means delaying something you intend to do.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.444b7461',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'Health: What does the speaker mean?',
+    audioText: "I'm absolutely shattered — think I'll give the gym a miss tonight.",
+    options: [
+      {
+        id: 'a',
+        text: 'They have hurt themselves at the gym.',
+      },
+      {
+        id: 'b',
+        text: 'They are too busy to go to the gym.',
+      },
+      {
+        id: 'c',
+        text: 'They have decided to cancel their gym membership.',
+      },
+      {
+        id: 'd',
+        text: 'They are too tired to go to the gym.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Shattered' means extremely tired, so they will skip the gym.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.4843fa7d',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: "What does the speaker say about the doctor's appointment?",
+    audioText:
+      "I tried to get an appointment, but the earliest they could do was three weeks away — I mean, what's the point of that if you're actually ill?",
+    options: [
+      {
+        id: 'a',
+        text: 'The appointment has been cancelled',
+      },
+      {
+        id: 'b',
+        text: 'The doctor was not available at all',
+      },
+      {
+        id: 'c',
+        text: 'The speaker has already been seen',
+      },
+      {
+        id: 'd',
+        text: 'The wait is too long to be useful',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'What's the point of that' shows the speaker thinks a three-week wait is useless when you are ill.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.5874f071',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker think of the film?',
+    audioText: "The film was a bit of a letdown, to be honest — I'd heard such good things.",
+    options: [
+      {
+        id: 'a',
+        text: 'It was disappointing.',
+      },
+      {
+        id: 'b',
+        text: 'It was better than expected.',
+      },
+      {
+        id: 'c',
+        text: 'It was too long.',
+      },
+      {
+        id: 'd',
+        text: 'It was hard to follow.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "A 'letdown' is something disappointing, especially after high expectations.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.6e245511',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker want to do about the gym membership?',
+    audioText:
+      "I'm not really using the gym much these days, so I'm thinking of giving it up — I mean, it's money down the drain, isn't it?",
+    options: [
+      {
+        id: 'a',
+        text: 'Cancel the membership',
+      },
+      {
+        id: 'b',
+        text: 'Go to the gym more often',
+      },
+      {
+        id: 'c',
+        text: 'Change to a cheaper plan',
+      },
+      {
+        id: 'd',
+        text: 'Start a new exercise class',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Giving it up' means stopping or cancelling it, and 'money down the drain' shows the speaker thinks it is wasted.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.711ffcae',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker mean about the money?',
+    audioText:
+      'I’ve been putting a bit by every month, and I’m nearly there — just another couple of hundred for the deposit.',
+    options: [
+      {
+        id: 'a',
+        text: 'They have already paid the deposit and are saving for something else.',
+      },
+      {
+        id: 'b',
+        text: 'They are spending a little every month and need to borrow for the deposit.',
+      },
+      {
+        id: 'c',
+        text: 'They have given up saving because the deposit is too expensive.',
+      },
+      {
+        id: 'd',
+        text: 'They are saving regularly and almost have enough for the deposit.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      '“Putting a bit by” means saving money regularly, and “nearly there” means almost at the target amount.',
     difficultyB: 2.2,
     topic: 'money',
     register: 'neutral',
@@ -11291,6 +16053,75 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'C1'],
   },
   {
+    id: 'gen.list_life_fast_speech.c2ece75e',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'Technology: What does the speaker ask the listener to do?',
+    audioText:
+      'Could you just walk me through it once more? I’m still not quite with you on the settings bit.',
+    options: [
+      {
+        id: 'a',
+        text: 'Explain the settings part again step by step.',
+      },
+      {
+        id: 'b',
+        text: 'Change the settings for the speaker.',
+      },
+      {
+        id: 'c',
+        text: 'Walk over to the speaker’s desk to check the settings.',
+      },
+      {
+        id: 'd',
+        text: 'Write down the settings so the speaker can read them later.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '“Walk me through it” means explain it step by step, and “not quite with you” means not fully understanding.',
+    difficultyB: 2.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.d18ba155',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What is the speaker suggesting?',
+    audioText: 'Fancy a kickabout in the park later? Nothing serious, just a few of us.',
+    options: [
+      {
+        id: 'a',
+        text: 'A walk in the park.',
+      },
+      {
+        id: 'b',
+        text: 'A serious training session.',
+      },
+      {
+        id: 'c',
+        text: 'A picnic with friends.',
+      },
+      {
+        id: 'd',
+        text: 'A casual game of football.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "A 'kickabout' is an informal game of football, and 'nothing serious' confirms it is casual.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
     id: 'gen.list_life_fast_speech.d77ee350',
     conceptId: 'en.list.life.fast_speech',
     skill: 'listening',
@@ -11321,6 +16152,39 @@ const items: FoundationItem[] = [
       "'I'll get this one' means I'll pay now, and 'sort me out next time' means you pay next time.",
     difficultyB: 2,
     topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'C1'],
+  },
+  {
+    id: 'gen.list_life_fast_speech.dcc4c21e',
+    conceptId: 'en.list.life.fast_speech',
+    skill: 'listening',
+    cefrLevel: 'C1',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker say about the area?',
+    audioText: "It's a bit out of the way, but the rent's a steal, so I can't complain.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is far from the centre but very cheap.',
+      },
+      {
+        id: 'b',
+        text: 'It is central but expensive.',
+      },
+      {
+        id: 'c',
+        text: 'It is noisy but convenient.',
+      },
+      {
+        id: 'd',
+        text: 'It is small but well located.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Out of the way' means far from the centre, and 'a steal' means very cheap.",
+    difficultyB: 2,
+    topic: 'city',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'C1'],
   },
@@ -11770,6 +16634,111 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B1'],
   },
   {
+    id: 'gen.list_life_radio.0af5ab55',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's main point about the new radio show?",
+    audioText:
+      "I wasn't sure about that new radio show on office culture, but after three episodes I'm hooked. The host asks the questions I'd want to ask, and the guests actually say something useful.",
+    options: [
+      {
+        id: 'a',
+        text: 'The speaker thinks the show is too long and boring.',
+      },
+      {
+        id: 'b',
+        text: 'The speaker was initially doubtful but now really enjoys it.',
+      },
+      {
+        id: 'c',
+        text: 'The speaker believes the guests are not interesting.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker has not listened to it yet.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The speaker says they were unsure but are now hooked, so they were doubtful at first and now enjoy it.',
+    difficultyB: 1.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.14e8ff1f',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker imply about the radio programme?',
+    audioText:
+      "I used to love that Saturday radio show, but now every episode feels like a repeat. Same guests, same questions. I've started listening to a podcast instead.",
+    options: [
+      {
+        id: 'a',
+        text: 'It has become repetitive and predictable.',
+      },
+      {
+        id: 'b',
+        text: 'It has improved with new guests.',
+      },
+      {
+        id: 'c',
+        text: 'It is too short to enjoy.',
+      },
+      {
+        id: 'd',
+        text: 'It is better than any podcast.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker says every episode feels like a repeat with the same guests and questions, so it is repetitive.',
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.35011d18',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'How does the speaker feel about the advice on the radio show?',
+    audioText:
+      "The radio show said we should all take a full hour for lunch. I mean, in theory, great. But in my office, I'm lucky if I get ten minutes. It's a bit out of touch, if you ask me.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is exactly what she already does.',
+      },
+      {
+        id: 'b',
+        text: 'It is unrealistic for her workplace.',
+      },
+      {
+        id: 'c',
+        text: 'It is too complicated to follow.',
+      },
+      {
+        id: 'd',
+        text: 'It is useful but badly explained.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "She says the advice is 'a bit out of touch' because she rarely gets ten minutes, let alone an hour.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_life_radio.3a55e524',
     conceptId: 'en.list.life.radio',
     skill: 'listening',
@@ -11875,6 +16844,76 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
   {
+    id: 'gen.list_life_radio.66225a55',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker suggest about the new podcast?',
+    audioText:
+      "I wasn't sure about that new podcast on office culture, but after three episodes I'm hooked. The host asks the questions I'd want to ask, and the guests actually say something useful.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is too long to follow.',
+      },
+      {
+        id: 'b',
+        text: 'It repeats the same ideas.',
+      },
+      {
+        id: 'c',
+        text: 'It is surprisingly engaging.',
+      },
+      {
+        id: 'd',
+        text: 'It is aimed at managers only.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The speaker says they are hooked and the guests say useful things, so the podcast is more engaging than expected.',
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.8b11af00',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Free time: What does the speaker imply about the radio programme?',
+    audioText:
+      "I used to listen to that Sunday radio show about gardening, but lately it feels like they're just going through the motions. The same tips, the same callers. I've switched to a podcast instead.",
+    options: [
+      {
+        id: 'a',
+        text: 'It has improved a lot recently.',
+      },
+      {
+        id: 'b',
+        text: 'It has become repetitive and uninteresting.',
+      },
+      {
+        id: 'c',
+        text: 'It is too difficult to follow.',
+      },
+      {
+        id: 'd',
+        text: 'It is better than any podcast.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The speaker says it feels like they are just going through the motions and mentions the same tips and callers.',
+    difficultyB: 1.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_life_radio.9ca5f572',
     conceptId: 'en.list.life.radio',
     skill: 'listening',
@@ -11945,6 +16984,75 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
   {
+    id: 'gen.list_life_radio.ac8916a3',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Health: What is the main message of the health segment?',
+    audioText:
+      "A lot of us listen to health podcasts hoping for a quick fix. But the doctors I've spoken to say the basics — sleep, movement, and eating well — still matter most. There's no shortcut.",
+    options: [
+      {
+        id: 'a',
+        text: 'Health podcasts offer the best quick fixes.',
+      },
+      {
+        id: 'b',
+        text: 'There is no quick fix; basic habits matter most.',
+      },
+      {
+        id: 'c',
+        text: 'Doctors recommend ignoring podcasts completely.',
+      },
+      {
+        id: 'd',
+        text: 'Sleep is the only thing that matters for health.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'The speaker says there is no shortcut and that the basics still matter most.',
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.ad9aa96d',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'How does the speaker feel about the advice in the health podcast?',
+    audioText:
+      "I listened to that new health podcast about cutting down on sugar. The advice itself makes sense, but the presenter sounded so smug, like it's the easiest thing in the world. I mean, come on — have you tried giving up chocolate? Still, I might give it a go.",
+    options: [
+      {
+        id: 'a',
+        text: 'The advice is completely wrong and should be ignored.',
+      },
+      {
+        id: 'b',
+        text: 'The speaker is enthusiastic and plans to follow every tip.',
+      },
+      {
+        id: 'c',
+        text: "The advice is sensible, but the presenter's tone is annoying.",
+      },
+      {
+        id: 'd',
+        text: 'The speaker thinks giving up sugar is easy.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The speaker says the advice makes sense but calls the presenter smug and questions how easy it is.',
+    difficultyB: 1.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_life_radio.ae01793c',
     conceptId: 'en.list.life.radio',
     skill: 'listening',
@@ -11976,6 +17084,216 @@ const items: FoundationItem[] = [
       'The speaker says they expected it to be dry but the host brings stories to life and they recommended it, so it is surprisingly engaging.',
     difficultyB: 1,
     topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.bf861f9e',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the presenter's attitude towards the travel podcast?",
+    audioText:
+      "The new travel podcast is ambitious, no doubt. But with episodes running over an hour, I can't help feeling it's a bit of a slog. Still, there's some good stuff in there if you have the patience.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is completely pointless.',
+      },
+      {
+        id: 'b',
+        text: 'It is too short to be useful.',
+      },
+      {
+        id: 'c',
+        text: 'It is worthwhile but demanding.',
+      },
+      {
+        id: 'd',
+        text: 'It is entertaining from start to finish.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The presenter calls it 'a bit of a slog' but says there is good stuff if you have patience, so it is worthwhile but demanding.",
+    difficultyB: 1.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.c906f313',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "City: What is the presenter's attitude towards the new city podcast?",
+    audioText:
+      "The city's new podcast on street food is certainly ambitious. Each episode visits a different market, which is a great idea. But the episodes are nearly an hour long, and to be honest, I found my attention wandering. There's good material in there, though, if you can stick with it.",
+    options: [
+      {
+        id: 'a',
+        text: 'Completely negative and not worth listening to.',
+      },
+      {
+        id: 'b',
+        text: 'Enthusiastic and eager to recommend it to everyone.',
+      },
+      {
+        id: 'c',
+        text: 'Positive about the idea but critical of the length.',
+      },
+      {
+        id: 'd',
+        text: "Indifferent because the topic doesn't interest them.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The presenter calls the idea great but says the episodes are too long and attention wanders.',
+    difficultyB: 1.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.ce562290',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What is the main point of the segment?',
+    audioText:
+      "Welcome back to Weekend Wanders. Today we're exploring the old harbour district. It's easy to spend a whole afternoon just wandering the narrow streets, and the cafés are lovely. But honestly, the best part is the view from the hill at sunset. So bring comfortable shoes and give yourself plenty of time.",
+    options: [
+      {
+        id: 'a',
+        text: 'The harbour district is too crowded to enjoy.',
+      },
+      {
+        id: 'b',
+        text: 'The cafés in the harbour district are overpriced.',
+      },
+      {
+        id: 'c',
+        text: 'The harbour district is best enjoyed slowly, especially at sunset.',
+      },
+      {
+        id: 'd',
+        text: 'The hill is difficult to reach without a guide.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The speaker says to give yourself plenty of time and that the sunset view is the best part.',
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.e3b77250',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What is the main point of the podcast segment?',
+    audioText:
+      "So, your friend keeps cancelling plans at the last minute. Before you get annoyed, try asking if they're okay. Often it's not about you at all. A simple message can save a friendship.",
+    options: [
+      {
+        id: 'a',
+        text: 'Stop making plans with unreliable friends.',
+      },
+      {
+        id: 'b',
+        text: 'Always confirm plans the day before.',
+      },
+      {
+        id: 'c',
+        text: 'Avoid discussing problems with friends.',
+      },
+      {
+        id: 'd',
+        text: 'Check on a friend before taking cancellations personally.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The host says to ask if the friend is okay because it is often not about you, so checking first is the main message.',
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.e4e9d51a',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's main point about the airport podcast?",
+    audioText:
+      "I expected that airport podcast to be a bit dry, just facts and figures. But the host has a real knack for bringing travellers' stories to life. I've already recommended it to two friends.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is full of boring statistics.',
+      },
+      {
+        id: 'b',
+        text: 'It is more engaging than expected.',
+      },
+      {
+        id: 'c',
+        text: 'It is only for frequent flyers.',
+      },
+      {
+        id: 'd',
+        text: 'It is too personal and emotional.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The speaker expected it to be dry but says the host brings stories to life and has recommended it, so it is more engaging than expected.',
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_life_radio.f30bdb54',
+    conceptId: 'en.list.life.radio',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "City: What is the speaker's main point about the new podcast?",
+    audioText:
+      "I wasn't sure about that new podcast on city life, but after three episodes I'm hooked. The host asks the questions I'd want to ask, and the guests actually say something useful.",
+    options: [
+      {
+        id: 'a',
+        text: 'The podcast is boring and hard to follow.',
+      },
+      {
+        id: 'b',
+        text: 'The host asks too many personal questions.',
+      },
+      {
+        id: 'c',
+        text: 'The guests are not interesting.',
+      },
+      {
+        id: 'd',
+        text: 'The podcast is surprisingly engaging and useful.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The speaker says they are hooked and that the host asks good questions and guests say useful things.',
+    difficultyB: 1,
+    topic: 'city',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -12387,6 +17705,76 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B1'],
   },
   {
+    id: 'gen.list_natural_speed_discussion.1a2e7a6d',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's main point about shopping online for clothes?",
+    audioText:
+      "I ordered a new jacket online last week. The website said it would arrive in two days, but it actually took over a week. And when it finally came, the colour was different from the picture – more green than blue. I mean, I could send it back, but that's just more hassle. So I think I'll stick to buying clothes in shops from now on, at least I can try them on first.",
+    options: [
+      {
+        id: 'a',
+        text: 'Online shopping is always faster than expected.',
+      },
+      {
+        id: 'b',
+        text: 'The jacket was exactly as pictured.',
+      },
+      {
+        id: 'c',
+        text: 'It is better to buy clothes in shops where you can try them on.',
+      },
+      {
+        id: 'd',
+        text: 'Returning items online is easy and convenient.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The speaker had problems with delivery and colour, and says they'll buy clothes in shops from now on so they can try them on.",
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.265c1671',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Why is the speaker hesitant about the family group chat?',
+    audioText:
+      "My family set up a group chat on that messaging app, and at first it was nice – you know, sharing photos and quick updates. But now it's non-stop. My aunt sends about ten messages a day, mostly jokes and videos. And if you don't reply, she thinks you're ignoring her. I've had to mute it, but then I miss the important stuff, like when my cousin announced her engagement. I mean, I don't want to leave the group, but it's becoming a bit much. Maybe we need some ground rules, like only important news, and photos in a separate group.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is too noisy and distracting.',
+      },
+      {
+        id: 'b',
+        text: "She doesn't like her aunt.",
+      },
+      {
+        id: 'c',
+        text: "She missed her cousin's engagement.",
+      },
+      {
+        id: 'd',
+        text: 'She wants to leave the family.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "The speaker says the chat is non-stop and she had to mute it, which shows it's too noisy.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_natural_speed_discussion.2b67be51',
     conceptId: 'en.list.natural_speed_discussion',
     skill: 'listening',
@@ -12418,6 +17806,146 @@ const items: FoundationItem[] = [
       'The speaker praises the camera and battery but mentions the learning curve and extra charger cost.',
     difficultyB: 1,
     topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.3b3ee537',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker say about the new supermarket?',
+    audioText:
+      "So I went to that new supermarket on the high street yesterday. You know, the one that opened last month? Honestly, I was a bit disappointed. The fruit and veg looked nice, but the prices were higher than I expected. And the layout is confusing – I kept going up and down the same aisle looking for the bread. I mean, it's fine if you're just grabbing a few things, but for a big shop I think I'll stick to the old place.",
+    options: [
+      {
+        id: 'a',
+        text: 'It has better fruit and vegetables than the old place.',
+      },
+      {
+        id: 'b',
+        text: 'It is cheaper than the old supermarket.',
+      },
+      {
+        id: 'c',
+        text: 'It is fine for small purchases but not for a big shop.',
+      },
+      {
+        id: 'd',
+        text: 'It is easy to find things in.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The speaker says it's fine for grabbing a few things but for a big shop they'll stick to the old place.",
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.416c71a3',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Why does the speaker prefer the smaller flat?',
+    audioText:
+      "We looked at two flats today. The bigger one has a lovely view and a huge living room, but the rent is way over our budget. The smaller one is, well, smaller, but it's in a better area and we can actually afford it. Plus, it's closer to the station. I mean, the bigger one is nice, but we'd be stressed about money every month. So I think the smaller one makes more sense for us right now.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is more affordable and in a better location.',
+      },
+      {
+        id: 'b',
+        text: 'It has a bigger living room.',
+      },
+      {
+        id: 'c',
+        text: 'It has a nicer view.',
+      },
+      {
+        id: 'd',
+        text: "It is closer to the speaker's workplace.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker says the smaller flat is in a better area and they can afford it, while the bigger one is over budget.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.43e8351c',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Food: What does the speaker suggest about the restaurant?',
+    audioText:
+      "We tried that new Italian place last night. The food was actually really good – I had the pasta and it was delicious. But the service was slow. I mean, we waited almost forty minutes for our starters. And it wasn't even that busy. So, you know, I'd go back for the food, but maybe not if we're in a hurry. Or we could just order takeaway next time.",
+    options: [
+      {
+        id: 'a',
+        text: 'The food is good but the service is slow.',
+      },
+      {
+        id: 'b',
+        text: 'The food is disappointing but the service is fast.',
+      },
+      {
+        id: 'c',
+        text: 'It is a good place for a quick meal.',
+      },
+      {
+        id: 'd',
+        text: 'The restaurant was very busy.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker says the food was really good but the service was slow, and they waited forty minutes for starters.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.52f7d10f',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's main point about the online shopping?",
+    audioText:
+      "I ordered a new jacket online last week. The website said it would arrive in two days, but it actually took over a week. And when it finally came, the colour was different from the picture – more green than blue. I mean, I could send it back, but that's just more hassle. So I think I'll stick to buying clothes in shops from now on, at least I can try them on first.",
+    options: [
+      {
+        id: 'a',
+        text: 'The jacket was too expensive.',
+      },
+      {
+        id: 'b',
+        text: 'The website was easy to use.',
+      },
+      {
+        id: 'c',
+        text: 'The speaker will continue shopping online.',
+      },
+      {
+        id: 'd',
+        text: 'The delivery was late and the colour was wrong.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The speaker says the delivery took over a week and the colour was different from the picture.',
+    difficultyB: 1,
+    topic: 'shopping',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -12457,6 +17985,76 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
   {
+    id: 'gen.list_natural_speed_discussion.723a41d4',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'Why is the speaker unsure about the new savings account?',
+    audioText:
+      "So I went into the bank to ask about that new savings account everyone's talking about. The interest rate sounds great, right? But then the adviser mentioned there's a monthly fee unless you keep at least a thousand pounds in there. And honestly, I don't always have that much spare. Plus, you can only take money out twice a year without a penalty. I mean, it's fine if you've got plenty to put away, but for someone like me who needs to dip in now and then, it's not really practical. I think I'll stick with my old account for now.",
+    options: [
+      {
+        id: 'a',
+        text: 'The interest rate is too low.',
+      },
+      {
+        id: 'b',
+        text: 'The bank adviser was unhelpful.',
+      },
+      {
+        id: 'c',
+        text: "It has conditions that don't suit her.",
+      },
+      {
+        id: 'd',
+        text: "She doesn't trust the bank.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'She mentions the monthly fee, the minimum balance, and the limit on withdrawals, which make it impractical for her.',
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.744a30e0',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's opinion of the new sofa?",
+    audioText:
+      "We finally got the new sofa delivered yesterday. It looks great in the living room – really modern. But honestly, it's not very comfortable. It's quite hard, and you sort of slide forward when you sit on it. I mean, it's fine for a short time, but for watching a film? Not ideal. We might need to get some cushions or something. Or maybe we should have tried it in the shop first.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is very comfortable and modern.',
+      },
+      {
+        id: 'b',
+        text: 'It was a mistake to buy it because it looks bad.',
+      },
+      {
+        id: 'c',
+        text: 'It looks good but is not comfortable for long periods.',
+      },
+      {
+        id: 'd',
+        text: 'It is perfect for watching films.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The speaker says it looks great but is hard and you slide forward, so it's not ideal for watching a film.",
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_natural_speed_discussion.7f783cfc',
     conceptId: 'en.list.natural_speed_discussion',
     skill: 'listening',
@@ -12492,6 +18090,41 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
   {
+    id: 'gen.list_natural_speed_discussion.896e90bc',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's view of the new furniture?",
+    audioText:
+      "We finally got the new sofa delivered yesterday. It looks great in the living room – really modern. But honestly, it's not very comfortable. It's quite hard, and you sort of slide forward when you sit on it. I mean, it's fine for a short time, but for watching a film? Not ideal. We might need to get some cushions or something. Or maybe we should have tried it in the shop first.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is very comfortable and modern.',
+      },
+      {
+        id: 'b',
+        text: 'It was delivered late.',
+      },
+      {
+        id: 'c',
+        text: 'It looks good but is not comfortable.',
+      },
+      {
+        id: 'd',
+        text: 'It is too small for the living room.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The speaker says the sofa looks great but is not very comfortable and they slide forward.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
     id: 'gen.list_natural_speed_discussion.8c8d3558',
     conceptId: 'en.list.natural_speed_discussion',
     skill: 'listening',
@@ -12523,6 +18156,75 @@ const items: FoundationItem[] = [
       "The speaker values the family connection and says selling means losing it forever, so money isn't the only factor.",
     difficultyB: 1.2,
     topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.8cda25de',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker say about the new recipe?',
+    audioText:
+      "I tried that new recipe for chicken curry last night. It was supposed to be quick, but it took me over an hour because I kept checking the instructions. The sauce was nice, but I think I put in too much chilli – it was really spicy. My flatmate liked it, though. Next time I'll use less chilli and maybe prepare the ingredients first so it's faster.",
+    options: [
+      {
+        id: 'a',
+        text: 'It was quick and easy to make.',
+      },
+      {
+        id: 'b',
+        text: "The speaker's flatmate didn't like it.",
+      },
+      {
+        id: 'c',
+        text: 'It was too spicy and took longer than expected.',
+      },
+      {
+        id: 'd',
+        text: 'The speaker will use more chilli next time.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The speaker says it took over an hour and they put in too much chilli, making it really spicy.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.a8088a10',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker say about the new laptop?',
+    audioText:
+      "I finally got the new laptop delivered yesterday. It's really light and the screen is sharp, so that's great. But I've spent the whole morning trying to set it up. The instructions are useless – they assume you know what you're doing. And the worst part is, the old software I use for work doesn't seem to run on it properly. I've had to download some compatibility thing, and it still keeps crashing. I mean, I'm sure I'll get there eventually, but right now I'm wondering if it was worth the money. Maybe I should have just stuck with my old one for another year.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is causing problems with software.',
+      },
+      {
+        id: 'b',
+        text: 'It was too expensive.',
+      },
+      {
+        id: 'c',
+        text: 'It is too heavy to carry.',
+      },
+      {
+        id: 'd',
+        text: 'The delivery was late.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "The speaker mentions that old software doesn't run properly and keeps crashing.",
+    difficultyB: 1,
+    topic: 'technology',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -12592,6 +18294,111 @@ const items: FoundationItem[] = [
       'The speaker mentions colleagues having problems and suggests waiting for a patch, so the update could cause issues.',
     difficultyB: 1.2,
     topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.b99591d6',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "What is the speaker's main concern about the family holiday?",
+    audioText:
+      "We've been trying to organise a family holiday for ages. My sister found this cottage by the sea, and it looks lovely. But here's the thing – it's quite remote, and my parents aren't as mobile as they used to be. There's no shop nearby, and the nearest hospital is half an hour away. I mean, it's probably fine for a week, but if something happened, I'd feel responsible. My sister thinks I'm overthinking it, but I'd rather be safe than sorry. Maybe we could find somewhere a bit closer to a town, even if it's not right on the beach.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is too expensive for the family.',
+      },
+      {
+        id: 'b',
+        text: 'It might be too isolated for the parents.',
+      },
+      {
+        id: 'c',
+        text: 'The sister has already booked it.',
+      },
+      {
+        id: 'd',
+        text: 'The cottage is not big enough.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The speaker worries about the remote location and lack of nearby facilities for the parents.',
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.ef02d6f6',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: "Technology: What is the speaker's attitude towards the new app?",
+    audioText:
+      "I've been using that new language app for a few weeks now. It's quite clever – it uses games and short lessons, so it's easy to fit into the day. But I'm not sure how much I'm actually learning. I mean, I can order a coffee and say where I'm from, but I still can't follow a real conversation. The app is good for building vocabulary, but it doesn't really prepare you for natural speed. I think I'll keep using it for ten minutes a day, but I also need to find a conversation partner or something. It's a useful tool, but not a complete solution.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is a waste of time.',
+      },
+      {
+        id: 'b',
+        text: 'It is the best way to learn.',
+      },
+      {
+        id: 'c',
+        text: 'It is useful but not enough on its own.',
+      },
+      {
+        id: 'd',
+        text: 'It is too difficult to use.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The speaker says the app is good for vocabulary but doesn't prepare for real conversation, so it's useful but incomplete.",
+    difficultyB: 1.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B2'],
+  },
+  {
+    id: 'gen.list_natural_speed_discussion.f1cc552b',
+    conceptId: 'en.list.natural_speed_discussion',
+    skill: 'listening',
+    cefrLevel: 'B2',
+    type: 'listening_mcq',
+    prompt: 'What does the speaker suggest about the shared expenses?',
+    audioText:
+      "We've been splitting the bills three ways, but it's getting complicated. My flatmate Tom pays the electricity, I pay the internet, and Sarah pays the gas. But the amounts are never the same, so we end up owing each other small amounts all the time. And honestly, it's easy to forget who owes what. I think we should just put a fixed amount into a joint account each month and pay everything from there. That way, no one has to chase anyone for a fiver. It might mean we sometimes have a bit left over, but at least it's fair and simple.",
+    options: [
+      {
+        id: 'a',
+        text: 'They should use a joint account for bills.',
+      },
+      {
+        id: 'b',
+        text: 'They should stop sharing bills.',
+      },
+      {
+        id: 'c',
+        text: 'Tom should pay more.',
+      },
+      {
+        id: 'd',
+        text: 'They should pay each other in cash.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The speaker proposes a joint account with fixed monthly contributions to simplify payments.',
+    difficultyB: 1,
+    topic: 'money',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B2'],
   },
@@ -12798,6 +18605,41 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B1'],
   },
   {
+    id: 'gen.list_plain_social_chat.0128f55b',
+    conceptId: 'en.list.plain.social_chat',
+    skill: 'listening',
+    cefrLevel: 'B1',
+    type: 'listening_mcq',
+    prompt: 'What does the woman mean about the laptop?',
+    audioText:
+      "A: Is that your new laptop? B: It is. I got it second-hand from my cousin. It's not the latest model, but it does the job. A: That's all you need, really.",
+    options: [
+      {
+        id: 'a',
+        text: 'It is good enough for what she needs.',
+      },
+      {
+        id: 'b',
+        text: 'It is the newest model available.',
+      },
+      {
+        id: 'c',
+        text: 'It is too old to use.',
+      },
+      {
+        id: 'd',
+        text: 'It was very expensive.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'It does the job' means it is good enough for the purpose, even if it is not the newest.",
+    difficultyB: 0,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B1'],
+  },
+  {
     id: 'gen.list_plain_social_chat.04a1a1a8',
     conceptId: 'en.list.plain.social_chat',
     skill: 'listening',
@@ -12862,6 +18704,111 @@ const items: FoundationItem[] = [
       "Saying 'I've had better Mondays' is a way of saying the day was not good, so she didn't enjoy it.",
     difficultyB: 0,
     topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B1'],
+  },
+  {
+    id: 'gen.list_plain_social_chat.47341566',
+    conceptId: 'en.list.plain.social_chat',
+    skill: 'listening',
+    cefrLevel: 'B1',
+    type: 'listening_mcq',
+    prompt: 'What does the man mean about the money he lent?',
+    audioText:
+      "A: Did your cousin pay you back? B: Not yet. He keeps saying he's skint. A: Oh no. B: I'm not holding my breath, to be honest.",
+    options: [
+      {
+        id: 'a',
+        text: "He doesn't expect to get the money back soon.",
+      },
+      {
+        id: 'b',
+        text: 'He is sure his cousin will pay him tomorrow.',
+      },
+      {
+        id: 'c',
+        text: 'He has already received the money.',
+      },
+      {
+        id: 'd',
+        text: "He doesn't remember lending the money.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'I'm not holding my breath' means he does not expect something to happen soon. His cousin keeps saying he has no money.",
+    difficultyB: 0.2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B1'],
+  },
+  {
+    id: 'gen.list_plain_social_chat.535bb098',
+    conceptId: 'en.list.plain.social_chat',
+    skill: 'listening',
+    cefrLevel: 'B1',
+    type: 'listening_mcq',
+    prompt: 'What does the woman mean about the app?',
+    audioText:
+      "A: Did you try that budgeting app? B: I did, but it's a bit of a rip-off. You pay every month and it doesn't even link to your bank. A: That's annoying. B: Tell me about it.",
+    options: [
+      {
+        id: 'a',
+        text: 'The app is free and very useful.',
+      },
+      {
+        id: 'b',
+        text: 'The app helped her save money.',
+      },
+      {
+        id: 'c',
+        text: 'The app is difficult to download.',
+      },
+      {
+        id: 'd',
+        text: 'The app is too expensive for what it does.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'A rip-off' means something costs too much for what you get. She pays monthly and it doesn't work well.",
+    difficultyB: 0,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B1'],
+  },
+  {
+    id: 'gen.list_plain_social_chat.653c74f3',
+    conceptId: 'en.list.plain.social_chat',
+    skill: 'listening',
+    cefrLevel: 'B1',
+    type: 'listening_mcq',
+    prompt: 'What does the man mean about his brother?',
+    audioText:
+      "A: Is your brother still living at home? B: Oh, he's been talking about moving out for ages. But talk is cheap, if you ask me. A: So he hasn't actually looked for a flat? B: Not really, no.",
+    options: [
+      {
+        id: 'a',
+        text: "His brother talks about moving but doesn't act.",
+      },
+      {
+        id: 'b',
+        text: 'His brother has already moved out.',
+      },
+      {
+        id: 'c',
+        text: 'His brother is saving money for a flat.',
+      },
+      {
+        id: 'd',
+        text: "His brother doesn't want to live at home.",
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Talk is cheap' means saying things is easy, but doing them is harder. The brother only talks about moving.",
+    difficultyB: 0.2,
+    topic: 'family',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B1'],
   },
@@ -12971,6 +18918,41 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'listening_mcq', 'B1'],
   },
   {
+    id: 'gen.list_plain_social_chat.a9caf9cd',
+    conceptId: 'en.list.plain.social_chat',
+    skill: 'listening',
+    cefrLevel: 'B1',
+    type: 'listening_mcq',
+    prompt: "What does the man think of his sister's new job?",
+    audioText:
+      "A: Your sister got a new job, right? B: She did. It's not exactly well-paid, but she's over the moon about it. A: That's great. B: Yeah, she's been smiling all week.",
+    options: [
+      {
+        id: 'a',
+        text: 'She is unhappy because the pay is low.',
+      },
+      {
+        id: 'b',
+        text: 'She is looking for a better-paid job.',
+      },
+      {
+        id: 'c',
+        text: 'She is very happy with it despite the pay.',
+      },
+      {
+        id: 'd',
+        text: "She doesn't like the people she works with.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Over the moon' means extremely happy. She is happy even though the job is not well-paid.",
+    difficultyB: 0,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B1'],
+  },
+  {
     id: 'gen.list_plain_social_chat.b4227140',
     conceptId: 'en.list.plain.social_chat',
     skill: 'listening',
@@ -13002,6 +18984,41 @@ const items: FoundationItem[] = [
       'B says it was OK, nothing special, but clean with friendly staff, so it was acceptable but not amazing.',
     difficultyB: -0.2,
     topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'listening_mcq', 'B1'],
+  },
+  {
+    id: 'gen.list_plain_social_chat.c1b936d7',
+    conceptId: 'en.list.plain.social_chat',
+    skill: 'listening',
+    cefrLevel: 'B1',
+    type: 'listening_mcq',
+    prompt: 'What does the woman think of the new phone?',
+    audioText:
+      "A: So, how's the new phone? B: Honestly? It cost me an arm and a leg, and the battery's already dying by lunchtime. A: Oh dear. B: Yeah, I'm not exactly thrilled.",
+    options: [
+      {
+        id: 'a',
+        text: 'She thinks it was a bargain.',
+      },
+      {
+        id: 'b',
+        text: 'She regrets spending so much on it.',
+      },
+      {
+        id: 'c',
+        text: 'She loves everything about it.',
+      },
+      {
+        id: 'd',
+        text: "She hasn't used it yet.",
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'She says it cost an arm and a leg and the battery is bad, so she is not happy with the purchase.',
+    difficultyB: 0,
+    topic: 'technology',
     register: 'neutral',
     tags: ['practice', 'generated', 'listening_mcq', 'B1'],
   },
@@ -13414,6 +19431,74 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'A2'],
   },
   {
+    id: 'gen.prag_conv_clarification.07ccdbe8',
+    conceptId: 'en.prag.conv.clarification',
+    skill: 'pragmatics',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt:
+      'At the airport, the gate agent says something you don\'t understand. You say: "Sorry, could you ___ that, please?"',
+    options: [
+      {
+        id: 'a',
+        text: 'repeat',
+      },
+      {
+        id: 'b',
+        text: 'repeated',
+      },
+      {
+        id: 'c',
+        text: 'repeating',
+      },
+      {
+        id: 'd',
+        text: 'repeats',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '"Could you repeat that?" is the natural way to ask someone to say something again.',
+    difficultyB: -1.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'A2'],
+  },
+  {
+    id: 'gen.prag_conv_clarification.4ebd9ba5',
+    conceptId: 'en.prag.conv.clarification',
+    skill: 'pragmatics',
+    cefrLevel: 'A2',
+    type: 'reading_mcq',
+    prompt:
+      "Read the conversation.\n\nLuca: I'm going to the new swimming pool this afternoon.\nSara: Sorry, I didn't catch that. Where are you going?\n\nWhat does Sara want?",
+    options: [
+      {
+        id: 'a',
+        text: 'She wants Luca to invite her to the pool.',
+      },
+      {
+        id: 'b',
+        text: 'She wants Luca to repeat where he is going.',
+      },
+      {
+        id: 'c',
+        text: 'She wants Luca to explain the word "pool".',
+      },
+      {
+        id: 'd',
+        text: 'She wants Luca to change his plan.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '"I didn\'t catch that" means she did not hear or understand, so she asks him to repeat.',
+    difficultyB: -1.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'A2'],
+  },
+  {
     id: 'gen.prag_conv_clarification.97ee1f59',
     conceptId: 'en.prag.conv.clarification',
     skill: 'pragmatics',
@@ -13448,6 +19533,40 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'A2'],
   },
   {
+    id: 'gen.prag_conv_clarification.a078b597',
+    conceptId: 'en.prag.conv.clarification',
+    skill: 'pragmatics',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt:
+      'At the gym, the instructor says something quickly. You say: "Sorry, could you say that again, ___?"',
+    options: [
+      {
+        id: 'a',
+        text: 'please',
+      },
+      {
+        id: 'b',
+        text: 'thanks',
+      },
+      {
+        id: 'c',
+        text: 'sorry',
+      },
+      {
+        id: 'd',
+        text: 'hello',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '"Please" makes the request polite and natural when you ask someone to repeat something.',
+    difficultyB: -1.4,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A2'],
+  },
+  {
     id: 'gen.prag_conv_clarification.b6007549',
     conceptId: 'en.prag.conv.clarification',
     skill: 'pragmatics',
@@ -13477,6 +19596,39 @@ const items: FoundationItem[] = [
     explanation: "We use 'does' to ask about the meaning of a word.",
     difficultyB: -1.2,
     topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A2'],
+  },
+  {
+    id: 'gen.prag_conv_clarification.dd94470e',
+    conceptId: 'en.prag.conv.clarification',
+    skill: 'pragmatics',
+    cefrLevel: 'A2',
+    type: 'cloze',
+    prompt:
+      "At the city library, the clerk uses a word you don't know. You ask: \"What ___ 'renew' mean?\"",
+    options: [
+      {
+        id: 'a',
+        text: 'does',
+      },
+      {
+        id: 'b',
+        text: 'do',
+      },
+      {
+        id: 'c',
+        text: 'is',
+      },
+      {
+        id: 'd',
+        text: 'did',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '"What does ... mean?" is the standard way to ask for the meaning of a word.',
+    difficultyB: -1.2,
+    topic: 'city',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'A2'],
   },
@@ -13714,6 +19866,72 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'B1'],
   },
   {
+    id: 'gen.prag_conv_keeping_going.43f5f2ed',
+    conceptId: 'en.prag.conv.keeping_going',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the conversation and answer the question.\n\nMark: I've just come back from a week in Portugal.\nJenny: Oh, lovely! How was the weather?\nMark: Really warm, but it rained on the last day.\nJenny: That's a shame. Anyway, are you free for lunch on Friday?\nMark: Yes, I think so. Why?\n\nWhat does Jenny do after asking about the weather?",
+    options: [
+      {
+        id: 'a',
+        text: 'She asks for more details about the rain.',
+      },
+      {
+        id: 'b',
+        text: 'She changes the topic politely.',
+      },
+      {
+        id: 'c',
+        text: 'She tells Mark about her own holiday.',
+      },
+      {
+        id: 'd',
+        text: 'She ends the conversation.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "Jenny says 'Anyway' and asks about lunch, so she moves to a new topic politely.",
+    difficultyB: 0,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B1'],
+  },
+  {
+    id: 'gen.prag_conv_keeping_going.474ac570',
+    conceptId: 'en.prag.conv.keeping_going',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the conversation and answer the question.\n\nPaul: I've started a new job at a design company.\nSarah: Oh, congratulations! What's it like?\nPaul: Busy, but I really enjoy it.\nSarah: That's great. And what about your old team? Do you still see them?\nPaul: Yes, we meet for coffee sometimes.\n\nWhat is Sarah doing in the conversation?",
+    options: [
+      {
+        id: 'a',
+        text: 'Changing the topic politely.',
+      },
+      {
+        id: 'b',
+        text: 'Ending the conversation.',
+      },
+      {
+        id: 'c',
+        text: 'Showing interest and asking follow-up questions.',
+      },
+      {
+        id: 'd',
+        text: 'Telling Paul about her own job.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'Sarah reacts with interest and asks questions to keep Paul talking.',
+    difficultyB: -0.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B1'],
+  },
+  {
     id: 'gen.prag_conv_keeping_going.8802d7f8',
     conceptId: 'en.prag.conv.keeping_going',
     skill: 'pragmatics',
@@ -13746,6 +19964,39 @@ const items: FoundationItem[] = [
     topic: 'technology',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.prag_conv_keeping_going.b033eaf6',
+    conceptId: 'en.prag.conv.keeping_going',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'Your colleague says: "I\'m thinking of changing jobs." You want to show interest and keep the conversation going. You say: "Really? ___?"',
+    options: [
+      {
+        id: 'a',
+        text: "What's that",
+      },
+      {
+        id: 'b',
+        text: "How's that",
+      },
+      {
+        id: 'c',
+        text: "Who's that",
+      },
+      {
+        id: 'd',
+        text: "Why's that",
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Why's that?' asks for a reason and shows you are interested in what they said.",
+    difficultyB: 0,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
     id: 'gen.prag_conv_keeping_going.b257718c',
@@ -13883,6 +20134,73 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'B1'],
   },
   {
+    id: 'gen.prag_conv_keeping_going.fe6368b3',
+    conceptId: 'en.prag.conv.keeping_going',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'At the gym, your friend says: "I\'ve started running every morning before work." To keep the conversation going, you say: "That\'s great! ___ you run?"',
+    options: [
+      {
+        id: 'a',
+        text: 'How long ago',
+      },
+      {
+        id: 'b',
+        text: 'How much',
+      },
+      {
+        id: 'c',
+        text: 'How many',
+      },
+      {
+        id: 'd',
+        text: 'How far',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      '"How far" asks about distance, which fits running. The other options don\'t ask a natural follow-up about a running routine.',
+    difficultyB: -0.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.099a2257',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "The new café on the corner is the best place in town."\nB: "It\'s nice, but I\'m not convinced it\'s the best. The coffee was a bit weak when I went."\n\nQuestion: What does B mean?',
+    options: [
+      {
+        id: 'a',
+        text: 'B agrees that the café is the best',
+      },
+      {
+        id: 'b',
+        text: 'B has never been to the café',
+      },
+      {
+        id: 'c',
+        text: 'B disagrees politely and gives a reason',
+      },
+      {
+        id: 'd',
+        text: 'B wants to change the topic',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'B uses "I\'m not convinced" to disagree gently and supports it with a reason.',
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
     id: 'gen.prag_disagreeing_politely.19e9904f',
     conceptId: 'en.prag.disagreeing_politely',
     skill: 'pragmatics',
@@ -13946,6 +20264,538 @@ const items: FoundationItem[] = [
       'B shows understanding, says they are not sure, and offers a different train time.',
     difficultyB: 1,
     topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.27e9499b',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Discussing a shared streaming account: 'I'm not ___ convinced that we need the premium plan.'",
+    options: [
+      {
+        id: 'a',
+        text: 'hardly',
+      },
+      {
+        id: 'b',
+        text: 'entirely',
+      },
+      {
+        id: 'c',
+        text: 'barely',
+      },
+      {
+        id: 'd',
+        text: 'scarcely',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Not entirely convinced' is a common polite way to disagree without sounding rude.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.28df41f7',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "I think we should put all our savings into that new investment app."\nB: "I see why you\'re excited, but I\'m not sure it\'s safe. Maybe we could try it with a small amount first?"\n\nQuestion: What is B doing?',
+    options: [
+      {
+        id: 'a',
+        text: 'Agreeing completely with A',
+      },
+      {
+        id: 'b',
+        text: 'Changing the subject',
+      },
+      {
+        id: 'c',
+        text: 'Refusing to discuss the app',
+      },
+      {
+        id: 'd',
+        text: 'Disagreeing politely and suggesting a compromise',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: 'B disagrees politely and suggests a safer option.',
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.52b0962a',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Choosing a new phone with your sister: 'That model looks nice, ___ I'd rather compare a few prices first.'",
+    options: [
+      {
+        id: 'a',
+        text: 'though',
+      },
+      {
+        id: 'b',
+        text: 'therefore',
+      },
+      {
+        id: 'c',
+        text: 'otherwise',
+      },
+      {
+        id: 'd',
+        text: 'meanwhile',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Though' introduces a polite disagreement after a positive comment.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.52b35587',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "Let\'s buy the shoes online — they\'re cheaper."\nB: "I understand that, but I\'m not sure about the size. Could we try them in the shop first and then order?"\n\nQuestion: What is B doing?',
+    options: [
+      {
+        id: 'a',
+        text: 'Agreeing to buy the shoes online immediately',
+      },
+      {
+        id: 'b',
+        text: 'Saying the shoes are too expensive',
+      },
+      {
+        id: 'c',
+        text: 'Refusing to go shopping at all',
+      },
+      {
+        id: 'd',
+        text: 'Disagreeing politely and suggesting a compromise',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "B sees A's point but disagrees and offers a middle way.",
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.56ff6fae',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "I think the new cycling lane is a great idea."\nB: "I can see the benefits, but I\'m not sure it\'s safe enough for children yet."\n\nQuestion: What is B doing?',
+    options: [
+      {
+        id: 'a',
+        text: 'Agreeing completely',
+      },
+      {
+        id: 'b',
+        text: 'Changing the subject',
+      },
+      {
+        id: 'c',
+        text: 'Asking for permission',
+      },
+      {
+        id: 'd',
+        text: 'Disagreeing politely',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: 'B accepts the idea but expresses a concern, which is a polite way to disagree.',
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.612434bc',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "A friend suggests buying the newest laptop: 'I'm afraid I can't ___ with you on that — it's too expensive for what we need.'",
+    options: [
+      {
+        id: 'a',
+        text: 'agree',
+      },
+      {
+        id: 'b',
+        text: 'accept',
+      },
+      {
+        id: 'c',
+        text: 'approve',
+      },
+      {
+        id: 'd',
+        text: 'consent',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Agree with someone' is the standard phrase for expressing disagreement politely.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.6b2560cb',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "Let\'s sign up for the marathon in October."\nB: "I\'d love to, but I\'m not sure I\'ll be ready by then. Maybe we could aim for the spring race instead?"\n\nQuestion: How does B respond?',
+    options: [
+      {
+        id: 'a',
+        text: 'By refusing rudely',
+      },
+      {
+        id: 'b',
+        text: 'By disagreeing politely and suggesting an alternative',
+      },
+      {
+        id: 'c',
+        text: 'By agreeing without any doubt',
+      },
+      {
+        id: 'd',
+        text: 'By ignoring the suggestion',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'B says no gently and offers a different race, so the relationship is protected.',
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.77a9ac1d',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Your flatmate suggests painting the living room bright yellow. You think it's too strong. You say: \"That's a bold choice, ___ I'm not sure it would suit the room.\"",
+    options: [
+      {
+        id: 'a',
+        text: 'so',
+      },
+      {
+        id: 'b',
+        text: 'but',
+      },
+      {
+        id: 'c',
+        text: 'because',
+      },
+      {
+        id: 'd',
+        text: 'and',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "'But' introduces a polite disagreement after acknowledging the idea.",
+    difficultyB: 0.8,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.838d7d56',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'At the supermarket, your friend says, "This ready-made soup is perfect for tonight." You think it\'s too salty. You say: "I see what you mean, ___ I\'d rather make something fresh."',
+    options: [
+      {
+        id: 'a',
+        text: 'so',
+      },
+      {
+        id: 'b',
+        text: 'but',
+      },
+      {
+        id: 'c',
+        text: 'because',
+      },
+      {
+        id: 'd',
+        text: 'and',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "We use 'but' to disagree politely after accepting the other person's point.",
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.8f1e9f88',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Family budget discussion: 'I see what you mean about saving for a holiday, ___ I'm not sure we can afford it this year.'",
+    options: [
+      {
+        id: 'a',
+        text: 'so',
+      },
+      {
+        id: 'b',
+        text: 'because',
+      },
+      {
+        id: 'c',
+        text: 'but',
+      },
+      {
+        id: 'd',
+        text: 'and',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "We use 'but' to show a contrast and disagree politely after acknowledging the other person's point.",
+    difficultyB: 0.8,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.ad1a5277',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Talking about a family loan: 'I appreciate your offer, ___ I think we should manage on our own.'",
+    options: [
+      {
+        id: 'a',
+        text: 'and',
+      },
+      {
+        id: 'b',
+        text: 'so',
+      },
+      {
+        id: 'c',
+        text: 'but',
+      },
+      {
+        id: 'd',
+        text: 'or',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'But' signals a polite contrast between accepting the offer and disagreeing with it.",
+    difficultyB: 0.8,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.b7af6838',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "Let\'s order the family-size pizza for the party."\nB: "I can see why that\'s easy, but I\'m not sure it\'s enough for eight people. Maybe we could get two medium ones instead?"\n\nQuestion: What is B doing?',
+    options: [
+      {
+        id: 'a',
+        text: "Agreeing completely with A's plan",
+      },
+      {
+        id: 'b',
+        text: 'Refusing to discuss the food order',
+      },
+      {
+        id: 'c',
+        text: 'Complaining about the price of pizza',
+      },
+      {
+        id: 'd',
+        text: 'Disagreeing politely and suggesting an alternative',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "B accepts A's point but disagrees and offers a different option.",
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.d2777a46',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'In a shop, an assistant says, "This jacket is our best-selling model." You don\'t like the colour. You reply: "I\'m sure it is, ___ I\'d prefer something in a darker shade."',
+    options: [
+      {
+        id: 'a',
+        text: 'so',
+      },
+      {
+        id: 'b',
+        text: 'because',
+      },
+      {
+        id: 'c',
+        text: 'and',
+      },
+      {
+        id: 'd',
+        text: 'but',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'But' politely contrasts your preference with the assistant's suggestion.",
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.de8487e8',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "We should put the sofa under the window."\nB: "That\'s a fair point, though I\'m not convinced it would work — the radiator is right there. What if we tried the opposite wall?"\n\nQuestion: How does B respond?',
+    options: [
+      {
+        id: 'a',
+        text: 'By disagreeing politely and proposing another position',
+      },
+      {
+        id: 'b',
+        text: 'By agreeing with A without any reservation',
+      },
+      {
+        id: 'c',
+        text: 'By changing the subject to the radiator',
+      },
+      {
+        id: 'd',
+        text: 'By refusing to move the sofa at all',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "B acknowledges A's idea, disagrees gently, and suggests a different place.",
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.e37cbb22',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "Let\'s upgrade the family computer this weekend."\nB: "That\'s a fair point, but I\'d rather wait until the sales next month. What do you think?"\n\nQuestion: How does B respond?',
+    options: [
+      {
+        id: 'a',
+        text: 'Politely disagreeing and proposing a different time',
+      },
+      {
+        id: 'b',
+        text: 'Agreeing to upgrade this weekend',
+      },
+      {
+        id: 'c',
+        text: 'Ignoring the suggestion',
+      },
+      {
+        id: 'd',
+        text: 'Complaining about the computer',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "B acknowledges A's idea but disagrees and suggests waiting.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.prag_disagreeing_politely.ec16d14a',
+    conceptId: 'en.prag.disagreeing_politely',
+    skill: 'pragmatics',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Passage:\nA: "We should build more car parks in the city centre."\nB: "I understand why you\'d say that, but I\'d rather see more green spaces. What do you think?"\n\nQuestion: What is B doing?',
+    options: [
+      {
+        id: 'a',
+        text: "Agreeing with A's plan",
+      },
+      {
+        id: 'b',
+        text: 'Ending the conversation',
+      },
+      {
+        id: 'c',
+        text: 'Disagreeing politely and inviting a reply',
+      },
+      {
+        id: 'd',
+        text: 'Complaining about the city',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "B shows understanding, states a different preference, and asks for A's view.",
+    difficultyB: 1.2,
+    topic: 'city',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
@@ -14286,6 +21136,74 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.prag_indirectness_humor.0a0f8aa0',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nOn the last night of their trip, Dan and his friends booked a restaurant that looked perfect online. When the food arrived, it was cold and the waiter seemed to have forgotten them. Dan looked at his friends and said, "Well, at least the bread was free." Everyone laughed.\n\nWhat is Dan doing?',
+    options: [
+      {
+        id: 'a',
+        text: 'Complaining seriously to the waiter',
+      },
+      {
+        id: 'b',
+        text: 'Praising the restaurant sincerely',
+      },
+      {
+        id: 'c',
+        text: 'Suggesting they order more bread',
+      },
+      {
+        id: 'd',
+        text: 'Making a joke to lighten a disappointing situation',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "Dan's comment is ironic: he focuses on a small positive to make fun of a bad meal.",
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.0f7e0084',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My mum asked if I'd drive her to the airport at 5 a.m. I said, 'I'd love to, but I'm not really a ___ person.' She got the message.",
+    options: [
+      {
+        id: 'a',
+        text: 'early',
+      },
+      {
+        id: 'b',
+        text: 'daylight',
+      },
+      {
+        id: 'c',
+        text: 'morning',
+      },
+      {
+        id: 'd',
+        text: 'sunrise',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Not a morning person” is a fixed, humorous way to say you dislike getting up early.',
+    difficultyB: 2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.prag_indirectness_humor.11dee30c',
     conceptId: 'en.prag.indirectness_humor',
     skill: 'pragmatics',
@@ -14318,6 +21236,73 @@ const items: FoundationItem[] = [
     topic: 'home',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.14bd010a',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My flatmate's phone alarm goes off at 5 a.m. every day, and he never gets up. This morning I said, 'Your alarm seems very ___ about mornings.' He laughed and apologised.",
+    options: [
+      {
+        id: 'a',
+        text: 'excited',
+      },
+      {
+        id: 'b',
+        text: 'enthusiastic',
+      },
+      {
+        id: 'c',
+        text: 'keen',
+      },
+      {
+        id: 'd',
+        text: 'eager',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '“Enthusiastic” is used ironically here to mean the alarm is annoyingly loud and early.',
+    difficultyB: 2.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.227edc6e',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy uncle asked to borrow £200 for a 'sure thing' investment. I replied, 'I'd love to help, but I'm saving for a rainy day.' He laughed and said, 'Fair enough.'\n\nWhat is the speaker doing?",
+    options: [
+      {
+        id: 'a',
+        text: 'Agreeing to lend the money',
+      },
+      {
+        id: 'b',
+        text: 'Asking for more details about the investment',
+      },
+      {
+        id: 'c',
+        text: 'Indirectly refusing to lend the money',
+      },
+      {
+        id: 'd',
+        text: 'Suggesting a different investment',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'The speaker uses a polite excuse to say no without directly refusing.',
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
   {
     id: 'gen.prag_indirectness_humor.3fccab16',
@@ -14388,6 +21373,141 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.prag_indirectness_humor.4be13a4b',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "Your friend asks if you can help them move house on Saturday. You'd rather not, so you say, \"I'd love to, but I'm ___ up to my eyes this weekend.\"",
+    options: [
+      {
+        id: 'a',
+        text: 'in',
+      },
+      {
+        id: 'b',
+        text: 'up',
+      },
+      {
+        id: 'c',
+        text: 'over',
+      },
+      {
+        id: 'd',
+        text: 'out',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: '"Up to my eyes" is the standard expression meaning extremely busy.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.4c3d7d81',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'At the hotel reception, the guest says, "I don\'t suppose there\'s any chance of a late checkout tomorrow?" The receptionist replies, "I\'ll see what I can do." The guest is making a ___ request.',
+    options: [
+      {
+        id: 'a',
+        text: 'demanding',
+      },
+      {
+        id: 'b',
+        text: 'tentative',
+      },
+      {
+        id: 'c',
+        text: 'straightforward',
+      },
+      {
+        id: 'd',
+        text: 'reluctant',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '"I don\'t suppose there\'s any chance..." is a soft, tentative way to ask for something.',
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.517d39d3',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nLena\'s friend has just told her a long story about a disastrous date. Lena listens carefully and then says, "Sounds like you had a relaxing evening." Her friend smiles and says, "Oh, absolutely. I\'m thinking of writing a book about it."\n\nWhat is Lena doing?',
+    options: [
+      {
+        id: 'a',
+        text: 'Giving serious advice',
+      },
+      {
+        id: 'b',
+        text: 'Using irony to show sympathy',
+      },
+      {
+        id: 'c',
+        text: 'Changing the subject',
+      },
+      {
+        id: 'd',
+        text: 'Criticising her friend',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'Lena says the opposite of what happened to show she understands the evening was awful.',
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.5595392f',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'At the end of a long meeting, a colleague says, "I think we\'ve covered everything, so I\'ll let you all ___ back to your desks."',
+    options: [
+      {
+        id: 'a',
+        text: 'go',
+      },
+      {
+        id: 'b',
+        text: 'get',
+      },
+      {
+        id: 'c',
+        text: 'take',
+      },
+      {
+        id: 'd',
+        text: 'make',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '"Let you get back to your desks" is a polite way to end a meeting and release people.',
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.prag_indirectness_humor.5626d84b',
     conceptId: 'en.prag.indirectness_humor',
     skill: 'pragmatics',
@@ -14419,6 +21539,105 @@ const items: FoundationItem[] = [
     topic: 'food',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.5aca67bf',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My sister asked me to look after her three kids for the weekend. I said, 'I'm not sure I'm ___ to the task.' She laughed and said she'd ask our aunt instead.",
+    options: [
+      {
+        id: 'a',
+        text: 'up',
+      },
+      {
+        id: 'b',
+        text: 'fit',
+      },
+      {
+        id: 'c',
+        text: 'equal',
+      },
+      {
+        id: 'd',
+        text: 'ready',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '“Equal to the task” is an idiomatic way to say you feel able to do something.',
+    difficultyB: 2.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.62332737',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My brother asked to borrow £100 for a concert ticket. I said, 'I'm a bit ___ at the moment,' hoping he'd take the hint.",
+    options: [
+      {
+        id: 'a',
+        text: 'tight',
+      },
+      {
+        id: 'b',
+        text: 'thin',
+      },
+      {
+        id: 'c',
+        text: 'narrow',
+      },
+      {
+        id: 'd',
+        text: 'short',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: '“A bit short” is a common indirect way to say you don’t have enough money.',
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.6846eecc',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy flatmate's phone alarm goes off at 5 a.m. every day, and he never gets up. This morning I said, 'Your alarm seems very enthusiastic about mornings.' He laughed and apologised.\n\nWhat is the speaker doing?",
+    options: [
+      {
+        id: 'a',
+        text: "Complimenting the flatmate's alarm",
+      },
+      {
+        id: 'b',
+        text: 'Asking how the alarm works',
+      },
+      {
+        id: 'c',
+        text: 'Complaining indirectly about the alarm',
+      },
+      {
+        id: 'd',
+        text: 'Suggesting the flatmate should get up earlier',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: 'The speaker uses irony to complain about the loud alarm without being direct.',
+    difficultyB: 2.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
   {
     id: 'gen.prag_indirectness_humor.74f6bcc9',
@@ -14489,6 +21708,39 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.prag_indirectness_humor.8345f846',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My sister asked to borrow £50 for a concert ticket. I said, 'I'm a bit ___ at the moment,' hoping she'd take the hint.",
+    options: [
+      {
+        id: 'a',
+        text: 'long',
+      },
+      {
+        id: 'b',
+        text: 'short',
+      },
+      {
+        id: 'c',
+        text: 'low',
+      },
+      {
+        id: 'd',
+        text: 'small',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "'A bit short' is a common indirect way to say you don't have enough money.",
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.prag_indirectness_humor.841ae8cd',
     conceptId: 'en.prag.indirectness_humor',
     skill: 'pragmatics',
@@ -14557,6 +21809,108 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
   {
+    id: 'gen.prag_indirectness_humor.9639fdea',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nOn the last night of their trip, Dan and his friends booked a restaurant that looked perfect online. When the food arrived, it was cold and the waiter seemed to have forgotten them. Dan looked at his friends and said, 'Well, at least the bread was free.' Everyone laughed.\n\nWhat is Dan doing?",
+    options: [
+      {
+        id: 'a',
+        text: 'Complaining directly to the waiter',
+      },
+      {
+        id: 'b',
+        text: 'Using irony to make light of a bad experience',
+      },
+      {
+        id: 'c',
+        text: "Praising the restaurant's bread",
+      },
+      {
+        id: 'd',
+        text: 'Suggesting they order more food',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "Dan's comment is ironic: the evening was bad, but he focuses on a small positive to make everyone laugh.",
+    difficultyB: 2.2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.9e93793c',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'A colleague sends you a draft with a small mistake. You don\'t want to sound critical, so you write, "I think there might be one or two points we could ___ up."',
+    options: [
+      {
+        id: 'a',
+        text: 'clean',
+      },
+      {
+        id: 'b',
+        text: 'sort',
+      },
+      {
+        id: 'c',
+        text: 'clear',
+      },
+      {
+        id: 'd',
+        text: 'tidy',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      '"Tidy up" a document means to make small improvements, and it sounds gentle and indirect.',
+    difficultyB: 2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.a5afd0f2',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My brother asked to borrow £200 for a 'sure thing' investment. I said, 'I'd love to help, but I'm saving for a ___ day.' He laughed and said, 'Fair enough.'",
+    options: [
+      {
+        id: 'a',
+        text: 'sunny',
+      },
+      {
+        id: 'b',
+        text: 'cloudy',
+      },
+      {
+        id: 'c',
+        text: 'windy',
+      },
+      {
+        id: 'd',
+        text: 'rainy',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The idiom 'save for a rainy day' means to keep money for a time when you might need it. It is a polite way to say no to lending money.",
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.prag_indirectness_humor.c4bf69b8',
     conceptId: 'en.prag.indirectness_humor',
     skill: 'pragmatics',
@@ -14591,6 +21945,40 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.prag_indirectness_humor.d9133b5a',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy parents keep calling to ask when I'm going to settle down. Last night I said, 'I'm still waiting for the right person to come along.' My mum replied, 'And I'm waiting for the right person to come along too — for you!' We both laughed.\n\nWhat is the mother doing?",
+    options: [
+      {
+        id: 'a',
+        text: 'Seriously suggesting she will find a partner for her child',
+      },
+      {
+        id: 'b',
+        text: 'Expressing her own wish to find a partner',
+      },
+      {
+        id: 'c',
+        text: "Complaining about her child's job",
+      },
+      {
+        id: 'd',
+        text: 'Teasing her child about still being single',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The mother echoes the phrase humorously to tease her child about not having a partner yet.',
+    difficultyB: 2.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.prag_indirectness_humor.e3cd557c',
     conceptId: 'en.prag.indirectness_humor',
     skill: 'pragmatics',
@@ -14620,6 +22008,72 @@ const items: FoundationItem[] = [
     explanation: "'I'll pass' is a polite, indirect way to say no to an offer or purchase.",
     difficultyB: 2,
     topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.ecb53254',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My brother borrowed my car and returned it with an empty tank. When I mentioned it, he said, 'I was just about to ___ it.'",
+    options: [
+      {
+        id: 'a',
+        text: 'fix',
+      },
+      {
+        id: 'b',
+        text: 'fill',
+      },
+      {
+        id: 'c',
+        text: 'clean',
+      },
+      {
+        id: 'd',
+        text: 'check',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'He is indirectly admitting he forgot to refuel, using a common excuse.',
+    difficultyB: 2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.f2e8493a',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My dad keeps asking when I'm going to buy a house. I said, 'I'm still waiting for the prices to ___ down a bit.' He laughed and changed the subject.",
+    options: [
+      {
+        id: 'a',
+        text: 'come',
+      },
+      {
+        id: 'b',
+        text: 'fall',
+      },
+      {
+        id: 'c',
+        text: 'drop',
+      },
+      {
+        id: 'd',
+        text: 'go',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Come down” is the natural expression for prices becoming lower.',
+    difficultyB: 2,
+    topic: 'money',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
@@ -14688,6 +22142,40 @@ const items: FoundationItem[] = [
       "'Leave this' means leave the shopping at the checkout while you fetch your wallet; the other verbs don't fit the situation.",
     difficultyB: 2,
     topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.prag_indirectness_humor.ffc0a109',
+    conceptId: 'en.prag.indirectness_humor',
+    skill: 'pragmatics',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My laptop has been crashing all week. When I told my colleague, she said, 'Sounds like it's ___ to retire.'",
+    options: [
+      {
+        id: 'a',
+        text: 'ready',
+      },
+      {
+        id: 'b',
+        text: 'due',
+      },
+      {
+        id: 'c',
+        text: 'about',
+      },
+      {
+        id: 'd',
+        text: 'set',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Ready to retire' is a humorous way to say the laptop is old and should be replaced.",
+    difficultyB: 2,
+    topic: 'technology',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
   },
@@ -15154,6 +22642,39 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.prag_plain_social_chat.38642383',
+    conceptId: 'en.prag.plain.social_chat',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nAt a work party, Tom says: "I\'m thinking of moving to a different department." Anna replies: "How come?" Tom says: "I want to learn new skills." Anna says: "No way! I didn\'t know that."\n\nWhy does Anna say "How come?"',
+    options: [
+      {
+        id: 'a',
+        text: "She wants to know the reason for Tom's plan.",
+      },
+      {
+        id: 'b',
+        text: "She is surprised by Tom's news.",
+      },
+      {
+        id: 'c',
+        text: "She agrees with Tom's decision.",
+      },
+      {
+        id: 'd',
+        text: 'She wants to change the subject.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '"How come?" asks for a reason. Anna wants to know why Tom is thinking of moving.',
+    difficultyB: -0.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B1'],
+  },
+  {
     id: 'gen.prag_plain_social_chat.6a60d285',
     conceptId: 'en.prag.plain.social_chat',
     skill: 'pragmatics',
@@ -15217,6 +22738,73 @@ const items: FoundationItem[] = [
     explanation: '"How come?" asks for a reason. "No way!" would show surprise.',
     difficultyB: -0.2,
     topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B1'],
+  },
+  {
+    id: 'gen.prag_plain_social_chat.772cd432',
+    conceptId: 'en.prag.plain.social_chat',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'At a dinner party, your friend says she cooked a five-course meal for twenty people. You\'re surprised. What do you say? "___! That\'s amazing!"',
+    options: [
+      {
+        id: 'a',
+        text: 'No way',
+      },
+      {
+        id: 'b',
+        text: 'How come',
+      },
+      {
+        id: 'c',
+        text: 'Tell me about it',
+      },
+      {
+        id: 'd',
+        text: 'Fair enough',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '"No way!" shows surprise and interest when you hear something unexpected.',
+    difficultyB: -0.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.prag_plain_social_chat.9567fa58',
+    conceptId: 'en.prag.plain.social_chat',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nAt a party, Lisa says: "I\'ve started a new job in a bakery." Ben replies: "No way! How come?" Lisa says: "The old office was too far from home." Ben says: "Tell me about it! My commute is terrible too."\n\nWhat does Ben mean by "Tell me about it!"?',
+    options: [
+      {
+        id: 'a',
+        text: 'He wants Lisa to explain more about her job.',
+      },
+      {
+        id: 'b',
+        text: "He is surprised by Lisa's news.",
+      },
+      {
+        id: 'c',
+        text: 'He wants to change the subject.',
+      },
+      {
+        id: 'd',
+        text: 'He agrees because he has the same problem.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      '"Tell me about it!" shows agreement and shared experience, not a request for more information.',
+    difficultyB: -0.2,
+    topic: 'friends',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'B1'],
   },
@@ -15289,6 +22877,72 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.prag_plain_social_chat.e28e5274',
+    conceptId: 'en.prag.plain.social_chat',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nAt a party, Sam says: "I\'ve just come back from a cycling holiday in Spain." Mia replies: "No way! How was it?" Sam says: "Great, but the hills were hard." Mia says: "Tell me about it! I cycled in France last year and it was really tough."\n\nWhat does Mia mean by "Tell me about it!"?',
+    options: [
+      {
+        id: 'a',
+        text: 'She wants Sam to tell her more about the holiday.',
+      },
+      {
+        id: 'b',
+        text: 'She is surprised that Sam went to Spain.',
+      },
+      {
+        id: 'c',
+        text: 'She understands because she had a similar experience.',
+      },
+      {
+        id: 'd',
+        text: 'She disagrees with Sam about the hills.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '"Tell me about it!" shows she agrees and has had a similar experience.',
+    difficultyB: -0.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B1'],
+  },
+  {
+    id: 'gen.prag_plain_social_chat.eb7e13b8',
+    conceptId: 'en.prag.plain.social_chat',
+    skill: 'pragmatics',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'At a party, a friend says: "I\'ve stopped buying ready meals." You want to know the reason. What do you say? "___?"',
+    options: [
+      {
+        id: 'a',
+        text: 'No way',
+      },
+      {
+        id: 'b',
+        text: 'Tell me about it',
+      },
+      {
+        id: 'c',
+        text: 'How come',
+      },
+      {
+        id: 'd',
+        text: 'Same here',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '"How come?" asks why something happened.',
+    difficultyB: -0.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
     id: 'gen.prag_requests.24f0b40d',
     conceptId: 'en.prag.requests',
     skill: 'pragmatics',
@@ -15356,6 +23010,40 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'A2'],
   },
   {
+    id: 'gen.read_demanding_stance.2ea32868',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe online shop's 'personalised recommendations' are, as far as I can tell, a list of things I have already bought. Last week it suggested I might like the same kettle I ordered in March. I am not against being sold things; I am against being sold things I already own. I have started to treat the recommendations as a diary of my past shopping rather than a guide to my future.\n\nQuestion: What is the writer's attitude towards the recommendations?",
+    options: [
+      {
+        id: 'a',
+        text: 'They are helpful because they remind the writer of old orders.',
+      },
+      {
+        id: 'b',
+        text: 'They are dangerous because they reveal private information.',
+      },
+      {
+        id: 'c',
+        text: 'They are too expensive for the writer to use.',
+      },
+      {
+        id: 'd',
+        text: 'They are useless because they repeat past purchases.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer says the recommendations are a list of things already bought, like a diary of past shopping, not a guide to the future.',
+    difficultyB: 2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.read_demanding_stance.2f917d49',
     conceptId: 'en.read.demanding_stance',
     skill: 'reading',
@@ -15390,6 +23078,108 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
   },
   {
+    id: 'gen.read_demanding_stance.30a5aadb',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy friend has a habit of describing every holiday as 'life-changing'. Last year she went to a campsite in Wales and came back saying it had 'reconnected her with nature'. This year she spent a week in a city and said it 'redefined her understanding of culture'. I love her enthusiasm, but I've learned to take her reviews with a pinch of salt. When she recommends a place, I ask someone else too.\n\nQuestion: What is the writer's attitude towards the friend's holiday reviews?",
+    options: [
+      {
+        id: 'a',
+        text: "She thinks the friend's holidays are always disappointing.",
+      },
+      {
+        id: 'b',
+        text: "She enjoys the friend's enthusiasm but does not fully trust her judgments.",
+      },
+      {
+        id: 'c',
+        text: "She is jealous of the friend's exciting travel experiences.",
+      },
+      {
+        id: 'd',
+        text: 'She believes the friend should stop travelling so much.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The writer says she loves the enthusiasm but takes the reviews with a pinch of salt and asks someone else, so she does not fully trust them.',
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.3c6d06e0',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe café's new menu describes its toast as 'artisanal'. It is, as far as I can tell, bread that has been toasted. The butter is 'hand-churned', which I assume means someone moved it about a bit. I like the café, and the coffee is excellent, but I wish they would save the adjectives for things that need them.\n\nQuestion: What is the writer's attitude towards the menu descriptions?",
+    options: [
+      {
+        id: 'a',
+        text: 'They are accurate and helpful.',
+      },
+      {
+        id: 'b',
+        text: 'They are exaggerated for ordinary food.',
+      },
+      {
+        id: 'c',
+        text: 'They are too technical to understand.',
+      },
+      {
+        id: 'd',
+        text: 'They are necessary to justify the prices.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The writer says the toast is just toast and the butter just moved about, so the fancy words are over the top.',
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.3f0bb0e3',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy new flat came with a 'fully equipped' kitchen. The previous tenant had left a kettle and a single fork. When I asked the letting agent about it, she said the phrase was 'open to interpretation'. I've since bought my own pans, but I can't help wondering what other words in the contract are open to interpretation.\n\nQuestion: What is the writer's attitude towards the letting agent's explanation?",
+    options: [
+      {
+        id: 'a',
+        text: "Grateful for the agent's honesty",
+      },
+      {
+        id: 'b',
+        text: "Confused about what 'fully equipped' means",
+      },
+      {
+        id: 'c',
+        text: 'Angry about the missing kitchen items',
+      },
+      {
+        id: 'd',
+        text: 'Sceptical of how the agent uses language',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The writer repeats 'open to interpretation' to show doubt about the agent's excuse, not confusion or gratitude.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.read_demanding_stance.423c9bf4',
     conceptId: 'en.read.demanding_stance',
     skill: 'reading',
@@ -15420,6 +23210,210 @@ const items: FoundationItem[] = [
       "The writer says the cheap fare is almost unusable and that 'simplification' hides this, so the criticism is that simplicity is a cover for poor value.",
     difficultyB: 2.4,
     topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.4ad3715c',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe shop's 'buy one, get one free' offer on socks seemed generous until I noticed the price of a single pair had gone up by half. The offer is not a lie, exactly; it is a way of making the same money look like a favour. I bought the socks because I needed socks. But I did not leave feeling I had been given anything.\n\nQuestion: What is the writer suggesting about the offer?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is a genuine gift from the shop.',
+      },
+      {
+        id: 'b',
+        text: 'It is illegal and should be reported.',
+      },
+      {
+        id: 'c',
+        text: 'It is confusing because the socks are poor quality.',
+      },
+      {
+        id: 'd',
+        text: 'It is a pricing trick rather than a real saving.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The price of one pair rose by half, so the 'free' pair is paid for in the higher price; the writer calls it a way of making the same money look like a favour.",
+    difficultyB: 2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.6193c53b',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy manager's email about the restructure was full of phrases like 'exciting new chapter' and 'opportunities for growth'. She mentioned that two roles would be 'streamlined' and that we would all 'benefit from a leaner team'. She did not mention that the two roles were mine and my colleague's, or that 'leaner' meant fewer people doing the same amount of work. I replied politely, asking for a meeting to discuss the details.\n\nQuestion: What is the writer's attitude towards the manager's email?",
+    options: [
+      {
+        id: 'a',
+        text: 'She is excited about the opportunities the restructure will bring.',
+      },
+      {
+        id: 'b',
+        text: 'She believes the manager is genuinely trying to protect the team.',
+      },
+      {
+        id: 'c',
+        text: 'She thinks the email was too detailed and confusing.',
+      },
+      {
+        id: 'd',
+        text: 'She sees the positive language as a way of avoiding the real news.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer points out what the manager left out, so the positive words hide the bad news.',
+    difficultyB: 2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.67d5a0bc',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nA colleague forwarded me a report with the note: 'I've had a quick look and it seems broadly fine, though I haven't checked the figures.' The report's conclusions depend entirely on those figures. I thanked her and spent the afternoon checking them myself. Next time I'll ask someone who has actually read it.\n\nQuestion: What does the writer imply about the colleague's note?",
+    options: [
+      {
+        id: 'a',
+        text: 'It was a thorough review that saved the writer time.',
+      },
+      {
+        id: 'b',
+        text: 'It gave a false impression of reassurance about a report she had not properly checked.',
+      },
+      {
+        id: 'c',
+        text: "It was too critical of the report's conclusions.",
+      },
+      {
+        id: 'd',
+        text: 'It was written by someone who had checked every figure.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "The colleague admitted she had not checked the figures, yet called the report 'broadly fine', which the writer found misleading.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.6e818f95',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe online shop advertised 'free returns' in large letters. The small print revealed that returns are free only if you use their courier, which charges a fee. When I pointed this out, customer service said the fee was 'a handling charge, not a return charge'. I paid it, but I won't be shopping there again.\n\nQuestion: What is the writer's attitude towards the shop's 'free returns' policy?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is fair and clearly explained',
+      },
+      {
+        id: 'b',
+        text: "It is misleading despite the shop's explanation",
+      },
+      {
+        id: 'c',
+        text: 'It is generous compared to other shops',
+      },
+      {
+        id: 'd',
+        text: 'It is confusing but ultimately free',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "The writer highlights the hidden courier fee and the shop's wordplay, then says they won't return, showing they find it misleading.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.79f782e5',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe restaurant's menu promises 'authentic home cooking'. The soup was fine, the bread was fresh, and the staff were welcoming. But 'home cooking' usually means something a bit rough and generous, not small portions arranged with tweezers. I enjoyed my meal; I just don't think the description was aimed at me.\n\nQuestion: What is the writer's point about the restaurant's description?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is an accurate description of the meal',
+      },
+      {
+        id: 'b',
+        text: 'It is too modest for such a good restaurant',
+      },
+      {
+        id: 'c',
+        text: 'It is aimed at people who dislike home cooking',
+      },
+      {
+        id: 'd',
+        text: 'It does not match the style of food served',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "The writer contrasts 'home cooking' with small, carefully arranged portions to show the description doesn't fit.",
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.7c929b69',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe landlord's advertisement called the flat 'bright and airy'. It is bright, I'll grant him that, because the window faces a white wall. Airy is harder to confirm, since the window does not open. The rent is fair for the area, and the location suits me, so I signed anyway. But I have started reading advertisements the way I read horoscopes: for entertainment, not information.\n\nQuestion: What does the writer imply about the advertisement?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is completely accurate and the writer is pleased.',
+      },
+      {
+        id: 'b',
+        text: 'It is too detailed and the writer found it confusing.',
+      },
+      {
+        id: 'c',
+        text: 'It is misleading but the writer accepted the flat anyway.',
+      },
+      {
+        id: 'd',
+        text: "It is honest about the flat's problems.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The writer says the words are for entertainment, not information, yet still signed the contract because the rent and location are good.',
+    difficultyB: 2,
+    topic: 'home',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
@@ -15526,6 +23520,74 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
   },
   {
+    id: 'gen.read_demanding_stance.8972490c',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy flatmate describes himself as a 'foodie'. He owns six cookbooks and watches cooking shows every evening. Yet the only thing he has ever cooked in our kitchen is toast. I've stopped asking when he's going to try a recipe; I just make sure there's enough bread.\n\nQuestion: What does the writer imply about the flatmate?",
+    options: [
+      {
+        id: 'a',
+        text: 'He is a talented but lazy cook',
+      },
+      {
+        id: 'b',
+        text: 'He is too busy to cook proper meals',
+      },
+      {
+        id: 'c',
+        text: 'He talks about cooking more than he actually cooks',
+      },
+      {
+        id: 'd',
+        text: 'He prefers toast to more elaborate dishes',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The contrast between his cookbooks and shows and his only cooking toast implies he talks more than he cooks.',
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.94854568',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe hotel's brochure promised 'a haven of tranquillity'. In reality, our room overlooked a building site, and the 'complimentary spa access' turned out to be a small pool shared with a fitness class. The staff were apologetic and moved us to a quieter room, which we appreciated. But the brochure, it seems, was written by someone with a vivid imagination.\n\nQuestion: What is the writer's overall view of the hotel?",
+    options: [
+      {
+        id: 'a',
+        text: 'The hotel was exactly as described in the brochure.',
+      },
+      {
+        id: 'b',
+        text: 'The advertising was misleading, though the staff handled the problem well.',
+      },
+      {
+        id: 'c',
+        text: 'The staff were unhelpful and refused to solve the problem.',
+      },
+      {
+        id: 'd',
+        text: 'The writer would happily stay there again without hesitation.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "The brochure's claims did not match reality, but the staff were apologetic and moved them, which the writer appreciated.",
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.read_demanding_stance.9cd1ab94',
     conceptId: 'en.read.demanding_stance',
     skill: 'reading',
@@ -15558,6 +23620,108 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.a44182a2',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy neighbour brought round a jar of her 'famous' tomato sauce. It was fine. It was, in fact, exactly like the sauce from the supermarket, which is where I suspect the tomatoes came from. I said it was delicious, because that is what you say. But I have stopped asking her for the recipe, since I already have it on a jar in my cupboard.\n\nQuestion: What does the writer imply about the neighbour's sauce?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is the best sauce the writer has ever tasted.',
+      },
+      {
+        id: 'b',
+        text: 'It is ordinary and probably not homemade.',
+      },
+      {
+        id: 'c',
+        text: "It is too spicy for the writer's taste.",
+      },
+      {
+        id: 'd',
+        text: 'It is a secret family recipe.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "The writer says it is 'fine' and exactly like supermarket sauce, and suspects the tomatoes came from there.",
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.a86b04e0',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nAt the team meeting, my colleague presented the new software as 'a real step forward'. He showed slides with impressive graphs and talked about 'synergy' and 'efficiency gains'. When I asked how it would affect our daily tasks, he said the details would be 'worked out later'. I left the meeting with a strong sense that the decision had already been made, and that our questions were just a formality.\n\nQuestion: What does the writer suggest about the colleague's presentation?",
+    options: [
+      {
+        id: 'a',
+        text: "It provided clear answers to the team's practical concerns.",
+      },
+      {
+        id: 'b',
+        text: 'It was too technical for the team to understand.',
+      },
+      {
+        id: 'c',
+        text: 'It showed that the colleague was open to changing the plan.',
+      },
+      {
+        id: 'd',
+        text: 'It was designed to make the decision seem already settled.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer says the decision seemed already made and questions were a formality, so the presentation was for show.',
+    difficultyB: 2.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.a9913911',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nOur manager describes every minor process change as a 'step change in efficiency'. Last month she called a new spreadsheet template 'transformative'. The template is fine, but it saves perhaps ten minutes a week. When everything is a breakthrough, it becomes hard to tell what actually matters.\n\nQuestion: What is the writer's attitude towards the manager's descriptions?",
+    options: [
+      {
+        id: 'a',
+        text: 'They are accurate but too technical for most staff.',
+      },
+      {
+        id: 'b',
+        text: 'They are exaggerated and make real improvements harder to recognise.',
+      },
+      {
+        id: 'c',
+        text: 'They are modest and appropriately cautious.',
+      },
+      {
+        id: 'd',
+        text: 'They are useful because they motivate the team.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "The writer says the template is 'fine' but saves little, and that constant 'breakthroughs' make it hard to tell what matters, so the descriptions are overblown.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
   },
   {
     id: 'gen.read_demanding_stance.bb1bbe3d',
@@ -15594,6 +23758,40 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
   {
+    id: 'gen.read_demanding_stance.bff347b9',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe tour guide's description of the ancient ruins was delivered with such enthusiasm that it took me a while to notice how little he actually said. Dates were 'around then', names were 'some emperor or other', and every question was met with a cheerful 'that's a mystery'. He was entertaining, but I left knowing no more than when I arrived.\n\nQuestion: What is the writer's view of the tour guide?",
+    options: [
+      {
+        id: 'a',
+        text: 'He was knowledgeable but spoke too quickly.',
+      },
+      {
+        id: 'b',
+        text: 'He was boring and unfriendly.',
+      },
+      {
+        id: 'c',
+        text: 'He gave detailed and accurate historical facts.',
+      },
+      {
+        id: 'd',
+        text: 'He was engaging but provided very little real information.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The guide was entertaining, but the writer says he gave vague answers and left them knowing no more than before.',
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.read_demanding_stance.cf0aea9a',
     conceptId: 'en.read.demanding_stance',
     skill: 'reading',
@@ -15624,6 +23822,74 @@ const items: FoundationItem[] = [
       "The writer says the demanding nature of clay is 'exactly what I needed' because it stops them thinking about work.",
     difficultyB: 2.2,
     topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.cfba7813',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe travel company's brochure described the hotel as 'nestled in unspoilt countryside'. What it didn't say was that the nearest village was a forty-minute drive and the 'countryside' was mostly a motorway. The room was clean and the staff were friendly, so we made the best of it. But I couldn't help feeling that 'nestled' was doing a lot of work in that sentence.\n\nQuestion: What is the writer's point about the brochure?",
+    options: [
+      {
+        id: 'a',
+        text: "It accurately describes the hotel's peaceful setting.",
+      },
+      {
+        id: 'b',
+        text: 'It was written by someone who had never visited the hotel.',
+      },
+      {
+        id: 'c',
+        text: 'It uses attractive words to hide an inconvenient location.',
+      },
+      {
+        id: 'd',
+        text: 'It should have mentioned the friendly staff and clean rooms.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The writer contrasts 'nestled in unspoilt countryside' with the motorway and long drive, showing the words hide the truth.",
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.d27b5bc7',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy friend insists on planning every hour of our weekends away. She sends a colour-coded itinerary with restaurant bookings and museum slots. I used to find it suffocating. Now I see that without her we would spend Saturday morning arguing about where to have breakfast. I still leave one afternoon blank, and she has learned not to ask.\n\nQuestion: What does the writer imply about the friend's planning?",
+    options: [
+      {
+        id: 'a',
+        text: 'It has ruined their weekends and should stop.',
+      },
+      {
+        id: 'b',
+        text: 'It is something the writer has never questioned.',
+      },
+      {
+        id: 'c',
+        text: 'It is less detailed than the writer would like.',
+      },
+      {
+        id: 'd',
+        text: 'It is excessive but has practical benefits that the writer now accepts.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer used to find it suffocating but now sees its practical value, while still keeping one afternoon free.',
+    difficultyB: 2,
+    topic: 'friends',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
   },
@@ -15662,6 +23928,74 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
   },
   {
+    id: 'gen.read_demanding_stance.d6d76fc1',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nWhen I told my friend I was thinking of moving abroad, she responded with a list of everything that could go wrong: visas, language, loneliness, the cost of flights home. She meant well, I know. But her caution felt less like concern and more like a wish for me to stay exactly where I was.\n\nQuestion: What does the writer suggest about the friend's response?",
+    options: [
+      {
+        id: 'a',
+        text: 'It was a helpful and balanced assessment of the risks.',
+      },
+      {
+        id: 'b',
+        text: 'It showed that the friend wanted the writer to leave.',
+      },
+      {
+        id: 'c',
+        text: "It was based on the friend's own experience of living abroad.",
+      },
+      {
+        id: 'd',
+        text: 'It was well intentioned but seemed to discourage the move.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer says the friend meant well, but the caution felt like a wish for the writer to stay put.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.d9dc3348',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe letting agent described the flat as 'ideal for a busy professional'. What this means, I discovered, is that the flat is small enough to clean in ten minutes and the neighbours are out all day. It also means the rent is high. I am a busy professional, and I am now busy paying for a flat that is ideal mainly for the agent's commission.\n\nQuestion: What is the writer's view of the agent's description?",
+    options: [
+      {
+        id: 'a',
+        text: "It uses a positive label to hide the flat's drawbacks.",
+      },
+      {
+        id: 'b',
+        text: "It is a fair summary of the flat's advantages.",
+      },
+      {
+        id: 'c',
+        text: 'It is too vague to be understood at all.',
+      },
+      {
+        id: 'd',
+        text: 'It is written in a foreign language.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "The writer shows that 'ideal for a busy professional' really means small, empty by day, and expensive, so the label hides drawbacks.",
+    difficultyB: 2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.read_demanding_stance.da3049b3',
     conceptId: 'en.read.demanding_stance',
     skill: 'reading',
@@ -15694,6 +24028,74 @@ const items: FoundationItem[] = [
     topic: 'city',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.e5378c91',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nMy friend suggested we try the new restaurant that everyone is talking about. She said the chef 'reinvents tradition'. When our food arrived, the portions were tiny and the bill was huge. The flavours were interesting, I'll give them that, but I left still hungry. 'Well,' my friend said, 'it's an experience.' I suppose it was, though not the kind I'd pay for again.\n\nQuestion: What does the writer imply about the restaurant?",
+    options: [
+      {
+        id: 'a',
+        text: 'The restaurant is the best place they have eaten in recently.',
+      },
+      {
+        id: 'b',
+        text: 'The friend was disappointed with the meal.',
+      },
+      {
+        id: 'c',
+        text: 'The chef should stick to traditional recipes.',
+      },
+      {
+        id: 'd',
+        text: 'The food is creative but not satisfying for the price.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer says the flavours were interesting but the portions were tiny and the bill huge, so it is creative but poor value.',
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.e7c799dc',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe estate agent called the flat 'compact and cosy'. I should have asked for measurements. The bedroom fits a bed and nothing else, and the 'cosy' living room seats two people if they are very good friends. Still, the rent is low and the neighbours are quiet, so I signed the contract.\n\nQuestion: What is the writer's overall view of the flat?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is completely unsuitable',
+      },
+      {
+        id: 'b',
+        text: 'It is exactly as described',
+      },
+      {
+        id: 'c',
+        text: 'It is too expensive for its size',
+      },
+      {
+        id: 'd',
+        text: 'It has drawbacks but is acceptable overall',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'The writer criticises the size but accepts the flat because of the low rent and quiet neighbours.',
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
   {
     id: 'gen.read_demanding_stance.e8f7d54e',
@@ -15730,6 +24132,40 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reading_mcq', 'C1'],
   },
   {
+    id: 'gen.read_demanding_stance.f2489c04',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe supermarket's new 'fresh from the farm' range is displayed under warm lights with wooden crates. A closer look at the label reveals the vegetables were packed in a warehouse two hundred miles away. The marketing is clever, but it tells you more about the supermarket's imagination than about the vegetables.\n\nQuestion: What is the writer suggesting about the 'fresh from the farm' range?",
+    options: [
+      {
+        id: 'a',
+        text: "The presentation is misleading about the product's origin",
+      },
+      {
+        id: 'b',
+        text: 'The vegetables are of poor quality',
+      },
+      {
+        id: 'c',
+        text: 'The supermarket should use better lighting',
+      },
+      {
+        id: 'd',
+        text: 'The range is too expensive for most shoppers',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The writer contrasts the farm-style display with the warehouse packing to imply the marketing is misleading.',
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
     id: 'gen.read_demanding_stance.f7ce9458',
     conceptId: 'en.read.demanding_stance',
     skill: 'reading',
@@ -15760,6 +24196,40 @@ const items: FoundationItem[] = [
       "The writer notes what the lead left out and says they read her enthusiasm 'with a certain caution', showing doubt rather than support or anger.",
     difficultyB: 2.2,
     topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'C1'],
+  },
+  {
+    id: 'gen.read_demanding_stance.fa20c20d',
+    conceptId: 'en.read.demanding_stance',
+    skill: 'reading',
+    cefrLevel: 'C1',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nThe airline's new 'simplified' fare structure offers three options: basic, standard, and flex. On closer inspection, the basic fare doesn't include a seat, a bag, or the ability to change the date. The standard fare adds a seat and a bag but still charges for changes. Only the flex fare, at nearly double the price, offers what most travellers would consider a normal ticket. The word 'simplified', it seems, refers to the airline's paperwork, not the passenger's experience.\n\nQuestion: What is the writer's view of the new fare structure?",
+    options: [
+      {
+        id: 'a',
+        text: 'It is more complicated for passengers than the old system.',
+      },
+      {
+        id: 'b',
+        text: 'It genuinely simplifies the booking process for travellers.',
+      },
+      {
+        id: 'c',
+        text: 'It offers good value for people who travel often.',
+      },
+      {
+        id: 'd',
+        text: 'It is the cheapest way to fly with the airline.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "The writer shows that passengers must pay extra for basic things, so the 'simplified' structure is actually more complicated for them.",
+    difficultyB: 2.2,
+    topic: 'travel',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'C1'],
   },
@@ -15968,6 +24438,209 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'B1'],
   },
   {
+    id: 'gen.read_long_articles.04162da6',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA report on family budgeting found that many parents avoid talking about money with their children. The authors argue that this silence can leave young people unprepared for managing their own finances. They suggest that simple activities, such as giving children a small weekly allowance and helping them plan a purchase, teach valuable skills. The report concludes that financial education should start at home, not only at school.\n\nQuestion: What is the main argument of the report?',
+    options: [
+      {
+        id: 'a',
+        text: 'Schools should stop teaching financial education',
+      },
+      {
+        id: 'b',
+        text: 'Children should not receive an allowance',
+      },
+      {
+        id: 'c',
+        text: 'Parents should teach children about money at home',
+      },
+      {
+        id: 'd',
+        text: 'Parents should avoid discussing money with children',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The report argues that financial education should start at home and that parents should talk about money with their children.',
+    difficultyB: 1.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.0840fecd',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA recent report on household finances found that many families struggle to save because they do not track small daily expenses. The authors suggest that setting a weekly spending limit for non-essential items, such as takeaway coffee and snacks, can make a bigger difference than cutting large occasional costs. They also recommend reviewing subscriptions every few months, as unused services quietly drain accounts.\n\nQuestion: What do the authors recommend as the most effective way to save?',
+    options: [
+      {
+        id: 'a',
+        text: 'Limiting small everyday purchases',
+      },
+      {
+        id: 'b',
+        text: 'Cancelling all subscriptions',
+      },
+      {
+        id: 'c',
+        text: 'Avoiding large occasional costs',
+      },
+      {
+        id: 'd',
+        text: 'Earning a higher income',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The report says that setting a weekly limit on small daily expenses makes a bigger difference than cutting large occasional costs.',
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.1231e990',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      "A travel article about long-distance train journeys notes that they are often slower and more expensive than flying. However, the writer argues that the journey itself can be part of the holiday. Passengers can watch the landscape change, move around freely, and avoid the stress of airports. The article concludes that trains are not for everyone, but for those who value the experience, they offer a relaxing alternative.\n\nQuestion: What is the writer's main point about long-distance trains?",
+    options: [
+      {
+        id: 'a',
+        text: 'They are always cheaper and faster than flying.',
+      },
+      {
+        id: 'b',
+        text: 'They can be a relaxing alternative for people who value the journey.',
+      },
+      {
+        id: 'c',
+        text: 'They are suitable for all travellers.',
+      },
+      {
+        id: 'd',
+        text: 'They are mainly for people who dislike landscapes.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The writer says trains are not for everyone but offer a relaxing alternative for those who value the experience.',
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.148dbed4',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nA city has introduced a scheme where residents can borrow a bicycle for free for up to three months. The bikes are simple and sturdy, designed for short trips to shops or work. The council hopes the scheme will reduce short car journeys and encourage people to try cycling without buying a bike. However, some critics point out that the bikes are heavy and that the city still lacks safe cycle lanes. The council says it will use the feedback to decide where to build new lanes.\n\nQuestion: What is the critics' main concern?",
+    options: [
+      {
+        id: 'a',
+        text: 'The scheme is too expensive for the council',
+      },
+      {
+        id: 'b',
+        text: 'The bikes are not easy to ride and there are not enough safe lanes',
+      },
+      {
+        id: 'c',
+        text: 'Residents will not return the bikes after three months',
+      },
+      {
+        id: 'd',
+        text: 'The bikes are too small for most adults',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'The critics say the bikes are heavy and the city lacks safe cycle lanes.',
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.15f48fb1',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nA health article explains that many people drink too little water because they wait until they feel thirsty. It says that thirst is not always a reliable sign, especially for older adults. The article recommends keeping a bottle on the desk or by the door and drinking regularly throughout the day. It also warns that sugary drinks are not a good substitute, as they add calories without the same benefits. The article concludes that small, frequent sips are better than large amounts all at once.\n\nQuestion: What is the article's main advice about drinking water?",
+    options: [
+      {
+        id: 'a',
+        text: 'Drink small amounts regularly rather than waiting until you are thirsty',
+      },
+      {
+        id: 'b',
+        text: 'Drink a large amount of water once a day',
+      },
+      {
+        id: 'c',
+        text: 'Replace water with sugary drinks if you feel tired',
+      },
+      {
+        id: 'd',
+        text: 'Only drink when you feel thirsty',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The article recommends regular small sips and not waiting until you feel thirsty.',
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.1af87956',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA report on hobbies found that many adults give up activities they enjoyed in childhood because they feel they are not good enough. The report argues that this is a mistake. It suggests that the value of a hobby is not in achieving a high standard but in the enjoyment and relaxation it brings. The authors advise people to try activities without expecting to be excellent, and to compare themselves with their own past progress rather than with others.\n\nQuestion: What does the report advise?',
+    options: [
+      {
+        id: 'a',
+        text: 'Enjoy activities without worrying about being excellent',
+      },
+      {
+        id: 'b',
+        text: 'Choose hobbies that you were good at as a child',
+      },
+      {
+        id: 'c',
+        text: 'Compete with others to improve your skills',
+      },
+      {
+        id: 'd',
+        text: 'Give up hobbies that do not lead to high standards',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'The report advises trying activities without expecting to be excellent and comparing with your own progress.',
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
     id: 'gen.read_long_articles.2b910f86',
     conceptId: 'en.read.long_articles',
     skill: 'reading',
@@ -16031,6 +24704,40 @@ const items: FoundationItem[] = [
       "The report says the scheme reduces waste but is 'not a complete solution' because of overbuying and rejected harvests.",
     difficultyB: 1,
     topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.3fc57751',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA community centre has started a free evening class in basic home repairs. The idea came from a survey showing that many residents paid for small jobs like fixing a leaking tap or replacing a plug. The class is taught by a retired builder and runs for six weeks. Participants bring their own tools, and the centre provides materials. Organisers say the aim is not to train professional plumbers but to give people confidence to handle simple tasks. They also hope that neighbours will start helping each other instead of calling a professional for every minor problem.\n\nQuestion: What is the main aim of the class?',
+    options: [
+      {
+        id: 'a',
+        text: 'To train people to become professional plumbers',
+      },
+      {
+        id: 'b',
+        text: 'To help people feel able to do small repairs themselves',
+      },
+      {
+        id: 'c',
+        text: 'To provide free tools for residents',
+      },
+      {
+        id: 'd',
+        text: 'To reduce the cost of professional repairs',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The passage says the aim is to give people confidence to handle simple tasks, not to train professionals.',
+    difficultyB: 1,
+    topic: 'free time',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
@@ -16103,6 +24810,74 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reading_mcq', 'B2'],
   },
   {
+    id: 'gen.read_long_articles.48a1b4dc',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA recent study looked at how people use their lunch breaks. It found that those who spent the break scrolling on their phones felt more tired in the afternoon than those who went for a short walk or chatted with colleagues. The researchers do not claim that phones are harmful in themselves. Instead, they suggest that a break works best when it gives the mind a change of focus. They recommend leaving the desk, even for ten minutes, and avoiding work-related messages until the break is over.\n\nQuestion: What do the researchers recommend?',
+    options: [
+      {
+        id: 'a',
+        text: 'Using the phone only for work-related messages during lunch',
+      },
+      {
+        id: 'b',
+        text: 'Taking a short break away from the desk and work messages',
+      },
+      {
+        id: 'c',
+        text: 'Avoiding all contact with colleagues during the break',
+      },
+      {
+        id: 'd',
+        text: 'Taking a longer lunch break to recover from tiredness',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The passage advises leaving the desk and avoiding work messages until the break is over.',
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.5cc62ffb',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'When my friend and I travelled to a new city, we decided to split up for the first day. I visited museums, while she explored the markets. In the evening, we shared what we had seen and realised we had different interests. For the rest of the trip, we planned mornings together and afternoons apart. This way, neither of us had to compromise on what we really wanted to do.\n\nQuestion: How did the friends solve their different interests?',
+    options: [
+      {
+        id: 'a',
+        text: 'They took turns choosing activities for each other.',
+      },
+      {
+        id: 'b',
+        text: 'They decided to travel alone for the whole trip.',
+      },
+      {
+        id: 'c',
+        text: 'They spent mornings together and afternoons separately.',
+      },
+      {
+        id: 'd',
+        text: 'They only did activities they both enjoyed.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'They planned mornings together and afternoons apart so neither had to compromise.',
+    difficultyB: 0.8,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
     id: 'gen.read_long_articles.6c613c6c',
     conceptId: 'en.read.long_articles',
     skill: 'reading',
@@ -16137,6 +24912,74 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reading_mcq', 'B2'],
   },
   {
+    id: 'gen.read_long_articles.6ec23548',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      "Read the passage and answer the question.\n\nA consumer article explains that 'buy now, pay later' schemes are popular because they make expensive items feel affordable. However, the article warns that users often forget how many payments they have scheduled, and late fees can quickly add up. It recommends setting a monthly limit and checking all upcoming payments before buying anything new.\n\nQuestion: What is the article's main warning about these schemes?",
+    options: [
+      {
+        id: 'a',
+        text: 'The schemes are illegal in most countries',
+      },
+      {
+        id: 'b',
+        text: 'They always charge high interest from the start',
+      },
+      {
+        id: 'c',
+        text: 'Users may forget scheduled payments and face late fees',
+      },
+      {
+        id: 'd',
+        text: 'They are only available for small purchases',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The article warns that users often forget how many payments they have scheduled and that late fees can add up.',
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.6eca7f73',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'A study of workplace friendships found that employees who have a close friend at work are more likely to stay with their company. The researchers stress that this does not mean managers should force team-building activities. Instead, they suggest creating opportunities for informal contact, such as shared lunch breaks or casual chat channels. The key, they say, is that friendships form naturally, not by instruction.\n\nQuestion: What do the researchers recommend?',
+    options: [
+      {
+        id: 'a',
+        text: 'Organising more team-building events.',
+      },
+      {
+        id: 'b',
+        text: 'Encouraging managers to make friends with staff.',
+      },
+      {
+        id: 'c',
+        text: 'Providing chances for informal interaction.',
+      },
+      {
+        id: 'd',
+        text: 'Reducing the number of lunch breaks.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The researchers suggest creating opportunities for informal contact, not forcing activities.',
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
     id: 'gen.read_long_articles.72f0dade',
     conceptId: 'en.read.long_articles',
     skill: 'reading',
@@ -16167,6 +25010,40 @@ const items: FoundationItem[] = [
       'The article says too many mirrors can feel confusing and that clutter in cupboards still needs regular sorting.',
     difficultyB: 1,
     topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.7a9565fe',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      "A travel report describes a small mountain town that introduced a tourist tax to fund local services. Visitors pay a small amount per night, which goes towards cleaning streets and maintaining hiking paths. Some tourists complain about the extra cost, but the report notes that the fee is less than the price of a coffee and that visitor numbers have not dropped. The town's main challenge, it says, is managing traffic during peak season.\n\nQuestion: What is the town's main challenge according to the report?",
+    options: [
+      {
+        id: 'a',
+        text: 'Attracting enough visitors to pay the tax.',
+      },
+      {
+        id: 'b',
+        text: 'Managing traffic during peak season.',
+      },
+      {
+        id: 'c',
+        text: 'Keeping the hiking paths clean.',
+      },
+      {
+        id: 'd',
+        text: 'Persuading tourists to accept the tax.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "The report states that the town's main challenge is managing traffic during peak season.",
+    difficultyB: 1,
+    topic: 'travel',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
@@ -16239,6 +25116,107 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
   {
+    id: 'gen.read_long_articles.a199c17b',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA new report on city markets says that many traditional markets are struggling because customers prefer supermarkets. The report notes that markets offer fresher food and lower prices, but they often have irregular opening hours and poor weather protection. It suggests that markets could attract more people by staying open later in the evening and by improving signs and lighting. The report also recommends that local councils should not raise rent for stallholders during the first year of a new market.\n\nQuestion: What does the report suggest to help markets?',
+    options: [
+      {
+        id: 'a',
+        text: 'Raising rent for stallholders to improve the market',
+      },
+      {
+        id: 'b',
+        text: 'Opening later and improving signs and lighting',
+      },
+      {
+        id: 'c',
+        text: 'Closing markets earlier to avoid bad weather',
+      },
+      {
+        id: 'd',
+        text: 'Encouraging customers to shop only in supermarkets',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: 'The report suggests staying open later and improving signs and lighting.',
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.af9d2049',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'A report on remote work found that many employees appreciate the flexibility but miss the social side of office life. The authors suggest that companies should not try to recreate the office online. Instead, they recommend occasional in-person meetings for team bonding and regular short video check-ins for work updates. This approach, they argue, balances freedom with connection.\n\nQuestion: What do the authors recommend for remote teams?',
+    options: [
+      {
+        id: 'a',
+        text: 'Recreating the office environment fully online.',
+      },
+      {
+        id: 'b',
+        text: 'A mix of occasional in-person meetings and short video check-ins.',
+      },
+      {
+        id: 'c',
+        text: 'Requiring employees to return to the office full-time.',
+      },
+      {
+        id: 'd',
+        text: 'Eliminating all social contact between colleagues.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The authors recommend occasional in-person meetings for bonding and regular short video check-ins for updates.',
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.ba0aa541',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA technology review of smart home devices warns that convenience can come at a cost. Many devices collect data about when people are at home and what they do. The review notes that while this data can improve services, it can also be sold to advertisers. It recommends that buyers check privacy settings before installing a device and turn off features they do not use.\n\nQuestion: What does the review advise buyers to do?',
+    options: [
+      {
+        id: 'a',
+        text: 'Avoid buying any smart devices',
+      },
+      {
+        id: 'b',
+        text: 'Sell their data to advertisers',
+      },
+      {
+        id: 'c',
+        text: 'Check privacy settings before installing',
+      },
+      {
+        id: 'd',
+        text: 'Use only devices from one company',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The review recommends checking privacy settings before installing a device and turning off unused features.',
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
     id: 'gen.read_long_articles.d4f7d4b8',
     conceptId: 'en.read.long_articles',
     skill: 'reading',
@@ -16269,6 +25247,40 @@ const items: FoundationItem[] = [
       'The report says users forget scheduled payments and late fees add up, so it recommends a monthly limit and checking upcoming payments.',
     difficultyB: 1,
     topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.d6494853',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA study of family mealtimes found that children who regularly eat dinner with their parents are more likely to do well at school. However, the researchers stress that the benefit comes not from the meal itself but from the conversation. Families who talked about their day and listened to each other saw the strongest results. The study advises parents to turn off screens during meals and to ask open questions.\n\nQuestion: What does the study say is the main reason for the benefit?',
+    options: [
+      {
+        id: 'a',
+        text: 'The food served at dinner',
+      },
+      {
+        id: 'b',
+        text: 'The conversation during the meal',
+      },
+      {
+        id: 'c',
+        text: 'The amount of time spent eating',
+      },
+      {
+        id: 'd',
+        text: 'The number of family members present',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The passage says the benefit comes from the conversation, not from the meal itself.',
+    difficultyB: 1,
+    topic: 'family',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
@@ -16305,6 +25317,40 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.eb6561a1',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      "A report on a company's new open-plan office says that employees initially enjoyed the bright, spacious layout. However, after three months, many complained that noise made it hard to concentrate. The company responded by adding small soundproof booths for phone calls and focused work. The report concludes that open-plan offices can work well, but only if quiet spaces are available.\n\nQuestion: What is the report's main conclusion about open-plan offices?",
+    options: [
+      {
+        id: 'a',
+        text: 'They are always better than private offices.',
+      },
+      {
+        id: 'b',
+        text: 'They are effective only when quiet areas are provided.',
+      },
+      {
+        id: 'c',
+        text: 'They are too noisy for any kind of work.',
+      },
+      {
+        id: 'd',
+        text: 'They are popular mainly because they are cheap.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'The report says open-plan offices can work well but only if quiet spaces are available.',
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
   {
     id: 'gen.read_long_articles.efd8143d',
@@ -16371,6 +25417,40 @@ const items: FoundationItem[] = [
       'The article lists asking for bills, checking windows and the heating system, and warns that low rent can hide high energy costs.',
     difficultyB: 1,
     topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reading_mcq', 'B2'],
+  },
+  {
+    id: 'gen.read_long_articles.f66a1ee5',
+    conceptId: 'en.read.long_articles',
+    skill: 'reading',
+    cefrLevel: 'B2',
+    type: 'reading_mcq',
+    prompt:
+      'Read the passage and answer the question.\n\nA report on remote work found that many employees appreciate the flexibility but miss the social side of office life. The authors suggest that companies should not try to recreate the office online. Instead, they recommend occasional in-person meetings for team bonding and regular short video check-ins for work updates. This approach, they argue, balances freedom with connection.\n\nQuestion: What do the authors recommend?',
+    options: [
+      {
+        id: 'a',
+        text: 'Recreating the office environment online',
+      },
+      {
+        id: 'b',
+        text: 'Requiring employees to return to the office full-time',
+      },
+      {
+        id: 'c',
+        text: 'A mix of occasional in-person meetings and short video check-ins',
+      },
+      {
+        id: 'd',
+        text: 'Eliminating all video meetings',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'The authors recommend occasional in-person meetings for bonding and regular short video check-ins for updates.',
+    difficultyB: 1,
+    topic: 'technology',
     register: 'neutral',
     tags: ['practice', 'generated', 'reading_mcq', 'B2'],
   },
@@ -16571,6 +25651,140 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reading_mcq', 'A1'],
   },
   {
+    id: 'gen.vocab_abstract_topics.2e6a58e2',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'user-friendly' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The new app is very user-friendly, so it crashes all the time.',
+      },
+      {
+        id: 'b',
+        text: 'The new app is very user-friendly, so it costs a lot of money.',
+      },
+      {
+        id: 'c',
+        text: 'The new app is very user-friendly, so even my grandparents can use it.',
+      },
+      {
+        id: 'd',
+        text: 'The new app is very user-friendly, so it has no internet connection.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'User-friendly' means easy for people to use. Only the first sentence describes an app that is easy to use.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.3bb9c9d6',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Before buying a new washing machine, it's worth comparing the energy ___ on the label to see how much electricity it uses.",
+    options: [
+      {
+        id: 'a',
+        text: 'level',
+      },
+      {
+        id: 'b',
+        text: 'rating',
+      },
+      {
+        id: 'c',
+        text: 'score',
+      },
+      {
+        id: 'd',
+        text: 'grade',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'An energy rating is the standard label that shows how efficient an appliance is. The other words are not used for this label.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.3e4c34d6',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "Good friends don't need to see each other every day; what matters is that you can ___ on them when life gets hard.",
+    options: [
+      {
+        id: 'a',
+        text: 'rely',
+      },
+      {
+        id: 'b',
+        text: 'insist',
+      },
+      {
+        id: 'c',
+        text: 'reflect',
+      },
+      {
+        id: 'd',
+        text: 'complain',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Rely on someone' means you can trust them to help you when you need it.",
+    difficultyB: 0.8,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.407885b0',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'Our neighbours have decided to ___ their old kitchen instead of buying a completely new one, because the cabinets are still in good condition.',
+    options: [
+      {
+        id: 'a',
+        text: 'refurbish',
+      },
+      {
+        id: 'b',
+        text: 'demolish',
+      },
+      {
+        id: 'c',
+        text: 'relocate',
+      },
+      {
+        id: 'd',
+        text: 'abandon',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'To refurbish means to repair and improve something old so it looks new again. Demolish means destroy, relocate means move, and abandon means leave.',
+    difficultyB: 1.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_abstract_topics.52a322f7',
     conceptId: 'en.vocab.abstract_topics',
     skill: 'vocabulary',
@@ -16602,6 +25816,207 @@ const items: FoundationItem[] = [
     topic: 'family',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.55dcb0b1',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "The team's new manager is very ___ about deadlines: she always checks progress a week early.",
+    options: [
+      {
+        id: 'a',
+        text: 'strict',
+      },
+      {
+        id: 'b',
+        text: 'loose',
+      },
+      {
+        id: 'c',
+        text: 'careless',
+      },
+      {
+        id: 'd',
+        text: 'relaxed',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Strict about deadlines' means she insists on them; the second half of the sentence shows this.",
+    difficultyB: 0.8,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.62c6f9c6',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'broaden your horizons' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'Please broaden your horizons and close the window before you leave.',
+      },
+      {
+        id: 'b',
+        text: 'The hotel asked us to broaden our horizons at the reception desk.',
+      },
+      {
+        id: 'c',
+        text: 'Spending a summer working abroad can really broaden your horizons.',
+      },
+      {
+        id: 'd',
+        text: "You should broaden your horizons so the soup doesn't get cold.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Broaden your horizons' means to gain new experiences and understand more about the world.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.7346fd05',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'The supermarket now sells more ___ food, grown without chemicals, and customers are happy to pay a little extra.',
+    options: [
+      {
+        id: 'a',
+        text: 'artificial',
+      },
+      {
+        id: 'b',
+        text: 'processed',
+      },
+      {
+        id: 'c',
+        text: 'organic',
+      },
+      {
+        id: 'd',
+        text: 'packaged',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'Food grown without chemicals is called organic. The other words describe food made by machines or factories, not natural farming.',
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.8203c03d',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "My sister and I don't always agree, but we ___ each other when it matters.",
+    options: [
+      {
+        id: 'a',
+        text: 'ignore',
+      },
+      {
+        id: 'b',
+        text: 'avoid',
+      },
+      {
+        id: 'c',
+        text: 'blame',
+      },
+      {
+        id: 'd',
+        text: 'support',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'To support someone means to help them when they need it. The other verbs describe negative actions.',
+    difficultyB: 0.8,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.b524c5ba',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'After ten years in the same job, Marco felt he had lost his ___ and needed a new challenge.',
+    options: [
+      {
+        id: 'a',
+        text: 'motivation',
+      },
+      {
+        id: 'b',
+        text: 'ambition',
+      },
+      {
+        id: 'c',
+        text: 'patience',
+      },
+      {
+        id: 'd',
+        text: 'loyalty',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Lost his motivation' fits the idea of needing a new challenge after a long time in one job.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.c27d889c',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'eco-friendly' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The eco-friendly neighbour is always friendly to everyone on the street.',
+      },
+      {
+        id: 'b',
+        text: "The shop sells eco-friendly cleaning products that don't harm the water supply.",
+      },
+      {
+        id: 'c',
+        text: 'We bought an eco-friendly table because it was cheap and small.',
+      },
+      {
+        id: 'd',
+        text: 'The eco-friendly bus was full of passengers this morning.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'Eco-friendly means not harmful to the environment. The other sentences use it to mean friendly, cheap or crowded, which is wrong.',
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
     id: 'gen.vocab_abstract_topics.cdaa9799',
@@ -16705,6 +26120,40 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_abstract_topics.daa9d8be',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "When you travel alone, it's wise to keep an open ___ and accept that plans may change.",
+    options: [
+      {
+        id: 'a',
+        text: 'heart',
+      },
+      {
+        id: 'b',
+        text: 'mind',
+      },
+      {
+        id: 'c',
+        text: 'hand',
+      },
+      {
+        id: 'd',
+        text: 'eye',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Keep an open mind' is the fixed expression for being ready to accept new ideas or changes.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_abstract_topics.e105a85c',
     conceptId: 'en.vocab.abstract_topics',
     skill: 'vocabulary',
@@ -16736,6 +26185,39 @@ const items: FoundationItem[] = [
     topic: 'technology',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.e6dcaa63',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'sustainable' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The restaurant uses local vegetables and seasonal menus to keep its business sustainable.',
+      },
+      {
+        id: 'b',
+        text: 'The new sofa is very sustainable, so it fits perfectly in the small living room.',
+      },
+      {
+        id: 'c',
+        text: "We had a sustainable lunch, so we didn't need dinner.",
+      },
+      {
+        id: 'd',
+        text: 'The train was sustainable and arrived ten minutes late.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'Sustainable describes something that can continue for a long time without harming the environment or using too many resources. The other sentences use it for size, quantity or punctuality, which is wrong.',
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
     id: 'gen.vocab_abstract_topics.ee05608a',
@@ -16771,6 +26253,207 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
+    id: 'gen.vocab_abstract_topics.f04fca5a',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'take its toll' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The new manager decided to take its toll on the weekly meeting.',
+      },
+      {
+        id: 'b',
+        text: 'We should take its toll before the train leaves the station.',
+      },
+      {
+        id: 'c',
+        text: 'The company will take its toll of the old equipment next month.',
+      },
+      {
+        id: 'd',
+        text: 'Working night shifts for years began to take its toll on her health.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Take its toll' means to gradually cause damage or harm, often to health.",
+    difficultyB: 1.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_abstract_topics.fee9e17a',
+    conceptId: 'en.vocab.abstract_topics',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'We try to avoid food ___ at home, so we plan meals carefully and use leftovers the next day.',
+    options: [
+      {
+        id: 'a',
+        text: 'loss',
+      },
+      {
+        id: 'b',
+        text: 'waste',
+      },
+      {
+        id: 'c',
+        text: 'damage',
+      },
+      {
+        id: 'd',
+        text: 'decline',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'Food waste means food that is thrown away. Planning meals and using leftovers is a way to avoid it.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.1202d34b',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The council's new report ___ considerable emphasis on the need for more cycle lanes in the city centre.",
+    options: [
+      {
+        id: 'a',
+        text: 'sets',
+      },
+      {
+        id: 'b',
+        text: 'puts',
+      },
+      {
+        id: 'c',
+        text: 'places',
+      },
+      {
+        id: 'd',
+        text: 'gives',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "We say 'place emphasis on' something in formal writing. The other verbs do not combine with 'emphasis' in this way.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.1def498d',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The annual retail survey ___ considerable emphasis on the growing demand for local produce.',
+    options: [
+      {
+        id: 'a',
+        text: 'gives',
+      },
+      {
+        id: 'b',
+        text: 'makes',
+      },
+      {
+        id: 'c',
+        text: 'takes',
+      },
+      {
+        id: 'd',
+        text: 'places',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Place emphasis on' is the formal collocation used in reports to show what is highlighted.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.1f548831',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt:
+      "Which sentence uses 'draw a distinction' correctly in a formal discussion of health services?",
+    options: [
+      {
+        id: 'a',
+        text: 'The report draws a distinction between preventive care and emergency treatment.',
+      },
+      {
+        id: 'b',
+        text: 'The report draws a distinction to the waiting times in rural hospitals.',
+      },
+      {
+        id: 'c',
+        text: 'The report draws a distinction for the funding of mental health services.',
+      },
+      {
+        id: 'd',
+        text: 'The report draws a distinction on the number of doctors in each region.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Draw a distinction between A and B' is the correct pattern. The other options use the wrong prepositions after 'distinction'.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.21444fe0',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: "The manager's feedback was ___ criticism, but it was fair and useful.",
+    options: [
+      {
+        id: 'a',
+        text: 'constructive',
+      },
+      {
+        id: 'b',
+        text: 'productive',
+      },
+      {
+        id: 'c',
+        text: 'effective',
+      },
+      {
+        id: 'd',
+        text: 'efficient',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Constructive criticism' is the standard collocation for feedback that is meant to help improve something.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.vocab_collocation_academic.26e1af4e',
     conceptId: 'en.vocab.collocation.academic',
     skill: 'vocabulary',
@@ -16803,6 +26486,40 @@ const items: FoundationItem[] = [
     topic: 'city',
     register: 'neutral',
     tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.2d733527',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The council's leisure strategy ___ considerable emphasis on making parks safer for families.",
+    options: [
+      {
+        id: 'a',
+        text: 'takes',
+      },
+      {
+        id: 'b',
+        text: 'gives',
+      },
+      {
+        id: 'c',
+        text: 'makes',
+      },
+      {
+        id: 'd',
+        text: 'places',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      '“Place emphasis on” is the standard formal collocation. The other verbs do not combine with “emphasis” in this way.',
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_collocation_academic.2ecf20ad',
@@ -16873,6 +26590,173 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
+    id: 'gen.vocab_collocation_academic.2efedca9',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The findings ___ considerable doubt on the claim that the new cycle lanes have reduced traffic.',
+    options: [
+      {
+        id: 'a',
+        text: 'throw',
+      },
+      {
+        id: 'b',
+        text: 'put',
+      },
+      {
+        id: 'c',
+        text: 'cast',
+      },
+      {
+        id: 'd',
+        text: 'set',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Cast doubt on” is the fixed formal expression. The other verbs do not combine with “doubt” in this way.',
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.2f7fed76',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'strike a balance' correctly in a discussion about shopping?",
+    options: [
+      {
+        id: 'a',
+        text: 'The survey suggests that shoppers need to strike a balance of price and quality.',
+      },
+      {
+        id: 'b',
+        text: 'The survey suggests that shoppers need to strike a balance for price and quality.',
+      },
+      {
+        id: 'c',
+        text: 'The survey suggests that shoppers need to strike a balance with price and quality.',
+      },
+      {
+        id: 'd',
+        text: 'The survey suggests that shoppers need to strike a balance between price and quality.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Strike a balance between A and B' is the standard expression for finding a middle point.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.327218d5',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt:
+      'Which sentence uses “draw a distinction” correctly in a formal discussion of health services?',
+    options: [
+      {
+        id: 'a',
+        text: 'The report draws a clear distinction to the waiting times in local clinics.',
+      },
+      {
+        id: 'b',
+        text: 'The report draws a clear distinction on the number of staff employed.',
+      },
+      {
+        id: 'c',
+        text: 'The report draws a clear distinction between preventive care and emergency treatment.',
+      },
+      {
+        id: 'd',
+        text: 'The report draws a clear distinction for the cost of the new hospital.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Draw a distinction between A and B” is the correct pattern. The other sentences use the wrong prepositions.',
+    difficultyB: 2.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.33de9271',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'strike a balance' correctly when talking about free time?",
+    options: [
+      {
+        id: 'a',
+        text: 'Many people struggle to strike a balance of work and leisure.',
+      },
+      {
+        id: 'b',
+        text: 'Many people struggle to strike a balance for work and leisure.',
+      },
+      {
+        id: 'c',
+        text: 'Many people struggle to strike a balance between work and leisure.',
+      },
+      {
+        id: 'd',
+        text: 'Many people struggle to strike a balance on work and leisure.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Strike a balance between A and B' is the fixed expression. The other prepositions are incorrect with 'balance' in this meaning.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.350db206',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'strike a balance' correctly when talking about travel?",
+    options: [
+      {
+        id: 'a',
+        text: 'We struck a balance at the airport because our flight was delayed.',
+      },
+      {
+        id: 'b',
+        text: "When planning a trip, it's important to strike a balance between sightseeing and rest.",
+      },
+      {
+        id: 'c',
+        text: 'She struck a balance with her suitcase before checking in.',
+      },
+      {
+        id: 'd',
+        text: 'They struck a balance to the hotel by taxi.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Strike a balance between A and B' means to find a sensible middle point between two things. The other sentences use it with unrelated meanings.",
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
     id: 'gen.vocab_collocation_academic.3ef821ac',
     conceptId: 'en.vocab.collocation.academic',
     skill: 'vocabulary',
@@ -16906,6 +26790,39 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.vocab_collocation_academic.414442c1',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'draw a parallel' correctly in a discussion about friendship?",
+    options: [
+      {
+        id: 'a',
+        text: 'The article draws a parallel between long-distance friendships and plants that need regular watering.',
+      },
+      {
+        id: 'b',
+        text: "She drew a parallel to her friend's birthday party last weekend.",
+      },
+      {
+        id: 'c',
+        text: 'They drew a parallel of the new café on the corner.',
+      },
+      {
+        id: 'd',
+        text: 'He draws a parallel with his neighbour every morning.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Draw a parallel between X and Y' means to show how two things are similar. The other options use the phrase with the wrong meaning or structure.",
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
     id: 'gen.vocab_collocation_academic.4245d481',
     conceptId: 'en.vocab.collocation.academic',
     skill: 'vocabulary',
@@ -16937,6 +26854,38 @@ const items: FoundationItem[] = [
     topic: 'health',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.4f6d68fe',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'draw a parallel' correctly in a discussion about home life?",
+    options: [
+      {
+        id: 'a',
+        text: 'The report draws a parallel to the shortage of family homes.',
+      },
+      {
+        id: 'b',
+        text: 'The report draws a parallel between rising rents and the shortage of family homes.',
+      },
+      {
+        id: 'c',
+        text: 'The report draws a parallel with the shortage of family homes.',
+      },
+      {
+        id: 'd',
+        text: 'The report draws a parallel for the shortage of family homes.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "'Draw a parallel between A and B' is the correct form for comparing two things.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
     id: 'gen.vocab_collocation_academic.51d1f3df',
@@ -17006,6 +26955,139 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.vocab_collocation_academic.7aa14fb7',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The housing charity's report ___ serious concerns about the safety of some rental flats.",
+    options: [
+      {
+        id: 'a',
+        text: 'puts',
+      },
+      {
+        id: 'b',
+        text: 'raises',
+      },
+      {
+        id: 'c',
+        text: 'makes',
+      },
+      {
+        id: 'd',
+        text: 'takes',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Raise concerns' is the standard collocation for saying that a report points out worries.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.8a88616b',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: "The team's final report ___ a compelling case for investing in staff training.",
+    options: [
+      {
+        id: 'a',
+        text: 'makes',
+      },
+      {
+        id: 'b',
+        text: 'does',
+      },
+      {
+        id: 'c',
+        text: 'takes',
+      },
+      {
+        id: 'd',
+        text: 'gives',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "The collocation is 'make a case for' something. The other verbs do not combine with 'a case' in this meaning.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.8d45a2da',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'pose a challenge' correctly in a report about a travel project?",
+    options: [
+      {
+        id: 'a',
+        text: "The travellers posed a challenge to the tour guide's directions.",
+      },
+      {
+        id: 'b',
+        text: 'The new visa rules pose a challenge for travellers who book late.',
+      },
+      {
+        id: 'c',
+        text: 'She posed a challenge at the hotel reception desk.',
+      },
+      {
+        id: 'd',
+        text: 'We posed a challenge to the airport security queue.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Pose a challenge' means to create a difficult situation or problem. The other options use 'pose' with the wrong meaning.",
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.b058940e',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The report ___ a strong case for extending the opening hours of local sports centres.',
+    options: [
+      {
+        id: 'a',
+        text: 'makes',
+      },
+      {
+        id: 'b',
+        text: 'does',
+      },
+      {
+        id: 'c',
+        text: 'takes',
+      },
+      {
+        id: 'd',
+        text: 'gives',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '“Make a case for” is the standard collocation meaning to argue in favour of something.',
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.vocab_collocation_academic.b1284ce5',
     conceptId: 'en.vocab.collocation.academic',
     skill: 'vocabulary',
@@ -17038,6 +27120,72 @@ const items: FoundationItem[] = [
     topic: 'food',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.b302a927',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The health survey ___ a clear link between daily walking and lower stress levels.',
+    options: [
+      {
+        id: 'a',
+        text: 'performs',
+      },
+      {
+        id: 'b',
+        text: 'commits',
+      },
+      {
+        id: 'c',
+        text: 'establishes',
+      },
+      {
+        id: 'd',
+        text: 'applies',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Establish a link” is the standard academic collocation. The other verbs do not fit with “a clear link”.',
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.b4e779ae',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The survey ___ light on why so many employees feel undervalued.',
+    options: [
+      {
+        id: 'a',
+        text: 'throws',
+      },
+      {
+        id: 'b',
+        text: 'gives',
+      },
+      {
+        id: 'c',
+        text: 'puts',
+      },
+      {
+        id: 'd',
+        text: 'sheds',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Shed light on' is the fixed expression for helping to explain something. The other verbs do not form this collocation.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_collocation_academic.bdef6071',
@@ -17108,6 +27256,38 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
+    id: 'gen.vocab_collocation_academic.c2a16c08',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'pose a challenge' correctly in a report about food waste?",
+    options: [
+      {
+        id: 'a',
+        text: 'Reducing food waste in supermarkets poses a challenge to managers.',
+      },
+      {
+        id: 'b',
+        text: 'Reducing food waste in supermarkets poses a challenge for managers.',
+      },
+      {
+        id: 'c',
+        text: 'Reducing food waste in supermarkets poses a challenge of managers.',
+      },
+      {
+        id: 'd',
+        text: 'Reducing food waste in supermarkets poses a challenge with managers.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "'Pose a challenge for someone' means to create a difficulty for them.",
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
     id: 'gen.vocab_collocation_academic.d8ed1dda',
     conceptId: 'en.vocab.collocation.academic',
     skill: 'vocabulary',
@@ -17139,6 +27319,39 @@ const items: FoundationItem[] = [
     topic: 'free time',
     register: 'neutral',
     tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.e0088474',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The consumer report ___ a clear distinction between best-before dates and use-by dates.',
+    options: [
+      {
+        id: 'a',
+        text: 'draws',
+      },
+      {
+        id: 'b',
+        text: 'makes',
+      },
+      {
+        id: 'c',
+        text: 'takes',
+      },
+      {
+        id: 'd',
+        text: 'gives',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "We use 'draw a distinction' to say that a report separates two ideas clearly.",
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_collocation_academic.e8acd572',
@@ -17173,6 +27386,40 @@ const items: FoundationItem[] = [
     topic: 'home',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_collocation_academic.f49ccad4',
+    conceptId: 'en.vocab.collocation.academic',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt:
+      'Which sentence uses “pose a challenge” correctly in a report about a home renovation project?',
+    options: [
+      {
+        id: 'a',
+        text: 'The old wiring posed a challenge for the renovation team.',
+      },
+      {
+        id: 'b',
+        text: 'The old wiring posed a solution for the renovation team.',
+      },
+      {
+        id: 'c',
+        text: 'The old wiring posed a conclusion for the renovation team.',
+      },
+      {
+        id: 'd',
+        text: 'The old wiring posed a distinction for the renovation team.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '“Pose a challenge” means to create a difficulty. It does not mean to provide a solution, conclusion or distinction.',
+    difficultyB: 2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
     id: 'gen.vocab_collocation_make_do.082a1b2d',
@@ -17950,6 +28197,40 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'A2'],
   },
   {
+    id: 'gen.vocab_conv_idioms_everyday.0115a495',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'The kitchen was so small that we could hardly move, but we managed to ___ the corners and fit everything in.',
+    options: [
+      {
+        id: 'a',
+        text: 'break',
+      },
+      {
+        id: 'b',
+        text: 'cut',
+      },
+      {
+        id: 'c',
+        text: 'turn',
+      },
+      {
+        id: 'd',
+        text: 'make',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '‘Cut corners’ means to do something in a cheaper or quicker way, often sacrificing quality.',
+    difficultyB: 1.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_idioms_everyday.0479cecd',
     conceptId: 'en.vocab.conv.idioms_everyday',
     skill: 'vocabulary',
@@ -18114,6 +28395,104 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_conv_idioms_everyday.2c4687c6',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'a piece of cake' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "I'd like a piece of cake with my coffee, please.",
+      },
+      {
+        id: 'b',
+        text: 'She baked a piece of cake for the party.',
+      },
+      {
+        id: 'c',
+        text: 'The exam was a piece of cake; I finished in ten minutes.',
+      },
+      {
+        id: 'd',
+        text: 'Can you cut me a piece of cake?',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'A piece of cake' means something is very easy. The other options talk about actual cake.",
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.32d3af90',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "My brother borrowed £200 and never paid me back, so I told him to stop beating around the ___ and just tell me when he'll pay.",
+    options: [
+      {
+        id: 'a',
+        text: 'tree',
+      },
+      {
+        id: 'b',
+        text: 'grass',
+      },
+      {
+        id: 'c',
+        text: 'hedge',
+      },
+      {
+        id: 'd',
+        text: 'bush',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "The idiom is 'beat around the bush', meaning to avoid saying something directly.",
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.356e4f0c',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I forgot to buy milk, but it was no big ___ — I used oat milk instead.',
+    options: [
+      {
+        id: 'a',
+        text: 'matter',
+      },
+      {
+        id: 'b',
+        text: 'thing',
+      },
+      {
+        id: 'c',
+        text: 'deal',
+      },
+      {
+        id: 'd',
+        text: 'problem',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '“No big deal” is the common idiom for something not important.',
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_idioms_everyday.3bed05e8',
     conceptId: 'en.vocab.conv.idioms_everyday',
     skill: 'vocabulary',
@@ -18143,6 +28522,332 @@ const items: FoundationItem[] = [
       '‘Pick up where you left off’ means to continue a relationship as if no time had passed.',
     difficultyB: 1.2,
     topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.3e53d9cf',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'a chip off the old block' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The old block of wood had a chip in it, so we threw it away.',
+      },
+      {
+        id: 'b',
+        text: "He's a chip off the old block, so he always gets lost when driving.",
+      },
+      {
+        id: 'c',
+        text: 'The computer chip was old, so it was a chip off the old block.',
+      },
+      {
+        id: 'd',
+        text: 'My son is a chip off the old block — he loves fixing cars just like his dad.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'A chip off the old block' means someone who is very similar to their parent.",
+    difficultyB: 1.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.45f496d2',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “spill the beans” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'Don’t spill the beans about the surprise party — it’s a secret.',
+      },
+      {
+        id: 'b',
+        text: 'I accidentally spilled the beans on the kitchen floor while cooking.',
+      },
+      {
+        id: 'c',
+        text: 'She spilled the beans into the soup to make it thicker.',
+      },
+      {
+        id: 'd',
+        text: 'We spilled the beans all over the table during dinner.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Spill the beans” means reveal a secret, not literally drop beans.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.4c189bbd',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'bite the bullet' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "I didn't want to pay for a new phone, but I decided to bite the bullet and buy it.",
+      },
+      {
+        id: 'b',
+        text: 'The dog was hungry, so it decided to bite the bullet.',
+      },
+      {
+        id: 'c',
+        text: 'I was so nervous about the exam that I bit the bullet and ran out of the room.',
+      },
+      {
+        id: 'd',
+        text: 'She bit the bullet and told everyone the good news.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Bite the bullet' means to accept something unpleasant because you cannot avoid it.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.4cf8c1d6',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I don’t have much time, so let’s grab a ___ to eat before the film starts.',
+    options: [
+      {
+        id: 'a',
+        text: 'bite',
+      },
+      {
+        id: 'b',
+        text: 'piece',
+      },
+      {
+        id: 'c',
+        text: 'plate',
+      },
+      {
+        id: 'd',
+        text: 'taste',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '‘Grab a bite’ is a common idiom meaning to eat something quickly.',
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.6096e470',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The soup was so spicy that it really ___ the spot on a cold evening.',
+    options: [
+      {
+        id: 'a',
+        text: 'made',
+      },
+      {
+        id: 'b',
+        text: 'took',
+      },
+      {
+        id: 'c',
+        text: 'hit',
+      },
+      {
+        id: 'd',
+        text: 'found',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '‘Hit the spot’ means it was exactly what you needed, especially for food or drink.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.6725b3df',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'We need to ___ the ice at the team-building event so everyone feels comfortable.',
+    options: [
+      {
+        id: 'a',
+        text: 'crack',
+      },
+      {
+        id: 'b',
+        text: 'break',
+      },
+      {
+        id: 'c',
+        text: 'melt',
+      },
+      {
+        id: 'd',
+        text: 'cut',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Break the ice' means to make people feel more relaxed in a new or formal situation.",
+    difficultyB: 0.8,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.6ca862e4',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The flat was a bit of a ___ — the kitchen was tiny and the walls needed painting.',
+    options: [
+      {
+        id: 'a',
+        text: 'letdown',
+      },
+      {
+        id: 'b',
+        text: 'breakdown',
+      },
+      {
+        id: 'c',
+        text: 'setback',
+      },
+      {
+        id: 'd',
+        text: 'turnout',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'A “letdown” is something disappointing, which fits the description of the flat.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.7302cd25',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "My laptop crashed again, and I lost all my work. I'm really at the end of my ___ with this technology.",
+    options: [
+      {
+        id: 'a',
+        text: 'rope',
+      },
+      {
+        id: 'b',
+        text: 'line',
+      },
+      {
+        id: 'c',
+        text: 'tether',
+      },
+      {
+        id: 'd',
+        text: 'string',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The idiom 'at the end of your tether' means you are so tired or annoyed that you cannot deal with a situation any longer.",
+    difficultyB: 1.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.7401195a',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "We've been shopping all afternoon and my feet are killing me. Let's call it a ___ and go home.",
+    options: [
+      {
+        id: 'a',
+        text: 'time',
+      },
+      {
+        id: 'b',
+        text: 'day',
+      },
+      {
+        id: 'c',
+        text: 'night',
+      },
+      {
+        id: 'd',
+        text: 'stop',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "'Call it a day' means to stop doing something for the day.",
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.77bfbb2d',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The meeting was supposed to be difficult, but it was actually a ___ of cake.',
+    options: [
+      {
+        id: 'a',
+        text: 'slice',
+      },
+      {
+        id: 'b',
+        text: 'bit',
+      },
+      {
+        id: 'c',
+        text: 'part',
+      },
+      {
+        id: 'd',
+        text: 'piece',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "The idiom is 'a piece of cake', meaning something very easy.",
+    difficultyB: 0.8,
+    topic: 'work',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
@@ -18275,6 +28980,366 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
+    id: 'gen.vocab_conv_idioms_everyday.88da6c1d',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'My parents are always arguing about money, but they never let it come between them — they always manage to see eye to ___ in the end.',
+    options: [
+      {
+        id: 'a',
+        text: 'ear',
+      },
+      {
+        id: 'b',
+        text: 'nose',
+      },
+      {
+        id: 'c',
+        text: 'eye',
+      },
+      {
+        id: 'd',
+        text: 'mouth',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The idiom 'see eye to eye' means to agree with someone.",
+    difficultyB: 1,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.8b117ad9',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'break the ice' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'Please break the ice in the freezer before making drinks.',
+      },
+      {
+        id: 'b',
+        text: 'He told a funny story to break the ice at the meeting.',
+      },
+      {
+        id: 'c',
+        text: 'The children went outside to break the ice on the pond.',
+      },
+      {
+        id: 'd',
+        text: 'I need to break the ice into smaller pieces for the cooler.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Break the ice' means to make people feel more relaxed in a new or awkward situation. The other options are literal.",
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.8b724c6d',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses ‘spill the beans’ correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'I accidentally spilled the beans on the kitchen floor while cooking.',
+      },
+      {
+        id: 'b',
+        text: 'He spilled the beans all over his shirt at lunch.',
+      },
+      {
+        id: 'c',
+        text: 'Come on, spill the beans! What did she say about the surprise party?',
+      },
+      {
+        id: 'd',
+        text: 'The bag broke and spilled the beans everywhere.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '‘Spill the beans’ means to reveal a secret. The other sentences are about actual beans.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.9d74c9d9',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'tighten your belt' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'After losing my job, I had to tighten my belt and stop eating out.',
+      },
+      {
+        id: 'b',
+        text: 'The new belt was too tight, so I had to tighten my belt before going out.',
+      },
+      {
+        id: 'c',
+        text: 'I need to tighten my belt to keep my trousers up.',
+      },
+      {
+        id: 'd',
+        text: 'She tightened her belt around the suitcase to keep it closed.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Tighten your belt' means to spend less money because you have less of it.",
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.a41f5688',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'We need to ___ down on eating out if we want to save for a holiday.',
+    options: [
+      {
+        id: 'a',
+        text: 'break',
+      },
+      {
+        id: 'b',
+        text: 'drop',
+      },
+      {
+        id: 'c',
+        text: 'turn',
+      },
+      {
+        id: 'd',
+        text: 'cut',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: '“Cut down on” means reduce the amount of something.',
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.beef1168',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'hit the road' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The car hit the road and broke down.',
+      },
+      {
+        id: 'b',
+        text: 'I hit the road with my friend yesterday.',
+      },
+      {
+        id: 'c',
+        text: 'He hit the road on the table.',
+      },
+      {
+        id: 'd',
+        text: 'We should hit the road early to avoid the traffic.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "'Hit the road' means to start a journey, especially by car.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.c1aac704',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "I hadn't seen my friend for years, but when we met at the airport it was like we had ___.",
+    options: [
+      {
+        id: 'a',
+        text: 'broken the ice',
+      },
+      {
+        id: 'b',
+        text: 'called it a day',
+      },
+      {
+        id: 'c',
+        text: 'picked up where we left off',
+      },
+      {
+        id: 'd',
+        text: 'hit the road',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Pick up where you left off' means to continue something from the point where you stopped.",
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.c845c86e',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'a blessing in disguise' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The rain was a blessing in disguise for the picnic.',
+      },
+      {
+        id: 'b',
+        text: 'Losing my job was a blessing in disguise because I found a better one.',
+      },
+      {
+        id: 'c',
+        text: 'She wore a blessing in disguise to the party.',
+      },
+      {
+        id: 'd',
+        text: 'He gave me a blessing in disguise before I left.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'A blessing in disguise' means something that seems bad at first but turns out to be good.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.cba05ae0',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'After a long day of sightseeing, we decided to call it a ___ and go back to the hotel.',
+    options: [
+      {
+        id: 'a',
+        text: 'day',
+      },
+      {
+        id: 'b',
+        text: 'night',
+      },
+      {
+        id: 'c',
+        text: 'time',
+      },
+      {
+        id: 'd',
+        text: 'stop',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Call it a day' means to stop working or doing something for the day.",
+    difficultyB: 0.8,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.d17261d2',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'spill the beans' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'I accidentally spilled the beans on the kitchen floor.',
+      },
+      {
+        id: 'b',
+        text: 'He spilled the beans into the pot and stirred.',
+      },
+      {
+        id: 'c',
+        text: 'Come on, spill the beans! What did she say?',
+      },
+      {
+        id: 'd',
+        text: 'We need to spill the beans before they go bad.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Spill the beans' means to reveal a secret. The other options use 'beans' literally.",
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.d5c24a81',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The new recipe looked complicated, but it was actually a ___ of cake.',
+    options: [
+      {
+        id: 'a',
+        text: 'slice',
+      },
+      {
+        id: 'b',
+        text: 'bit',
+      },
+      {
+        id: 'c',
+        text: 'piece',
+      },
+      {
+        id: 'd',
+        text: 'part',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The idiom is 'a piece of cake', meaning something is very easy.",
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_idioms_everyday.d6bf2350',
     conceptId: 'en.vocab.conv.idioms_everyday',
     skill: 'vocabulary',
@@ -18309,6 +29374,39 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_conv_idioms_everyday.d9411705',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses ‘a piece of cake’ correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'I bought a piece of cake at the bakery for dessert.',
+      },
+      {
+        id: 'b',
+        text: 'The recipe looked complicated, but it was a piece of cake to make.',
+      },
+      {
+        id: 'c',
+        text: 'She gave me a piece of cake to take home.',
+      },
+      {
+        id: 'd',
+        text: 'We shared a piece of cake after dinner.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '‘A piece of cake’ means something is very easy. The other sentences talk about actual cake.',
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_idioms_everyday.d9f97a75',
     conceptId: 'en.vocab.conv.idioms_everyday',
     skill: 'vocabulary',
@@ -18340,6 +29438,242 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.df7fae7c',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'We’ve been shopping all afternoon and my feet are killing me. Let’s ___ it a day and go home.',
+    options: [
+      {
+        id: 'a',
+        text: 'make',
+      },
+      {
+        id: 'b',
+        text: 'take',
+      },
+      {
+        id: 'c',
+        text: 'put',
+      },
+      {
+        id: 'd',
+        text: 'call',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      '‘Call it a day’ means to stop doing something, especially work or an activity, because you have done enough.',
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.e4eeaefd',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “cost a fortune” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'The new washing machine cost a fortune of money, so we bought it.',
+      },
+      {
+        id: 'b',
+        text: 'The new washing machine cost a fortune to the shop.',
+      },
+      {
+        id: 'c',
+        text: 'The new washing machine cost a fortune, but it works perfectly.',
+      },
+      {
+        id: 'd',
+        text: 'The new washing machine cost a fortune for being delivered.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Cost a fortune” means be very expensive and is used without extra prepositions or “of money”.',
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_idioms_everyday.e52c3029',
+    conceptId: 'en.vocab.conv.idioms_everyday',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The new sofa was expensive, but it was worth every ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'penny',
+      },
+      {
+        id: 'b',
+        text: 'pound',
+      },
+      {
+        id: 'c',
+        text: 'euro',
+      },
+      {
+        id: 'd',
+        text: 'cent',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '“Worth every penny” is the fixed expression for something that justifies its cost.',
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.036ece87',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "We're thinking of driving to the coast this weekend, but with the storm warning it's a bit of a ___. We might just stay home.",
+    options: [
+      {
+        id: 'a',
+        text: 'hit and miss',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'long shot',
+      },
+      {
+        id: 'd',
+        text: 'put on the spot',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'A long shot is something with little chance of success. The storm warning makes the trip unlikely to work.',
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.05fd3d76',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My parents keep asking when I'll buy a house, but that's ___ — I can't even afford the deposit yet.",
+    options: [
+      {
+        id: 'a',
+        text: 'a long shot',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'hit and miss',
+      },
+      {
+        id: 'd',
+        text: 'in two minds',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Beside the point' means not relevant to the real issue. The real issue is the deposit, not the timing.",
+    difficultyB: 2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.13224746',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'My colleague asked me to choose between her two holiday plans in front of everyone, which really put me on the ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'edge',
+      },
+      {
+        id: 'b',
+        text: 'line',
+      },
+      {
+        id: 'c',
+        text: 'spot',
+      },
+      {
+        id: 'd',
+        text: 'point',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Put someone on the spot” means making them feel uncomfortable by asking them to decide suddenly.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.323bb368',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The new café near the station is ___: the coffee is great, but the service is often slow.',
+    options: [
+      {
+        id: 'a',
+        text: 'a long shot',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'in two minds',
+      },
+      {
+        id: 'd',
+        text: 'hit and miss',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'Hit and miss means sometimes good and sometimes bad. The café has both good coffee and slow service.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_conv_nuance.3ae8d665',
@@ -18409,6 +29743,140 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
+    id: 'gen.vocab_conv_nuance.3fe5cd61',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: "I'd love to buy a flat in this area, but on my salary it's a bit of a ___.",
+    options: [
+      {
+        id: 'a',
+        text: 'hit and miss',
+      },
+      {
+        id: 'b',
+        text: 'long shot',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'put on the spot',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "A 'long shot' is something with little chance of success. The speaker doubts they can afford a flat.",
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.512420d2',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “hit and miss” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'The new café near the station is hit and miss: the coffee is great, but the service is often slow.',
+      },
+      {
+        id: 'b',
+        text: 'The boxer hit and miss the target several times during the training session.',
+      },
+      {
+        id: 'c',
+        text: 'We hit and miss the road signs on the way to the airport, so we got lost.',
+      },
+      {
+        id: 'd',
+        text: 'She hit and miss the ball over the net, and the crowd cheered.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      '“Hit and miss” means sometimes good and sometimes bad, not consistently reliable.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.53ffcdbe',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "During the interview, the manager asked me to name a salary figure right away. It really put me ___, because I hadn't prepared one.",
+    options: [
+      {
+        id: 'a',
+        text: 'in two minds',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'hit and miss',
+      },
+      {
+        id: 'd',
+        text: 'on the spot',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'To put someone on the spot means to make them answer difficult questions immediately. The manager asked for an answer right away.',
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.5457fb8e',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm still ___ about whether to join the running club. It would be good for my health, but I'm worried about the early mornings.",
+    options: [
+      {
+        id: 'a',
+        text: 'on the spot',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'a long shot',
+      },
+      {
+        id: 'd',
+        text: 'in two minds',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'In two minds' means unable to decide. The speaker is unsure about joining because of the early mornings.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.vocab_conv_nuance.574500ef',
     conceptId: 'en.vocab.conv.nuance',
     skill: 'vocabulary',
@@ -18440,6 +29908,172 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.61e4b2b3',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm ___ about moving to a bigger flat: I'd like more space, but the rent would be much higher.",
+    options: [
+      {
+        id: 'a',
+        text: 'in two minds',
+      },
+      {
+        id: 'b',
+        text: 'on the spot',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'a long shot',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      'In two minds means unable to decide. The speaker sees good and bad sides of moving.',
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.6e80bf06',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'Whether the café was open last year is ___. What matters is whether it is open now.',
+    options: [
+      {
+        id: 'a',
+        text: 'beside the point',
+      },
+      {
+        id: 'b',
+        text: 'a long shot',
+      },
+      {
+        id: 'c',
+        text: 'hit and miss',
+      },
+      {
+        id: 'd',
+        text: 'in two minds',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Beside the point' means not important or not relevant to the main question.",
+    difficultyB: 2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.7a3063f4',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The flat is small, but whether the kitchen is small is ___. What matters is the rent.',
+    options: [
+      {
+        id: 'a',
+        text: 'beside the point',
+      },
+      {
+        id: 'b',
+        text: 'hit and miss',
+      },
+      {
+        id: 'c',
+        text: 'on the spot',
+      },
+      {
+        id: 'd',
+        text: 'a long shot',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: 'Beside the point means not important for the current discussion.',
+    difficultyB: 2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.7e1cd065',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'My manager asked me in front of the whole team why the report was late. It really put me ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'on the spot',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'a long shot',
+      },
+      {
+        id: 'd',
+        text: 'hit and miss',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Put someone on the spot' means to make them feel uncomfortable by asking a difficult question suddenly.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.89ee0a86',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The shop assistant asked me to choose a colour right there, which really put me on the ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'point',
+      },
+      {
+        id: 'b',
+        text: 'mind',
+      },
+      {
+        id: 'c',
+        text: 'spot',
+      },
+      {
+        id: 'd',
+        text: 'shot',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'Put someone on the spot means to make someone feel uncomfortable by asking them to decide immediately.',
+    difficultyB: 2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_conv_nuance.8f30ca57',
@@ -18474,6 +30108,40 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.907fd20d',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'We booked the hotel months ago, but the photos were a bit ___: some rooms looked modern, others looked old.',
+    options: [
+      {
+        id: 'a',
+        text: 'beside the point',
+      },
+      {
+        id: 'b',
+        text: 'in two minds',
+      },
+      {
+        id: 'c',
+        text: 'on the spot',
+      },
+      {
+        id: 'd',
+        text: 'hit and miss',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Hit and miss' means sometimes good and sometimes bad. The photos show both modern and old rooms.",
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_conv_nuance.95b90d1f',
@@ -18538,6 +30206,542 @@ const items: FoundationItem[] = [
     explanation: 'To be in two minds means to be unable to decide between two options.',
     difficultyB: 2,
     topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.9d65e399',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'We tried the new bakery on the corner, but the bread was a bit ___: one loaf was perfect and the next was dry.',
+    options: [
+      {
+        id: 'a',
+        text: 'beside the point',
+      },
+      {
+        id: 'b',
+        text: 'hit and miss',
+      },
+      {
+        id: 'c',
+        text: 'in two minds',
+      },
+      {
+        id: 'd',
+        text: 'a long shot',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'Hit and miss means something is sometimes good and sometimes bad, which fits the two different loaves.',
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.9e3d0e07',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "During the city council meeting, a journalist asked me to name the exact cost of the new park. It really put me ___, because I didn't have the figures with me.",
+    options: [
+      {
+        id: 'a',
+        text: 'in two minds',
+      },
+      {
+        id: 'b',
+        text: 'on the spot',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'a long shot',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Put someone on the spot' means to make them feel uncomfortable by asking a difficult question suddenly. The journalist's question made the speaker feel uncomfortable.",
+    difficultyB: 2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.a7306635',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "We're thinking of going camping this weekend, but with the forecast for heavy rain it's a bit of a ___. We might just stay home instead.",
+    options: [
+      {
+        id: 'a',
+        text: 'long shot',
+      },
+      {
+        id: 'b',
+        text: 'hit and miss',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'in two minds',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "A 'long shot' is something with little chance of success. The heavy rain makes camping unlikely to work.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.b063d71b',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm still ___ about whether to go to the conference. The talks look useful, but the flight is expensive.",
+    options: [
+      {
+        id: 'a',
+        text: 'on the spot',
+      },
+      {
+        id: 'b',
+        text: 'hit and miss',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'in two minds',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'In two minds' means you are not sure what to decide. Here the speaker is unsure about the conference.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.bacc8461',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "My brother's advice on investments is ___ — sometimes he's right, sometimes he's completely wrong.",
+    options: [
+      {
+        id: 'a',
+        text: 'hit and miss',
+      },
+      {
+        id: 'b',
+        text: 'in two minds',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'on the spot',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Hit and miss' means sometimes good and sometimes bad. The sentence describes inconsistent results.",
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.bfba8665',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “beside the point” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: "The café is beside the point of the station, so it's easy to find.",
+      },
+      {
+        id: 'b',
+        text: 'She sat beside the point of the window and watched the rain.',
+      },
+      {
+        id: 'c',
+        text: 'Whether the meeting was on Tuesday or Wednesday is beside the point; what matters is that the decision was made.',
+      },
+      {
+        id: 'd',
+        text: 'The new road runs beside the point where the two rivers meet.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '“Beside the point” means not relevant to the matter being discussed.',
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.c38a214c',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'hit and miss' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "The new app's voice recognition is hit and miss — it always works perfectly.",
+      },
+      {
+        id: 'b',
+        text: "The new app's voice recognition is hit and miss — I'm not sure whether to use it.",
+      },
+      {
+        id: 'c',
+        text: "The new app's voice recognition is hit and miss — sometimes it works perfectly, sometimes not at all.",
+      },
+      {
+        id: 'd',
+        text: "The new app's voice recognition is hit and miss — it has nothing to do with the problem.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Hit and miss' means inconsistent, sometimes good and sometimes bad. Only the first sentence shows that meaning.",
+    difficultyB: 2.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.c4f9d39b',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm ___ about lending my cousin money again — he still hasn't paid me back from last time.",
+    options: [
+      {
+        id: 'a',
+        text: 'on the spot',
+      },
+      {
+        id: 'b',
+        text: 'in two minds',
+      },
+      {
+        id: 'c',
+        text: 'a long shot',
+      },
+      {
+        id: 'd',
+        text: 'beside the point',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'In two minds' means unable to decide. The speaker is unsure whether to lend the money.",
+    difficultyB: 2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.d2c18f20',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "We're short of time, so let's not ___ — just tell me if the contract is signed or not.",
+    options: [
+      {
+        id: 'a',
+        text: 'cut corners',
+      },
+      {
+        id: 'b',
+        text: 'beat around the bush',
+      },
+      {
+        id: 'c',
+        text: 'call it a day',
+      },
+      {
+        id: 'd',
+        text: 'play it by ear',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      '“Beat around the bush” means avoiding the main point, which fits the request to be direct.',
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.d9d07b38',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm still in two ___ about whether to take the transfer to the Berlin office; the job is interesting, but I love my team here.",
+    options: [
+      {
+        id: 'a',
+        text: 'minds',
+      },
+      {
+        id: 'b',
+        text: 'thoughts',
+      },
+      {
+        id: 'c',
+        text: 'ways',
+      },
+      {
+        id: 'd',
+        text: 'sides',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“In two minds” means being unable to decide between two options.',
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.dc07248d',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'put someone on the spot' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The waiter put our drinks on the spot near the window.',
+      },
+      {
+        id: 'b',
+        text: 'We put the tent on the spot by the lake.',
+      },
+      {
+        id: 'c',
+        text: 'The teacher put the homework on the spot for Monday.',
+      },
+      {
+        id: 'd',
+        text: 'My friend asked me to choose between her two holiday plans, which really put me on the spot.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Put someone on the spot' means to make someone feel uncomfortable by asking them to decide or answer suddenly.",
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.ebdc827e',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'During the video call, my boss suddenly asked me to explain the budget error. It really put me ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'on the spot',
+      },
+      {
+        id: 'b',
+        text: 'in two minds',
+      },
+      {
+        id: 'c',
+        text: 'beside the point',
+      },
+      {
+        id: 'd',
+        text: 'a long shot',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Put someone on the spot' means to make them answer difficult questions suddenly. The boss asked unexpectedly.",
+    difficultyB: 2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.ee20b054',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'Whether the meeting was on Tuesday or Wednesday is ___. What matters is that the decision was made.',
+    options: [
+      {
+        id: 'a',
+        text: 'beside the point',
+      },
+      {
+        id: 'b',
+        text: 'a long shot',
+      },
+      {
+        id: 'c',
+        text: 'hit and miss',
+      },
+      {
+        id: 'd',
+        text: 'on the spot',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "Beside the point means not important to the main issue. The day of the meeting doesn't matter here.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.f16b1e79',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm in two ___ about buying the sofa: it's comfortable, but it's too big for the living room.",
+    options: [
+      {
+        id: 'a',
+        text: 'points',
+      },
+      {
+        id: 'b',
+        text: 'shots',
+      },
+      {
+        id: 'c',
+        text: 'spots',
+      },
+      {
+        id: 'd',
+        text: 'minds',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: 'In two minds means you are unsure and cannot decide.',
+    difficultyB: 2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.f225c605',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “a long shot” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'The photographer took a long shot of the whole beach from the top of the hill.',
+      },
+      {
+        id: 'b',
+        text: "I'd love to buy a flat in this area, but on my salary it's a bit of a long shot.",
+      },
+      {
+        id: 'c',
+        text: 'He drank a long shot of coffee before leaving for the airport.',
+      },
+      {
+        id: 'd',
+        text: 'The long shot of the film was filmed in a small village in Italy.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: '“A long shot” means something with little chance of success.',
+    difficultyB: 2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_conv_nuance.f5ef3ad0',
+    conceptId: 'en.vocab.conv.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The new gym near my office is ___: the equipment is great, but the changing rooms are often dirty.',
+    options: [
+      {
+        id: 'a',
+        text: 'a long shot',
+      },
+      {
+        id: 'b',
+        text: 'beside the point',
+      },
+      {
+        id: 'c',
+        text: 'on the spot',
+      },
+      {
+        id: 'd',
+        text: 'hit and miss',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Hit and miss' means sometimes good and sometimes bad. The gym has both good and bad points.",
+    difficultyB: 2,
+    topic: 'health',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'C1'],
   },
@@ -19158,6 +31362,70 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_conv_phrasal_social.181dbffd',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “come across” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'I came across the bill at the restaurant.',
+      },
+      {
+        id: 'b',
+        text: 'I came across a nice café while I was walking home.',
+      },
+      {
+        id: 'c',
+        text: 'She came across her friend at the airport.',
+      },
+      {
+        id: 'd',
+        text: 'We came across the price of the flat.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: '“Come across” means to find something by chance, like a café.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.1e9c1d56',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'At the restaurant, the waiter ___ up the bill when we asked for it.',
+    options: [
+      {
+        id: 'a',
+        text: 'brought',
+      },
+      {
+        id: 'b',
+        text: 'put',
+      },
+      {
+        id: 'c',
+        text: 'came',
+      },
+      {
+        id: 'd',
+        text: 'called',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Bring up” here means to bring something to the table, like the bill.',
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_phrasal_social.1f35495b',
     conceptId: 'en.vocab.conv.phrasal_social',
     skill: 'vocabulary',
@@ -19189,6 +31457,70 @@ const items: FoundationItem[] = [
     topic: 'money',
     register: 'neutral',
     tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.316f1456',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: 'Which sentence uses “put up with” correctly?',
+    options: [
+      {
+        id: 'a',
+        text: 'We put up with the new curtains in the living room.',
+      },
+      {
+        id: 'b',
+        text: 'She put up with her friend at the airport.',
+      },
+      {
+        id: 'c',
+        text: 'They put up with the price of the flat.',
+      },
+      {
+        id: 'd',
+        text: 'I can’t put up with the smell from the bin any longer.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: '“Put up with” means to tolerate something annoying, like a bad smell.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.35018ae1',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'Our team meeting was ___ off at the last minute because the manager was ill.',
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'called',
+      },
+      {
+        id: 'c',
+        text: 'brought',
+      },
+      {
+        id: 'd',
+        text: 'hung',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: '“Called off” means cancelled, which fits a meeting that does not happen.',
+    difficultyB: 0.8,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_conv_phrasal_social.3f97c07f',
@@ -19253,6 +31585,38 @@ const items: FoundationItem[] = [
     explanation: '“Bring up” means to start talking about a subject.',
     difficultyB: 0.8,
     topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.48812e2b',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I ___ across an old friend from school while I was waiting at the bus stop.',
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'came',
+      },
+      {
+        id: 'c',
+        text: 'brought',
+      },
+      {
+        id: 'd',
+        text: 'figured',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: '"Come across" means to meet someone by chance.',
+    difficultyB: 0.8,
+    topic: 'city',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B2'],
   },
@@ -19322,6 +31686,168 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_conv_phrasal_social.4cb22ac1',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'My doctor told me to ___ up with a specialist about my knee.',
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'come',
+      },
+      {
+        id: 'c',
+        text: 'catch',
+      },
+      {
+        id: 'd',
+        text: 'call',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      '“Catch up with” a person means to contact them after not seeing them for a while.',
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.530427e2',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'We decided to ___ out at the beach for the afternoon and just relax.',
+    options: [
+      {
+        id: 'a',
+        text: 'hang',
+      },
+      {
+        id: 'b',
+        text: 'put',
+      },
+      {
+        id: 'c',
+        text: 'come',
+      },
+      {
+        id: 'd',
+        text: 'call',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Hang out” means to spend time relaxing somewhere with friends.',
+    difficultyB: 0.6,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.58460ab8',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "We got to the cinema late because we couldn't ___ out where to park.",
+    options: [
+      {
+        id: 'a',
+        text: 'bring',
+      },
+      {
+        id: 'b',
+        text: 'call',
+      },
+      {
+        id: 'c',
+        text: 'figure',
+      },
+      {
+        id: 'd',
+        text: 'hang',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '“Figure out” means to find the answer to a problem.',
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.6e4fc02d',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I can’t ___ up with the constant delays on this train line any longer.',
+    options: [
+      {
+        id: 'a',
+        text: 'catch',
+      },
+      {
+        id: 'b',
+        text: 'bring',
+      },
+      {
+        id: 'c',
+        text: 'figure',
+      },
+      {
+        id: 'd',
+        text: 'put',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: '“Put up with” means to tolerate something annoying.',
+    difficultyB: 0.8,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.76ec900c',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "My neighbour's dog barks every night, and I don't know how much longer I can ___ up with it.",
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'bring',
+      },
+      {
+        id: 'c',
+        text: 'call',
+      },
+      {
+        id: 'd',
+        text: 'figure',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '"Put up with" means to tolerate something annoying.',
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_phrasal_social.7b44127d',
     conceptId: 'en.vocab.conv.phrasal_social',
     skill: 'vocabulary',
@@ -19352,6 +31878,70 @@ const items: FoundationItem[] = [
     topic: 'technology',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.8f906775',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The community centre had to ___ off the outdoor yoga class because of the heavy rain.',
+    options: [
+      {
+        id: 'a',
+        text: 'call',
+      },
+      {
+        id: 'b',
+        text: 'hang',
+      },
+      {
+        id: 'c',
+        text: 'come',
+      },
+      {
+        id: 'd',
+        text: 'catch',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '"Call off" means to cancel an event.',
+    difficultyB: 0.8,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.9590f946',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The council ___ off the outdoor concert because of the heavy rain.',
+    options: [
+      {
+        id: 'a',
+        text: 'called',
+      },
+      {
+        id: 'b',
+        text: 'brought',
+      },
+      {
+        id: 'c',
+        text: 'hung',
+      },
+      {
+        id: 'd',
+        text: 'figured',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Call off” means to cancel an event.',
+    difficultyB: 0.8,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_conv_phrasal_social.a35cdbf4',
@@ -19419,6 +32009,171 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_conv_phrasal_social.b43138c1',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The city council had to ___ off the outdoor yoga session because of the heavy rain.',
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'call',
+      },
+      {
+        id: 'c',
+        text: 'figure',
+      },
+      {
+        id: 'd',
+        text: 'hang',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "“Call off” means to cancel an event. The other verbs don't mean cancel.",
+    difficultyB: 0.8,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.c2229f7a',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "I can't ___ out how to book a doctor's appointment on this new website.",
+    options: [
+      {
+        id: 'a',
+        text: 'bring',
+      },
+      {
+        id: 'b',
+        text: 'come',
+      },
+      {
+        id: 'c',
+        text: 'figure',
+      },
+      {
+        id: 'd',
+        text: 'put',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "“Figure out” means to understand or solve something. The other verbs don't fit with “how to”.",
+    difficultyB: 0.8,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.cc0dc7b4',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "My neighbour's dog barks all night, and I don't know how much longer I can ___ up with it.",
+    options: [
+      {
+        id: 'a',
+        text: 'call',
+      },
+      {
+        id: 'b',
+        text: 'put',
+      },
+      {
+        id: 'c',
+        text: 'hang',
+      },
+      {
+        id: 'd',
+        text: 'bring',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "“Put up with” means to tolerate something annoying. The other verbs don't mean tolerate.",
+    difficultyB: 0.8,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.cfb3428d',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "At the gym, I often ___ into an old colleague from university. It's always nice to say hello.",
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'bring',
+      },
+      {
+        id: 'c',
+        text: 'call',
+      },
+      {
+        id: 'd',
+        text: 'come',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "“Come into” here means to meet someone by chance. The other verbs don't fit the idea of an unexpected meeting.",
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.d35c844f',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I need to ___ up with my colleague about the new project schedule.',
+    options: [
+      {
+        id: 'a',
+        text: 'catch',
+      },
+      {
+        id: 'b',
+        text: 'put',
+      },
+      {
+        id: 'c',
+        text: 'bring',
+      },
+      {
+        id: 'd',
+        text: 'figure',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: '“Catch up with” means to talk to someone to get the latest news or information.',
+    difficultyB: 0.8,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_conv_phrasal_social.d6d34485',
     conceptId: 'en.vocab.conv.phrasal_social',
     skill: 'vocabulary',
@@ -19445,6 +32200,38 @@ const items: FoundationItem[] = [
     ],
     correctOptionId: 'd',
     explanation: '“Called off” means cancelled, which fits a delivery stopped by bad weather.',
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.e04740a2',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The shop ___ off the sale because of the bad weather.',
+    options: [
+      {
+        id: 'a',
+        text: 'brought',
+      },
+      {
+        id: 'b',
+        text: 'figured',
+      },
+      {
+        id: 'c',
+        text: 'hung',
+      },
+      {
+        id: 'd',
+        text: 'called',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: '“Call off” means to cancel an event, like a sale.',
     difficultyB: 1,
     topic: 'shopping',
     register: 'neutral',
@@ -19516,6 +32303,38 @@ const items: FoundationItem[] = [
     topic: 'family',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_conv_phrasal_social.ff8e8ede',
+    conceptId: 'en.vocab.conv.phrasal_social',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'My flatmate and I usually ___ out in the living room after dinner.',
+    options: [
+      {
+        id: 'a',
+        text: 'put',
+      },
+      {
+        id: 'b',
+        text: 'come',
+      },
+      {
+        id: 'c',
+        text: 'hang',
+      },
+      {
+        id: 'd',
+        text: 'bring',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: '“Hang out” means to spend time relaxing with people.',
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_conv_small_talk.0078620d',
@@ -19911,6 +32730,40 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B1'],
   },
   {
+    id: 'gen.vocab_daily_character.102a7c60',
+    conceptId: 'en.vocab.daily.character',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      "At the restaurant, the waiter was very ___ and recommended a dish we hadn't noticed on the menu.",
+    options: [
+      {
+        id: 'a',
+        text: 'careless',
+      },
+      {
+        id: 'b',
+        text: 'rude',
+      },
+      {
+        id: 'c',
+        text: 'helpful',
+      },
+      {
+        id: 'd',
+        text: 'lazy',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'A waiter who recommends a dish is being helpful. The other options describe negative behaviour.',
+    difficultyB: -0.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
     id: 'gen.vocab_daily_character.15aa993e',
     conceptId: 'en.vocab.daily.character',
     skill: 'vocabulary',
@@ -20045,6 +32898,40 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.vocab_daily_character.758d1292',
+    conceptId: 'en.vocab.daily.character',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'The shop assistant was very ___ and helped me find the right size in just a few minutes.',
+    options: [
+      {
+        id: 'a',
+        text: 'clumsy',
+      },
+      {
+        id: 'b',
+        text: 'efficient',
+      },
+      {
+        id: 'c',
+        text: 'forgetful',
+      },
+      {
+        id: 'd',
+        text: 'moody',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'Helping quickly and well shows efficiency. The other options describe negative qualities.',
+    difficultyB: -0.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
     id: 'gen.vocab_daily_character.7f6132c8',
     conceptId: 'en.vocab.daily.character',
     skill: 'vocabulary',
@@ -20073,6 +32960,74 @@ const items: FoundationItem[] = [
     explanation: 'Bringing extra bread for free is a generous action.',
     difficultyB: -0.2,
     topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_character.90eb0722',
+    conceptId: 'en.vocab.daily.character',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'My neighbour is very ___; she always brings us a plate of homemade biscuits when she bakes.',
+    options: [
+      {
+        id: 'a',
+        text: 'selfish',
+      },
+      {
+        id: 'b',
+        text: 'mean',
+      },
+      {
+        id: 'c',
+        text: 'greedy',
+      },
+      {
+        id: 'd',
+        text: 'generous',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "Bringing food to share is generous. The other options describe people who don't like sharing.",
+    difficultyB: -0.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_character.933b0058',
+    conceptId: 'en.vocab.daily.character',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'My flatmate is so ___ that he never throws away old food and the fridge is always full of things past their date.',
+    options: [
+      {
+        id: 'a',
+        text: 'generous',
+      },
+      {
+        id: 'b',
+        text: 'tidy',
+      },
+      {
+        id: 'c',
+        text: 'patient',
+      },
+      {
+        id: 'd',
+        text: 'wasteful',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "Keeping old food and not throwing it away shows wasteful behaviour. The other adjectives don't fit the context.",
+    difficultyB: 0,
+    topic: 'home',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B1'],
   },
@@ -20143,6 +33098,232 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B1'],
   },
   {
+    id: 'gen.vocab_daily_character.e807c974',
+    conceptId: 'en.vocab.daily.character',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'picky' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The supermarket was very picky, so we had to wait outside.',
+      },
+      {
+        id: 'b',
+        text: 'She was picky to the restaurant and ordered a pizza.',
+      },
+      {
+        id: 'c',
+        text: 'He picky the vegetables carefully before putting them in the basket.',
+      },
+      {
+        id: 'd',
+        text: 'My brother is very picky about food and refuses to eat anything with onions.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Picky' describes someone who is difficult to please, especially about food. The other sentences use it in the wrong way.",
+    difficultyB: 0,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.01b282dc',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'catch up' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'She caught up the bus just before it left.',
+      },
+      {
+        id: 'b',
+        text: 'He caught up the ball and threw it back.',
+      },
+      {
+        id: 'c',
+        text: 'I need to catch up on my emails after the holiday.',
+      },
+      {
+        id: 'd',
+        text: 'We caught up the train at the station.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Catch up on' means to do something you have not had time to do yet.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.0655419b',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "My sister and I don't live near each other anymore, but we still ___ in touch every week.",
+    options: [
+      {
+        id: 'a',
+        text: 'hold',
+      },
+      {
+        id: 'b',
+        text: 'keep',
+      },
+      {
+        id: 'c',
+        text: 'take',
+      },
+      {
+        id: 'd',
+        text: 'make',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "The expression is 'keep in touch', meaning stay in contact.",
+    difficultyB: 0.8,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.09f9f8bc',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'Before you install the new app, make sure you ___ a backup of your photos.',
+    options: [
+      {
+        id: 'a',
+        text: 'do',
+      },
+      {
+        id: 'b',
+        text: 'make',
+      },
+      {
+        id: 'c',
+        text: 'take',
+      },
+      {
+        id: 'd',
+        text: 'give',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "The collocation is 'make a backup', meaning create a copy of data.",
+    difficultyB: 1,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.11eab09b',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "We got lost in the old town because we didn't ___ attention to the street signs.",
+    options: [
+      {
+        id: 'a',
+        text: 'give',
+      },
+      {
+        id: 'b',
+        text: 'make',
+      },
+      {
+        id: 'c',
+        text: 'pay',
+      },
+      {
+        id: 'd',
+        text: 'take',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The fixed expression is 'pay attention to' something.",
+    difficultyB: 0.8,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.12f897b2',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'After moving to a new city, I try to ___ in touch with my old friends by phone.',
+    options: [
+      {
+        id: 'a',
+        text: 'keep',
+      },
+      {
+        id: 'b',
+        text: 'hold',
+      },
+      {
+        id: 'c',
+        text: 'stay',
+      },
+      {
+        id: 'd',
+        text: 'take',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "The standard collocation is 'keep in touch' with someone.",
+    difficultyB: 0.8,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.1bf1f3bd',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'The soup was so hot that I ___ my tongue.',
+    options: [
+      {
+        id: 'a',
+        text: 'broke',
+      },
+      {
+        id: 'b',
+        text: 'burned',
+      },
+      {
+        id: 'c',
+        text: 'cut',
+      },
+      {
+        id: 'd',
+        text: 'hurt',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "You 'burn' your tongue with hot food or drink.",
+    difficultyB: 0.8,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_daily_collocations.3211e652',
     conceptId: 'en.vocab.daily.collocations',
     skill: 'vocabulary',
@@ -20173,6 +33354,200 @@ const items: FoundationItem[] = [
     topic: 'health',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.38ea2eb6',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'We need to ___ track of how much we spend on groceries each week.',
+    options: [
+      {
+        id: 'a',
+        text: 'take',
+      },
+      {
+        id: 'b',
+        text: 'make',
+      },
+      {
+        id: 'c',
+        text: 'keep',
+      },
+      {
+        id: 'd',
+        text: 'hold',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The collocation is 'keep track of'.",
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.48a6ff25',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "We need to ___ track of our spending this month, or we'll run out of money before the rent is due.",
+    options: [
+      {
+        id: 'a',
+        text: 'hold',
+      },
+      {
+        id: 'b',
+        text: 'take',
+      },
+      {
+        id: 'c',
+        text: 'keep',
+      },
+      {
+        id: 'd',
+        text: 'make',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "We say 'keep track of' to mean follow or record something over time.",
+    difficultyB: 1,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.4a8ca349',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'take advantage of' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'We should take advantage of the sunny weather and go for a walk.',
+      },
+      {
+        id: 'b',
+        text: 'She took advantage of a headache and left work early.',
+      },
+      {
+        id: 'c',
+        text: 'He took advantage of the bus and arrived late.',
+      },
+      {
+        id: 'd',
+        text: 'They took advantage of the rain and stayed indoors.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Take advantage of' means use a good opportunity, like sunny weather.",
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.618e95ba',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'Before you leave the house, ___ sure the oven is off.',
+    options: [
+      {
+        id: 'a',
+        text: 'do',
+      },
+      {
+        id: 'b',
+        text: 'take',
+      },
+      {
+        id: 'c',
+        text: 'make',
+      },
+      {
+        id: 'd',
+        text: 'get',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The standard expression is 'make sure'.",
+    difficultyB: 0.6,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.62e02ee7',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'My old university friends live in different countries now, but we still ___ in touch by video call every month.',
+    options: [
+      {
+        id: 'a',
+        text: 'keep',
+      },
+      {
+        id: 'b',
+        text: 'hold',
+      },
+      {
+        id: 'c',
+        text: 'stay',
+      },
+      {
+        id: 'd',
+        text: 'remain',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Keep in touch' is the fixed expression for staying in contact with someone.",
+    difficultyB: 0.8,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.6d22ae00',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'My brother and I live in different cities now, but we still ___ in touch every week.',
+    options: [
+      {
+        id: 'a',
+        text: 'hold',
+      },
+      {
+        id: 'b',
+        text: 'take',
+      },
+      {
+        id: 'c',
+        text: 'keep',
+      },
+      {
+        id: 'd',
+        text: 'make',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "We say 'keep in touch' when we stay in contact with someone.",
+    difficultyB: 0.8,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_daily_collocations.8075e613',
@@ -20207,6 +33582,171 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
+    id: 'gen.vocab_daily_collocations.82521497',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'The new intern is very careful. She always ___ close attention to the details in every report.',
+    options: [
+      {
+        id: 'a',
+        text: 'gives',
+      },
+      {
+        id: 'b',
+        text: 'takes',
+      },
+      {
+        id: 'c',
+        text: 'pays',
+      },
+      {
+        id: 'd',
+        text: 'makes',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "We say 'pay attention' to something. The other verbs do not go with 'attention' in this meaning.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.9b12f658',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'run a business' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'I need to run a business to the supermarket before it closes.',
+      },
+      {
+        id: 'b',
+        text: 'She ran a business of the meeting because the manager was late.',
+      },
+      {
+        id: 'c',
+        text: 'My aunt runs a small bakery near the station.',
+      },
+      {
+        id: 'd',
+        text: 'We should run a business about the new menu at dinner.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Run a business' means to manage or operate a company.",
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.a3c47c70',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'We had a two-hour stopover in Istanbul, so we decided to ___ advantage of the time and visit the old bazaar near the airport.',
+    options: [
+      {
+        id: 'a',
+        text: 'take',
+      },
+      {
+        id: 'b',
+        text: 'make',
+      },
+      {
+        id: 'c',
+        text: 'get',
+      },
+      {
+        id: 'd',
+        text: 'do',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Take advantage of' means to use a good opportunity. It is a fixed collocation.",
+    difficultyB: 1,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.ae5cca4f',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "I forgot my umbrella on the way home and got completely wet. I hope I don't ___ a cold.",
+    options: [
+      {
+        id: 'a',
+        text: 'catch',
+      },
+      {
+        id: 'b',
+        text: 'take',
+      },
+      {
+        id: 'c',
+        text: 'get',
+      },
+      {
+        id: 'd',
+        text: 'have',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Catch a cold' is the standard expression for becoming ill with a cold.",
+    difficultyB: 0.8,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.b49e0efb',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'The supermarket has a new policy: customers can ___ advantage of a discount if they bring their own bags.',
+    options: [
+      {
+        id: 'a',
+        text: 'make',
+      },
+      {
+        id: 'b',
+        text: 'do',
+      },
+      {
+        id: 'c',
+        text: 'take',
+      },
+      {
+        id: 'd',
+        text: 'get',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The fixed expression is 'take advantage of'.",
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_daily_collocations.b90253e1',
     conceptId: 'en.vocab.daily.collocations',
     skill: 'vocabulary',
@@ -20238,6 +33778,38 @@ const items: FoundationItem[] = [
     topic: 'health',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.c0e25657',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'make the most of' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'I made the most of a mistake and apologised.',
+      },
+      {
+        id: 'b',
+        text: 'She made the most of the traffic and missed her train.',
+      },
+      {
+        id: 'c',
+        text: "We only have two days in the city, so let's make the most of it.",
+      },
+      {
+        id: 'd',
+        text: 'He made the most of his illness and went to work.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Make the most of' means enjoy or use a situation as much as possible.",
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
     id: 'gen.vocab_daily_collocations.c18b9c65',
@@ -20274,6 +33846,103 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_daily_collocations.c9691e85',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'keep in touch' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'Please keep in touch the door while I carry these boxes.',
+      },
+      {
+        id: 'b',
+        text: 'Even though we live in different cities, we keep in touch by messaging every week.',
+      },
+      {
+        id: 'c',
+        text: 'The teacher asked us to keep in touch our homework until Friday.',
+      },
+      {
+        id: 'd',
+        text: 'I keep in touch my keys in the drawer by the entrance.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Keep in touch' means to stay in contact with someone. The other sentences use it with the wrong meaning.",
+    difficultyB: 1,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.d142fe7c',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I ___ a terrible cold last week and had to stay in bed for three days.',
+    options: [
+      {
+        id: 'a',
+        text: 'took',
+      },
+      {
+        id: 'b',
+        text: 'got',
+      },
+      {
+        id: 'c',
+        text: 'caught',
+      },
+      {
+        id: 'd',
+        text: 'made',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "The standard expression is 'catch a cold'.",
+    difficultyB: 0.8,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.d97be9aa',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'My brother ___ a small bike repair business from his garage.',
+    options: [
+      {
+        id: 'a',
+        text: 'makes',
+      },
+      {
+        id: 'b',
+        text: 'does',
+      },
+      {
+        id: 'c',
+        text: 'takes',
+      },
+      {
+        id: 'd',
+        text: 'runs',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "We use 'run a business' to mean manage or operate it.",
+    difficultyB: 0.8,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_daily_collocations.da539bfb',
     conceptId: 'en.vocab.daily.collocations',
     skill: 'vocabulary',
@@ -20305,6 +33974,39 @@ const items: FoundationItem[] = [
     topic: 'free time',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_daily_collocations.f4d7fc7c',
+    conceptId: 'en.vocab.daily.collocations',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      'After ten years as an employee, Marta decided to ___ her own business selling handmade furniture.',
+    options: [
+      {
+        id: 'a',
+        text: 'make',
+      },
+      {
+        id: 'b',
+        text: 'do',
+      },
+      {
+        id: 'c',
+        text: 'hold',
+      },
+      {
+        id: 'd',
+        text: 'run',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "We 'run a business', meaning we manage and operate it.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_daily_collocations.f7665e25',
@@ -22154,6 +35856,40 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reuse_lexicon', 'B1'],
   },
   {
+    id: 'gen.vocab_daily_work.3c7ae38b',
+    conceptId: 'en.vocab.daily.work',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'My manager asked me to ___ the meeting with the suppliers because she has to travel that day.',
+    options: [
+      {
+        id: 'a',
+        text: 'lead',
+      },
+      {
+        id: 'b',
+        text: 'host',
+      },
+      {
+        id: 'c',
+        text: 'chair',
+      },
+      {
+        id: 'd',
+        text: 'manage',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "To chair a meeting means to lead it and keep it on time. The other options are less natural with 'meeting' in this sense.",
+    difficultyB: 0,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
     id: 'gen.vocab_daily_work.62074903',
     conceptId: 'en.vocab.daily.work',
     skill: 'vocabulary',
@@ -22186,6 +35922,139 @@ const items: FoundationItem[] = [
     topic: 'money',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_work.6cb65930',
+    conceptId: 'en.vocab.daily.work',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'get back to' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "I'll get back to the office at six.",
+      },
+      {
+        id: 'b',
+        text: 'She got back to the meeting after lunch.',
+      },
+      {
+        id: 'c',
+        text: "I'll get back to you about the contract by Friday.",
+      },
+      {
+        id: 'd',
+        text: "We got back to the client's address.",
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Get back to someone' means to reply to them later. The other sentences use 'get back to' as a physical return.",
+    difficultyB: 0,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_work.8e60d040',
+    conceptId: 'en.vocab.daily.work',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'take on' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The team is taking on two new designers next month.',
+      },
+      {
+        id: 'b',
+        text: 'I need to take on my laptop to the office tomorrow.',
+      },
+      {
+        id: 'c',
+        text: 'She took on the bus to get to the meeting.',
+      },
+      {
+        id: 'd',
+        text: 'We took on the report before the deadline.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Take on' means to hire or start employing someone. The other sentences use it with meanings it does not have.",
+    difficultyB: 0,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_work.9d9ff7be',
+    conceptId: 'en.vocab.daily.work',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt:
+      'The printer on the second floor is out of paper again. Could you ask someone to ___ it?',
+    options: [
+      {
+        id: 'a',
+        text: 'renew',
+      },
+      {
+        id: 'b',
+        text: 'repair',
+      },
+      {
+        id: 'c',
+        text: 'replace',
+      },
+      {
+        id: 'd',
+        text: 'refill',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'You refill a printer when it has no paper left. The other words do not fit the problem of an empty paper tray.',
+    difficultyB: -0.2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_daily_work.c2db943d',
+    conceptId: 'en.vocab.daily.work',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: 'We are short of staff this week, so everyone has to ___ extra hours.',
+    options: [
+      {
+        id: 'a',
+        text: 'take in',
+      },
+      {
+        id: 'b',
+        text: 'get in',
+      },
+      {
+        id: 'c',
+        text: 'bring in',
+      },
+      {
+        id: 'd',
+        text: 'put in',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Put in extra hours' means to work more hours than usual. The other phrasal verbs do not have this meaning.",
+    difficultyB: 0,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B1'],
   },
   {
     id: 'gen.vocab_daily_work.de3472ee',
@@ -22249,6 +36118,39 @@ const items: FoundationItem[] = [
       "'Actually' introduces a surprising fact that contrasts with what was said. The other options refer to the present time, not to a contrast.",
     difficultyB: -0.2,
     topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_false_friend_actually.110f0a05',
+    conceptId: 'en.vocab.false_friend.actually',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: "I thought the concert was on Friday, but ___ it's on Saturday.",
+    options: [
+      {
+        id: 'a',
+        text: 'currently',
+      },
+      {
+        id: 'b',
+        text: 'now',
+      },
+      {
+        id: 'c',
+        text: 'presently',
+      },
+      {
+        id: 'd',
+        text: 'actually',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "Actually means 'in fact' and corrects a wrong idea. The other words mean 'at the moment'.",
+    difficultyB: -0.2,
+    topic: 'free time',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B1'],
   },
@@ -22319,6 +36221,104 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_false_friend_actually.7d6932a6',
+    conceptId: 'en.vocab.false_friend.actually',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: 'I thought the museum was free, but ___ you have to pay.',
+    options: [
+      {
+        id: 'a',
+        text: 'currently',
+      },
+      {
+        id: 'b',
+        text: 'actually',
+      },
+      {
+        id: 'c',
+        text: 'now',
+      },
+      {
+        id: 'd',
+        text: 'presently',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "Actually means 'in fact' and corrects a wrong idea. The other words mean 'at the moment'.",
+    difficultyB: -0.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_false_friend_actually.bc252321',
+    conceptId: 'en.vocab.false_friend.actually',
+    skill: 'vocabulary',
+    cefrLevel: 'B1',
+    type: 'cloze',
+    prompt: "I thought the gym was closed, but ___ it's open until ten.",
+    options: [
+      {
+        id: 'a',
+        text: 'currently',
+      },
+      {
+        id: 'b',
+        text: 'actually',
+      },
+      {
+        id: 'c',
+        text: 'now',
+      },
+      {
+        id: 'd',
+        text: 'presently',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "Actually means 'in fact' and corrects a wrong idea. The other words mean 'at the moment'.",
+    difficultyB: -0.2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B1'],
+  },
+  {
+    id: 'gen.vocab_family.440a0340',
+    conceptId: 'en.vocab.family',
+    skill: 'vocabulary',
+    cefrLevel: 'A1',
+    type: 'cloze',
+    prompt: "At the park, my ___ is very happy. He is my mother's new husband.",
+    options: [
+      {
+        id: 'a',
+        text: 'brother',
+      },
+      {
+        id: 'b',
+        text: 'uncle',
+      },
+      {
+        id: 'c',
+        text: 'stepfather',
+      },
+      {
+        id: 'd',
+        text: 'cousin',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "Your mother's new husband is your stepfather.",
+    difficultyB: -2.2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'A1'],
   },
   {
     id: 'gen.vocab_family.53583619',
@@ -22679,6 +36679,105 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_idioms.2c34ed39',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'After working all day in the garden, I was feeling ___ and went straight to bed.',
+    options: [
+      {
+        id: 'a',
+        text: 'under the weather',
+      },
+      {
+        id: 'b',
+        text: 'on cloud nine',
+      },
+      {
+        id: 'c',
+        text: 'in the same boat',
+      },
+      {
+        id: 'd',
+        text: 'over the moon',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'Under the weather' means feeling slightly ill or unwell.",
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.3c78ee59',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt:
+      "We tried a new recipe last night, but it didn't go down well. In fact, it was a complete ___.",
+    options: [
+      {
+        id: 'a',
+        text: 'flop',
+      },
+      {
+        id: 'b',
+        text: 'hit',
+      },
+      {
+        id: 'c',
+        text: 'success',
+      },
+      {
+        id: 'd',
+        text: 'treat',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "A 'flop' is something that fails. The sentence says the recipe didn't go down well, so it was a failure.",
+    difficultyB: 1,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.48a1bc3f',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses the idiom 'hit the town' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The bus hit the town at exactly 8 p.m.',
+      },
+      {
+        id: 'b',
+        text: 'On Friday night we decided to hit the town and try a few new bars.',
+      },
+      {
+        id: 'c',
+        text: 'I hit the town with my tennis racket.',
+      },
+      {
+        id: 'd',
+        text: 'She hit the town on the map with a red pen.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Hit the town' means to go out and enjoy yourself in the city, especially at night.",
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
     id: 'gen.vocab_idioms.528776b7',
     conceptId: 'en.vocab.idioms',
     skill: 'vocabulary',
@@ -22744,6 +36843,39 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
+    id: 'gen.vocab_idioms.61555b81',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses the idiom 'back on my feet' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "I've been back on my feet since I bought new shoes.",
+      },
+      {
+        id: 'b',
+        text: "After a week in bed with the flu, I'm finally back on my feet.",
+      },
+      {
+        id: 'c',
+        text: 'The doctor told me to stay back on my feet for a few days.',
+      },
+      {
+        id: 'd',
+        text: "I'm back on my feet because I started a new job.",
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Back on my feet' means recovered from illness, which fits after a week in bed with the flu.",
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
     id: 'gen.vocab_idioms.722d3404',
     conceptId: 'en.vocab.idioms',
     skill: 'vocabulary',
@@ -22774,6 +36906,38 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.72f8c467',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "The new café on the corner is always packed; it's the ___ of the town.",
+    options: [
+      {
+        id: 'a',
+        text: 'talk',
+      },
+      {
+        id: 'b',
+        text: 'word',
+      },
+      {
+        id: 'c',
+        text: 'news',
+      },
+      {
+        id: 'd',
+        text: 'gossip',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "'The talk of the town' means everyone is discussing it.",
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_idioms.82526ab5',
@@ -22807,6 +36971,71 @@ const items: FoundationItem[] = [
     topic: 'work',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.898ab75d',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'After weeks of training, I finally felt ___, so I signed up for the 10k run.',
+    options: [
+      {
+        id: 'a',
+        text: 'out of shape',
+      },
+      {
+        id: 'b',
+        text: 'on the mend',
+      },
+      {
+        id: 'c',
+        text: 'in shape',
+      },
+      {
+        id: 'd',
+        text: 'under the weather',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "Feeling 'in shape' means being physically fit, which fits signing up for a run.",
+    difficultyB: 1,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.905fe200',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "The city centre is always so crowded; it's a real ___ during rush hour.",
+    options: [
+      {
+        id: 'a',
+        text: 'peace and quiet',
+      },
+      {
+        id: 'b',
+        text: 'ups and downs',
+      },
+      {
+        id: 'c',
+        text: 'pros and cons',
+      },
+      {
+        id: 'd',
+        text: 'hustle and bustle',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Hustle and bustle' describes a busy, crowded place, which fits the city centre at rush hour.",
+    difficultyB: 1,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_idioms.9250fac3',
@@ -22875,6 +37104,39 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
+    id: 'gen.vocab_idioms.a7603404',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses the idiom 'a rip-off' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'That souvenir shop is a rip-off; they charge twice the normal price.',
+      },
+      {
+        id: 'b',
+        text: 'The rip-off on my new shirt was very comfortable.',
+      },
+      {
+        id: 'c',
+        text: 'I need to rip-off the old wallpaper before painting the wall.',
+      },
+      {
+        id: 'd',
+        text: 'She gave me a rip-off for my birthday, and I loved it.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'A rip-off' is something that is much too expensive or unfair. Only the first sentence uses it with that meaning.",
+    difficultyB: 1,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
     id: 'gen.vocab_idioms.b276ba3c',
     conceptId: 'en.vocab.idioms',
     skill: 'vocabulary',
@@ -22906,6 +37168,104 @@ const items: FoundationItem[] = [
     topic: 'friends',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.b7de9c3a',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "I've been feeling a bit under the ___ lately, so I booked a doctor's appointment.",
+    options: [
+      {
+        id: 'a',
+        text: 'cloud',
+      },
+      {
+        id: 'b',
+        text: 'rain',
+      },
+      {
+        id: 'c',
+        text: 'weather',
+      },
+      {
+        id: 'd',
+        text: 'storm',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Under the weather' is the standard idiom for feeling slightly ill.",
+    difficultyB: 0.8,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.b822af18',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'After weeks of planning, the launch went off without a ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'glitch',
+      },
+      {
+        id: 'b',
+        text: 'snag',
+      },
+      {
+        id: 'c',
+        text: 'hitch',
+      },
+      {
+        id: 'd',
+        text: 'catch',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The idiom 'go off without a hitch' means to happen smoothly. 'Hitch' is the only word that completes this fixed expression.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.bc4f44f5',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses the idiom 'in the loop' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The project is in the loop because the budget is not confirmed.',
+      },
+      {
+        id: 'b',
+        text: 'She was in the loop when she heard the good news.',
+      },
+      {
+        id: 'c',
+        text: 'We need to get the car in the loop before winter.',
+      },
+      {
+        id: 'd',
+        text: 'Please keep me in the loop about the schedule changes.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'In the loop' means kept informed. Only the first sentence uses it with that meaning.",
+    difficultyB: 1,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
   },
   {
     id: 'gen.vocab_idioms.c56a3b5c',
@@ -22942,6 +37302,70 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_idioms.c7e1a04e',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I wanted to buy that jacket, but it cost an arm and a ___, so I left it in the shop.',
+    options: [
+      {
+        id: 'a',
+        text: 'foot',
+      },
+      {
+        id: 'b',
+        text: 'leg',
+      },
+      {
+        id: 'c',
+        text: 'hand',
+      },
+      {
+        id: 'd',
+        text: 'finger',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation: "The idiom is 'cost an arm and a leg', meaning to be very expensive.",
+    difficultyB: 0.8,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.ca97db0f',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: "My friend and I don't always see eye to ___, but we still get along well.",
+    options: [
+      {
+        id: 'a',
+        text: 'ear',
+      },
+      {
+        id: 'b',
+        text: 'nose',
+      },
+      {
+        id: 'c',
+        text: 'mouth',
+      },
+      {
+        id: 'd',
+        text: 'eye',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation: "The idiom 'see eye to eye' means to agree. Only 'eye' completes the expression.",
+    difficultyB: 0.8,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
     id: 'gen.vocab_idioms.cb224721',
     conceptId: 'en.vocab.idioms',
     skill: 'vocabulary',
@@ -22976,6 +37400,72 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
+    id: 'gen.vocab_idioms.d8e2f7f9',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'We got lost in the old town, but we managed to ___ our way back to the hotel.',
+    options: [
+      {
+        id: 'a',
+        text: 'make',
+      },
+      {
+        id: 'b',
+        text: 'take',
+      },
+      {
+        id: 'c',
+        text: 'find',
+      },
+      {
+        id: 'd',
+        text: 'get',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "The idiom 'find one's way' means to discover the route. 'Find' is the correct verb here.",
+    difficultyB: 0.8,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.e6d10075',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses the idiom 'take a rain check' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The match was cancelled, so we took a rain check at the stadium.',
+      },
+      {
+        id: 'b',
+        text: "I'm too tired to go to the cinema tonight, so can I take a rain check?",
+      },
+      {
+        id: 'c',
+        text: 'She took a rain check to the bank to pay her bills.',
+      },
+      {
+        id: 'd',
+        text: 'He took a rain check and checked the weather forecast.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Take a rain check' means to politely decline an invitation now but suggest doing it another time.",
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
     id: 'gen.vocab_idioms.e7fdcee8',
     conceptId: 'en.vocab.idioms',
     skill: 'vocabulary',
@@ -23006,6 +37496,103 @@ const items: FoundationItem[] = [
     topic: 'money',
     register: 'neutral',
     tags: ['practice', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.f2dd4ef1',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses the idiom 'spill the beans' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'I accidentally spilled the beans on the floor while cooking.',
+      },
+      {
+        id: 'b',
+        text: "Don't spill the beans about the surprise party; it's a secret.",
+      },
+      {
+        id: 'c',
+        text: 'She spilled the beans into the soup to make it tastier.',
+      },
+      {
+        id: 'd',
+        text: 'He spilled the beans all over his shirt during dinner.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Spill the beans' means to reveal a secret. Only the first sentence uses it with that meaning.",
+    difficultyB: 1,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.f5f007e0',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'After working all week, I just want to ___ and enjoy a quiet evening at home.',
+    options: [
+      {
+        id: 'a',
+        text: 'put my feet up',
+      },
+      {
+        id: 'b',
+        text: 'put my foot down',
+      },
+      {
+        id: 'c',
+        text: 'put my best foot forward',
+      },
+      {
+        id: 'd',
+        text: 'put my finger on it',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation: "To 'put your feet up' means to relax, which fits the quiet evening at home.",
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
+  },
+  {
+    id: 'gen.vocab_idioms.fd6efdba',
+    conceptId: 'en.vocab.idioms',
+    skill: 'vocabulary',
+    cefrLevel: 'B2',
+    type: 'cloze',
+    prompt: 'I was going to buy the concert ticket, but at the last minute I decided to ___.',
+    options: [
+      {
+        id: 'a',
+        text: 'break a leg',
+      },
+      {
+        id: 'b',
+        text: 'hit the road',
+      },
+      {
+        id: 'c',
+        text: 'get cold feet',
+      },
+      {
+        id: 'd',
+        text: 'call the shots',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation: "'Get cold feet' means to suddenly feel too nervous to do something.",
+    difficultyB: 1,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'B2'],
   },
   {
     id: 'gen.vocab_phrasal_look_after.0cb31d9c',
@@ -23204,6 +37791,39 @@ const items: FoundationItem[] = [
     tags: ['practice', 'generated', 'cloze', 'B1'],
   },
   {
+    id: 'gen.vocab_register_nuance.0366c8f9',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'a bit of a letdown' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "The new bakery was a bit of a letdown; the cakes were the best I've ever had.",
+      },
+      {
+        id: 'b',
+        text: "The new bakery was a bit of a letdown; I'm so happy it opened.",
+      },
+      {
+        id: 'c',
+        text: 'The new bakery was a bit of a letdown; the cakes were dry and overpriced.',
+      },
+      {
+        id: 'd',
+        text: 'The new bakery was a bit of a letdown; it exceeded all my expectations.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'A bit of a letdown' means mildly disappointing, so it fits dry, overpriced cakes. The other sentences describe something positive.",
+    difficultyB: 2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
     id: 'gen.vocab_register_nuance.041ec6fa',
     conceptId: 'en.vocab.register.nuance',
     skill: 'vocabulary',
@@ -23237,6 +37857,73 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
+    id: 'gen.vocab_register_nuance.1aa4dc25',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "At the restaurant, the waiter described the soup as 'a bit of a ___,' meaning it was a little too salty.",
+    options: [
+      {
+        id: 'a',
+        text: 'letdown',
+      },
+      {
+        id: 'b',
+        text: 'treat',
+      },
+      {
+        id: 'c',
+        text: 'bargain',
+      },
+      {
+        id: 'd',
+        text: 'delight',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "A 'letdown' is something disappointing, which matches the soup being too salty. The other words are positive.",
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.1f8f345b',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'The new phone is ___ better than my old one — the battery lasts twice as long.',
+    options: [
+      {
+        id: 'a',
+        text: 'marginally',
+      },
+      {
+        id: 'b',
+        text: 'arguably',
+      },
+      {
+        id: 'c',
+        text: 'ostensibly',
+      },
+      {
+        id: 'd',
+        text: 'markedly',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'Markedly means noticeably or significantly, which matches the clear improvement described.',
+    difficultyB: 2.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.vocab_register_nuance.28dffb16',
     conceptId: 'en.vocab.register.nuance',
     skill: 'vocabulary',
@@ -23266,6 +37953,306 @@ const items: FoundationItem[] = [
       'A welcome improvement is a standard collocation meaning a change people are glad to have. The other adjectives describe people or experiences, not improvements.',
     difficultyB: 2.2,
     topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.33695618',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to make ends meet' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The two friends met at the ends of the street to make ends meet.',
+      },
+      {
+        id: 'b',
+        text: "Since my father lost his job, we've struggled to make ends meet.",
+      },
+      {
+        id: 'c',
+        text: 'We need to make ends meet before the project deadline.',
+      },
+      {
+        id: 'd',
+        text: 'She made ends meet by joining the two pieces of rope.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      'To make ends meet means to have just enough money to pay for what you need, so it fits the situation of job loss.',
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.33d938db',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'At the team meeting, the manager asked us to ___ our proposals before Friday.',
+    options: [
+      {
+        id: 'a',
+        text: 'hand in',
+      },
+      {
+        id: 'b',
+        text: 'submit',
+      },
+      {
+        id: 'c',
+        text: 'give',
+      },
+      {
+        id: 'd',
+        text: 'put',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "In a work meeting, 'submit' is the neutral, professional choice for sending proposals. The other options are too informal or vague.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.3a82f1a1',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: "The shop assistant said the jacket was 'a ___ buy' because it would last for years.",
+    options: [
+      {
+        id: 'a',
+        text: 'risky',
+      },
+      {
+        id: 'b',
+        text: 'hasty',
+      },
+      {
+        id: 'c',
+        text: 'sound',
+      },
+      {
+        id: 'd',
+        text: 'dubious',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'A sound buy' means a sensible, good purchase. The other adjectives suggest something uncertain or unwise.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.452474f1',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The hotel's description of the room as 'cosy' was a bit of a ___, since it was tiny and had no window.",
+    options: [
+      {
+        id: 'a',
+        text: 'euphemism',
+      },
+      {
+        id: 'b',
+        text: 'exaggeration',
+      },
+      {
+        id: 'c',
+        text: 'understatement',
+      },
+      {
+        id: 'd',
+        text: 'metaphor',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Euphemism' is a mild or indirect word used instead of a harsher one; 'cosy' softens 'tiny and windowless'. The other options do not describe this kind of softening.",
+    difficultyB: 2.2,
+    topic: 'travel',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.465144ee',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to make the most of' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The restaurant made the most of the bill, so we paid twice as much as expected.',
+      },
+      {
+        id: 'b',
+        text: 'We only had one free afternoon in the city, so we made the most of it and visited three museums.',
+      },
+      {
+        id: 'c',
+        text: 'He made the most of his keys and left them on the table.',
+      },
+      {
+        id: 'd',
+        text: 'She made the most of the train and missed her stop.',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Make the most of' means to use an opportunity or situation as well as you can. The other sentences use it with the wrong meaning.",
+    difficultyB: 2,
+    topic: 'free time',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.47e56a2d',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'My brother and I have very different ___ on money: he saves everything and I spend it all.',
+    options: [
+      {
+        id: 'a',
+        text: 'lookouts',
+      },
+      {
+        id: 'b',
+        text: 'outlooks',
+      },
+      {
+        id: 'c',
+        text: 'outlets',
+      },
+      {
+        id: 'd',
+        text: 'outlays',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "An outlook is a person's attitude or way of thinking about something, so 'outlooks on money' fits.",
+    difficultyB: 2.2,
+    topic: 'family',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.49535603',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "I'm not saying the new banking app is bad, but it's ___ — some features are great and others are useless.",
+    options: [
+      {
+        id: 'a',
+        text: 'a done deal',
+      },
+      {
+        id: 'b',
+        text: 'a long shot',
+      },
+      {
+        id: 'c',
+        text: 'a safe bet',
+      },
+      {
+        id: 'd',
+        text: 'a mixed bag',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      'A mixed bag means a mixture of good and bad things, which fits the contrast in the sentence.',
+    difficultyB: 2.2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.4b701cb3',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: "My friend's message was so ___ that I couldn't tell if she was joking or annoyed.",
+    options: [
+      {
+        id: 'a',
+        text: 'ambiguous',
+      },
+      {
+        id: 'b',
+        text: 'vague',
+      },
+      {
+        id: 'c',
+        text: 'unclear',
+      },
+      {
+        id: 'd',
+        text: 'confusing',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'Ambiguous' means open to more than one interpretation, which fits the situation of not knowing the tone. The other words suggest lack of information rather than double meaning.",
+    difficultyB: 2.2,
+    topic: 'friends',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.4dc9ef42',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: 'After the operation, the doctor advised her to take things ___ for a few weeks.',
+    options: [
+      {
+        id: 'a',
+        text: 'slow',
+      },
+      {
+        id: 'b',
+        text: 'easy',
+      },
+      {
+        id: 'c',
+        text: 'calm',
+      },
+      {
+        id: 'd',
+        text: 'light',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "'Take things easy' is the standard expression for resting and not doing too much.",
+    difficultyB: 2,
+    topic: 'health',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
@@ -23304,6 +38291,73 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.vocab_register_nuance.55621c37',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to keep someone posted' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The manager kept the team posted at the entrance to the building.',
+      },
+      {
+        id: 'b',
+        text: 'Please keep the door posted while I carry these boxes.',
+      },
+      {
+        id: 'c',
+        text: 'Keep me posted about the interview — I want to know how it goes.',
+      },
+      {
+        id: 'd',
+        text: 'She posted her brother to the new office in Rome.',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      'To keep someone posted means to keep them informed, so it fits asking for news about an interview.',
+    difficultyB: 2,
+    topic: 'technology',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.60a34db6',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The shop assistant described the jacket as 'a ___ buy' because it would last for years.",
+    options: [
+      {
+        id: 'a',
+        text: 'solid',
+      },
+      {
+        id: 'b',
+        text: 'safe',
+      },
+      {
+        id: 'c',
+        text: 'good',
+      },
+      {
+        id: 'd',
+        text: 'sound',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'A sound buy' is a common collocation meaning a sensible, reliable purchase. 'Solid' and 'safe' are possible but less idiomatic here, and 'good buy' is too basic for this level.",
+    difficultyB: 2.2,
+    topic: 'shopping',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.vocab_register_nuance.7875c97a',
     conceptId: 'en.vocab.register.nuance',
     skill: 'vocabulary',
@@ -23335,6 +38389,40 @@ const items: FoundationItem[] = [
     topic: 'health',
     register: 'neutral',
     tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.78dac351',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The landlord's email was ___ worded, so I couldn't tell if he was angry or just being formal.",
+    options: [
+      {
+        id: 'a',
+        text: 'generously',
+      },
+      {
+        id: 'b',
+        text: 'warmly',
+      },
+      {
+        id: 'c',
+        text: 'ambiguously',
+      },
+      {
+        id: 'd',
+        text: 'plainly',
+      },
+    ],
+    correctOptionId: 'c',
+    explanation:
+      "'Ambiguously' means in a way that is unclear, which explains why the tone was hard to read. The other adverbs suggest clear or positive meaning.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
   },
   {
     id: 'gen.vocab_register_nuance.7aade50c',
@@ -23370,6 +38458,139 @@ const items: FoundationItem[] = [
     tags: ['assessment', 'generated', 'cloze', 'C1'],
   },
   {
+    id: 'gen.vocab_register_nuance.8794ce4b',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to tighten one's belt' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'After the rent went up, we had to tighten our belts and stop eating out.',
+      },
+      {
+        id: 'b',
+        text: 'The bank asked us to tighten our belts before approving the loan.',
+      },
+      {
+        id: 'c',
+        text: 'She tightened her belt and went for a run in the park.',
+      },
+      {
+        id: 'd',
+        text: 'The company tightened its belt by hiring more staff.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "To tighten one's belt means to spend less money, so it fits the situation of rising rent.",
+    difficultyB: 2,
+    topic: 'money',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.9c353dc1',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      'The gym has recently ___ its opening hours, so it now stays open until midnight on weekdays.',
+    options: [
+      {
+        id: 'a',
+        text: 'expanded',
+      },
+      {
+        id: 'b',
+        text: 'extended',
+      },
+      {
+        id: 'c',
+        text: 'enlarged',
+      },
+      {
+        id: 'd',
+        text: 'prolonged',
+      },
+    ],
+    correctOptionId: 'b',
+    explanation:
+      "We 'extend' opening hours to make them longer. 'Expand' and 'enlarge' are about size, and 'prolong' is used for duration in other contexts.",
+    difficultyB: 2,
+    topic: 'health',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.ac7b4931',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to touch base' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The ball touched base and the crowd cheered.',
+      },
+      {
+        id: 'b',
+        text: 'She touched base with the painting to check if it was dry.',
+      },
+      {
+        id: 'c',
+        text: 'He touched base with his foot to see if the water was cold.',
+      },
+      {
+        id: 'd',
+        text: "Let's touch base next week to see how the project is going.",
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Touch base' means to make brief contact with someone, usually to check progress. The other sentences use it literally, which is not the idiom.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.b0b7742b',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt: "The restaurant's new menu is a ___ of familiar dishes and more adventurous options.",
+    options: [
+      {
+        id: 'a',
+        text: 'mixture',
+      },
+      {
+        id: 'b',
+        text: 'combination',
+      },
+      {
+        id: 'c',
+        text: 'fusion',
+      },
+      {
+        id: 'd',
+        text: 'blend',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Blend' suggests a smooth, harmonious mix, which fits a menu that combines familiar and adventurous dishes. 'Mixture' can sound more neutral or even slightly negative, 'combination' is possible but less natural here, and 'fusion' is too specific (e.g., fusion cuisine).",
+    difficultyB: 2.2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
     id: 'gen.vocab_register_nuance.c1ff7e81',
     conceptId: 'en.vocab.register.nuance',
     skill: 'vocabulary',
@@ -23402,6 +38623,139 @@ const items: FoundationItem[] = [
     topic: 'city',
     register: 'neutral',
     tags: ['assessment', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.c9875c98',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to be in the pipeline' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "I've been in the pipeline all morning waiting for the plumber to arrive.",
+      },
+      {
+        id: 'b',
+        text: 'The new bridge is in the pipeline, so you can drive across it now.',
+      },
+      {
+        id: 'c',
+        text: 'She put her holiday plans in the pipeline and cancelled them.',
+      },
+      {
+        id: 'd',
+        text: 'The city council has several new cycle lanes in the pipeline for next year.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'In the pipeline' means something is planned or being prepared but not finished yet. The other sentences use it with the wrong meaning.",
+    difficultyB: 2.2,
+    topic: 'city',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.cd1c1727',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to be on the same page' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: "Before we start, let's make sure we're on the same page about the budget.",
+      },
+      {
+        id: 'b',
+        text: 'The two books are on the same page of the shelf.',
+      },
+      {
+        id: 'c',
+        text: 'We are on the same page of the newspaper.',
+      },
+      {
+        id: 'd',
+        text: 'The students are on the same page of the textbook.',
+      },
+    ],
+    correctOptionId: 'a',
+    explanation:
+      "'On the same page' means having the same understanding or agreement. The other sentences use it literally about physical pages.",
+    difficultyB: 2,
+    topic: 'work',
+    register: 'neutral',
+    tags: ['assessment', 'generated', 'reuse_lexicon', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.d9afd866',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'cloze',
+    prompt:
+      "The landlord's note was ___ worded, so I couldn't tell whether he was annoyed or just being formal.",
+    options: [
+      {
+        id: 'a',
+        text: 'vaguely',
+      },
+      {
+        id: 'b',
+        text: 'indirectly',
+      },
+      {
+        id: 'c',
+        text: 'cryptically',
+      },
+      {
+        id: 'd',
+        text: 'ambiguously',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'Ambiguously' means open to more than one interpretation, which fits not knowing if he was annoyed or formal. 'Vaguely' suggests lack of detail, 'indirectly' suggests not saying it straight, and 'cryptically' suggests deliberately mysterious.",
+    difficultyB: 2.2,
+    topic: 'home',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'cloze', 'C1'],
+  },
+  {
+    id: 'gen.vocab_register_nuance.e8cb8be0',
+    conceptId: 'en.vocab.register.nuance',
+    skill: 'vocabulary',
+    cefrLevel: 'C1',
+    type: 'reuse_lexicon',
+    prompt: "Which sentence uses 'to say the least' correctly?",
+    options: [
+      {
+        id: 'a',
+        text: 'The service was slow, to say the least of it.',
+      },
+      {
+        id: 'b',
+        text: 'The service was slow, to say the least about it.',
+      },
+      {
+        id: 'c',
+        text: 'The service was slow, to say the least that.',
+      },
+      {
+        id: 'd',
+        text: 'The service was slow, to say the least.',
+      },
+    ],
+    correctOptionId: 'd',
+    explanation:
+      "'To say the least' is a fixed expression meaning 'and that is putting it mildly'. The other versions add words that break the idiom.",
+    difficultyB: 2,
+    topic: 'food',
+    register: 'neutral',
+    tags: ['practice', 'generated', 'reuse_lexicon', 'C1'],
   },
   {
     id: 'gen.vocab_travel.be9e3e1d',

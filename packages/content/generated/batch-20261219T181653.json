@@ -7,7 +7,7 @@
   "costUsd": 0.099962,
   "items": [
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.036ece87",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.323bb368",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.ee20b054",
@@ -130,7 +130,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.61e4b2b3",
@@ -171,7 +171,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.53ffcdbe",
@@ -212,7 +212,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.907fd20d",
@@ -253,7 +253,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.7e1cd065",
@@ -294,7 +294,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.b063d71b",
@@ -335,7 +335,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.6e80bf06",
@@ -376,7 +376,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.dc07248d",
@@ -417,7 +417,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.1aa4dc25",
@@ -458,7 +458,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.0366c8f9",
@@ -499,7 +499,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.78dac351",
@@ -540,7 +540,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.3a82f1a1",
@@ -581,7 +581,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.9d65e399",
@@ -622,7 +622,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.7a3063f4",
@@ -663,7 +663,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.f16b1e79",
@@ -704,7 +704,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.89ee0a86",
@@ -745,7 +745,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.a7306635",
@@ -786,7 +786,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.f5ef3ad0",
@@ -827,7 +827,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.5457fb8e",
@@ -868,7 +868,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.9e3d0e07",
@@ -909,7 +909,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_collocation_academic.2d733527",
@@ -950,7 +950,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_collocation_academic.b302a927",
@@ -991,7 +991,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_collocation_academic.b058940e",
@@ -1032,7 +1032,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_collocation_academic.2efedca9",
@@ -1073,7 +1073,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_collocation_academic.327218d5",
@@ -1114,7 +1114,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.49535603",
@@ -1155,7 +1155,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.8794ce4b",
@@ -1196,7 +1196,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.47e56a2d",
@@ -1237,7 +1237,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.55621c37",
@@ -1278,7 +1278,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.1f8f345b",
@@ -1319,7 +1319,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.33695618",
@@ -1360,7 +1360,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.3fe5cd61",
@@ -1401,7 +1401,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.bacc8461",
@@ -1442,7 +1442,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.05fd3d76",
@@ -1483,7 +1483,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.c4f9d39b",
@@ -1524,7 +1524,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.ebdc827e",
@@ -1565,7 +1565,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_nuance.c38a214c",
@@ -1606,7 +1606,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.8a88616b",
@@ -1647,7 +1647,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.b4e779ae",
@@ -1688,7 +1688,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.21444fe0",
@@ -1729,7 +1729,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.414442c1",
@@ -1770,7 +1770,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.350db206",
@@ -1811,7 +1811,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.8d45a2da",
@@ -1852,7 +1852,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.33d938db",
@@ -1893,7 +1893,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.4b701cb3",
@@ -1934,7 +1934,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.452474f1",
@@ -1975,7 +1975,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.ac7b4931",
@@ -2016,7 +2016,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.cd1c1727",
@@ -2057,7 +2057,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.fc05b84d",
@@ -2098,7 +2098,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.ed11aa81",
@@ -2139,7 +2139,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.478dbd52",
@@ -2173,7 +2173,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.2ae21ce2",
@@ -2216,7 +2216,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.e7b5de99",
@@ -2257,7 +2257,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.b3691ded",
@@ -2298,7 +2298,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_inversion_negative.a35c9db7",
@@ -2339,7 +2339,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_inversion_negative.90ae8b30",
@@ -2380,7 +2380,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_inversion_negative.4c3b6e39",
@@ -2421,7 +2421,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_inversion_negative.8058f8e4",
@@ -2462,7 +2462,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_inversion_negative.bdf270d6",
@@ -2503,7 +2503,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.a38fd93a",
@@ -2544,7 +2544,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.63025be0",
@@ -2574,7 +2574,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.a6221116",
@@ -2616,7 +2616,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.dca1b81f",
@@ -2657,7 +2657,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.b5d1ec3a",
@@ -2698,7 +2698,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.dc24b322",
@@ -2739,7 +2739,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_reporting_verbs.338ddaa3",
@@ -2780,7 +2780,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_reporting_verbs.b8cef4c9",
@@ -2821,7 +2821,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_reporting_verbs.66d9f097",
@@ -2862,7 +2862,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_reporting_verbs.9cf557f8",
@@ -2903,7 +2903,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_reporting_verbs.5c475851",
@@ -2944,7 +2944,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_reporting_verbs.6cb48d91",
@@ -2985,7 +2985,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.ecb53254",
@@ -3026,7 +3026,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.8345f846",
@@ -3067,7 +3067,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.ffc0a109",
@@ -3108,7 +3108,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.227edc6e",
@@ -3149,7 +3149,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.d9133b5a",
@@ -3190,7 +3190,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.6846eecc",
@@ -3231,7 +3231,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_indirectness_humor.62332737",
@@ -3272,7 +3272,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_indirectness_humor.f2e8493a",
@@ -3313,7 +3313,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_indirectness_humor.0f7e0084",
@@ -3354,7 +3354,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_indirectness_humor.5aca67bf",
@@ -3395,7 +3395,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_indirectness_humor.14bd010a",
@@ -3436,7 +3436,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.d2c18f20",
@@ -3477,7 +3477,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.13224746",
@@ -3518,7 +3518,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.d9d07b38",
@@ -3559,7 +3559,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.bfba8665",
@@ -3600,7 +3600,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.f225c605",
@@ -3641,7 +3641,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_nuance.512420d2",
@@ -3682,7 +3682,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.read_demanding_stance.a9913911",
@@ -3723,7 +3723,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.read_demanding_stance.d27b5bc7",
@@ -3764,7 +3764,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.read_demanding_stance.94854568",
@@ -3805,7 +3805,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.read_demanding_stance.67d5a0bc",
@@ -3846,7 +3846,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.read_demanding_stance.d6d76fc1",
@@ -3887,7 +3887,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.read_demanding_stance.bff347b9",
@@ -3928,7 +3928,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.b0b7742b",
@@ -3969,7 +3969,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.e8cb8be0",
@@ -4010,7 +4010,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.d9afd866",
@@ -4051,7 +4051,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_register_nuance.60a34db6",
@@ -4092,7 +4092,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_collocation_academic.f49ccad4",
@@ -4133,7 +4133,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.1202d34b",
@@ -4174,7 +4174,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.1f548831",
@@ -4215,7 +4215,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.33de9271",
@@ -4256,7 +4256,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.9c353dc1",
@@ -4297,7 +4297,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.4dc9ef42",
@@ -4338,7 +4338,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.c9875c98",
@@ -4379,7 +4379,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_register_nuance.465144ee",
@@ -4420,7 +4420,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.22be6f98",
@@ -4461,7 +4461,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.8f43a84b",
@@ -4502,7 +4502,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.ac192735",
@@ -4540,7 +4540,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.77bfbb2d",
@@ -4581,7 +4581,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.6725b3df",
@@ -4622,7 +4622,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.cba05ae0",
@@ -4663,7 +4663,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.c1aac704",
@@ -4704,7 +4704,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.beef1168",
@@ -4745,7 +4745,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.c845c86e",
@@ -4786,7 +4786,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.aee7da5a",
@@ -4828,7 +4828,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.73f1b52e",
@@ -4870,7 +4870,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.2be643c6",
@@ -4912,7 +4912,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.973c5454",
@@ -4954,7 +4954,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.528ff124",
@@ -4996,7 +4996,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.b63b96f2",
@@ -5038,7 +5038,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.1e9c1d56",
@@ -5079,7 +5079,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.316f1456",
@@ -5120,7 +5120,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.e04740a2",
@@ -5161,7 +5161,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.181dbffd",
@@ -5202,7 +5202,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.ff8e8ede",
@@ -5243,7 +5243,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.3f0bb0e3",
@@ -5284,7 +5284,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.f2489c04",
@@ -5325,7 +5325,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.8972490c",
@@ -5366,7 +5366,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.e7c799dc",
@@ -5407,7 +5407,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.79f782e5",
@@ -5448,7 +5448,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.6e818f95",
@@ -5489,7 +5489,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.11eab09b",
@@ -5530,7 +5530,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.12f897b2",
@@ -5571,7 +5571,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.d97be9aa",
@@ -5612,7 +5612,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.d142fe7c",
@@ -5653,7 +5653,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.4a8ca349",
@@ -5694,7 +5694,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.c0e25657",
@@ -5735,7 +5735,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.31931e97",
@@ -5776,7 +5776,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.c9156bb3",
@@ -5817,7 +5817,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.9bdcbac8",
@@ -5847,7 +5847,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.e16399b8",
@@ -5877,7 +5877,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.2854e9e6",
@@ -5920,7 +5920,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_disagreeing_politely.8f1e9f88",
@@ -5961,7 +5961,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_disagreeing_politely.52b0962a",
@@ -6002,7 +6002,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_disagreeing_politely.ad1a5277",
@@ -6043,7 +6043,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_disagreeing_politely.27e9499b",
@@ -6084,7 +6084,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_disagreeing_politely.612434bc",
@@ -6125,7 +6125,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.00e2db38",
@@ -6167,7 +6167,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.711ffcae",
@@ -6209,7 +6209,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.c2ece75e",
@@ -6251,7 +6251,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_relative_clauses.e41d32a5",
@@ -6292,7 +6292,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_relative_clauses.820f71ef",
@@ -6333,7 +6333,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_relative_clauses.35d4366b",
@@ -6374,7 +6374,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_relative_clauses.92100e68",
@@ -6415,7 +6415,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_relative_clauses.ece6a517",
@@ -6456,7 +6456,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.5595392f",
@@ -6497,7 +6497,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.4be13a4b",
@@ -6538,7 +6538,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.4c3d7d81",
@@ -6579,7 +6579,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.9e93793c",
@@ -6620,7 +6620,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.0a0f8aa0",
@@ -6661,7 +6661,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.517d39d3",
@@ -6702,7 +6702,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.356e4f0c",
@@ -6743,7 +6743,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.e52c3029",
@@ -6784,7 +6784,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.a41f5688",
@@ -6825,7 +6825,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.6ca862e4",
@@ -6866,7 +6866,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.45f496d2",
@@ -6907,7 +6907,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.e4eeaefd",
@@ -6948,7 +6948,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.e0088474",
@@ -6989,7 +6989,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.7aa14fb7",
@@ -7030,7 +7030,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.1def498d",
@@ -7071,7 +7071,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.4f6d68fe",
@@ -7112,7 +7112,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.2f7fed76",
@@ -7153,7 +7153,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_collocation_academic.c2a16c08",
@@ -7194,7 +7194,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.58460ab8",
@@ -7235,7 +7235,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.4cb22ac1",
@@ -7276,7 +7276,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.9590f946",
@@ -7317,7 +7317,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.6e82f996",
@@ -7358,7 +7358,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.373f8091",
@@ -7392,7 +7392,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.37082cea",
@@ -7433,7 +7433,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.967470a2",
@@ -7474,7 +7474,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_reporting_verbs.e1110b25",
@@ -7512,7 +7512,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.48a6ff25",
@@ -7553,7 +7553,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.0655419b",
@@ -7594,7 +7594,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.09f9f8bc",
@@ -7635,7 +7635,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_collocations.01b282dc",
@@ -7676,7 +7676,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.d9bcf6f3",
@@ -7718,7 +7718,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.f23200fa",
@@ -7760,7 +7760,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.6b1fecf5",
@@ -7802,7 +7802,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.d428f0b9",
@@ -7844,7 +7844,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.bb4f08c1",
@@ -7886,7 +7886,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.4082b569",
@@ -7928,7 +7928,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_abstract_topics.55dcb0b1",
@@ -7969,7 +7969,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_abstract_topics.b524c5ba",
@@ -8010,7 +8010,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_abstract_topics.3e4c34d6",
@@ -8051,7 +8051,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_abstract_topics.daa9d8be",
@@ -8092,7 +8092,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_abstract_topics.f04fca5a",
@@ -8133,7 +8133,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_abstract_topics.62c6f9c6",
@@ -8174,7 +8174,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.6193c53b",
@@ -8215,7 +8215,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.e5378c91",
@@ -8256,7 +8256,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.cfba7813",
@@ -8297,7 +8297,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.a86b04e0",
@@ -8338,7 +8338,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.30a5aadb",
@@ -8379,7 +8379,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.fa20c20d",
@@ -8420,7 +8420,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_idioms.3c78ee59",
@@ -8461,7 +8461,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_idioms.f2dd4ef1",
@@ -8502,7 +8502,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_idioms.c7e1a04e",
@@ -8543,7 +8543,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_idioms.a7603404",
@@ -8584,7 +8584,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.733cc219",
@@ -8625,7 +8625,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.a430d8a8",
@@ -8655,7 +8655,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.1634a54b",
@@ -8698,7 +8698,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.e6a50585",
@@ -8739,7 +8739,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_inversion_negative.0ada58ea",
@@ -8773,7 +8773,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_work.9d9ff7be",
@@ -8814,7 +8814,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_work.3c7ae38b",
@@ -8855,7 +8855,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_work.c2db943d",
@@ -8896,7 +8896,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_work.8e60d040",
@@ -8937,7 +8937,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.vocab_daily_work.6cb65930",
@@ -8978,7 +8978,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.d18ba155",
@@ -9020,7 +9020,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.444b7461",
@@ -9062,7 +9062,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.1c2f9fa5",
@@ -9104,7 +9104,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.5874f071",
@@ -9146,7 +9146,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.3fa64fd6",
@@ -9188,7 +9188,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.dcc4c21e",
@@ -9230,7 +9230,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_plain_social_chat.772cd432",
@@ -9271,7 +9271,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_plain_social_chat.eb7e13b8",
@@ -9312,7 +9312,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.a5afd0f2",
@@ -9353,7 +9353,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_indirectness_humor.9639fdea",
@@ -9394,7 +9394,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_conv_keeping_going.fe6368b3",
@@ -9435,7 +9435,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.fee3cc67",
@@ -9477,7 +9477,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.70b8603f",
@@ -9519,7 +9519,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.ea54f021",
@@ -9561,7 +9561,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.753dd449",
@@ -9603,7 +9603,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.5232002f",
@@ -9645,7 +9645,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_implicit_meaning.e2670213",
@@ -9687,7 +9687,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.prag_conv_clarification.07ccdbe8",
@@ -9728,7 +9728,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.3c6d06e0",
@@ -9769,7 +9769,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.7c929b69",
@@ -9810,7 +9810,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.4ad3715c",
@@ -9851,7 +9851,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.a44182a2",
@@ -9892,7 +9892,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.d9dc3348",
@@ -9933,7 +9933,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_demanding_stance.2ea32868",
@@ -9974,7 +9974,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_article_a_an_jobs.3d2f9fd4",
@@ -10015,7 +10015,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_article_a_an_jobs.116b9d05",
@@ -10056,7 +10056,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_article_a_an_jobs.b2b87b90",
@@ -10097,7 +10097,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_article_a_an_jobs.5fb4ecb8",
@@ -10138,7 +10138,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_article_a_an_jobs.e85b641d",
@@ -10179,7 +10179,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "assessment",
       "item": {
         "id": "gen.gram_article_a_an_jobs.22ceac65",
@@ -10220,7 +10220,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.6e245511",
@@ -10262,7 +10262,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.00857bcf",
@@ -10304,7 +10304,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.07a36407",
@@ -10346,7 +10346,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.4843fa7d",
@@ -10388,7 +10388,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.035f1827",
@@ -10430,7 +10430,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_fast_speech.3b43acf1",
@@ -10472,7 +10472,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.82521497",
@@ -10513,7 +10513,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.62e02ee7",
@@ -10554,7 +10554,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.a3c47c70",
@@ -10595,7 +10595,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.f4d7fc7c",
@@ -10636,7 +10636,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.ae5cca4f",
@@ -10677,7 +10677,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.c9691e85",
@@ -10718,7 +10718,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.7346fd05",
@@ -10759,7 +10759,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.fee9e17a",
@@ -10800,7 +10800,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.e6dcaa63",
@@ -10841,7 +10841,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.3bb9c9d6",
@@ -10882,7 +10882,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.c27d889c",
@@ -10923,7 +10923,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.407885b0",
@@ -10964,7 +10964,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.56ff6fae",
@@ -11005,7 +11005,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.6b2560cb",
@@ -11046,7 +11046,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.099a2257",
@@ -11087,7 +11087,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.ec16d14a",
@@ -11128,7 +11128,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.ffc30ee8",
@@ -11169,7 +11169,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.e4e020f0",
@@ -11199,7 +11199,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.47389685",
@@ -11242,7 +11242,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.834668c5",
@@ -11283,7 +11283,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.15c13cce",
@@ -11313,7 +11313,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.78336dd0",
@@ -11354,7 +11354,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.7bf7fa52",
@@ -11388,7 +11388,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.4b88fec9",
@@ -11429,7 +11429,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.b2eaad59",
@@ -11463,7 +11463,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.6096e470",
@@ -11504,7 +11504,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.4cf8c1d6",
@@ -11545,7 +11545,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.0115a495",
@@ -11586,7 +11586,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.df7fae7c",
@@ -11627,7 +11627,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.d9411705",
@@ -11668,7 +11668,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.8b724c6d",
@@ -11709,7 +11709,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.cfb3428d",
@@ -11750,7 +11750,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.b43138c1",
@@ -11791,7 +11791,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.c2229f7a",
@@ -11832,7 +11832,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.cc0dc7b4",
@@ -11873,7 +11873,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.6d22ae00",
@@ -11914,7 +11914,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.000343af",
@@ -11956,7 +11956,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.6923e874",
@@ -11998,7 +11998,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.614f4d30",
@@ -12040,7 +12040,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.a4a78cc7",
@@ -12082,7 +12082,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.0f672904",
@@ -12124,7 +12124,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.8150faee",
@@ -12166,7 +12166,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.898ab75d",
@@ -12207,7 +12207,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.72f8c467",
@@ -12248,7 +12248,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.fd6efdba",
@@ -12289,7 +12289,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.2c34ed39",
@@ -12330,7 +12330,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.48a1bc3f",
@@ -12371,7 +12371,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.e6d10075",
@@ -12412,7 +12412,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.28df41f7",
@@ -12453,7 +12453,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.e37cbb22",
@@ -12494,7 +12494,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.eb6561a1",
@@ -12535,7 +12535,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.6eca7f73",
@@ -12576,7 +12576,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.5cc62ffb",
@@ -12617,7 +12617,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.7a9565fe",
@@ -12658,7 +12658,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.af9d2049",
@@ -12699,7 +12699,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.1231e990",
@@ -12740,7 +12740,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.1103aa79",
@@ -12781,7 +12781,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.169f9d34",
@@ -12822,7 +12822,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.d3ed9af5",
@@ -12863,7 +12863,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.51d2bcdf",
@@ -12904,7 +12904,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.8eb02362",
@@ -12945,7 +12945,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.32d3af90",
@@ -12986,7 +12986,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.9d74c9d9",
@@ -13027,7 +13027,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.88da6c1d",
@@ -13068,7 +13068,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.3e53d9cf",
@@ -13109,7 +13109,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.7302cd25",
@@ -13150,7 +13150,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.4c189bbd",
@@ -13191,7 +13191,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.35018ae1",
@@ -13232,7 +13232,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.d35c844f",
@@ -13273,7 +13273,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.530427e2",
@@ -13314,7 +13314,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.6e4fc02d",
@@ -13355,7 +13355,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.b49e0efb",
@@ -13396,7 +13396,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.38ea2eb6",
@@ -13437,7 +13437,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.618e95ba",
@@ -13478,7 +13478,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.1bf1f3bd",
@@ -13519,7 +13519,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_collocations.9b12f658",
@@ -13560,7 +13560,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.de45c6d1",
@@ -13602,7 +13602,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.17f4436c",
@@ -13644,7 +13644,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.d5bbb3a5",
@@ -13686,7 +13686,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.0da39218",
@@ -13728,7 +13728,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.f4913bb4",
@@ -13770,7 +13770,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.00bc8872",
@@ -13812,7 +13812,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.8203c03d",
@@ -13853,7 +13853,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_abstract_topics.2e6a58e2",
@@ -13894,7 +13894,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.b822af18",
@@ -13935,7 +13935,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.bc4f44f5",
@@ -13976,7 +13976,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.ca97db0f",
@@ -14017,7 +14017,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.d8e2f7f9",
@@ -14058,7 +14058,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.838d7d56",
@@ -14099,7 +14099,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.77a9ac1d",
@@ -14140,7 +14140,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.d2777a46",
@@ -14181,7 +14181,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.b7af6838",
@@ -14222,7 +14222,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.de8487e8",
@@ -14263,7 +14263,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_disagreeing_politely.52b35587",
@@ -14304,7 +14304,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.3fc57751",
@@ -14345,7 +14345,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.48a1b4dc",
@@ -14386,7 +14386,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.148dbed4",
@@ -14427,7 +14427,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.1af87956",
@@ -14468,7 +14468,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.15f48fb1",
@@ -14509,7 +14509,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.a199c17b",
@@ -14550,7 +14550,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.66692bb0",
@@ -14591,7 +14591,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.c4bd9931",
@@ -14625,7 +14625,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.cc93f150",
@@ -14666,7 +14666,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.d1575cf3",
@@ -14707,7 +14707,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_relative_clauses.7466c77f",
@@ -14741,7 +14741,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.221674aa",
@@ -14782,7 +14782,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.bed83e45",
@@ -14816,7 +14816,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.e102c757",
@@ -14856,7 +14856,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_modals_deduction.db2b8377",
@@ -14897,7 +14897,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.d5c24a81",
@@ -14938,7 +14938,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.d17261d2",
@@ -14979,7 +14979,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.7401195a",
@@ -15020,7 +15020,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.2c4687c6",
@@ -15061,7 +15061,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_idioms_everyday.8b117ad9",
@@ -15102,7 +15102,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.76ec900c",
@@ -15143,7 +15143,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.8f906775",
@@ -15184,7 +15184,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_conv_phrasal_social.48812e2b",
@@ -15225,7 +15225,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.986b0b08",
@@ -15267,7 +15267,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.33742dc7",
@@ -15309,7 +15309,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.0feb374f",
@@ -15351,7 +15351,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.53468800",
@@ -15393,7 +15393,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.cdc9bd4f",
@@ -15435,7 +15435,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_conv_natural_speech.eb7d8830",
@@ -15477,7 +15477,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.66225a55",
@@ -15519,7 +15519,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.35011d18",
@@ -15561,7 +15561,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.e3b77250",
@@ -15603,7 +15603,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.14e8ff1f",
@@ -15645,7 +15645,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.bf861f9e",
@@ -15687,7 +15687,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.e4e9d51a",
@@ -15729,7 +15729,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.3b3ee537",
@@ -15771,7 +15771,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.416c71a3",
@@ -15813,7 +15813,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.43e8351c",
@@ -15855,7 +15855,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.52f7d10f",
@@ -15897,7 +15897,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.8cda25de",
@@ -15939,7 +15939,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.896e90bc",
@@ -15981,7 +15981,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.f5f007e0",
@@ -16022,7 +16022,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.b7de9c3a",
@@ -16063,7 +16063,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.905fe200",
@@ -16104,7 +16104,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_idioms.61555b81",
@@ -16145,7 +16145,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.0840fecd",
@@ -16186,7 +16186,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.d6494853",
@@ -16227,7 +16227,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.ba0aa541",
@@ -16268,7 +16268,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.04162da6",
@@ -16309,7 +16309,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.6ec23548",
@@ -16350,7 +16350,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.read_long_articles.f66a1ee5",
@@ -16391,7 +16391,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.0af5ab55",
@@ -16433,7 +16433,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "rejected",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.43e8351c",
@@ -16475,7 +16475,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.1a2e7a6d",
@@ -16517,7 +16517,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.744a30e0",
@@ -16559,7 +16559,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.ce562290",
@@ -16601,7 +16601,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.ad9aa96d",
@@ -16643,7 +16643,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.c906f313",
@@ -16685,7 +16685,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.8b11af00",
@@ -16727,7 +16727,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.ac8916a3",
@@ -16769,7 +16769,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_life_radio.f30bdb54",
@@ -16811,7 +16811,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.723a41d4",
@@ -16853,7 +16853,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.b99591d6",
@@ -16895,7 +16895,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.a8088a10",
@@ -16937,7 +16937,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.f1cc552b",
@@ -16979,7 +16979,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.265c1671",
@@ -17021,7 +17021,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_natural_speed_discussion.ef02d6f6",
@@ -17063,7 +17063,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_conv_keeping_going.b033eaf6",
@@ -17104,7 +17104,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_conv_keeping_going.43f5f2ed",
@@ -17145,7 +17145,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_conv_keeping_going.474ac570",
@@ -17186,7 +17186,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_false_friend_actually.110f0a05",
@@ -17227,7 +17227,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_false_friend_actually.bc252321",
@@ -17268,7 +17268,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_false_friend_actually.7d6932a6",
@@ -17309,7 +17309,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_plain_social_chat.c1b936d7",
@@ -17351,7 +17351,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_plain_social_chat.653c74f3",
@@ -17393,7 +17393,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_plain_social_chat.535bb098",
@@ -17435,7 +17435,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_plain_social_chat.a9caf9cd",
@@ -17477,7 +17477,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_plain_social_chat.0128f55b",
@@ -17519,7 +17519,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.list_plain_social_chat.47341566",
@@ -17561,7 +17561,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_plain_social_chat.9567fa58",
@@ -17602,7 +17602,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_plain_social_chat.38642383",
@@ -17643,7 +17643,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_plain_social_chat.e28e5274",
@@ -17684,7 +17684,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_character.102a7c60",
@@ -17725,7 +17725,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_character.933b0058",
@@ -17766,7 +17766,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_character.758d1292",
@@ -17807,7 +17807,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_character.90eb0722",
@@ -17848,7 +17848,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_daily_character.e807c974",
@@ -17889,7 +17889,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_preposition_depend_on.157d87ff",
@@ -17930,7 +17930,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_preposition_depend_on.3dce6d18",
@@ -17971,7 +17971,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_preposition_depend_on.7db7902b",
@@ -18012,7 +18012,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_preposition_depend_on.35d63ad2",
@@ -18042,7 +18042,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_preposition_depend_on.17781478",
@@ -18082,7 +18082,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_question_indirect.54e58342",
@@ -18123,7 +18123,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_question_indirect.a9ca829c",
@@ -18153,7 +18153,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_question_indirect.b20ec4bd",
@@ -18192,7 +18192,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_question_indirect.175e83f6",
@@ -18233,7 +18233,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_future_will_going_to.50f8a39b",
@@ -18274,7 +18274,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_future_will_going_to.da156880",
@@ -18315,7 +18315,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_future_will_going_to.d686050e",
@@ -18354,7 +18354,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_future_will_going_to.ab9edef1",
@@ -18395,7 +18395,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_future_will_going_to.237ba049",
@@ -18436,7 +18436,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_tense_present_perfect_form.e3069814",
@@ -18477,7 +18477,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_tense_present_perfect_form.6b84c906",
@@ -18518,7 +18518,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_tense_present_perfect_form.2be13626",
@@ -18548,7 +18548,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_tense_present_perfect_form.92ff10ed",
@@ -18582,7 +18582,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_tense_present_perfect_form.29b67d6c",
@@ -18622,7 +18622,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_tense_present_perfect_form.ea37d0dc",
@@ -18663,7 +18663,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_conv_clarification.a078b597",
@@ -18704,7 +18704,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_conv_clarification.4ebd9ba5",
@@ -18745,7 +18745,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.prag_conv_clarification.dd94470e",
@@ -18786,7 +18786,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_a_an_jobs.b8e5c109",
@@ -18816,7 +18816,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_a_an_jobs.847b2c45",
@@ -18853,7 +18853,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_a_an_jobs.c7a5db24",
@@ -18894,7 +18894,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_a_an_jobs.468a2fd0",
@@ -18935,7 +18935,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_zero.c01a7022",
@@ -18976,7 +18976,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_zero.298ff452",
@@ -19017,7 +19017,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.gram_article_zero.2b31ab28",
@@ -19058,7 +19058,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "purpose": "practice",
       "item": {
         "id": "gen.vocab_family.440a0340",
