@@ -99,6 +99,7 @@ pnpm content:coverage:target # beta coverage gap report
 pnpm content:review           # 10% approved-item review sample
 pnpm content:pack --apply=<manifest.json> | --rollback=<code> --to=<version>
 pnpm content:promote  # list/approve/reject pending generated items
+pnpm content:batch plan|generate|review|approve|reject # offline exercise.generate batches
 pnpm placement:timing # placement duration model + measured p50/p95
 pnpm ops:latency     # conversation p95 gate
 pnpm ops:dashboard   # event/media/cost/latency snapshot
