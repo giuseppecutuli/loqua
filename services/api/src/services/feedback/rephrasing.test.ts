@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { acceptRephrasing } from './routes/conversation.js';
+import { acceptRephrasing } from './rephrasing.js';
 
 describe('acceptRephrasing', () => {
   it('keeps a shorter, more direct rewrite', () => {

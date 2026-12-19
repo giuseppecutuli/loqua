@@ -49,6 +49,43 @@ const validCorrection = {
   natural: 'A coffee, please.',
 };
 
+function productionEvaluation(user: string) {
+  const offTopic = user.includes('bananas');
+  return {
+    taskAchieved: !offTopic,
+    comment: offTopic ? 'Answer the question about your weekend.' : 'Nice details! Check went.',
+    natural: offTopic ? null : 'Last weekend I went to the lake with friends.',
+    corrections: offTopic
+      ? []
+      : [
+          {
+            span: 'have went',
+            errorType: 'tense',
+            ruleId: 'en.gram.tense.present_perfect_vs_past_simple',
+            severity: 'medium',
+            confidence: 0.95,
+            explanation: 'Last weekend is finished: use went.',
+          },
+          {
+            span: 'have went',
+            errorType: 'invented',
+            ruleId: 'en.gram.not.a.rule',
+            severity: 'high',
+            confidence: 0.9,
+            explanation: 'Unknown rule, must be dropped.',
+          },
+          {
+            span: 'not in the answer',
+            errorType: 'tense',
+            ruleId: 'en.gram.tense.past_simple',
+            severity: 'high',
+            confidence: 0.9,
+            explanation: 'Span missing, must be dropped.',
+          },
+        ],
+  };
+}
+
 const validWritingEvaluation = {
   estimatedLevel: 'B1',
   levelRange: ['B1', 'B1'],
@@ -97,7 +134,10 @@ class ScriptedProvider implements AiProvider {
     const mediaExplain = request.system.includes('spoiler-free media curator');
     const mediaGuide = request.system.includes('media study-guide designer');
     const mediaReflect = request.system.includes('speaking and writing evaluator');
-    const payload = mediaExplain
+    const production = request.system.includes('You rate a short practice answer');
+    const payload = production
+      ? productionEvaluation(request.user)
+      : mediaExplain
       ? {
           mediaId: mediaIdFromUser(request.user),
           whyItFits: 'It fits your level and keeps the language demand manageable.',
@@ -2058,5 +2098,207 @@ describe('media API', () => {
       expect(response.status).toBe(409);
       expect(await response.json()).toMatchObject({ error: { code: 'profile_required' } });
     }
+  });
+});
+
+describe('AI-scored speaking and writing session items', () => {
+  const writeItem: AssessmentItem = {
+    id: 'write-item-1',
+    targetLang: 'en',
+    type: 'free_writing',
+    skill: 'writing',
+    skillId: 'skill-en-writing',
+    cefrLevel: 'A2',
+    conceptId: 'en.write.connected_sentences',
+    difficultyB: -0.5,
+    prompt: 'Write 2-3 sentences: what did you do last weekend?',
+    answerMode: 'write',
+    options: [{ id: 'a', text: 'Last weekend I went to the lake with some friends.' }],
+    correctOptionId: 'a',
+    explanation: 'Use the past simple for finished time.',
+  };
+  const speakItem: AssessmentItem = {
+    ...writeItem,
+    id: 'speak-item-1',
+    type: 'roleplay',
+    skill: 'speaking',
+    skillId: 'skill-en-speaking',
+    conceptId: 'en.speak.routine_transactions',
+    prompt: 'Say it out loud: order a drink at a café.',
+    answerMode: 'speak',
+    options: [{ id: 'a', text: 'Can I have a coffee, please?' }],
+  };
+  const sessionShape = z.object({
+    session: z.object({
+      id: z.string(),
+      current: z
+        .object({
+          id: z.string(),
+          item: z.object({ id: z.string(), answerMode: z.string().optional(), options: z.array(z.unknown()) }),
+        })
+        .nullable(),
+    }),
+  });
+  const productionShape = z.object({
+    feedback: z.object({ correct: z.boolean() }),
+    production: z.object({
+      score: z.number(),
+      transcript: z.string().nullable(),
+      corrections: z.array(z.object({ span: z.string(), ruleId: z.string(), ruleTitle: z.string() })),
+      natural: z.string().nullable(),
+      comment: z.string().nullable(),
+    }),
+  });
+
+  async function start(app: ReturnType<typeof createTestApp>['app']) {
+    const created = await app.request('/v1/sessions', { method: 'POST', headers: authHeaders });
+    expect(created.status).toBe(201);
+    return sessionShape.parse(await created.json()).session;
+  }
+
+  it('scores a written answer with rule-checked corrections and keeps no free text', async () => {
+    const { app, sessions, costs } = createTestApp({ items: [writeItem], withProfile: true });
+    const session = await start(app);
+    expect(session.current?.item.answerMode).toBe('write');
+    expect(session.current?.item.options).toHaveLength(0);
+
+    const attempted = await app.request(`/v1/sessions/${session.id}/attempts`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({
+        sessionItemId: session.current?.id,
+        text: 'Last weekend I have went to the lake with friends.',
+      }),
+    });
+    expect(attempted.status).toBe(200);
+    const body = productionShape.parse(await attempted.json());
+    expect(body.production.corrections).toEqual([
+      expect.objectContaining({
+        span: 'have went',
+        ruleId: 'en.gram.tense.present_perfect_vs_past_simple',
+      }),
+    ]);
+    expect(body.production.score).toBe(0.85);
+    expect(body.feedback.correct).toBe(true);
+    expect(body.production.natural).toBe('Last weekend I went to the lake with friends.');
+    expect(body.production.transcript).toBeNull();
+    expect(costs.entries.some((entry) => entry.promptId === 'production.evaluate')).toBe(true);
+
+    const attempts = await sessions.listAttemptsSince('user-1', '1970-01-01T00:00:00.000Z');
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]?.score).toBe(0.85);
+    expect(JSON.stringify(attempts[0]?.response)).not.toContain('lake');
+  });
+
+  it('never passes an off-task answer and records the error', async () => {
+    const { app, sessions } = createTestApp({ items: [writeItem], withProfile: true });
+    const session = await start(app);
+    const attempted = await app.request(`/v1/sessions/${session.id}/attempts`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({
+        sessionItemId: session.current?.id,
+        text: 'I really like yellow bananas and green apples.',
+      }),
+    });
+    const body = productionShape.parse(await attempted.json());
+    expect(body.feedback.correct).toBe(false);
+    expect(body.production.score).toBe(0.4);
+    const errors = await sessions.listErrorEventsSince('user-1', '1970-01-01T00:00:00.000Z');
+    expect(errors).toHaveLength(1);
+    expect(errors[0]?.span).not.toContain('bananas');
+  });
+
+  it('rejects an answer that is too short before calling AI', async () => {
+    const { app, costs } = createTestApp({ items: [writeItem], withProfile: true });
+    const session = await start(app);
+    const attempted = await app.request(`/v1/sessions/${session.id}/attempts`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ sessionItemId: session.current?.id, text: 'Lake.' }),
+    });
+    expect(attempted.status).toBe(422);
+    expect(z.object({ error: z.object({ code: z.string() }) }).parse(await attempted.json()).error.code).toBe('too_short');
+    expect(costs.entries).toHaveLength(0);
+  });
+
+  it('transcribes a spoken answer and returns the transcript', async () => {
+    const { app } = createTestApp({ items: [speakItem], withProfile: true });
+    const session = await start(app);
+    expect(session.current?.item.answerMode).toBe('speak');
+    const attempted = await app.request(`/v1/sessions/${session.id}/attempts`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({
+        sessionItemId: session.current?.id,
+        audioBase64: Buffer.alloc(400, 1).toString('base64'),
+      }),
+    });
+    expect(attempted.status).toBe(200);
+    const body = productionShape.parse(await attempted.json());
+    expect(body.production.transcript).toBe('Can I have a coffee, please?');
+  });
+
+  it('does not serve speaking items without voice consent', async () => {
+    const mcq = placementItems()[0];
+    if (!mcq) throw new Error('fixture');
+    const { app } = createTestApp({
+      items: [speakItem, mcq],
+      withProfile: true,
+      omitVoiceConsent: true,
+    });
+    const session = await start(app);
+    expect(session.current?.item.id).toBe(mcq.id);
+  });
+
+  it('skips an item without recording an attempt and finishes the session', async () => {
+    const { app, sessions } = createTestApp({ items: [writeItem], withProfile: true });
+    const session = await start(app);
+    const skipped = await app.request(
+      `/v1/sessions/${session.id}/items/${session.current?.id}/skip`,
+      { method: 'POST', headers: authHeaders },
+    );
+    expect(skipped.status).toBe(200);
+    const body = z
+      .object({ session: z.object({ status: z.string(), current: z.unknown().nullable() }) })
+      .parse(await skipped.json());
+    expect(body.session.status).toBe('completed');
+    expect(body.session.current).toBeNull();
+    expect(await sessions.listAttemptsSince('user-1', '1970-01-01T00:00:00.000Z')).toHaveLength(0);
+
+    const again = await app.request(
+      `/v1/sessions/${session.id}/items/${session.current?.id}/skip`,
+      { method: 'POST', headers: authHeaders },
+    );
+    expect(again.status).toBe(409);
+  });
+});
+
+describe('daily session vs open tutor conversation', () => {
+  it('starts a real lesson even while a tutor conversation is still open', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const started = await app.request('/v1/conversations', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ scenarioId: 'en.scenario.cafe_order' }),
+    });
+    expect(started.status).toBe(201);
+    const conversationId = z
+      .object({ session: z.object({ id: z.string() }) })
+      .parse(await started.json()).session.id;
+
+    const lesson = await app.request('/v1/sessions', { method: 'POST', headers: authHeaders });
+    expect(lesson.status).toBe(201);
+    const lessonBody = z
+      .object({ session: z.object({ id: z.string(), total: z.number() }) })
+      .parse(await lesson.json());
+    expect(lessonBody.session.id).not.toBe(conversationId);
+    expect(lessonBody.session.total).toBeGreaterThan(1);
+
+    const current = await app.request('/v1/sessions/current', { headers: authHeaders });
+    const currentBody = z
+      .object({ session: z.object({ id: z.string() }).nullable() })
+      .parse(await current.json());
+    expect(currentBody.session?.id).toBe(lessonBody.session.id);
   });
 });

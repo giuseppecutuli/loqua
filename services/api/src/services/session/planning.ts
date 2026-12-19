@@ -2,15 +2,19 @@ import {
   buildDailySession,
   dailyBacklogCap,
   generateUuidV7,
+  canProcessAi,
+  canUseVoice,
   type AssessmentItem,
+  type ConsentRecord,
   type SessionCandidate,
 } from '@loqua/core';
 
 import type { AccountRepository } from '../../repos/account.js';
 import type { AssessmentStore } from '../../repos/assessment.js';
 import type { SessionItemRecord, SessionRecord, SessionStore } from '../../repos/session.js';
+import type { ProductionDeps } from './production.js';
 
-export interface SessionDeps {
+export interface SessionDeps extends ProductionDeps {
   readonly account: AccountRepository;
   readonly assessments: AssessmentStore;
   readonly sessions: SessionStore;
@@ -21,6 +25,18 @@ export interface LoadedSession {
   readonly session: SessionRecord;
   readonly items: readonly SessionItemRecord[];
   readonly itemsById: Map<string, AssessmentItem>;
+}
+
+// Speaking and writing answers are scored by AI: serve them only when the learner allowed AI
+// processing (and the microphone for speaking) and the gateway is configured.
+export function canServeItem(
+  item: AssessmentItem,
+  consents: readonly ConsentRecord[],
+  aiConfigured: boolean,
+): boolean {
+  if (item.answerMode === 'write') return aiConfigured && canProcessAi(consents);
+  if (item.answerMode === 'speak') return aiConfigured && canUseVoice(consents);
+  return true;
 }
 
 function sessionSize(dailyMinutes: number): number {
@@ -42,6 +58,7 @@ export async function ensureSession(
   profileId: string,
   targetLang: string,
   dailyMinutes: number,
+  consents: readonly ConsentRecord[] = [],
 ): Promise<LoadedSession | null> {
   const active = await deps.sessions.findActiveSession(userId, profileId);
   if (active) {
@@ -50,12 +67,14 @@ export async function ensureSession(
   }
 
   const itemsById = await loadItems(deps, userId, targetLang);
+  const servable = (item: AssessmentItem): boolean =>
+    canServeItem(item, consents, deps.ai !== undefined);
   const dueLimit = dailyBacklogCap(dailyMinutes);
   const dueCards = await deps.sessions.listDueSrsCards(userId, profileId, deps.now(), dueLimit);
   const candidates: SessionCandidate[] = [];
   for (const card of dueCards) {
     const item = itemsById.get(card.sourceId);
-    if (!item) continue;
+    if (!item || !servable(item)) continue;
     candidates.push({
       itemId: item.id,
       skillId: item.skillId,
@@ -68,7 +87,7 @@ export async function ensureSession(
   }
   const backlogged = dueCards.length >= dueLimit;
   for (const item of itemsById.values()) {
-    if (backlogged) continue;
+    if (backlogged || !servable(item)) continue;
     candidates.push({
       itemId: item.id,
       skillId: item.skillId,

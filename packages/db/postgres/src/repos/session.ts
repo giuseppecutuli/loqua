@@ -170,6 +170,7 @@ export interface RecordAttemptInput {
 
 export interface SessionStore {
   createSession(record: SessionRecord): Promise<void>;
+  // The open practice session (lesson or micro); tutor conversations are never returned.
   findActiveSession(userId: string, profileId: string): Promise<SessionRecord | null>;
   getSession(userId: string, id: string): Promise<SessionRecord | null>;
   getConversationSession(userId: string, id: string): Promise<SessionRecord | null>;
@@ -187,6 +188,7 @@ export interface SessionStore {
     items: readonly SessionItemRecord[],
   ): Promise<readonly SessionItemRecord[]>;
   recordAttempt(input: RecordAttemptInput): Promise<void>;
+  skipSessionItem(userId: string, sessionItemId: string, at: string): Promise<void>;
   addErrorEvent(event: ErrorEventRecord): Promise<void>;
   listXpEvents(userId: string, since: string): Promise<readonly XpEventRecord[]>;
   addXpEvent(event: XpEventRecord): Promise<void>;
@@ -705,6 +707,7 @@ export class PostgresSessionStore implements SessionStore {
       const result = await client.query<SessionRow>(
         `SELECT * FROM public.sessions
          WHERE user_id = $1 AND profile_id = $2
+           AND kind <> 'conversation'
            AND status IN ('planned', 'in_progress')
            AND deleted_at IS NULL
          ORDER BY created_at DESC
@@ -875,6 +878,18 @@ export class PostgresSessionStore implements SessionStore {
       const mapped = row ? mapSessionTurn(row) : null;
       if (!mapped) throw new Error('session_turn_insert_failed');
       return mapped;
+    });
+  }
+
+  async skipSessionItem(userId: string, sessionItemId: string, at: string): Promise<void> {
+    await this.withUser(userId, async (client) => {
+      await client.query(
+        `UPDATE public.session_items si
+         SET status = 'skipped', answered_at = $1
+         FROM public.sessions s
+         WHERE si.id = $2 AND si.session_id = s.id AND s.user_id = $3 AND si.status = 'pending'`,
+        [at, sessionItemId, userId],
+      );
     });
   }
 

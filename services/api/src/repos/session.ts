@@ -49,6 +49,7 @@ export class InMemorySessionRepository implements SessionStore {
         (session) =>
           session.userId === userId &&
           session.profileId === profileId &&
+          session.kind !== 'conversation' &&
           (session.status === 'planned' || session.status === 'in_progress') &&
           session.deletedAt === null,
       )
@@ -151,6 +152,14 @@ export class InMemorySessionRepository implements SessionStore {
 
   async addErrorEvent(event: ErrorEventRecord): Promise<void> {
     this.errorEvents.push(event);
+  }
+
+  async skipSessionItem(userId: string, sessionItemId: string, at: string): Promise<void> {
+    const index = this.items.findIndex((item) => item.id === sessionItemId);
+    const current = this.items[index];
+    const session = current ? this.sessions.get(current.sessionId) : undefined;
+    if (!current || current.status !== 'pending' || session?.userId !== userId) return;
+    this.items[index] = { ...current, status: 'skipped', answeredAt: at };
   }
 
   async recordAttempt(input: RecordAttemptInput): Promise<void> {

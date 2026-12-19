@@ -18,7 +18,6 @@ import {
   isUnsafeConversationText,
   generateUuidV7,
   buildConversationContext,
-  normalizeAnswerText,
   orderByLevelFit,
   type ConversationReply,
   type ConversationReport,
@@ -32,6 +31,7 @@ import type { WSEvents, WSContext, WSMessageReceive } from 'hono/ws';
 import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
+import { acceptRephrasing } from '../services/feedback/rephrasing.js';
 import { maybeRecordStreakRepair } from '../services/gamification/streak-repair.js';
 import {
   createStreamTicket,
@@ -230,24 +230,6 @@ class ConversationModerationError extends Error {}
 
 // A rewrite is only worth showing when it differs from what the learner said and is not much
 // longer: the point is a shorter, more direct way to say the same thing.
-const REPHRASE_EXTRA_WORDS = 3;
-
-function wordCount(text: string): number {
-  return text.trim().split(/\s+/).length;
-}
-
-export function acceptRephrasing(
-  original: string,
-  natural: string | null | undefined,
-): string | null {
-  if (!natural) return null;
-  const candidate = natural.trim();
-  if (normalizeAnswerText(candidate) === normalizeAnswerText(original)) return null;
-  if (wordCount(candidate) > wordCount(original) + REPHRASE_EXTRA_WORDS) return null;
-  if (isUnsafeConversationText(candidate) || isPromptInjection(candidate)) return null;
-  return candidate;
-}
-
 export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
 
