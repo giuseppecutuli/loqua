@@ -1,7 +1,9 @@
 # correction.evaluate
 
-- **Version:** 3 (v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
-  the server drops any correction whose `ruleId` is not in that list)
+- **Version:** 4 (v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
+  the server drops any correction whose `ruleId` is not in that list. v4: optional `natural`, a
+  shorter and more direct rewrite of the learner text, shown as "More natural" in the report when
+  it differs from the original, is at most 3 words longer and passes the safety filters)
 - **Tier:** reason
 - **Temperature:** 0.0
 - **Max output:** 900 tokens

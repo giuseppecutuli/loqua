@@ -46,6 +46,7 @@ const validCorrection = {
       explanation: 'Use the simple past with a finished time.',
     },
   ],
+  natural: 'A coffee, please.',
 };
 
 const validWritingEvaluation = {
@@ -711,7 +712,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 3,
+        promptVersion: 4,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -757,7 +758,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 3,
+        promptVersion: 4,
         tier: 'fast',
         input: { learnerText: 'x'.repeat(20_001) },
       }),
@@ -1157,7 +1158,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 3,
+        promptVersion: 4,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -1196,7 +1197,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 3,
+        promptVersion: 4,
         tier: 'fast',
         input: { learnerText: '' },
       }),
@@ -1565,10 +1566,15 @@ describe('placement assessment API', () => {
           corrections: z.array(z.unknown()),
           focusPoints: z.array(z.string()),
           usefulPhrases: z.array(z.string()),
+          rephrasings: z.array(z.object({ original: z.string(), natural: z.string() })),
         }),
       })
       .parse(await report.json());
     expect(reportBody.report.usefulPhrases.length).toBeGreaterThan(0);
+    expect(reportBody.report.rephrasings[0]).toEqual({
+      original: 'Can I have a coffee, please?',
+      natural: 'A coffee, please.',
+    });
   });
 
   it('issues a short-lived streaming ticket for an active conversation', async () => {
