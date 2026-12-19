@@ -13,9 +13,10 @@ export function Chip({ label, selected = false, onPress, disabled, testID }: Chi
   return (
     <Button
       testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ selected, disabled: disabled === true }}
+      role="button"
+      aria-label={label}
+      aria-pressed={selected}
+      aria-disabled={disabled === true}
       disabled={disabled}
       onPress={onPress}
       height={36}

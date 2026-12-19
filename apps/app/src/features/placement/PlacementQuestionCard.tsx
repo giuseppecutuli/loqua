@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { ProgressBar } from '../../components/ProgressBar';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText, stopSpeaking } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
@@ -65,6 +66,16 @@ export function PlacementQuestionCard({
           target: progress.target,
         })}
       </Text>
+      <View style={styles.progressBar}>
+        <ProgressBar
+          value={progress.answered}
+          max={progress.target}
+          label={t('placement.progress', {
+            current: progress.answered + 1,
+            target: progress.target,
+          })}
+        />
+      </View>
       <Text style={styles.skill}>
         {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
       </Text>
@@ -129,6 +140,9 @@ export function PlacementQuestionCard({
 }
 
 const styles = StyleSheet.create({
+  progressBar: {
+    marginBottom: spacing.md,
+  },
   eyebrow: {
     color: colors.primary,
     fontSize: typography.caption.fontSize,

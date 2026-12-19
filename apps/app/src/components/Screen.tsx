@@ -24,7 +24,7 @@ export function Screen({ title, subtitle, children, footer, scroll = true }: Scr
     >
       <YStack gap={spacing.xs}>
         <Text
-          accessibilityRole="header"
+          role="heading"
           color={colors.text}
           fontSize={typography.display.fontSize}
           lineHeight={`${typography.display.lineHeight}px`}
@@ -49,7 +49,7 @@ export function Screen({ title, subtitle, children, footer, scroll = true }: Scr
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.background }}
-      edges={['top', 'left', 'right']}
+      edges={footer ? ['top', 'left', 'right', 'bottom'] : ['top', 'left', 'right']}
     >
       {scroll ? (
         <ScrollView

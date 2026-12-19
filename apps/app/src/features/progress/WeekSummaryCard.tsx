@@ -23,7 +23,7 @@ export function WeekSummaryCard({ insights }: WeekSummaryCardProps) {
         })}
       </Text>
       <Text style={styles.meta}>
-        {t('progress.week.xp', { xp: insights.xp })} ? {t('progress.week.errors', { errors: insights.errors })}
+        {t('progress.week.xp', { xp: insights.xp })} · {t('progress.week.errors', { errors: insights.errors })}
       </Text>
       <View style={styles.grid}>
         {insights.heatmap.map((day) => (

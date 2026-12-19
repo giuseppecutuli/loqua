@@ -29,9 +29,9 @@ export function Button({ label, variant = 'primary', disabled, onPress, testID }
   return (
     <TamaguiButton
       testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: disabled === true }}
+      role="button"
+      aria-label={label}
+      aria-disabled={disabled === true}
       disabled={disabled}
       onPress={onPress}
       backgroundColor={BACKGROUND[variant]}
