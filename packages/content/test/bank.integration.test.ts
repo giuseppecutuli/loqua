@@ -4,10 +4,10 @@ import { ALL_CONCEPTS, FOUNDATION_ITEMS, FOUNDATION_BANKS } from '../src/bank/in
 import { validateFoundationItems } from '../src/item-bank.js';
 
 describe('foundation bank integration', () => {
-  it('contains 1251 uniquely identified items across twenty-five packs', () => {
-    expect(FOUNDATION_BANKS).toHaveLength(25);
-    expect(FOUNDATION_ITEMS).toHaveLength(1251);
-    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(1251);
+  it('contains 1361 uniquely identified items across twenty-six packs', () => {
+    expect(FOUNDATION_BANKS).toHaveLength(26);
+    expect(FOUNDATION_ITEMS).toHaveLength(1361);
+    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(1361);
   });
 
   it('validates every item against the concept graph', () => {
@@ -28,9 +28,9 @@ describe('foundation bank integration', () => {
       expect(assessment.filter((item) => item.cefrLevel === level)).toHaveLength(count);
     }
     const practice = FOUNDATION_ITEMS.filter((item) => !item.tags.includes('assessment'));
-    expect(practice).toHaveLength(1051);
+    expect(practice).toHaveLength(1161);
     const covered = new Set(practice.map((item) => item.conceptId));
-    expect(covered.size).toBe(117);
+    expect(covered.size).toBe(127);
     for (const conceptId of covered) {
       expect(practice.filter((item) => item.conceptId === conceptId).length).toBeGreaterThanOrEqual(
         4,
@@ -41,12 +41,11 @@ describe('foundation bank integration', () => {
     }
   });
 
-  it('leaves only speaking/writing concepts without items', () => {
+  it('covers every concept, including speaking and writing', () => {
     const missing = ALL_CONCEPTS.filter(
       (concept) => !FOUNDATION_ITEMS.some((item) => item.conceptId === concept.id),
     );
-    expect(missing).toHaveLength(10);
-    expect(missing.every((concept) => ['speaking', 'writing'].includes(concept.domain))).toBe(true);
+    expect(missing).toHaveLength(0);
     const listening = FOUNDATION_ITEMS.filter((item) => item.skill === 'listening');
     expect(listening).toHaveLength(217);
     expect(

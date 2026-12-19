@@ -820,6 +820,26 @@ export const RULES: readonly Rule[] = [
     },
   },
   {
+    id: 'en.disc.capital_letters',
+    category: 'discourse',
+    level: 'A1',
+    title: 'Capital letters',
+    targetExplanation:
+      'Use a capital letter for I, names, nationalities, languages, days and months.',
+    examples: [
+      {
+        incorrect: 'I am italian and i speak english.',
+        correct: 'I am Italian and I speak English.',
+      },
+      { incorrect: 'See you on monday in june.', correct: 'See you on Monday in June.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'lower-case nationality/day/month -> capital letter',
+      note: 'Italian writes italiano, lunedì, giugno in lower case; English capitalises them.',
+    },
+  },
+  {
     id: 'en.disc.connectors',
     category: 'discourse',
     level: 'B1',

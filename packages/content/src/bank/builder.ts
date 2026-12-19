@@ -61,6 +61,17 @@ export interface RewriteSpec {
   readonly offset?: number;
 }
 
+export interface TaskSpec {
+  // What the learner must say or write.
+  readonly prompt: string;
+  // A short natural model answer, shown after the attempt.
+  readonly sample: string;
+  // One-line tip shown with the feedback.
+  readonly tip: string;
+  readonly topic: string;
+  readonly offset?: number;
+}
+
 export interface PackBuilderOptions {
   readonly idPrefix: string;
   readonly tag: string;
@@ -182,5 +193,23 @@ export function createPackBuilder(config: PackBuilderOptions) {
     }));
   }
 
-  return { concept, choices, listening, dictations, wordOrders, rewrites };
+  function tasks(
+    ref: ConceptRef,
+    mode: 'write' | 'speak',
+    specs: readonly TaskSpec[],
+    start = 0,
+  ): FoundationItem[] {
+    const type = mode === 'write' ? 'free_writing' : 'roleplay';
+    return specs.map((spec, index) => ({
+      ...base(ref, start + index, spec.offset ?? 0, spec.topic, type),
+      type,
+      prompt: spec.prompt,
+      answerMode: mode,
+      options: [{ id: 'a', text: spec.sample }],
+      correctOptionId: 'a',
+      explanation: spec.tip,
+    }));
+  }
+
+  return { concept, choices, listening, dictations, wordOrders, rewrites, tasks };
 }

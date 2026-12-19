@@ -1,4 +1,4 @@
-import type { AssessmentItemType, CefrLevel, SkillDomain } from '@loqua/core';
+import type { AnswerMode, AssessmentItemType, CefrLevel, SkillDomain } from '@loqua/core';
 
 import { CONCEPTS, type Concept } from './knowledge-graph.js';
 
@@ -10,7 +10,7 @@ export interface FoundationItem {
   readonly type: AssessmentItemType;
   readonly prompt: string;
   readonly audioText?: string;
-  readonly answerMode?: 'mcq' | 'text' | 'order';
+  readonly answerMode?: AnswerMode;
   readonly wordBank?: readonly string[];
   readonly options: readonly { readonly id: string; readonly text: string }[];
   readonly correctOptionId: string;
@@ -73,7 +73,7 @@ export function validateFoundationItems(
     if (prompts.has(normalized)) errors.push(`${item.id}: duplicate prompt`);
     prompts.add(normalized);
 
-    const minimumOptions = item.answerMode === 'text' || item.answerMode === 'order' ? 1 : 2;
+    const minimumOptions = item.answerMode === undefined || item.answerMode === 'mcq' ? 2 : 1;
     if (item.options.length < minimumOptions || item.options.length > 5) {
       errors.push(`${item.id}: options must contain ${minimumOptions}-5 entries`);
     }

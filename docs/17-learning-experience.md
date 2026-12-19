@@ -94,11 +94,16 @@ Minimum quality bar:
 - Grammar and vocabulary: the largest share, but always in context.
 - Reading and listening: graded input, gist + detail + inference.
 - Speaking and writing: rubric-scored production, not multiple choice disguised as output.
+  In daily sessions, `answerMode` `write`/`speak` items are scored by `production.evaluate`
+  (task done, rule-cited errors, a shorter natural version); correct/wrong comes from
+  `scoreProduction` in core. They are served only with AI consent (plus voice for speaking) and
+  can be skipped without an attempt being recorded.
 - Pragmatics: requests, hedging, disagreement, register, implicit meaning.
 
 ### Current gaps (2026-11)
 
-- 10 concepts have no items: 5 speaking, 5 writing. Listening is seeded with 25 items.
+- Speaking and writing have a first base (2026-12): 60 speaking and 50 writing session tasks,
+  at least 8 per concept; the beta target is 150 and 100.
 - Practice is **600 approved items** in the DB; every text/listening concept has at least 5
   practice items. Assessment is 200. This meets the M2 baseline, not the beta target.
 - The beta target is 2,400 practice + 600 assessment; current is **25% of beta practice** and
