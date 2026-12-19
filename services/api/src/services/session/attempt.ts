@@ -4,7 +4,9 @@ import {
   createConceptState,
   createSrsCard,
   generateUuidV7,
+  countWords,
   isAnswerAccepted,
+  isProductionMode,
   masteryFromTheta,
   ratingForAttempt,
   reviewSrsCard,
@@ -12,6 +14,7 @@ import {
   shouldTriggerErrorDrill,
   xpForAttempt,
   type SessionAttemptResponse,
+  type SessionView,
   type SrsRating,
 } from '@loqua/core';
 import type { ConceptStateRecord } from '@loqua/db-postgres';
@@ -24,6 +27,7 @@ import type {
   XpEventRecord,
 } from '../../repos/session.js';
 import { loadItems, type SessionDeps } from './planning.js';
+import { gradeProduction, type ProductionGrade } from './production.js';
 import { toCoreCard, toSrsCardRecord } from './srs.js';
 import { currentView } from './view.js';
 
@@ -31,6 +35,7 @@ export interface SessionAttemptInput {
   readonly sessionItemId: string;
   readonly optionId?: string;
   readonly text?: string;
+  readonly audioBase64?: string;
   readonly latencyMs?: number;
   readonly hintUsed?: boolean;
 }
@@ -42,7 +47,7 @@ export interface SessionAttemptSuccess {
 
 export interface SessionAttemptFailure {
   readonly ok: false;
-  readonly status: 404 | 409 | 503;
+  readonly status: 400 | 402 | 403 | 404 | 409 | 422 | 502 | 503;
   readonly code: string;
   readonly message: string;
 }
@@ -100,11 +105,31 @@ export async function recordSessionAttempt(
   }
 
   const answerMode = item.answerMode ?? 'mcq';
-  const correct =
-    answerMode === 'mcq'
+  let production: ProductionGrade | null = null;
+  if (isProductionMode(answerMode)) {
+    const graded = await gradeProduction(
+      deps,
+      userId,
+      item,
+      answerMode,
+      {
+        ...(input.text !== undefined ? { text: input.text } : {}),
+        ...(input.audioBase64 !== undefined ? { audioBase64: input.audioBase64 } : {}),
+      },
+      snapshot.profile,
+      snapshot.consents,
+    );
+    if (!graded.ok) return graded;
+    production = graded.grade;
+  }
+  const correct = production
+    ? production.correct
+    : answerMode === 'mcq'
       ? input.optionId === item.correctOptionId
       : input.text !== undefined &&
         item.options.some((option) => isAnswerAccepted(option.text, input.text ?? ''));
+  const score = production ? production.feedback.score : correct ? 1 : 0;
+  const topCorrection = production?.topCorrection ?? null;
   const now = deps.now();
   const timestamp = now.toISOString();
   const skill = await deps.sessions.getSkillState(userId, item.skillId);
@@ -162,14 +187,15 @@ export async function recordSessionAttempt(
         userId,
         sessionId: session.id,
         source: 'exercise',
-        span:
-          input.text ??
-          item.options.find((option) => option.id === input.optionId)?.text ??
-          item.prompt,
-        errorType: item.conceptId,
-        ruleId: null,
-        severity: 'medium',
-        confidence: 1,
+        span: production
+          ? (topCorrection?.span ?? item.prompt.slice(0, 400))
+          : (input.text ??
+            item.options.find((option) => option.id === input.optionId)?.text ??
+            item.prompt),
+        errorType: topCorrection?.errorType ?? item.conceptId,
+        ruleId: topCorrection?.ruleId ?? null,
+        severity: topCorrection?.severity ?? 'medium',
+        confidence: topCorrection?.confidence ?? 1,
         shownToUser: true,
         status: 'open',
         resolvedAt: null,
@@ -239,13 +265,16 @@ export async function recordSessionAttempt(
       sessionId: session.id,
       sessionItemId: sessionItem.id,
       correct,
-      score: correct ? 1 : 0,
+      score,
       latencyMs: input.latencyMs ?? 0,
       hintUsed: input.hintUsed ?? false,
-      response: {
-        ...(input.optionId ? { optionId: input.optionId } : {}),
-        ...(input.text ? { text: input.text } : {}),
-      },
+      // Free answers and transcripts are not kept in append-only attempts (retention policy).
+      response: production
+        ? { mode: answerMode, words: countWords(production.responseText) }
+        : {
+            ...(input.optionId ? { optionId: input.optionId } : {}),
+            ...(input.text ? { text: input.text } : {}),
+          },
       createdAt: timestamp,
     },
     sessionItemId: sessionItem.id,
@@ -318,6 +347,53 @@ export async function recordSessionAttempt(
           item.options.find((option) => option.id === item.correctOptionId)?.text ?? null,
         explanation: item.explanation,
       },
+      ...(production ? { production: production.feedback } : {}),
     },
   };
+}
+
+export type SkipSessionItemResult =
+  { readonly ok: true; readonly session: SessionView } | SessionAttemptFailure;
+
+// Skipping leaves no attempt, so learner-model, SRS, XP and accuracy stats are untouched.
+export async function skipSessionItem(
+  deps: SessionDeps,
+  userId: string,
+  sessionId: string,
+  sessionItemId: string,
+): Promise<SkipSessionItemResult> {
+  const session = await deps.sessions.getSession(userId, sessionId);
+  if (!session) {
+    return { ok: false, status: 404, code: 'not_found', message: 'Session not found' };
+  }
+  if (session.status === 'completed' || session.status === 'abandoned') {
+    return {
+      ok: false,
+      status: 409,
+      code: 'session_finished',
+      message: 'Session is already finished',
+    };
+  }
+  const items = await deps.sessions.listSessionItems(userId, session.id);
+  const target = items.find((entry) => entry.id === sessionItemId);
+  if (!target || target.status !== 'pending') {
+    return {
+      ok: false,
+      status: 409,
+      code: 'stale_item',
+      message: 'This is not a pending session item',
+    };
+  }
+  const timestamp = deps.now().toISOString();
+  await deps.sessions.skipSessionItem(userId, target.id, timestamp);
+  const updatedItems = items.map((entry) =>
+    entry.id === target.id ? { ...entry, status: 'skipped' as const } : entry,
+  );
+  const finished = updatedItems.every((entry) => entry.status !== 'pending');
+  const updatedSession: SessionRecord = finished
+    ? { ...session, status: 'completed', endedAt: timestamp, updatedAt: timestamp }
+    : { ...session, status: 'in_progress', updatedAt: timestamp };
+  await deps.sessions.updateSession(updatedSession);
+  const itemsById = await loadItems(deps, userId, session.targetLang);
+  return { ok: true, session: currentView(updatedSession, updatedItems, itemsById) };
 }

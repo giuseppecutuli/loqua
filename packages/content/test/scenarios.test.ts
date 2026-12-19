@@ -10,7 +10,10 @@ import {
 
 describe('conversation scenarios', () => {
   it('defines exactly ten scenarios with unique ids', () => {
-    expect(CONVERSATION_SCENARIOS).toHaveLength(10);
+    expect(CONVERSATION_SCENARIOS).toHaveLength(17);
+    expect(
+      CONVERSATION_SCENARIOS.filter((scenario) => scenario.register === 'casual').length,
+    ).toBeGreaterThanOrEqual(8);
 
     const ids = new Set(CONVERSATION_SCENARIOS.map((scenario) => scenario.id));
     expect(ids.size).toBe(CONVERSATION_SCENARIOS.length);

@@ -115,6 +115,12 @@ type ItemDraft = {
 `media.reflect`. They are spoiler-free, metadata-grounded, and must never output dialogue,
 subtitles, book text, or piracy links.
 
+## Session production prompt
+
+`docs/prompts/production.md` defines `production.evaluate`: a cheap (fast tier) rating of one
+written or spoken session answer. The model only reports task achievement, rule-cited errors and
+a natural version; the server validates spans and rule ids and core decides correct/wrong.
+
 ## Adaptive content prompts
 
 `docs/prompts/adaptive-content.md` defines `content.generate`: on-demand, personalized items

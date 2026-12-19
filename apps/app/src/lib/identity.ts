@@ -11,7 +11,7 @@ export interface Identity {
 
 const DEVICE_KEY = 'loqua.device_id';
 
-let cachedDeviceId: string | null = null;
+const cachedDeviceIds = new Map<string, string>();
 
 function toIdentity(user: {
   readonly id: string;
@@ -38,15 +38,21 @@ export async function loadOrCreateIdentity(): Promise<Identity> {
   return toIdentity(anonymous.data.user);
 }
 
+// A device row belongs to one user (RLS), so the id is scoped per account: signing in with
+// email on an install that was anonymous before must register a new device, not reuse the old row.
 export async function getOrCreateDeviceId(): Promise<string> {
-  if (cachedDeviceId) return cachedDeviceId;
-  const existing = await AsyncStorage.getItem(DEVICE_KEY);
+  const session = supabase ? await supabase.auth.getSession() : null;
+  const userId = session?.data.session?.user.id ?? 'signed-out';
+  const cached = cachedDeviceIds.get(userId);
+  if (cached) return cached;
+  const key = `${DEVICE_KEY}.${userId}`;
+  const existing = await AsyncStorage.getItem(key);
   if (existing) {
-    cachedDeviceId = existing;
+    cachedDeviceIds.set(userId, existing);
     return existing;
   }
   const created = generateUuidV7();
-  await AsyncStorage.setItem(DEVICE_KEY, created);
-  cachedDeviceId = created;
+  await AsyncStorage.setItem(key, created);
+  cachedDeviceIds.set(userId, created);
   return created;
 }

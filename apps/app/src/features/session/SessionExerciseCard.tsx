@@ -1,14 +1,22 @@
-import type { PlacementFeedback, PlacementItem, PlacementStart } from '@loqua/core';
+import {
+  isProductionMode,
+  type PlacementFeedback,
+  type PlacementItem,
+  type PlacementStart,
+  type ProductionFeedback,
+} from '@loqua/core';
 import { colors, radii, spacing, typography } from '@loqua/ui';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
-import { ProgressBar } from '../../components/ProgressBar';
 import { speakText } from '../../lib/speech';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
+import type { SessionAnswer } from './api';
+import { ExerciseHeader } from './ExerciseHeader';
+import { ProductionExerciseCard } from './ProductionExerciseCard';
 
 export interface SessionExerciseCardProps {
   readonly item: PlacementItem;
@@ -16,10 +24,13 @@ export interface SessionExerciseCardProps {
   readonly eyebrow: string;
   readonly selected: string | null;
   readonly feedback: PlacementFeedback | null;
+  readonly production: ProductionFeedback | null;
   readonly busy: boolean;
   readonly error: boolean;
+  readonly errorCode: string | null;
   readonly phraseSaved: boolean;
-  onChoose(answer: { readonly optionId?: string; readonly text?: string }): void;
+  onChoose(answer: SessionAnswer): void;
+  onSkip(): void;
   onAdvance(): void;
   onSavePhrase(text: string): void;
 }
@@ -34,6 +45,26 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
     setText('');
     setTokens([]);
   }, [item.id]);
+
+  if (isProductionMode(item.answerMode)) {
+    return (
+      <ProductionExerciseCard
+        item={item}
+        progress={props.progress}
+        eyebrow={props.eyebrow}
+        feedback={feedback}
+        production={props.production}
+        busy={busy}
+        error={props.error}
+        errorCode={props.errorCode}
+        phraseSaved={props.phraseSaved}
+        onChoose={onChoose}
+        onSkip={props.onSkip}
+        onAdvance={onAdvance}
+        onSavePhrase={props.onSavePhrase}
+      />
+    );
+  }
 
   if (item.answerMode === undefined || item.answerMode === 'mcq') {
     return (
@@ -71,23 +102,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
 
   return (
     <Card>
-      <Text style={styles.eyebrow}>{props.eyebrow}</Text>
-      <Text style={styles.progress}>
-        {t('placement.progress', {
-          current: props.progress.answered + 1,
-          target: props.progress.target,
-        })}
-      </Text>
-      <View style={styles.progressBar}>
-        <ProgressBar
-          value={props.progress.answered}
-          max={props.progress.target}
-          label={t('placement.progress', {
-            current: props.progress.answered + 1,
-            target: props.progress.target,
-          })}
-        />
-      </View>
+      <ExerciseHeader eyebrow={props.eyebrow} progress={props.progress} />
       <Text style={styles.skill}>
         {t('session.exercise.title')} - {item.cefrLevel}
       </Text>
@@ -106,6 +121,9 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
           {(item.wordBank ?? []).map((token, index) => (
             <Pressable
               key={`${token}-${index}`}
+              accessibilityRole="button"
+              accessibilityLabel={token}
+              accessibilityState={{ selected: tokens.includes(token) }}
               onPress={() => toggleToken(token)}
               style={[styles.token, tokens.includes(token) ? styles.tokenSelected : null]}
             >
@@ -154,22 +172,6 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
 }
 
 const styles = StyleSheet.create({
-  progressBar: {
-    marginBottom: spacing.md,
-  },
-  eyebrow: {
-    color: colors.primary,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  progress: {
-    color: colors.textMuted,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '600',
-  },
   skill: {
     color: colors.primary,
     fontSize: typography.caption.fontSize,

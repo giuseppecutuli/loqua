@@ -62,6 +62,15 @@ export const conversationReportSchema = z.object({
   ),
   focusPoints: z.array(z.string().min(1).max(300)).max(3),
   usefulPhrases: z.array(z.string().min(1).max(300)).max(8),
+  rephrasings: z
+    .array(
+      z.object({
+        original: z.string().min(1).max(4000),
+        natural: z.string().min(1).max(300),
+      }),
+    )
+    .max(3)
+    .default([]),
 });
 
 export const CONVERSATION_INJECTION_PATTERNS = [

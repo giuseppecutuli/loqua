@@ -153,6 +153,7 @@ pnpm eval / eval:recorded / eval:media
 pnpm ops:events / ops:latency / ops:dashboard / ops:retention
 pnpm placement:timing
 pnpm content:promote
+pnpm content:batch plan|generate|review|approve|reject
 pnpm smoke:account / smoke:speaking:live / smoke:speaking:web / smoke:supabase / smoke:e2e / smoke:ai
 node tools/verify/verify.mjs --level=fast|core|full
 ```

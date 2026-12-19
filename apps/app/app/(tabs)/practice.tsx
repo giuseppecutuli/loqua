@@ -11,6 +11,7 @@ import { MediaPlanCard } from '../../src/features/media/MediaPlanCard';
 import { MediaProgressList } from '../../src/features/media/MediaProgressList';
 import { TasteForm } from '../../src/features/media/TasteForm';
 import { useMedia } from '../../src/features/media/useMedia';
+import { SavedPhrasesCard } from '../../src/features/phrases/SavedPhrasesCard';
 import { useProfile } from '../../src/providers/ProfileProvider';
 
 export default function PracticeScreen() {
@@ -32,6 +33,7 @@ export default function PracticeScreen() {
   if (media.error) {
     return (
       <Screen title={title} subtitle={subtitle}>
+        <SavedPhrasesCard />
         <StateCard
           variant="error"
           message={t('practice.media.error')}
@@ -45,6 +47,8 @@ export default function PracticeScreen() {
   if (media.taste === null) {
     return (
       <Screen title={title} subtitle={subtitle}>
+        <SavedPhrasesCard />
+        <Text style={styles.sectionTitle}>{t('practice.media.recs')}</Text>
         <TasteForm
           initial={null}
           onSave={media.saveTaste}
@@ -58,6 +62,7 @@ export default function PracticeScreen() {
 
   return (
     <Screen title={title} subtitle={subtitle}>
+      <SavedPhrasesCard />
       {media.plan ? <MediaPlanCard plan={media.plan} /> : null}
 
       <Button

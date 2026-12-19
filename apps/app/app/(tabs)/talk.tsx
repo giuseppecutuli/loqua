@@ -10,7 +10,7 @@ import { useTalk } from '../../src/features/conversation/useTalk';
 import { useProfile } from '../../src/providers/ProfileProvider';
 
 export default function TalkScreen() {
-  const { t, aiAllowed, grant } = useProfile();
+  const { t, aiAllowed, grant, hydrated } = useProfile();
   const { loading, error, scenarios, reload, starting, startError, start } = useTalk();
 
   async function onStart(scenarioId: string) {
@@ -22,7 +22,7 @@ export default function TalkScreen() {
 
   return (
     <Screen title={t('talk.title')}>
-      {!aiAllowed ? (
+      {hydrated && !loading && !aiAllowed ? (
         <Card>
           <Text style={styles.body}>{t('talk.consentAi')}</Text>
           <Button

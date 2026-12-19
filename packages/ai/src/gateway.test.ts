@@ -17,6 +17,7 @@ const input = {
   proficiencyFramework: 'CEFR',
   cefrLevel: 'B1' as const,
   learnerText: 'I have went to the store yesterday.',
+  rules: [{ id: 'en.gram.tense.present_perfect', title: 'Present perfect' }],
 };
 
 const validOutput = {
@@ -73,7 +74,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 2,
+      promptVersion: 4,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,
@@ -96,7 +97,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 2,
+      promptVersion: 4,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,
@@ -115,7 +116,7 @@ describe('AI gateway', () => {
     await expect(
       gateway.call({
         promptId: 'correction.evaluate',
-        promptVersion: 2,
+        promptVersion: 4,
         tier: 'fast',
         input,
         schema: correctionOutputSchema,
@@ -133,7 +134,7 @@ describe('AI gateway', () => {
     await expect(
       gateway.call({
         promptId: 'correction.evaluate',
-        promptVersion: 2,
+        promptVersion: 4,
         tier: 'fast',
         input,
         schema: correctionOutputSchema,
@@ -148,7 +149,7 @@ describe('AI gateway', () => {
     const { gateway } = createTestGateway(provider);
     const request = {
       promptId: 'correction.evaluate',
-      promptVersion: 2,
+      promptVersion: 4,
       tier: 'fast' as const,
       input,
       schema: correctionOutputSchema,

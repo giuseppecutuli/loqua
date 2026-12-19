@@ -22,11 +22,31 @@ export const sessionViewSchema = z.object({
   current: sessionItemViewSchema.nullable(),
 });
 
+export const productionFeedbackSchema = z.object({
+  score: z.number().min(0).max(1),
+  transcript: z.string().max(4000).nullable(),
+  corrections: z
+    .array(
+      z.object({
+        span: z.string().min(1).max(400),
+        ruleId: z.string().min(1).max(120),
+        ruleTitle: z.string().min(1).max(120),
+        explanation: z.string().min(1).max(400),
+        severity: z.enum(['low', 'medium', 'high']),
+      }),
+    )
+    .max(5),
+  natural: z.string().min(1).max(300).nullable(),
+  comment: z.string().min(1).max(400).nullable(),
+});
+
 export const sessionAttemptResponseSchema = z.object({
   session: sessionViewSchema,
   feedback: placementFeedbackSchema,
+  production: productionFeedbackSchema.optional(),
 });
 
 export type SessionView = z.infer<typeof sessionViewSchema>;
 export type SessionItemView = z.infer<typeof sessionItemViewSchema>;
+export type ProductionFeedback = z.infer<typeof productionFeedbackSchema>;
 export type SessionAttemptResponse = z.infer<typeof sessionAttemptResponseSchema>;

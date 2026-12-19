@@ -277,6 +277,291 @@ export const RULES: readonly Rule[] = [
     },
   },
   {
+    id: 'en.gram.question.do_support',
+    category: 'grammar',
+    level: 'A1',
+    title: 'Questions with do, does, did',
+    targetExplanation:
+      'In present and past simple questions, put do, does, or did before the subject. The main verb stays in the base form.',
+    examples: [
+      { incorrect: 'How much it cost?', correct: 'How much does it cost?' },
+      { incorrect: 'Where you live?', correct: 'Where do you live?' },
+      { incorrect: 'Did you went out?', correct: 'Did you go out?' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'question by intonation only -> auxiliary + subject + verb',
+      note: 'Italian can make a question with intonation alone; English needs an auxiliary verb.',
+    },
+  },
+  {
+    id: 'en.gram.verb.be_have_age_states',
+    category: 'grammar',
+    level: 'A1',
+    title: 'Be for age, hunger, and feelings',
+    targetExplanation:
+      'Use be, not have, for age and for states like hungry, thirsty, cold, hot, afraid, and right.',
+    examples: [
+      { incorrect: 'I have 30 years.', correct: 'I am 30 (years old).' },
+      { incorrect: 'I have hungry.', correct: 'I am hungry.' },
+      { incorrect: 'You have reason.', correct: 'You are right.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'avere + anni/fame/freddo/ragione -> be + adjective',
+      note: 'Italian uses avere for these states; English uses be.',
+    },
+  },
+  {
+    id: 'en.gram.verb.agree',
+    category: 'grammar',
+    level: 'A2',
+    title: 'Agree is a verb',
+    targetExplanation: 'Agree is a normal verb: say I agree, not I am agree.',
+    examples: [
+      { incorrect: 'I am agree with you.', correct: 'I agree with you.' },
+      { incorrect: 'She is not agree.', correct: "She doesn't agree." },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'essere d’accordo -> agree',
+      note: 'Italian uses essere with d’accordo; in English agree is the verb itself.',
+    },
+  },
+  {
+    id: 'en.gram.noun.uncountable',
+    category: 'grammar',
+    level: 'A2',
+    title: 'Uncountable nouns',
+    targetExplanation:
+      'Some nouns are uncountable: information, advice, news, furniture, luggage, homework, money. They have no plural and no a/an. Use some, much, or a piece of.',
+    examples: [
+      {
+        incorrect: 'Can you give me some informations?',
+        correct: 'Can you give me some information?',
+      },
+      { incorrect: 'She gave me an advice.', correct: 'She gave me some advice.' },
+      { incorrect: 'The news are good.', correct: 'The news is good.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'informazioni/consigli (plural) -> information/advice (uncountable)',
+      note: 'These nouns are countable in Italian but uncountable in English.',
+    },
+  },
+  {
+    id: 'en.gram.noun.people_plural',
+    category: 'grammar',
+    level: 'A2',
+    title: 'People is plural',
+    targetExplanation: 'People is plural: use are, were, and they with it. Police is plural too.',
+    examples: [
+      { incorrect: 'People is very friendly here.', correct: 'People are very friendly here.' },
+      { incorrect: 'The police is coming.', correct: 'The police are coming.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'la gente è -> people are',
+      note: 'Gente is singular in Italian, but people is plural in English.',
+    },
+  },
+  {
+    id: 'en.gram.article.definite_general',
+    category: 'grammar',
+    level: 'A2',
+    title: 'No "the" for things in general',
+    targetExplanation:
+      'Do not use the with plural or uncountable nouns when you talk about things in general.',
+    examples: [
+      { incorrect: 'I like the dogs.', correct: 'I like dogs.' },
+      { incorrect: 'The life is beautiful.', correct: 'Life is beautiful.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'article for general nouns -> zero article',
+      note: 'Italian uses the article for general ideas (la vita, i cani); English does not.',
+    },
+  },
+  {
+    id: 'en.gram.article.a_an_jobs',
+    category: 'grammar',
+    level: 'A1',
+    title: 'A/an with jobs',
+    targetExplanation: 'Use a or an before a job after be: she is a doctor.',
+    examples: [
+      { incorrect: 'I am engineer.', correct: 'I am an engineer.' },
+      { incorrect: 'He works as teacher.', correct: 'He works as a teacher.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'sono ingegnere -> I am an engineer',
+      note: 'Italian drops the article before jobs; English keeps a/an.',
+    },
+  },
+  {
+    id: 'en.gram.preposition.for_since',
+    category: 'grammar',
+    level: 'A2',
+    title: 'For and since with present perfect',
+    targetExplanation:
+      'Use the present perfect, not the present simple, for something that started in the past and continues now. Use for with a period and since with a starting point.',
+    examples: [
+      { incorrect: 'I live here since 2020.', correct: 'I have lived here since 2020.' },
+      {
+        incorrect: 'I study English from three years.',
+        correct: 'I have studied English for three years.',
+      },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'presente + da -> present perfect + for/since',
+      note: 'Italian uses the present with da; English needs the present perfect.',
+    },
+  },
+  {
+    id: 'en.gram.preposition.place',
+    category: 'grammar',
+    level: 'A1',
+    title: 'In, on, at for places',
+    targetExplanation:
+      'Use in for areas and enclosed spaces, on for surfaces and streets, and at for points and events (at home, at work, at the station).',
+    examples: [
+      { incorrect: 'I am in home.', correct: 'I am at home.' },
+      { incorrect: 'See you in the party.', correct: 'See you at the party.' },
+    ],
+  },
+  {
+    id: 'en.gram.verb_pattern.gerund_infinitive',
+    category: 'grammar',
+    level: 'B1',
+    title: 'Verb + -ing or to + verb',
+    targetExplanation:
+      'Some verbs take -ing (enjoy, mind, finish, suggest, look forward to); others take to + verb (want, decide, hope, plan).',
+    examples: [
+      { incorrect: 'I enjoy to travel.', correct: 'I enjoy travelling.' },
+      { incorrect: 'I look forward to see you.', correct: 'I look forward to seeing you.' },
+      { incorrect: 'She suggested to go out.', correct: 'She suggested going out.' },
+    ],
+  },
+  {
+    id: 'en.gram.comparatives',
+    category: 'grammar',
+    level: 'A2',
+    title: 'Comparatives',
+    targetExplanation:
+      'Short adjectives add -er (bigger); long ones use more (more expensive). Never use both. Use than, not of or that.',
+    examples: [
+      { incorrect: 'It is more cheaper.', correct: 'It is cheaper.' },
+      { incorrect: 'She is taller of me.', correct: 'She is taller than me.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'più ... di -> -er/more ... than',
+      note: 'Italian di becomes than; and English does not add more to -er adjectives.',
+    },
+  },
+  {
+    id: 'en.gram.negation.double',
+    category: 'grammar',
+    level: 'A2',
+    title: 'One negative per clause',
+    targetExplanation:
+      'Standard English uses one negative per clause: use any after not, or use no/nothing/nobody alone.',
+    examples: [
+      { incorrect: "I don't know nothing.", correct: "I don't know anything." },
+      { incorrect: 'Nobody never calls me.', correct: 'Nobody ever calls me.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'non ... niente -> not ... anything',
+      note: 'Italian doubles the negative (non so niente); English does not.',
+    },
+  },
+  {
+    id: 'en.gram.question.indirect',
+    category: 'grammar',
+    level: 'B1',
+    title: 'Indirect questions',
+    targetExplanation:
+      'After Can you tell me, Do you know, or I wonder, use normal word order (subject + verb) and no do/does.',
+    examples: [
+      {
+        incorrect: 'Can you tell me where is the station?',
+        correct: 'Can you tell me where the station is?',
+      },
+      {
+        incorrect: 'Do you know what time does it open?',
+        correct: 'Do you know what time it opens?',
+      },
+    ],
+  },
+  {
+    id: 'en.gram.pronoun.possessive_gender',
+    category: 'grammar',
+    level: 'A1',
+    title: 'His or her',
+    targetExplanation:
+      'Choose his or her by the owner, not by the thing owned: Anna and her brother, Marco and his sister.',
+    examples: [
+      { incorrect: 'Anna is with his brother.', correct: 'Anna is with her brother.' },
+      { incorrect: 'Marco called her mother.', correct: 'Marco called his mother.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'suo/sua (agrees with the thing) -> his/her (agrees with the owner)',
+      note: 'Italian suo/sua follows the noun; English his/her follows the person.',
+    },
+  },
+  {
+    id: 'en.lex.verb.say_tell',
+    category: 'lexis',
+    level: 'A2',
+    title: 'Say or tell',
+    targetExplanation:
+      'Tell needs a person after it (tell me). Say does not (say something, say to me).',
+    examples: [
+      { incorrect: 'She said me the truth.', correct: 'She told me the truth.' },
+      { incorrect: 'Can you say me your name?', correct: 'Can you tell me your name?' },
+    ],
+  },
+  {
+    id: 'en.lex.false_friend.common',
+    category: 'lexis',
+    level: 'B1',
+    title: 'Common false friends',
+    targetExplanation:
+      'Some words look Italian but mean something else: eventually = in the end, sensible = reasonable, library = biblioteca, assist = help, pretend = fingere, sympathetic = understanding.',
+    examples: [
+      { incorrect: 'I bought it in a library.', correct: 'I bought it in a bookshop.' },
+      {
+        incorrect: 'He is very sensible, he cries easily.',
+        correct: 'He is very sensitive, he cries easily.',
+      },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'eventualmente/sensibile/libreria -> if needed/sensitive/bookshop',
+      note: 'Similar spelling, different meaning: check these words before using them.',
+    },
+  },
+  {
+    id: 'en.lex.collocation.have_take',
+    category: 'lexis',
+    level: 'A2',
+    title: 'Have and take with everyday actions',
+    targetExplanation:
+      'Use have for meals, drinks, showers, and a good time; take for photos, a break, a bus, and medicine.',
+    examples: [
+      { incorrect: 'I do breakfast at eight.', correct: 'I have breakfast at eight.' },
+      { incorrect: 'Can I make a photo?', correct: 'Can I take a photo?' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'fare colazione/una foto -> have breakfast/take a photo',
+      note: 'Italian fare covers many actions that English splits between have, take, and make.',
+    },
+  },
+  {
     id: 'en.gram.relative_clauses',
     category: 'grammar',
     level: 'B2',
@@ -532,6 +817,26 @@ export const RULES: readonly Rule[] = [
       nativeLang: 'it',
       pattern: 'silent h -> pronounced h',
       note: 'Italian speakers may drop h because it is silent in Italian.',
+    },
+  },
+  {
+    id: 'en.disc.capital_letters',
+    category: 'discourse',
+    level: 'A1',
+    title: 'Capital letters',
+    targetExplanation:
+      'Use a capital letter for I, names, nationalities, languages, days and months.',
+    examples: [
+      {
+        incorrect: 'I am italian and i speak english.',
+        correct: 'I am Italian and I speak English.',
+      },
+      { incorrect: 'See you on monday in june.', correct: 'See you on Monday in June.' },
+    ],
+    l1Transfer: {
+      nativeLang: 'it',
+      pattern: 'lower-case nationality/day/month -> capital letter',
+      note: 'Italian writes italiano, lunedì, giugno in lower case; English capitalises them.',
     },
   },
   {

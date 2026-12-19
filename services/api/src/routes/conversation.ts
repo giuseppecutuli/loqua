@@ -18,6 +18,7 @@ import {
   isUnsafeConversationText,
   generateUuidV7,
   buildConversationContext,
+  orderByLevelFit,
   type ConversationReply,
   type ConversationReport,
   type ConversationScenarioView,
@@ -30,6 +31,7 @@ import type { WSEvents, WSContext, WSMessageReceive } from 'hono/ws';
 import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
+import { acceptRephrasing } from '../services/feedback/rephrasing.js';
 import { maybeRecordStreakRepair } from '../services/gamification/streak-repair.js';
 import {
   createStreamTicket,
@@ -226,6 +228,8 @@ async function submitLearnerTurn(
 class ConversationTurnLimitError extends Error {}
 class ConversationModerationError extends Error {}
 
+// A rewrite is only worth showing when it differs from what the learner said and is not much
+// longer: the point is a shorter, more direct way to say the same thing.
 export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
 
@@ -233,8 +237,14 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     const user = c.get('user');
     const snapshot = await deps.account.getSnapshot(user.id);
     const targetLang = snapshot.profile?.targetLang ?? 'en';
+    const progress = snapshot.profile
+      ? await deps.assessments.getProgress(user.id, snapshot.profile.id)
+      : null;
+    const scenarios = CONVERSATION_SCENARIOS.filter(
+      (scenario) => scenario.targetLang === targetLang,
+    );
     return c.json({
-      scenarios: CONVERSATION_SCENARIOS.filter((scenario) => scenario.targetLang === targetLang).map(
+      scenarios: orderByLevelFit(scenarios, progress?.latest?.overallLevel ?? null).map(
         scenarioView,
       ),
     });
@@ -751,11 +761,14 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     const turns = await deps.sessions.listSessionTurns(user.id, session.id);
     const learnerTurns = turns.filter((turn) => turn.role === 'user').slice(-3);
     const corrections: ConversationReport['corrections'] = [];
+    const rephrasings: ConversationReport['rephrasings'] = [];
+    const ruleBank = RULES.filter((rule) => rule.id.startsWith(`${scenario.targetLang}.`));
+    const allowedRuleIds = new Set(ruleBank.map((rule) => rule.id));
     try {
       for (const turn of learnerTurns) {
         const result = await deps.ai.call({
           promptId: 'correction.evaluate',
-          promptVersion: 2,
+          promptVersion: 4,
           tier: 'fast',
           input: {
             targetLang: scenario.targetLang,
@@ -765,6 +778,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
             cefrLevel: scenario.level,
             learnerText: turn.content,
             scenario: scenario.goal,
+            rules: ruleBank.map((rule) => ({ id: rule.id, title: rule.title })),
           },
           schema: correctionOutputSchema,
           userId: user.id,
@@ -772,8 +786,12 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
         for (const correction of result.data.corrections) {
           if (corrections.length >= 5) break;
           if (!turn.content.includes(correction.span)) continue;
-          if (!RULES.some((rule) => rule.id === correction.ruleId)) continue;
+          if (!allowedRuleIds.has(correction.ruleId)) continue;
           corrections.push(correction);
+        }
+        const natural = acceptRephrasing(turn.content, result.data.natural);
+        if (natural && rephrasings.length < 3) {
+          rephrasings.push({ original: turn.content, natural });
         }
       }
     } catch (error) {
@@ -907,8 +925,16 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
 
     const report: ConversationReport = {
       corrections,
-      focusPoints: [...new Set(corrections.map((correction) => correction.errorType))].slice(0, 3),
+      focusPoints: [
+        ...new Set(
+          corrections.map(
+            (correction) =>
+              ruleBank.find((rule) => rule.id === correction.ruleId)?.title ?? correction.errorType,
+          ),
+        ),
+      ].slice(0, 3),
       usefulPhrases: scenario.targetPhrases.slice(0, 8),
+      rephrasings,
     };
     return c.json({ report });
   });

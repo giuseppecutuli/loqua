@@ -4,36 +4,30 @@
 - **Level scope:** A1-C1
 - **Tier:** fast
 - **Temperature:** 0.4
-- **Max output:** 2000 tokens
-- **Cacheable:** no (offline batch)
-- **Input schema:** `ExerciseGenerateInput`
-- **Output schema:** `ExerciseBatch`
-- **Golden set:** `exercise.v1`
+- **Max output:** ~1300 tokens per call (count <= 8)
+- **Cacheable:** gateway cache by input hash (offline batch)
+- **Input schema:** `exerciseGenerateInputSchema` (`packages/ai/src/prompts/exercise.generate.ts`)
+- **Output schema:** `exerciseGenerateOutputSchema`
+- **Golden set:** `packages/ai/fixtures/exercise.generate.recorded.json` (recorded live, C1 negative inversion)
+- **Expected cost:** ~$0.0008 per call of 6 items with `deepseek-chat`
 
 ## Goal
 
-Generate a small batch of validated exercises for a concept, type, and level, to be inserted
-into the local item bank. This is the prompt that feeds the offline loop; it is not called at
-runtime.
+Generate small batches of original practice and placement items for one concept, type set and
+level, to grow the foundation bank offline. It is never called at runtime: `pnpm content:batch`
+calls it through the gateway, deterministic code validates the drafts, and a human approves them
+before they reach the bank (`packages/content/src/bank/generated.ts`).
 
 ## Input
 
 ```ts
-type ExerciseGenerateInput = {
-  conceptCode: string;
-  conceptLabel: string;
-  referenceExplanation: string;
-  targetLang: string;            // e.g. 'en'
-  nativeLang: string;            // e.g. 'it'
-  explanationMode: 'target_simple' | 'native';
-  ruleId: string | null;         // namespaced: <target_lang>.<category>...
-  skill: SkillDomain;
-  cefrLevel: CefrLevel;
-  types: ExerciseType[];         // allowed subset
-  count: number;                 // 3-10
-  difficultyBand: 1 | 2 | 3 | 4 | 5;
-  contextTags: string[];         // e.g. ['work','daily','travel']
-  avoidPhrases: string[];
+type ExerciseGenerateInput = LanguageContext & {
+  concept: { id; label; description; ruleId: string | null; skill; cefrLevel };
+  purpose: 'practice' | 'assessment';      // assessment = mcq types only
+  types: ExerciseType[];                    // subset of the 7 generation types
+  count: number;                            // 1-8
+  topics: string[];                         // rotated by the planner for variety
+  avoidPrompts: string[];                   // last 40 bank/pending prompts of the concept
 };
 ```
 
@@ -41,13 +35,13 @@ type ExerciseGenerateInput = {
 
 ```ts
 type ExerciseBatch = {
-  items: ItemDraft[];
-  batchSelfCheck: {
-    allUniqueAnswers: boolean;
-    noDuplicates: boolean;
-    cefrConsistent: boolean;
-    notes: string;
-  };
+  items: {
+    type; prompt; audioText: string | null; answerMode: 'mcq' | 'text' | 'order';
+    wordBank: string[] | null; answers: string[];  // answers[0] is the correct one
+    explanation; difficulty: 1-5; topic;
+    selfCheck: { uniqueAnswer; ambiguous; cefrAppropriate; notes };
+  }[];
+  batchSelfCheck: { allUniqueAnswers; noDuplicates; cefrConsistent; notes };
 };
 ```
 
@@ -117,15 +111,19 @@ difficultyEstimate, ruleId and selfCheck.
 
 ## Validation pipeline (deterministic, after generation)
 
-1. Zod on the whole batch; on failure -> repair (max 2).
-2. Discard items with `selfCheck.uniqueAnswer === false` or `ambiguous === true`.
-3. Discard items with a `ruleId` not present in the rule-bank for the active `target_lang`
-   (and not matching the `<target_lang>.` prefix).
-4. Discard semantic duplicates (normalized hash of stem + answer).
-5. Check sentence length and lexical level (frequency list).
-6. Check that `answerKey.accepted` contains `correct`.
-7. Assign initial `difficulty_b` from `difficultyEstimate`.
-8. Only passing items enter `content_packs`.
+Implemented in `acceptGeneratedDrafts` (`packages/content/src/generation.ts`):
+
+1. Zod on the whole batch through the gateway; on failure -> repair (max 2).
+2. Drop the whole batch if `batchSelfCheck` reports duplicates or non-unique answers.
+3. Drop items with `uniqueAnswer=false`, `ambiguous=true` or `cefrAppropriate=false`.
+4. Type must be requested; answer mode must match the type; mcq has 3-5 distinct answers.
+5. `audioText` only and always for listening; cloze prompts contain `___`.
+6. Length: sentence limit per level (A1 10 ... C1 30 words), passages <= 120 words.
+7. Dedupe against the bank and pending batches (case/punctuation-insensitive prompt + audio).
+8. Word banks are rebuilt locally (deterministic shuffle); text answers are de-duplicated.
+9. `difficultyB` = level anchor + (difficulty - 3) x 0.2; id `gen.<concept>.<hash>`.
+10. `validateFoundationItems`; survivors are written as **pending** to
+    `packages/content/generated/<batch>.json`. Only `content:batch approve` moves them into the bank.
 
 ## Example (cloze, B1, present perfect)
 

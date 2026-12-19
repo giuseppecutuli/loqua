@@ -185,3 +185,116 @@ describe('daily session selection', () => {
     expect(session.items).toEqual([]);
   });
 });
+
+describe('adaptive selection with a learner model', () => {
+  const learner = (
+    overrides: Partial<NonNullable<Parameters<typeof buildDailySession>[0]['learner']>> = {},
+  ) => ({
+    skillThetas: { 'skill-grammar': 0, 'skill-vocabulary': 0 },
+    defaultTheta: 0,
+    conceptMastery: {},
+    seenItemIds: [],
+    rotationSeed: 'user-1:2026-11-02',
+    ...overrides,
+  });
+  const levels = [-2, -1, 0, 0.4, 1, 2];
+  const ladder = (prefix: number) =>
+    levels.flatMap((difficultyB, level) =>
+      Array.from({ length: 4 }, (_, copy) =>
+        makeCandidate(prefix + level * 10 + copy, { difficultyB }),
+      ),
+    );
+
+  it('picks new items around the learner level, not the easiest ones', () => {
+    const session = buildDailySession({
+      candidates: ladder(300),
+      knownConceptIds: [],
+      now,
+      size: 6,
+      learner: learner(),
+    });
+    expect(session.items).toHaveLength(6);
+    for (const item of session.items) {
+      expect(item.difficultyB).toBeGreaterThanOrEqual(-1);
+      expect(item.difficultyB).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('brings back an easier concept the learner keeps getting wrong', () => {
+    const gap = makeCandidate(900, { difficultyB: -1, conceptId: 'concept-gap' });
+    const session = buildDailySession({
+      candidates: [...ladder(300), gap],
+      knownConceptIds: [],
+      now,
+      size: 6,
+      learner: learner({ conceptMastery: { 'concept-gap': { mastery: 0.3, evidence: 3 } } }),
+    });
+    const picked = session.items.find((item) => item.itemId === gap.itemId);
+    expect(picked?.rationale).toBe('weak_skill');
+  });
+
+  it('does not repeat items already seen while unseen ones fit', () => {
+    const candidates = ladder(300);
+    const first = buildDailySession({
+      candidates,
+      knownConceptIds: [],
+      now,
+      size: 6,
+      learner: learner(),
+    });
+    const second = buildDailySession({
+      candidates,
+      knownConceptIds: [],
+      now,
+      size: 6,
+      learner: learner({ seenItemIds: first.items.map((item) => item.itemId) }),
+    });
+    const repeated = second.items.filter((item) =>
+      first.items.some((entry) => entry.itemId === item.itemId),
+    );
+    expect(repeated).toHaveLength(0);
+  });
+
+  it('rotates equally suitable items from day to day, deterministically', () => {
+    const candidates = Array.from({ length: 40 }, (_, index) => makeCandidate(400 + index));
+    const pick = (seed: string) =>
+      buildDailySession({
+        candidates,
+        knownConceptIds: [],
+        now,
+        size: 6,
+        learner: learner({ rotationSeed: seed }),
+      }).items.map((item) => item.itemId);
+    expect(pick('user-1:2026-11-02')).toEqual(pick('user-1:2026-11-02'));
+    expect(pick('user-1:2026-11-02')).not.toEqual(pick('user-1:2026-11-03'));
+  });
+
+  it('falls back to seen or off-level items rather than an empty session', () => {
+    const candidates = [
+      makeCandidate(500, { difficultyB: -2 }),
+      makeCandidate(501, { difficultyB: 0 }),
+    ];
+    const session = buildDailySession({
+      candidates,
+      knownConceptIds: [],
+      now,
+      size: 2,
+      learner: learner({ seenItemIds: ['item-501'] }),
+    });
+    expect(session.items.map((item) => item.itemId).sort()).toEqual(['item-500', 'item-501']);
+    expect(session.counts.fallback).toBe(2);
+  });
+
+  it('uses the skill theta of each item', () => {
+    const easySkill = makeCandidate(600, { difficultyB: -1, skill: 'vocabulary' });
+    const hardSkill = makeCandidate(601, { difficultyB: -1, skill: 'grammar' });
+    const session = buildDailySession({
+      candidates: [easySkill, hardSkill],
+      knownConceptIds: [],
+      now,
+      size: 1,
+      learner: learner({ skillThetas: { 'skill-grammar': 1.2, 'skill-vocabulary': -1 } }),
+    });
+    expect(session.items[0]?.itemId).toBe(easySkill.itemId);
+  });
+});

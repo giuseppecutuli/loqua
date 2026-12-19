@@ -127,6 +127,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.route(
     '/v1/sessions',
     createSessionRoutes({
+      ai: deps.ai,
+      transcribe: deps.transcribe,
       account: deps.account,
       assessments: deps.assessments,
       sessions: deps.sessions,
