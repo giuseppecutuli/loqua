@@ -15,6 +15,7 @@
     "android:doctor": "node tools/android/doctor.mjs",
     "android:reverse": "node tools/android/reverse.mjs",
     "web": "pnpm --filter @loqua/app web",
+    "web:cloud": "pnpm --filter @loqua/app web:cloud",
     "edge:build": "pnpm --filter @loqua/api exec node scripts/build-edge.mjs",
     "api:dev": "pnpm --filter @loqua/api dev",
     "test": "vitest",

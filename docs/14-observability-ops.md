@@ -73,6 +73,7 @@ Rules:
   AI_DAILY_BUDGET_USD, AI_GLOBAL_DAILY_BUDGET_USD). `SUPABASE_URL` and `SUPABASE_DB_URL` are
   injected by the platform. Migrations: `DATABASE_URL=<cloud> node
   packages/db/postgres/scripts/migrate.mjs --remote`, then `pnpm seed:content`.
+  `pnpm web:cloud` runs the web app against the cloud project; it ignores `.env.local`.
 
 ## 2. SLOs
 

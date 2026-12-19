@@ -75,6 +75,7 @@ pnpm smoke:speaking:live   # live AssemblyAI STT + DeepSeek speaking placement
 pnpm smoke:speaking:web    # browser mic -> Expo web -> API -> AssemblyAI E2E
 pnpm api:dev               # Hono API (AI gateway, export/delete)
 pnpm edge:build            # bundle the API for the Supabase Edge Function (ADR-026)
+pnpm web:cloud             # web app against Supabase Cloud + Edge Function (.env only)
 pnpm dev
 pnpm android
 pnpm android:doctor       # SDK/adb/emulator/JDK/AVD preflight
