@@ -31,6 +31,14 @@ export const ASSESSMENT_ITEM_TYPES = [
 
 export type AssessmentItemType = (typeof ASSESSMENT_ITEM_TYPES)[number];
 
+export const ANSWER_MODES = ['mcq', 'text', 'order', 'write', 'speak'] as const;
+
+export type AnswerMode = (typeof ANSWER_MODES)[number];
+
+export function isAnswerMode(value: unknown): value is AnswerMode {
+  return typeof value === 'string' && (ANSWER_MODES as readonly string[]).includes(value);
+}
+
 export const PLACEMENT_SKILLS = [
   'grammar',
   'vocabulary',
@@ -40,6 +48,10 @@ export const PLACEMENT_SKILLS = [
 ] as const;
 
 export type PlacementSkill = (typeof PLACEMENT_SKILLS)[number];
+
+export function isPlacementSkill(skill: SkillDomain): skill is PlacementSkill {
+  return (PLACEMENT_SKILLS as readonly SkillDomain[]).includes(skill);
+}
 
 export const PLACEMENT_TARGETS: Record<PlacementSkill, number> = {
   grammar: 5,
@@ -71,14 +83,14 @@ const assessmentItemBaseSchema = z.object({
   id: z.string().min(1).max(120),
   targetLang: z.string().min(2).max(20),
   type: z.enum(ASSESSMENT_ITEM_TYPES),
-  skill: z.enum(PLACEMENT_SKILLS),
+  skill: skillDomainSchema,
   skillId: z.string().min(1).max(120),
   cefrLevel: cefrLevelSchema,
   conceptId: z.string().min(1).max(120),
   difficultyB: z.number().finite().min(-5).max(5),
   prompt: z.string().min(1).max(2000),
   audioText: z.string().min(1).max(3000).optional(),
-  answerMode: z.enum(['mcq', 'text', 'order']).optional(),
+  answerMode: z.enum(ANSWER_MODES).optional(),
   wordBank: z.array(z.string().min(1).max(80)).min(2).max(20).optional(),
   options: z.array(assessmentOptionSchema).min(0).max(5),
   correctOptionId: z.string().min(1).max(40),
@@ -334,9 +346,13 @@ export function recordPlacementAnswer(
   optionId: string,
   now: Date,
 ): RecordPlacementAnswerResult {
+  const skill = item.skill;
+  if (!isPlacementSkill(skill)) {
+    throw new Error(`placement cannot score ${skill} items`);
+  }
   const correct = optionId === item.correctOptionId;
   const outcome: 'correct' | 'incorrect' = correct ? 'correct' : 'incorrect';
-  const estimate = updateSkillEstimate(state.skills[item.skill], item, correct);
+  const estimate = updateSkillEstimate(state.skills[skill], item, correct);
   const lastConceptIds = [...state.lastConceptIds, item.conceptId].slice(-2);
   const consecutive =
     state.consecutive?.outcome === outcome
@@ -347,12 +363,12 @@ export function recordPlacementAnswer(
     correct,
     state: {
       ...state,
-      skills: withSkill(state.skills, item.skill, estimate),
+      skills: withSkill(state.skills, skill, estimate),
       responses: [
         ...state.responses,
         {
           itemId: item.id,
-          skill: item.skill,
+          skill,
           conceptId: item.conceptId,
           correct,
           answeredAt: now.toISOString(),
