@@ -14,8 +14,10 @@ import {
 import { COMMON_ERROR_CONCEPTS, COMMON_ERRORS_BANK } from './common-errors.js';
 import { CONVERSATION_BANK, CONVERSATION_CONCEPTS } from './conversation.js';
 import { LISTENING_LIFE_BANK, LISTENING_LIFE_CONCEPTS } from './listening-life.js';
+import { LISTENING_MORE_BANK, LISTENING_MORE_CONCEPTS } from './listening-more.js';
 import { PLAIN_SPEECH_BANK, PLAIN_SPEECH_CONCEPTS } from './plain-speech.js';
 import { PRODUCTION_TASKS_BANK } from './production-tasks.js';
+import { PRODUCTION_TASKS_MORE_BANK } from './production-tasks-more.js';
 import { EVERYDAY_VOCAB_BANK, EVERYDAY_VOCAB_CONCEPTS } from './everyday-vocab.js';
 import { DEPTH_VOCABULARY_BANK, DEPTH_VOCABULARY_CONCEPTS } from './depth-vocabulary.js';
 import { EXERCISE_MODES_BANK } from './exercise-modes.js';
@@ -42,9 +44,12 @@ export {
   COMMON_ERRORS_BANK,
   LISTENING_LIFE_BANK,
   LISTENING_LIFE_CONCEPTS,
+  LISTENING_MORE_BANK,
+  LISTENING_MORE_CONCEPTS,
   PLAIN_SPEECH_BANK,
   PLAIN_SPEECH_CONCEPTS,
   PRODUCTION_TASKS_BANK,
+  PRODUCTION_TASKS_MORE_BANK,
   EVERYDAY_VOCAB_BANK,
   EVERYDAY_VOCAB_CONCEPTS,
   CONVERSATION_CONCEPTS,
@@ -95,6 +100,8 @@ export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
   PLAIN_SPEECH_BANK,
   EVERYDAY_VOCAB_BANK,
   PRODUCTION_TASKS_BANK,
+  PRODUCTION_TASKS_MORE_BANK,
+  LISTENING_MORE_BANK,
 ];
 
 const ALL_CONCEPTS_BY_ID = new Map(
@@ -106,6 +113,7 @@ const ALL_CONCEPTS_BY_ID = new Map(
     ...CONVERSATION_CONCEPTS,
     ...COMMON_ERROR_CONCEPTS,
     ...LISTENING_LIFE_CONCEPTS,
+    ...LISTENING_MORE_CONCEPTS,
     ...PLAIN_SPEECH_CONCEPTS,
     ...EVERYDAY_VOCAB_CONCEPTS,
   ].map((concept) => [concept.id, concept]),
