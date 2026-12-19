@@ -260,7 +260,8 @@ function createTestApp(
   };
   const account = options.shared?.account ?? new InMemoryAccountRepository();
   const assessments =
-    options.shared?.assessments ?? new InMemoryAssessmentRepository(options.items ?? []);
+    options.shared?.assessments ??
+    new InMemoryAssessmentRepository(options.items ?? [], () => now);
   const sessions = options.shared?.sessions ?? new InMemorySessionRepository();
   const media = options.media ?? seededMediaStore();
   const registration = registerDevice([], {
