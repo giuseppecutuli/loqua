@@ -14,6 +14,7 @@ import {
 import { COMMON_ERROR_CONCEPTS, COMMON_ERRORS_BANK } from './common-errors.js';
 import { CONVERSATION_BANK, CONVERSATION_CONCEPTS } from './conversation.js';
 import { LISTENING_LIFE_BANK, LISTENING_LIFE_CONCEPTS } from './listening-life.js';
+import { GENERATED_BANK } from './generated.js';
 import { LISTENING_MORE_BANK, LISTENING_MORE_CONCEPTS } from './listening-more.js';
 import { PLAIN_SPEECH_BANK, PLAIN_SPEECH_CONCEPTS } from './plain-speech.js';
 import { PRODUCTION_TASKS_BANK } from './production-tasks.js';
@@ -46,6 +47,7 @@ export {
   LISTENING_LIFE_CONCEPTS,
   LISTENING_MORE_BANK,
   LISTENING_MORE_CONCEPTS,
+  GENERATED_BANK,
   PLAIN_SPEECH_BANK,
   PLAIN_SPEECH_CONCEPTS,
   PRODUCTION_TASKS_BANK,
@@ -102,6 +104,7 @@ export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
   PRODUCTION_TASKS_BANK,
   PRODUCTION_TASKS_MORE_BANK,
   LISTENING_MORE_BANK,
+  GENERATED_BANK,
 ];
 
 const ALL_CONCEPTS_BY_ID = new Map(

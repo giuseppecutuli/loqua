@@ -6,7 +6,7 @@ import type { Concept } from '../knowledge-graph.js';
 // Shared authoring helpers for hand-written packs. Item ids are `<idPrefix>.<key>.<n>`, so a
 // pack keeps stable ids as long as each concept key and the spec order stay the same.
 
-const LEVEL_DIFFICULTY: Record<CefrLevel, number> = {
+export const LEVEL_DIFFICULTY: Record<CefrLevel, number> = {
   A1: -2,
   A2: -1,
   B1: 0,

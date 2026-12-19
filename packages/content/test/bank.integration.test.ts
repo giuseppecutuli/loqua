@@ -4,8 +4,8 @@ import { ALL_CONCEPTS, FOUNDATION_ITEMS, FOUNDATION_BANKS } from '../src/bank/in
 import { validateFoundationItems } from '../src/item-bank.js';
 
 describe('foundation bank integration', () => {
-  it('contains 1597 uniquely identified items across twenty-eight packs', () => {
-    expect(FOUNDATION_BANKS).toHaveLength(28);
+  it('contains 1597 uniquely identified items across twenty-nine packs', () => {
+    expect(FOUNDATION_BANKS).toHaveLength(29);
     expect(FOUNDATION_ITEMS).toHaveLength(1597);
     expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(1597);
   });
