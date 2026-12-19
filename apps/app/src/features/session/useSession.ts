@@ -4,6 +4,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { savePhrase } from '../phrases/api';
 import { startSession, submitSessionAttempt } from './api';
 
+export interface MissedItem {
+  readonly prompt: string;
+  readonly answer: string;
+  readonly explanation: string;
+}
+
+export interface SessionResults {
+  readonly answered: number;
+  readonly correct: number;
+  readonly missed: readonly MissedItem[];
+}
+
+const EMPTY_RESULTS: SessionResults = { answered: 0, correct: 0, missed: [] };
+
 export interface SessionController {
   readonly loading: boolean;
   readonly error: boolean;
@@ -12,6 +26,7 @@ export interface SessionController {
   readonly selected: string | null;
   readonly busy: boolean;
   readonly phraseSaved: boolean;
+  readonly results: SessionResults;
   choose(answer: { readonly optionId?: string; readonly text?: string }): Promise<void>;
   saveCurrentPhrase(text: string, sourceRef: string): Promise<void>;
   advance(): void;
@@ -27,6 +42,7 @@ export function useSession(): SessionController {
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [phraseSaved, setPhraseSaved] = useState(false);
+  const [results, setResults] = useState<SessionResults>(EMPTY_RESULTS);
   const itemStartedAt = useRef(Date.now());
 
   const load = useCallback(async () => {
@@ -36,6 +52,7 @@ export function useSession(): SessionController {
     setSelected(null);
     setPendingSession(null);
     setPhraseSaved(false);
+    setResults(EMPTY_RESULTS);
     try {
       setSession(await startSession());
     } catch {
@@ -69,6 +86,25 @@ export function useSession(): SessionController {
         );
         setPendingSession(response.session);
         setFeedback(response.feedback);
+        const result = response.feedback;
+        const answerText =
+          result.correctAnswer ??
+          current.item.options.find((option) => option.id === result.correctOptionId)?.text ??
+          '';
+        setResults((previous) => ({
+          answered: previous.answered + 1,
+          correct: previous.correct + (result.correct ? 1 : 0),
+          missed: result.correct
+            ? previous.missed
+            : [
+                ...previous.missed,
+                {
+                  prompt: current.item.prompt,
+                  answer: answerText,
+                  explanation: result.explanation,
+                },
+              ],
+        }));
       } catch {
         setError(true);
         setSelected(null);
@@ -110,6 +146,7 @@ export function useSession(): SessionController {
     selected,
     busy,
     phraseSaved,
+    results,
     choose,
     saveCurrentPhrase,
     advance,

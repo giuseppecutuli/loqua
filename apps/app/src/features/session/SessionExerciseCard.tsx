@@ -106,6 +106,9 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
           {(item.wordBank ?? []).map((token, index) => (
             <Pressable
               key={`${token}-${index}`}
+              accessibilityRole="button"
+              accessibilityLabel={token}
+              accessibilityState={{ selected: tokens.includes(token) }}
               onPress={() => toggleToken(token)}
               style={[styles.token, tokens.includes(token) ? styles.tokenSelected : null]}
             >

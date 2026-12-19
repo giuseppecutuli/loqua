@@ -11,15 +11,8 @@ import { ProgressBar } from '../../src/components/ProgressBar';
 import { Screen } from '../../src/components/Screen';
 import { NotificationBanner } from '../../src/features/notifications/NotificationBanner';
 import { useToday } from '../../src/features/today/useToday';
-import { GOAL_LABELS } from '../../src/lib/labels';
+import { GOAL_LABELS, QUEST_LABELS } from '../../src/lib/labels';
 import { useProfile } from '../../src/providers/ProfileProvider';
-
-const QUEST_KEYS: Record<string, TranslationKey> = {
-  'daily.streak': 'gamification.quest.streak',
-  'daily.correct': 'gamification.quest.correct',
-  'daily.fast': 'gamification.quest.fast',
-  'weekly.consistency': 'gamification.mission.consistency',
-};
 
 const SKILL_KEYS: Record<SkillDomain, TranslationKey> = {
   grammar: 'progress.skill.grammar',
@@ -115,7 +108,7 @@ export default function TodayScreen() {
         <Card>
           <Text style={styles.title}>{t('today.quests')}</Text>
           {quests.map((quest) => {
-            const label = t(QUEST_KEYS[quest.id] ?? 'gamification.quest.streak');
+            const label = t(QUEST_LABELS[quest.id] ?? 'gamification.quest.streak');
             return (
               <View key={quest.id} style={styles.quest}>
                 <View style={styles.questRow}>

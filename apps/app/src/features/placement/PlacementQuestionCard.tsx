@@ -99,6 +99,7 @@ export function PlacementQuestionCard({
               key={option.id}
               testID={`placement-option-${option.id}`}
               accessibilityRole="button"
+              accessibilityLabel={option.text}
               accessibilityState={{ disabled, selected: selected === option.id }}
               disabled={disabled}
               onPress={() => onChoose(option.id)}
