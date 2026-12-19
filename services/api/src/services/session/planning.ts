@@ -6,11 +6,15 @@ import {
   canUseVoice,
   type AssessmentItem,
   type ConsentRecord,
+  type SessionConceptEvidence,
+  type SessionLearnerModel,
   type SessionCandidate,
 } from '@loqua/core';
 
 import type { AccountRepository } from '../../repos/account.js';
 import type { AssessmentStore } from '../../repos/assessment.js';
+import type { ConceptStateRecord } from '@loqua/db-postgres';
+
 import type { SessionItemRecord, SessionRecord, SessionStore } from '../../repos/session.js';
 import type { ProductionDeps } from './production.js';
 
@@ -37,6 +41,36 @@ export function canServeItem(
   if (item.answerMode === 'write') return aiConfigured && canProcessAi(consents);
   if (item.answerMode === 'speak') return aiConfigured && canUseVoice(consents);
   return true;
+}
+
+const EPOCH = '1970-01-01T00:00:00.000Z';
+
+async function buildLearnerModel(
+  deps: SessionDeps,
+  userId: string,
+  itemsById: ReadonlyMap<string, AssessmentItem>,
+  conceptStates: readonly ConceptStateRecord[],
+): Promise<SessionLearnerModel> {
+  const skillThetas: Record<string, number> = {};
+  for (const skillId of new Set([...itemsById.values()].map((item) => item.skillId))) {
+    const state = await deps.sessions.getSkillState(userId, skillId);
+    if (state) skillThetas[skillId] = state.theta;
+  }
+  const thetas = Object.values(skillThetas);
+  const conceptMastery: Record<string, SessionConceptEvidence> = {};
+  for (const state of conceptStates) {
+    conceptMastery[state.conceptId] = { mastery: state.mastery, evidence: state.evidenceCount };
+  }
+  const attempts = await deps.sessions.listAttemptsSince(userId, EPOCH);
+  return {
+    skillThetas,
+    // Skills never measured start from the learner's average level (B1 centre when unknown).
+    defaultTheta:
+      thetas.length > 0 ? thetas.reduce((sum, theta) => sum + theta, 0) / thetas.length : 0,
+    conceptMastery,
+    seenItemIds: [...new Set(attempts.map((attempt) => attempt.itemId))],
+    rotationSeed: `${userId}:${deps.now().toISOString().slice(0, 10)}`,
+  };
 }
 
 function sessionSize(dailyMinutes: number): number {
@@ -98,14 +132,17 @@ export async function ensureSession(
     });
   }
 
-  const knownConceptIds = (await deps.sessions.listConceptStates(userId))
+  const conceptStates = await deps.sessions.listConceptStates(userId);
+  const knownConceptIds = conceptStates
     .filter((state) => state.mastery >= 0.85)
     .map((state) => state.conceptId);
+  const learner = await buildLearnerModel(deps, userId, itemsById, conceptStates);
   const plan = buildDailySession({
     candidates,
     knownConceptIds,
     now: deps.now(),
     size: sessionSize(dailyMinutes),
+    learner,
   });
   if (plan.items.length === 0) return null;
 

@@ -33,13 +33,38 @@ export interface SessionCandidate {
   readonly dueAt?: string;
 }
 
+export interface SessionConceptEvidence {
+  readonly mastery: number;
+  readonly evidence: number;
+}
+
+export interface SessionLearnerModel {
+  // Ability per skill id on the item difficulty scale (A2 ~ -1, B1 ~ 0, B2 ~ 1).
+  readonly skillThetas: Readonly<Record<string, number>>;
+  readonly defaultTheta: number;
+  readonly conceptMastery: Readonly<Record<string, SessionConceptEvidence>>;
+  // Items already attempted: they return through spaced review, not as new items.
+  readonly seenItemIds: readonly string[];
+  // Changes daily (e.g. user id + date) so equally suitable items rotate.
+  readonly rotationSeed: string;
+}
+
 export interface DailySessionInput {
   readonly candidates: readonly SessionCandidate[];
   readonly knownConceptIds: readonly string[];
   readonly now: Date;
   readonly size?: number;
   readonly weakSkillIds?: readonly string[];
+  readonly learner?: SessionLearnerModel;
 }
+
+// New items aim slightly above the learner (i+1); concepts studied but still below this mastery
+// are remediated even when easier than the learner's level.
+export const SESSION_TARGET_STRETCH = 0.3;
+export const SESSION_GAP_MASTERY = 0.5;
+const SESSION_TOO_EASY = -1.25;
+const SESSION_TOO_HARD = 1.5;
+const FIT_BUCKET = 0.5;
 
 export interface SessionItem {
   readonly itemId: string;
@@ -77,6 +102,41 @@ export interface DailySession {
 
 interface BucketedCandidate extends SessionCandidate {
   readonly block: SessionBlockKind;
+  // 0 remediation, 1 in level window, 2 only as fallback (seen, too easy or too hard).
+  readonly tier: number;
+  readonly fit: number;
+  readonly rotation: number;
+  readonly remediation: boolean;
+}
+
+function hashString(value: string): number {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+function adaptiveFields(
+  candidate: SessionCandidate,
+  learner: SessionLearnerModel | undefined,
+  seen: ReadonlySet<string>,
+): Pick<BucketedCandidate, 'tier' | 'fit' | 'rotation' | 'remediation'> {
+  if (!learner || candidate.sourceType === 'review') {
+    return { tier: 1, fit: 0, rotation: 0, remediation: false };
+  }
+  const theta = learner.skillThetas[candidate.skillId] ?? learner.defaultTheta;
+  const gap = candidate.difficultyB - theta;
+  const concept = learner.conceptMastery[candidate.conceptId];
+  const remediation =
+    concept !== undefined && concept.evidence > 0 && concept.mastery < SESSION_GAP_MASTERY;
+  const rotation = hashString(`${learner.rotationSeed}|${candidate.itemId}`);
+  const offLevel = gap < SESSION_TOO_EASY || gap > SESSION_TOO_HARD;
+  const tier = seen.has(candidate.itemId) ? 2 : remediation ? 0 : offLevel ? 2 : 1;
+  const target = remediation ? -SESSION_TARGET_STRETCH : SESSION_TARGET_STRETCH;
+  const fit = Math.round(Math.abs(gap - target) / FIT_BUCKET);
+  return { tier, fit, rotation, remediation: remediation && !seen.has(candidate.itemId) };
 }
 
 function allocateQuotas(size: number): Record<SessionBlockKind, number> {
@@ -143,13 +203,22 @@ function dueAtMs(candidate: SessionCandidate): number {
   return Number.isFinite(parsed) ? parsed : Number.NEGATIVE_INFINITY;
 }
 
-function orderBucket(candidates: readonly BucketedCandidate[]): readonly BucketedCandidate[] {
+function orderBucket(
+  candidates: readonly BucketedCandidate[],
+  adaptive: boolean,
+): readonly BucketedCandidate[] {
   return candidates.slice().sort((first, second) => {
     if (first.block === 'review' && second.block === 'review') {
       const dueDiff = dueAtMs(first) - dueAtMs(second);
       if (dueDiff !== 0) return dueDiff;
     }
-    if (first.difficultyB !== second.difficultyB) return first.difficultyB - second.difficultyB;
+    if (adaptive) {
+      if (first.tier !== second.tier) return first.tier - second.tier;
+      if (first.fit !== second.fit) return first.fit - second.fit;
+      if (first.rotation !== second.rotation) return first.rotation - second.rotation;
+    } else if (first.difficultyB !== second.difficultyB) {
+      return first.difficultyB - second.difficultyB;
+    }
     return first.itemId.localeCompare(second.itemId);
   });
 }
@@ -159,7 +228,7 @@ function rationaleFor(
   weakSkillIds: ReadonlySet<string>,
   fallback: boolean,
 ): SessionRationaleCode {
-  if (weakSkillIds.has(candidate.skillId)) return 'weak_skill';
+  if (weakSkillIds.has(candidate.skillId) || candidate.remediation) return 'weak_skill';
   if (candidate.block === 'review') return 'due_review';
   if (candidate.block === 'production') return 'production_practice';
   return fallback ? 'fallback_foundation' : 'new_concept';
@@ -175,6 +244,8 @@ export function buildDailySession(input: DailySessionInput): DailySession {
   const knownConcepts = new Set(input.knownConceptIds);
   const weakSkillIds = new Set(input.weakSkillIds ?? []);
   const quotas = allocateQuotas(size);
+  const seen = new Set(input.learner?.seenItemIds ?? []);
+  const adaptive = input.learner !== undefined;
   const buckets: Record<SessionBlockKind, BucketedCandidate[]> = {
     review: [],
     input: [],
@@ -185,13 +256,13 @@ export function buildDailySession(input: DailySessionInput): DailySession {
     if (knownConcepts.has(candidate.conceptId)) continue;
     if (!isDue(candidate, nowMs)) continue;
     const block = naturalBlock(candidate);
-    buckets[block].push({ ...candidate, block });
+    buckets[block].push({ ...candidate, block, ...adaptiveFields(candidate, input.learner, seen) });
   }
 
   const ordered: Record<SessionBlockKind, readonly BucketedCandidate[]> = {
-    review: orderBucket(buckets.review),
-    input: orderBucket(buckets.input),
-    production: orderBucket(buckets.production),
+    review: orderBucket(buckets.review, adaptive),
+    input: orderBucket(buckets.input, adaptive),
+    production: orderBucket(buckets.production, adaptive),
   };
 
   const selected: SessionItem[] = [];
@@ -225,6 +296,7 @@ export function buildDailySession(input: DailySessionInput): DailySession {
     let taken = 0;
     for (const candidate of ordered[kind]) {
       if (taken >= quota) break;
+      if (candidate.tier > 1) continue;
       if (!canSelect(candidate)) continue;
       select(candidate, false);
       taken += 1;
