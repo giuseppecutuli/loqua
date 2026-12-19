@@ -10,6 +10,10 @@
   "scripts": {
     "dev": "pnpm --filter @loqua/app dev",
     "android": "pnpm --filter @loqua/app android",
+    "android:build": "pnpm --filter @loqua/app android:build",
+    "android:dev": "pnpm --filter @loqua/app android:dev",
+    "android:doctor": "node tools/android/doctor.mjs",
+    "android:reverse": "node tools/android/reverse.mjs",
     "web": "pnpm --filter @loqua/app web",
     "api:dev": "pnpm --filter @loqua/api dev",
     "test": "vitest",

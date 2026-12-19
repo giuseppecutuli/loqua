@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node ../../tools/env/run.mjs expo start",
     "android": "node ../../tools/env/run.mjs expo start --android",
+    "android:build": "node ../../tools/env/run.mjs expo run:android",
+    "android:dev": "node ../../tools/env/run.mjs expo start --dev-client",
     "web": "node ../../tools/env/run.mjs expo start --web",
     "build:web": "node ../../tools/env/run.mjs expo export -p web",
     "smoke:supabase": "node scripts/smoke-supabase.mjs",

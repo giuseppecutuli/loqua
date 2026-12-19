@@ -183,11 +183,11 @@ PR pipeline (also in `.github/workflows/verify.yml`):
 5. `pnpm db:migration-test` (previous-version upgrade keeps fixtures)
    and `pnpm db:backup-drill` (local dump/restore into a throwaway database)
 6. RLS two-user isolation tests
-8. `pnpm db:check` (Postgres schema drift)
-9. `pnpm eval:recorded` (fixtures, no network, no cost) for prompt/content changes
-10. Prompt-injection red-team suite
-11. Web build
-12. (nightly) `pnpm eval` live sampled, Playwright, Maestro, load tests
+7. `pnpm db:check` (Postgres schema drift)
+8. `pnpm eval:recorded` (fixtures, no network, no cost) for prompt/content changes
+9. Prompt-injection red-team suite
+10. Web build
+11. (nightly) `pnpm eval` live sampled, Playwright, Maestro, load tests
 
 Rules:
 
@@ -197,6 +197,24 @@ Rules:
 - Fixtures contain no PII and no keys.
 
 ## 5. Manual tests
+
+### 5.0 Local Android emulator
+
+See `.opencode/skills/android-emulator/SKILL.md` for the full workflow.
+
+- `pnpm android:doctor` checks SDK, adb, emulator, AVD, JDK, and `.env.local`.
+- Start the AVD in Android Studio, then `pnpm android:reverse` (maps 54321, 8787, 8081;
+  required because the app uses `localhost`, not `10.0.2.2`).
+- Start local services on the host: `pnpm supabase:start`, `pnpm supabase:local:reset`
+  (full stack), `pnpm api:dev`.
+- Quick loop: `pnpm android` (Expo Go). Full native loop: install
+  `build-tools;37.0.0`, `ndk;27.1.12297006`, `cmake;3.30.5`, then `pnpm android:build`
+  and later `pnpm android:dev`.
+- `.env.local` should keep `EXPO_PUBLIC_API_URL=http://localhost:8787` and
+  `EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321`; `adb reverse` maps them to the host.
+- Test onboarding, email magic-link sign-in (`loqua://`, Mailpit at 54324), session,
+  microphone denied, notification permission denied, and media.
+- Generated `apps/app/android/` is gitignored; never commit it.
 
 ### 5.1 Session checklist
 

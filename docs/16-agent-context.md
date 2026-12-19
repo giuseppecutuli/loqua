@@ -144,6 +144,7 @@ pnpm supabase:start / supabase:local:reset / supabase:reset
 pnpm infra:up / infra:down / infra:logs / infra:monitoring
 pnpm api:dev
 pnpm dev / android / web
+pnpm android:doctor / android:reverse / android:build / android:dev
 pnpm test / test:ci / test:rls / typecheck / lint / content:review
 pnpm db:generate / db:migrate / db:check / db:migration-test / db:backup-drill
 pnpm seed
@@ -171,6 +172,7 @@ node tools/verify/verify.mjs --level=fast|core|full
 | Ops/observability      | `docs/14-observability-ops.md`                               |
 | Agent workflow         | `docs/15-agent-workflow.md`, `.opencode/skills/`             |
 | Media recs             | `docs/12-media-recommendations.md`                           |
+| Android emulator       | `.opencode/skills/android-emulator/SKILL.md`                 |
 
 ## Invariants to never break
 

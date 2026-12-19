@@ -54,7 +54,7 @@ tools/eval          prompt evaluation harness
 tools/verify        autonomous verification harness (compact output)
 tools/seed          content import/generation
 tools/db            reset, RLS, smoke tools
-.opencode/skills    project skills (token efficiency, verify, content, eval, media)
+.opencode/skills    project skills (token efficiency, verify, content, eval, media, android emulator)
 docs/               PRD, architecture, specs; start from docs/16-agent-context.md
 ```
 
@@ -74,6 +74,10 @@ pnpm smoke:speaking:web    # browser mic -> Expo web -> API -> AssemblyAI E2E
 pnpm api:dev               # Hono API (AI gateway, export/delete)
 pnpm dev
 pnpm android
+pnpm android:doctor       # SDK/adb/emulator/JDK/AVD preflight
+pnpm android:reverse      # map emulator localhost ports to the host
+pnpm android:build        # expo run:android development build
+pnpm android:dev          # Metro for the installed dev build
 pnpm web
 pnpm test            # Vitest, watch locally
 pnpm test:ci         # Vitest run + coverage
@@ -139,7 +143,8 @@ If a command does not exist yet (phase 0), do not invent it: add the script to
 ## Project skills
 
 `.opencode/skills/`: `token-efficient-dev`, `autonomous-verify`, `supabase-sync`,
-`adaptive-content`, `prompt-eval`, `media-recs`. Load only the matching skill.
+`adaptive-content`, `prompt-eval`, `media-recs`, `android-emulator`. Load only the matching
+skill.
 
 ## Autonomy boundaries
 
