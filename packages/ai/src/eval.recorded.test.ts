@@ -24,6 +24,12 @@ import {
   type ConversationTurnInput,
   type ConversationTurnOutput,
 } from './prompts/conversation.turn.js';
+import {
+  productionEvaluateInputSchema,
+  productionEvaluateOutputSchema,
+  type ProductionEvaluateInput,
+  type ProductionEvaluateOutput,
+} from './prompts/production.evaluate.js';
 import type { AiProvider, ProviderRequest, ProviderResponse } from './types.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -139,5 +145,33 @@ describe('recorded eval: conversation.turn', () => {
       true,
     );
     expect(conversationTurnOutputSchema.safeParse({ reply: '' }).success).toBe(false);
+  });
+});
+
+describe('recorded eval: production.evaluate', () => {
+  it('rates an on-task answer with rule-cited corrections and a shorter natural version', async () => {
+    const fixture = loadFixture('production.evaluate.recorded.json');
+    const input: ProductionEvaluateInput = productionEvaluateInputSchema.parse(fixture.input);
+    const costs = new InMemoryCostSink();
+    const gateway = createGateway({ provider: new RecordedProvider(fixture), costSink: costs });
+
+    const result = await gateway.call<ProductionEvaluateInput, ProductionEvaluateOutput>({
+      promptId: fixture.promptId,
+      promptVersion: fixture.promptVersion,
+      tier: 'fast',
+      input,
+      schema: productionEvaluateOutputSchema,
+    });
+
+    expect(result.data.taskAchieved).toBe(true);
+    expect(result.data.corrections.length).toBeGreaterThan(0);
+    for (const correction of result.data.corrections) {
+      expect(input.learnerText).toContain(correction.span);
+      expect(input.rules.map((rule) => rule.id)).toContain(correction.ruleId);
+    }
+    expect(result.data.natural).not.toBeNull();
+    expect(result.data.natural).not.toBe(input.learnerText);
+    expect(result.meta.repairs).toBe(0);
+    expect(costs.entries).toHaveLength(1);
   });
 });

@@ -5,6 +5,7 @@ import { correctionEvaluatePrompt } from './prompts/correction.evaluate.js';
 import { mediaExplainPrompt } from './prompts/media.explain.js';
 import { mediaGuidePrompt } from './prompts/media.guide.js';
 import { mediaReflectPrompt } from './prompts/media.reflect.js';
+import { productionEvaluatePrompt } from './prompts/production.evaluate.js';
 import type { ModelTier, OutputParser, PromptSpec } from './types.js';
 
 export interface RegisteredPrompt {
@@ -45,6 +46,7 @@ const PROMPTS: readonly RegisteredPrompt[] = [
   toRegistered(mediaExplainPrompt),
   toRegistered(mediaGuidePrompt),
   toRegistered(mediaReflectPrompt),
+  toRegistered(productionEvaluatePrompt),
 ];
 
 const REGISTRY = new Map(PROMPTS.map((prompt) => [`${prompt.id}@${prompt.version}`, prompt]));
