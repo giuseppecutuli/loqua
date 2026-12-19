@@ -126,10 +126,13 @@ export default function SessionScreen() {
         eyebrow={eyebrow}
         selected={session.selected}
         feedback={session.feedback}
+        production={session.production}
         busy={session.busy}
         error={session.error}
+        errorCode={session.errorCode}
         phraseSaved={session.phraseSaved}
         onChoose={(answer) => void session.choose(answer)}
+        onSkip={() => void session.skip()}
         onSavePhrase={(text) => void session.saveCurrentPhrase(text, current.itemId)}
         onAdvance={session.advance}
       />

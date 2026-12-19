@@ -1,8 +1,9 @@
-import type { PlacementFeedback, SessionView } from '@loqua/core';
+import type { PlacementFeedback, ProductionFeedback, SessionView } from '@loqua/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { savePhrase } from '../phrases/api';
-import { startSession, submitSessionAttempt } from './api';
+import { ApiError } from '../../lib/http';
+import { skipSessionItem, startSession, submitSessionAttempt, type SessionAnswer } from './api';
 
 export interface MissedItem {
   readonly prompt: string;
@@ -23,11 +24,14 @@ export interface SessionController {
   readonly error: boolean;
   readonly session: SessionView | null;
   readonly feedback: PlacementFeedback | null;
+  readonly production: ProductionFeedback | null;
+  readonly errorCode: string | null;
   readonly selected: string | null;
   readonly busy: boolean;
   readonly phraseSaved: boolean;
   readonly results: SessionResults;
-  choose(answer: { readonly optionId?: string; readonly text?: string }): Promise<void>;
+  choose(answer: SessionAnswer): Promise<void>;
+  skip(): Promise<void>;
   saveCurrentPhrase(text: string, sourceRef: string): Promise<void>;
   advance(): void;
   reload(): void;
@@ -39,6 +43,8 @@ export function useSession(): SessionController {
   const [session, setSession] = useState<SessionView | null>(null);
   const [pendingSession, setPendingSession] = useState<SessionView | null>(null);
   const [feedback, setFeedback] = useState<PlacementFeedback | null>(null);
+  const [production, setProduction] = useState<ProductionFeedback | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [phraseSaved, setPhraseSaved] = useState(false);
@@ -48,6 +54,8 @@ export function useSession(): SessionController {
   const load = useCallback(async () => {
     setLoading(true);
     setError(false);
+    setErrorCode(null);
+    setProduction(null);
     setFeedback(null);
     setSelected(null);
     setPendingSession(null);
@@ -71,12 +79,13 @@ export function useSession(): SessionController {
   }, [session?.current?.id]);
 
   const choose = useCallback(
-    async (answer: { readonly optionId?: string; readonly text?: string }) => {
+    async (answer: SessionAnswer) => {
       const current = session?.current;
       if (!current || busy || feedback) return;
       setBusy(true);
       setSelected(answer.optionId ?? answer.text ?? null);
       setError(false);
+      setErrorCode(null);
       try {
         const response = await submitSessionAttempt(
           session.id,
@@ -86,6 +95,7 @@ export function useSession(): SessionController {
         );
         setPendingSession(response.session);
         setFeedback(response.feedback);
+        setProduction(response.production ?? null);
         const result = response.feedback;
         const answerText =
           result.correctAnswer ??
@@ -105,8 +115,9 @@ export function useSession(): SessionController {
                 },
               ],
         }));
-      } catch {
+      } catch (caught) {
         setError(true);
+        setErrorCode(caught instanceof ApiError ? caught.code : null);
         setSelected(null);
       } finally {
         setBusy(false);
@@ -128,12 +139,32 @@ export function useSession(): SessionController {
     [phraseSaved, session],
   );
 
+  const skip = useCallback(async () => {
+    const current = session?.current;
+    if (!current || busy || feedback) return;
+    setBusy(true);
+    setError(false);
+    setErrorCode(null);
+    try {
+      setSession(await skipSessionItem(session.id, current.id));
+      setSelected(null);
+      setPhraseSaved(false);
+    } catch (caught) {
+      setError(true);
+      setErrorCode(caught instanceof ApiError ? caught.code : null);
+    } finally {
+      setBusy(false);
+    }
+  }, [busy, feedback, session]);
+
   const advance = useCallback(() => {
     if (pendingSession) {
       setSession(pendingSession);
       setPendingSession(null);
     }
     setFeedback(null);
+    setProduction(null);
+    setErrorCode(null);
     setSelected(null);
     setPhraseSaved(false);
   }, [pendingSession]);
@@ -143,11 +174,14 @@ export function useSession(): SessionController {
     error,
     session,
     feedback,
+    production,
+    errorCode,
     selected,
     busy,
     phraseSaved,
     results,
     choose,
+    skip,
     saveCurrentPhrase,
     advance,
     reload: () => void load(),
