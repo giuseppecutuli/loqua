@@ -1,20 +1,19 @@
-import type {
-  ConversationReply,
-  ConversationReport,
-  ConversationView,
+import {
+  parseStreamingTranscriptMessage,
+  STREAMING_FORCE_ENDPOINT,
+  STREAMING_TERMINATE,
+  type ConversationReport,
+  type ConversationView,
 } from '@loqua/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { apiBaseUrl } from '../../lib/http';
 import {
   completeConversation,
   fetchConversation,
   fetchConversationReport,
-  fetchStreamTicket,
-  parseConversationReply,
+  fetchStreamSession,
   sendConversationTurn,
   sendConversationVoice,
-  streamingUrl,
 } from './api';
 import {
   bytesToBase64,
@@ -123,14 +122,13 @@ export function useConversation(id: string | null): ConversationController {
     captureRef.current = null;
     const socket = socketRef.current;
     if (socket && socket.readyState === WebSocket.OPEN) {
-      socket.send(JSON.stringify({ type: 'stop' }));
+      socket.send(STREAMING_FORCE_ENDPOINT);
     }
   }, []);
 
   const sendVoiceStreaming = useCallback(async (): Promise<boolean> => {
     if (!conversation || busy || done) return false;
-    const base = apiBaseUrl();
-    if (!base || !isStreamingAudioSupported()) return false;
+    if (!isStreamingAudioSupported()) return false;
 
     setBusy(true);
     setError(false);
@@ -141,21 +139,21 @@ export function useConversation(id: string | null): ConversationController {
     let sampleCount = 0;
     let capture: StreamingCapture | null = null;
     let socket: WebSocket | null = null;
+    // Once the provider has transcribed the turn, never resend the audio as a second turn.
+    let transcribed = false;
 
     try {
-      const { ticket } = await fetchStreamTicket(conversation.id);
-      const url = streamingUrl(
-        `${base}/v1/conversations/${encodeURIComponent(conversation.id)}/stream`,
-        ticket,
-      );
-      const activeSocket = new WebSocket(url);
+      // Audio goes straight to the speech-to-text provider; the API only issues the token
+      // and then receives the final transcript as an ordinary text turn.
+      const stream = await fetchStreamSession(conversation.id);
+      const activeSocket = new WebSocket(stream.url);
       socket = activeSocket;
       socketRef.current = activeSocket;
       activeSocket.binaryType = 'arraybuffer';
 
-      const reply = await new Promise<ConversationReply>((resolve, reject) => {
+      const transcript = await new Promise<string>((resolve, reject) => {
         let settled = false;
-        const resolveOnce = (value: ConversationReply): void => {
+        const resolveOnce = (value: string): void => {
           if (settled) return;
           settled = true;
           resolve(value);
@@ -178,7 +176,7 @@ export function useConversation(id: string | null): ConversationController {
             onSpeechStart: () => setPartialTranscript(''),
             onSilence: () => {
               if (activeSocket.readyState === WebSocket.OPEN) {
-                activeSocket.send(JSON.stringify({ type: 'stop' }));
+                activeSocket.send(STREAMING_FORCE_ENDPOINT);
               }
             },
             onError: () => rejectOnce(new Error('microphone_unavailable')),
@@ -188,55 +186,35 @@ export function useConversation(id: string | null): ConversationController {
         };
 
         activeSocket.onmessage = (event) => {
-          if (typeof event.data !== 'string') return;
-          let message: unknown;
-          try {
-            message = JSON.parse(event.data);
-          } catch {
-            return;
-          }
-          const type =
-            typeof message === 'object' && message !== null
-              ? Reflect.get(message, 'type')
-              : null;
-          if (type === 'ready') {
+          const message = parseStreamingTranscriptMessage(event.data);
+          if (message.kind === 'begin') {
             startCapture();
-            return;
-          }
-          if (type === 'partial') {
-            const transcript =
-              typeof message === 'object' && message !== null
-                ? Reflect.get(message, 'transcript')
-                : null;
-            if (typeof transcript === 'string') setPartialTranscript(transcript);
-            return;
-          }
-          if (type === 'turn') {
-            try {
-              resolveOnce(parseConversationReply(message));
-            } catch {
-              rejectOnce(new Error('invalid_stream_reply'));
-            }
-            return;
-          }
-          if (type === 'error') {
-            const code =
-              typeof message === 'object' && message !== null
-                ? Reflect.get(message, 'code')
-                : null;
-            rejectOnce(new Error(typeof code === 'string' ? code : 'stream_error'));
+          } else if (message.kind === 'partial') {
+            setPartialTranscript(message.transcript);
+          } else if (message.kind === 'final' && message.transcript.length > 0) {
+            resolveOnce(message.transcript);
+          } else if (message.kind === 'error') {
+            rejectOnce(new Error('stream_error'));
+          } else if (message.kind === 'end') {
+            rejectOnce(new Error('stream_closed'));
           }
         };
         activeSocket.onerror = () => rejectOnce(new Error('stream_error'));
         activeSocket.onclose = () => rejectOnce(new Error('stream_closed'));
       });
 
+      captureRef.current?.stop();
+      captureRef.current = null;
+      if (activeSocket.readyState === WebSocket.OPEN) activeSocket.send(STREAMING_TERMINATE);
+      setPartialTranscript(transcript);
+      transcribed = true;
+      const reply = await sendConversationTurn(conversation.id, transcript);
       setConversation(reply.session);
       setHint(reply.hint);
       setDone(reply.done);
       return true;
     } catch {
-      if (sampleCount >= STREAMING_SAMPLE_RATE / 2) {
+      if (!transcribed && sampleCount >= STREAMING_SAMPLE_RATE / 2) {
         try {
           const wav = encodePcm16Wav(chunks, STREAMING_SAMPLE_RATE);
           const fallback = await sendConversationVoice(

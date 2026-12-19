@@ -11,8 +11,10 @@ import {
 
 import { field, parseBody, parseCollection, parseEnvelope, request } from '../../lib/http';
 
-export interface StreamTicket {
-  readonly ticket: string;
+/** Direct socket to the speech-to-text provider, opened with a short-lived token. */
+export interface StreamSession {
+  readonly url: string;
+  readonly sampleRate: number;
   readonly expiresAt: string;
 }
 
@@ -35,24 +37,24 @@ export async function startConversation(scenarioId: string): Promise<Conversatio
   return parseEnvelope(body, 'session', conversationViewSchema, 'invalid_conversation');
 }
 
-export async function fetchStreamTicket(conversationId: string): Promise<StreamTicket> {
+export async function fetchStreamSession(conversationId: string): Promise<StreamSession> {
   const body: unknown = await (
-    await request(`/v1/conversations/${encodeURIComponent(conversationId)}/stream-ticket`, {
+    await request(`/v1/conversations/${encodeURIComponent(conversationId)}/stream-token`, {
       method: 'POST',
     })
   ).json();
-  const ticket = field(body, 'ticket');
+  const url = field(body, 'url');
+  const sampleRate = field(body, 'sampleRate');
   const expiresAt = field(body, 'expiresAt');
-  if (typeof ticket !== 'string' || ticket.length === 0 || typeof expiresAt !== 'string') {
-    throw new Error('invalid_stream_ticket');
+  if (
+    typeof url !== 'string' ||
+    !url.startsWith('wss://') ||
+    typeof sampleRate !== 'number' ||
+    typeof expiresAt !== 'string'
+  ) {
+    throw new Error('invalid_stream_session');
   }
-  return { ticket, expiresAt };
-}
-
-export function streamingUrl(base: string, ticket: string): string {
-  const wsBase = base.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:');
-  const separator = wsBase.includes('?') ? '&' : '?';
-  return `${wsBase}${separator}ticket=${encodeURIComponent(ticket)}`;
+  return { url, sampleRate, expiresAt };
 }
 
 export async function fetchConversation(id: string): Promise<ConversationView> {
