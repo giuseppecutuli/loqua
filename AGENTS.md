@@ -48,7 +48,8 @@ packages/ai         gateway, prompt registry, schemas, cost/token logging
 packages/ui         Tamagui wrappers + design tokens + i18n catalogs
 packages/content    item bank, media catalog, CEFR descriptors, rule-bank
 supabase/migrations Postgres migrations + RLS policies
-services/api        Hono API: user data, placement, AI gateway, export/delete (JWT-gated)
+services/api        Hono API: user data, placement, AI gateway, export/delete (JWT-gated);
+                    runs as the Supabase Edge Function `api` in production (ADR-026)
 infra               Docker Compose: API, Caddy; optional Uptime Kuma profile
 tools/eval          prompt evaluation harness
 tools/verify        autonomous verification harness (compact output)
@@ -73,6 +74,7 @@ pnpm smoke:account         # Postgres account + placement store
 pnpm smoke:speaking:live   # live AssemblyAI STT + DeepSeek speaking placement
 pnpm smoke:speaking:web    # browser mic -> Expo web -> API -> AssemblyAI E2E
 pnpm api:dev               # Hono API (AI gateway, export/delete)
+pnpm edge:build            # bundle the API for the Supabase Edge Function (ADR-026)
 pnpm dev
 pnpm android
 pnpm android:doctor       # SDK/adb/emulator/JDK/AVD preflight
