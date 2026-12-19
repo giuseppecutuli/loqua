@@ -1,6 +1,7 @@
 # correction.evaluate
 
-- **Version:** 1
+- **Version:** 3 (v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
+  the server drops any correction whose `ruleId` is not in that list)
 - **Tier:** reason
 - **Temperature:** 0.0
 - **Max output:** 900 tokens

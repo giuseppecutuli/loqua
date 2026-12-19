@@ -18,6 +18,7 @@ import {
   isUnsafeConversationText,
   generateUuidV7,
   buildConversationContext,
+  orderByLevelFit,
   type ConversationReply,
   type ConversationReport,
   type ConversationScenarioView,
@@ -233,8 +234,14 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     const user = c.get('user');
     const snapshot = await deps.account.getSnapshot(user.id);
     const targetLang = snapshot.profile?.targetLang ?? 'en';
+    const progress = snapshot.profile
+      ? await deps.assessments.getProgress(user.id, snapshot.profile.id)
+      : null;
+    const scenarios = CONVERSATION_SCENARIOS.filter(
+      (scenario) => scenario.targetLang === targetLang,
+    );
     return c.json({
-      scenarios: CONVERSATION_SCENARIOS.filter((scenario) => scenario.targetLang === targetLang).map(
+      scenarios: orderByLevelFit(scenarios, progress?.latest?.overallLevel ?? null).map(
         scenarioView,
       ),
     });
@@ -751,11 +758,13 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     const turns = await deps.sessions.listSessionTurns(user.id, session.id);
     const learnerTurns = turns.filter((turn) => turn.role === 'user').slice(-3);
     const corrections: ConversationReport['corrections'] = [];
+    const ruleBank = RULES.filter((rule) => rule.id.startsWith(`${scenario.targetLang}.`));
+    const allowedRuleIds = new Set(ruleBank.map((rule) => rule.id));
     try {
       for (const turn of learnerTurns) {
         const result = await deps.ai.call({
           promptId: 'correction.evaluate',
-          promptVersion: 2,
+          promptVersion: 3,
           tier: 'fast',
           input: {
             targetLang: scenario.targetLang,
@@ -765,6 +774,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
             cefrLevel: scenario.level,
             learnerText: turn.content,
             scenario: scenario.goal,
+            rules: ruleBank.map((rule) => ({ id: rule.id, title: rule.title })),
           },
           schema: correctionOutputSchema,
           userId: user.id,
@@ -772,7 +782,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
         for (const correction of result.data.corrections) {
           if (corrections.length >= 5) break;
           if (!turn.content.includes(correction.span)) continue;
-          if (!RULES.some((rule) => rule.id === correction.ruleId)) continue;
+          if (!allowedRuleIds.has(correction.ruleId)) continue;
           corrections.push(correction);
         }
       }

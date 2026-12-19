@@ -81,6 +81,8 @@ describe('recorded eval: correction.evaluate', () => {
     for (const correction of result.data.corrections) {
       expect(correction.confidence).toBeGreaterThanOrEqual(0.7);
       expect(correction.ruleId).toMatch(/^[a-z]{2,3}\./);
+      expect(input.rules.map((rule) => rule.id)).toContain(correction.ruleId);
+      expect(input.learnerText).toContain(correction.span);
       expect(result.data.corrections.some((entry) => entry.span.length > 0)).toBe(true);
     }
     expect(result.meta.repairs).toBe(0);

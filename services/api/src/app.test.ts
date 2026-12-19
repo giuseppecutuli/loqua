@@ -711,7 +711,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -720,6 +720,7 @@ describe('Hono API', () => {
           proficiencyFramework: 'CEFR',
           cefrLevel: 'B1',
           learnerText: 'I have went to the store yesterday.',
+          rules: [{ id: 'en.gram.tense.present_perfect', title: 'Present perfect' }],
         },
       }),
     });
@@ -756,7 +757,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: { learnerText: 'x'.repeat(20_001) },
       }),
@@ -1156,7 +1157,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -1165,6 +1166,7 @@ describe('Hono API', () => {
           proficiencyFramework: 'CEFR',
           cefrLevel: 'B1',
           learnerText: 'I have went to the store yesterday.',
+          rules: [{ id: 'en.gram.tense.present_perfect', title: 'Present perfect' }],
         },
       }),
     });
@@ -1194,7 +1196,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: { learnerText: '' },
       }),
