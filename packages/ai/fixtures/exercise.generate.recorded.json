@@ -1,0 +1,48 @@
+{
+  "promptId": "exercise.generate",
+  "promptVersion": 1,
+  "input": {
+    "targetLang": "en",
+    "nativeLang": "it",
+    "explanationMode": "target_simple",
+    "proficiencyFramework": "CEFR",
+    "concept": {
+      "id": "en.gram.inversion.negative",
+      "label": "Negative inversion",
+      "description": "Inversion after negative adverbs.",
+      "ruleId": null,
+      "skill": "grammar",
+      "cefrLevel": "C1"
+    },
+    "purpose": "practice",
+    "types": [
+      "cloze",
+      "transformation",
+      "word_order",
+      "error_spotting"
+    ],
+    "count": 4,
+    "topics": [
+      "work",
+      "friends",
+      "travel"
+    ],
+    "avoidPrompts": [
+      "Hardly ___ the presentation when the projector failed.",
+      "Not until the audit was complete ___ the extent of the error.",
+      "At no point ___ that the deadline might be unrealistic.",
+      "Scarcely ___ into the auditorium when the lights went out.",
+      "Only by sharing the raw data ___ the conclusion independently.",
+      "No longer ___ acceptable to ignore accessibility in public software.",
+      "Rewrite with negative inversion (C1, formal): \"I have never seen such a clear explanation.\"",
+      "Put the words in order (C1, formal inversion)."
+    ]
+  },
+  "responses": [
+    {
+      "text": "{\n  \"items\": [\n    {\n      \"type\": \"cloze\",\n      \"prompt\": \"Rarely ___ such a well-organised team in my whole career.\",\n      \"audioText\": null,\n      \"answerMode\": \"mcq\",\n      \"wordBank\": null,\n      \"answers\": [\"have I seen\", \"I have seen\", \"did I see\", \"I saw\"],\n      \"explanation\": \"After 'rarely' at the start of a sentence, we put the auxiliary before the subject: 'have I seen'.\",\n      \"difficulty\": 4,\n      \"topic\": \"work\",\n      \"selfCheck\": {\n        \"uniqueAnswer\": true,\n        \"ambiguous\": false,\n        \"cefrAppropriate\": true,\n        \"notes\": \"\"\n      }\n    },\n    {\n      \"type\": \"transformation\",\n      \"prompt\": \"Rewrite the sentence using negative inversion: \\\"We had hardly sat down when the waiter brought the menu.\\\"\",\n      \"audioText\": null,\n      \"answerMode\": \"text\",\n      \"wordBank\": null,\n      \"answers\": [\n        \"Hardly had we sat down when the waiter brought the menu.\",\n        \"Hardly had we sat down when the waiter brought the menu\"\n      ],\n      \"explanation\": \"With 'hardly' at the beginning, the auxiliary 'had' comes before the subject 'we'.\",\n      \"difficulty\": 4,\n      \"topic\": \"travel\",\n      \"selfCheck\": {\n        \"uniqueAnswer\": true,\n        \"ambiguous\": false,\n        \"cefrAppropriate\": true,\n        \"notes\": \"\"\n      }\n    },\n    {\n      \"type\": \"word_order\",\n      \"prompt\": \"Put the words in order: a friend describing a party.\",\n      \"audioText\": null,\n      \"answerMode\": \"order\",\n      \"wordBank\": [\"Not\", \"only\", \"did\", \"she\", \"bring\", \"snacks\", \"but\", \"she\", \"also\", \"cleaned\", \"up\"],\n      \"answers\": [\"Not only did she bring snacks but she also cleaned up\"],\n      \"explanation\": \"After 'not only' at the start, we use inversion: 'did she bring'.\",\n      \"difficulty\": 4,\n      \"topic\": \"friends\",\n      \"selfCheck\": {\n        \"uniqueAnswer\": true,\n        \"ambiguous\": false,\n        \"cefrAppropriate\": true,\n        \"notes\": \"\"\n      }\n    },\n    {\n      \"type\": \"error_spotting\",\n      \"prompt\": \"Feedback on a colleague's email: which sentence is correct?\",\n      \"audioText\": null,\n      \"answerMode\": \"mcq\",\n      \"wordBank\": null,\n      \"answers\": [\n        \"Under no circumstances should you share the password.\",\n        \"Under no circumstances you should share the password.\",\n        \"Under no circumstances you share should the password.\",\n        \"Under no circumstances share you should the password.\"\n      ],\n      \"explanation\": \"After 'under no circumstances', the modal 'should' comes before the subject 'you'.\",\n      \"difficulty\": 4,\n      \"topic\": \"work\",\n      \"selfCheck\": {\n        \"uniqueAnswer\": true,\n        \"ambiguous\": false,\n        \"cefrAppropriate\": true,\n        \"notes\": \"\"\n      }\n    }\n  ],\n  \"batchSelfCheck\": {\n    \"allUniqueAnswers\": true,\n    \"noDuplicates\": true,\n    \"cefrConsistent\": true,\n    \"notes\": \"\"\n  }\n}",
+      "tokensIn": 1063,
+      "tokensOut": 749
+    }
+  ]
+}

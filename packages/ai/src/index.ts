@@ -5,6 +5,7 @@ export * from './prompts/assessment.evaluate.js';
 export * from './prompts/content.generate.js';
 export * from './prompts/conversation.turn.js';
 export * from './prompts/correction.evaluate.js';
+export * from './prompts/exercise.generate.js';
 export * from './prompts/production.evaluate.js';
 export * from './prompts/media.explain.js';
 export * from './prompts/media.guide.js';

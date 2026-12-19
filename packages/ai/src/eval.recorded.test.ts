@@ -25,6 +25,12 @@ import {
   type ConversationTurnOutput,
 } from './prompts/conversation.turn.js';
 import {
+  exerciseGenerateInputSchema,
+  exerciseGenerateOutputSchema,
+  type ExerciseGenerateInput,
+  type ExerciseGenerateOutput,
+} from './prompts/exercise.generate.js';
+import {
   productionEvaluateInputSchema,
   productionEvaluateOutputSchema,
   type ProductionEvaluateInput,
@@ -173,5 +179,38 @@ describe('recorded eval: production.evaluate', () => {
     expect(result.data.natural).not.toBe(input.learnerText);
     expect(result.meta.repairs).toBe(0);
     expect(costs.entries).toHaveLength(1);
+  });
+});
+
+describe('recorded eval: exercise.generate', () => {
+  it('returns schema-valid drafts of the requested types with the answer first', async () => {
+    const fixture = loadFixture('exercise.generate.recorded.json');
+    const input: ExerciseGenerateInput = exerciseGenerateInputSchema.parse(fixture.input);
+    const costs = new InMemoryCostSink();
+    const gateway = createGateway({ provider: new RecordedProvider(fixture), costSink: costs });
+
+    const result = await gateway.call<ExerciseGenerateInput, ExerciseGenerateOutput>({
+      promptId: fixture.promptId,
+      promptVersion: fixture.promptVersion,
+      tier: 'fast',
+      input,
+      schema: exerciseGenerateOutputSchema,
+    });
+
+    expect(result.data.items).toHaveLength(input.count);
+    const prompts = new Set<string>();
+    for (const item of result.data.items) {
+      expect(input.types).toContain(item.type);
+      expect(item.audioText).toBeNull();
+      expect(item.selfCheck.uniqueAnswer).toBe(true);
+      expect(item.selfCheck.ambiguous).toBe(false);
+      if (item.type === 'cloze') expect(item.prompt).toContain('___');
+      if (item.answerMode === 'mcq') expect(item.answers.length).toBeGreaterThanOrEqual(3);
+      expect(input.avoidPrompts).not.toContain(item.prompt);
+      prompts.add(item.prompt.toLowerCase());
+    }
+    expect(prompts.size).toBe(result.data.items.length);
+    expect(costs.entries).toHaveLength(1);
+    expect(costs.entries[0]?.costUsd ?? 1).toBeLessThan(0.002);
   });
 });
