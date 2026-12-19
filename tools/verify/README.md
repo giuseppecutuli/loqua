@@ -22,8 +22,8 @@ runs the `core` level.
 | Level     | Runs                                                                                 | Use                           |
 | --------- | ------------------------------------------------------------------------------------ | ----------------------------- |
 | `fast`    | typecheck, lint, unit, schema drift                                                  | after every edit              |
-| `core`    | fast + Supabase reset, migration upgrade, backup drill, RLS two-user, Postgres account/placement smoke, content gates, recorded eval | before claiming done |
-| `full`    | core + web build + web E2E                                                           | before a PR/release candidate |
+| `core`    | fast + Supabase reset, migration upgrade, backup drill, RLS two-user, Postgres account/placement smoke, content gates, recorded eval, web build | before claiming done |
+| `full`    | core + web E2E                                                                       | before a PR/release candidate |
 | `nightly` | full + mobile E2E + sampled live eval                                                | scheduled / before release    |
 
 ## Output contract

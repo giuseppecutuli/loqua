@@ -11,11 +11,11 @@ export const ASSESSMENT_B1_BANK: FoundationItemPack = {
       skill: 'grammar',
       cefrLevel: 'B1',
       type: 'cloze',
-      prompt: 'I ___ never eaten sushi before today.',
+      prompt: 'I ___ never eaten sushi. Is it good?',
       options: [
         { id: 'a', text: 'have' },
         { id: 'b', text: 'has' },
-        { id: 'c', text: 'had' },
+        { id: 'c', text: 'am' },
         { id: 'd', text: 'having' },
       ],
       correctOptionId: 'a',

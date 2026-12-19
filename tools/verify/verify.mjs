@@ -98,8 +98,8 @@ const STEPS = {
   build: {
     label: 'web build',
     args: ['build:web'],
-    levels: ['full', 'nightly'],
-    required: ['full', 'nightly'],
+    levels: ['core', 'full', 'nightly'],
+    required: ['core', 'full', 'nightly'],
   },
   e2eWeb: {
     label: 'web E2E',

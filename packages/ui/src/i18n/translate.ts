@@ -89,12 +89,27 @@ export function pseudoLocalize(message: string): string {
   return `⟦${output}⟧`;
 }
 
+type PluralRulesConstructor = new (locale: string) => { select(value: number): string };
+
+// Hermes on Android ships Intl without PluralRules; fall back to the CLDR "one/other" rule
+// shared by every supported UI locale (it, en, en-XA).
+export function selectPluralCategory(
+  value: number,
+  localeTag: string,
+  PluralRules: PluralRulesConstructor | null = typeof Intl.PluralRules === 'function'
+    ? Intl.PluralRules
+    : null,
+): string {
+  if (PluralRules) return new PluralRules(localeTag).select(value);
+  return value === 1 ? 'one' : 'other';
+}
+
 function formatPlural(message: string, params: TranslationParams, locale: Locale): string {
   const pluralPattern = /\{(\w+),\s*plural,\s*((?:\w+\s*\{[^{}]*\}\s*)+)\}/g;
   return message.replace(pluralPattern, (match, rawName: string, variants: string) => {
     const value = params[rawName];
     if (typeof value !== 'number') return match;
-    const selected = new Intl.PluralRules(LOCALE_TAGS[locale]).select(value);
+    const selected = selectPluralCategory(value, LOCALE_TAGS[locale]);
     const variantPattern = /(\w+)\s*\{([^{}]*)\}/g;
     const choices = new Map<string, string>();
     for (const variant of variants.matchAll(variantPattern)) {

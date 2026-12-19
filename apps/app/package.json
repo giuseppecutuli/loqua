@@ -6,14 +6,18 @@
   "scripts": {
     "dev": "node ../../tools/env/run.mjs expo start",
     "android": "node ../../tools/env/run.mjs expo start --android",
+    "android:build": "node ../../tools/android/build.mjs",
+    "android:dev": "node ../../tools/env/run.mjs expo start --dev-client",
     "web": "node ../../tools/env/run.mjs expo start --web",
     "build:web": "node ../../tools/env/run.mjs expo export -p web",
     "smoke:supabase": "node scripts/smoke-supabase.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs",
     "smoke:ai": "node scripts/smoke-ai.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@expo/metro-runtime": "58.0.16",
+    "@expo/vector-icons": "15.0.2",
     "@loqua/content": "workspace:*",
     "@loqua/core": "workspace:*",
     "@loqua/ui": "workspace:*",
@@ -25,6 +29,7 @@
     "expo": "58.0.22",
     "expo-audio": "~58.0.11",
     "expo-constants": "58.0.14",
+    "expo-crypto": "~58.0.9",
     "expo-file-system": "~58.0.13",
     "expo-linking": "58.0.15",
     "expo-notifications": "58.0.11",

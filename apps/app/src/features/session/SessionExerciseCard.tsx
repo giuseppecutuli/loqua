@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { ProgressBar } from '../../components/ProgressBar';
 import { speakText } from '../../lib/speech';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
@@ -59,9 +60,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
   function toggleToken(token: string) {
     if (feedback) return;
     setTokens((current) =>
-      current.includes(token)
-        ? current.filter((entry) => entry !== token)
-        : [...current, token],
+      current.includes(token) ? current.filter((entry) => entry !== token) : [...current, token],
     );
   }
 
@@ -79,6 +78,16 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
           target: props.progress.target,
         })}
       </Text>
+      <View style={styles.progressBar}>
+        <ProgressBar
+          value={props.progress.answered}
+          max={props.progress.target}
+          label={t('placement.progress', {
+            current: props.progress.answered + 1,
+            target: props.progress.target,
+          })}
+        />
+      </View>
       <Text style={styles.skill}>
         {t('session.exercise.title')} - {item.cefrLevel}
       </Text>
@@ -137,11 +146,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
           <Button label={t('placement.next')} onPress={onAdvance} />
         </View>
       ) : (
-        <Button
-          label={t('session.exercise.check')}
-          onPress={submit}
-          disabled={!canSubmit}
-        />
+        <Button label={t('session.exercise.check')} onPress={submit} disabled={!canSubmit} />
       )}
       {props.error ? <Text style={styles.error}>{t('placement.error')}</Text> : null}
     </Card>
@@ -149,6 +154,9 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
 }
 
 const styles = StyleSheet.create({
+  progressBar: {
+    marginBottom: spacing.md,
+  },
   eyebrow: {
     color: colors.primary,
     fontSize: typography.caption.fontSize,

@@ -1,10 +1,13 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import type { SkillDomain } from '@loqua/core';
-import { colors, spacing, typography, type TranslationKey } from '@loqua/ui';
+import { colors, radii, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { router } from 'expo-router';
-import { StyleSheet, Text } from 'react-native';
+import type { ComponentProps } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
+import { ProgressBar } from '../../src/components/ProgressBar';
 import { Screen } from '../../src/components/Screen';
 import { NotificationBanner } from '../../src/features/notifications/NotificationBanner';
 import { useToday } from '../../src/features/today/useToday';
@@ -44,82 +47,193 @@ export default function TodayScreen() {
     }
   }
 
+  const quests = gamification ? [...gamification.quests, gamification.weeklyMission] : [];
+
   return (
     <Screen
       title={t('today.title')}
       subtitle={t.formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}
     >
       <NotificationBanner />
-      {gamification ? (
-        <Card>
-          <Text style={styles.title}>{t('today.level', { level: gamification.level })}</Text>
-          <Text style={styles.body}>
-            {t('today.streak', { days: gamification.streak.current })}
-          </Text>
-          <Text style={styles.meta}>
-            {t('today.xp', { xp: gamification.xpToday })} / {gamification.totalXp} XP
-          </Text>
-          {gamification.quests.map((quest) => (
-            <Text key={quest.id} style={quest.completed ? styles.done : styles.meta}>
-              {t(QUEST_KEYS[quest.id] ?? 'gamification.quest.streak')} {quest.progress}/
-              {quest.target}
+
+      <View style={styles.hero} testID="today-hero">
+        {planDay ? (
+          <>
+            <Text style={styles.heroTitle}>
+              {t('today.focus', { skill: t(SKILL_KEYS[planDay.focusSkill]) })}
             </Text>
-          ))}
-          <Text style={styles.meta}>
-            {t(QUEST_KEYS[gamification.weeklyMission.id] ?? 'gamification.mission.consistency')}{' '}
-            {gamification.weeklyMission.progress}/{gamification.weeklyMission.target}
-          </Text>
-        </Card>
-      ) : null}
-
-      {planDay ? (
-        <Card>
-          <Text style={styles.title}>
-            {t('today.focus', { skill: t(SKILL_KEYS[planDay.focusSkill]) })}
-          </Text>
-          <Text style={styles.body}>
-            {planDay.conceptIds.length + planDay.canDoIds.length > 0
-              ? `${t('today.planReady', {
-                  count: planDay.conceptIds.length + planDay.canDoIds.length,
-                })} · `
-              : ''}
-            {t(BLOCK_KEYS[planDay.block] ?? 'session.block.input')}
-          </Text>
-          <Text style={styles.meta}>{t('common.minutes', { count: planDay.minutes })}</Text>
-        </Card>
-      ) : null}
-
-      <Card>
-        {planDay === null ? <Text style={styles.body}>{t('today.empty')}</Text> : null}
-        {profile?.goal ? <Text style={styles.meta}>{t(GOAL_LABELS[profile.goal])}</Text> : null}
-        {profile ? (
-          <Text style={styles.meta}>{t('common.minutes', { count: profile.dailyMinutes })}</Text>
+            <Text style={styles.heroBody}>
+              {planDay.conceptIds.length + planDay.canDoIds.length > 0
+                ? `${t('today.planReady', {
+                    count: planDay.conceptIds.length + planDay.canDoIds.length,
+                  })} · `
+                : ''}
+              {t(BLOCK_KEYS[planDay.block] ?? 'session.block.input')}
+            </Text>
+            <View style={styles.heroMeta}>
+              <Ionicons name="time-outline" size={16} color={colors.primaryContrast} />
+              <Text style={styles.heroBody}>{t('common.minutes', { count: planDay.minutes })}</Text>
+            </View>
+          </>
+        ) : (
+          <Text style={styles.heroBody}>{t('today.empty')}</Text>
+        )}
+        {profile?.goal ? (
+          <Text style={styles.heroMuted}>{t(GOAL_LABELS[profile.goal])}</Text>
         ) : null}
-      </Card>
+        {error ? <Text style={styles.heroError}>{t('session.error')}</Text> : null}
+        <Button
+          label={t('today.cta')}
+          variant="secondary"
+          onPress={() => void onStart()}
+          disabled={busy}
+          testID="today-start"
+        />
+      </View>
 
-      {error ? <Text style={styles.error}>{t('session.error')}</Text> : null}
-      <Button label={t('today.cta')} onPress={() => void onStart()} disabled={busy} />
+      {gamification ? (
+        <View style={styles.stats}>
+          <StatTile
+            icon="flame"
+            color={colors.accent}
+            label={t('today.streak', { days: gamification.streak.current })}
+          />
+          <StatTile
+            icon="trophy"
+            color={colors.primary}
+            label={t('today.level', { level: gamification.level })}
+          />
+          <StatTile
+            icon="flash"
+            color={colors.warning}
+            label={t('today.xp', { xp: gamification.xpToday })}
+          />
+        </View>
+      ) : null}
+
+      {quests.length > 0 ? (
+        <Card>
+          <Text style={styles.title}>{t('today.quests')}</Text>
+          {quests.map((quest) => {
+            const label = t(QUEST_KEYS[quest.id] ?? 'gamification.quest.streak');
+            return (
+              <View key={quest.id} style={styles.quest}>
+                <View style={styles.questRow}>
+                  <Ionicons
+                    name={quest.completed ? 'checkmark-circle' : 'ellipse-outline'}
+                    size={18}
+                    color={quest.completed ? colors.success : colors.textMuted}
+                  />
+                  <Text style={styles.questLabel}>{label}</Text>
+                  <Text style={styles.meta}>
+                    {Math.min(quest.progress, quest.target)}/{quest.target}
+                  </Text>
+                </View>
+                <ProgressBar
+                  value={quest.progress}
+                  max={quest.target}
+                  label={label}
+                  color={quest.completed ? colors.success : colors.primary}
+                />
+              </View>
+            );
+          })}
+        </Card>
+      ) : null}
     </Screen>
   );
 }
 
+function StatTile({
+  icon,
+  color,
+  label,
+}: {
+  readonly icon: ComponentProps<typeof Ionicons>['name'];
+  readonly color: string;
+  readonly label: string;
+}) {
+  return (
+    <View style={styles.tile}>
+      <Ionicons name={icon} size={22} color={color} />
+      <Text style={styles.tileLabel}>{label}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  body: {
-    color: colors.text,
+  hero: {
+    backgroundColor: colors.primary,
+    borderRadius: radii.lg,
+    padding: spacing.xl,
+    gap: spacing.sm,
+  },
+  heroTitle: {
+    color: colors.primaryContrast,
+    fontSize: typography.title.fontSize,
+    lineHeight: typography.title.lineHeight,
+    fontWeight: typography.title.fontWeight,
+  },
+  heroBody: {
+    color: colors.primaryContrast,
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
+  },
+  heroMuted: {
+    color: colors.primaryContrast,
+    opacity: 0.8,
+    fontSize: typography.caption.fontSize,
+    lineHeight: typography.caption.lineHeight,
+  },
+  heroError: {
+    color: colors.primaryContrast,
+    fontSize: typography.body.fontSize,
+    fontWeight: '600',
+  },
+  heroMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    marginBottom: spacing.sm,
+  },
+  stats: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  tile: {
+    flex: 1,
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  tileLabel: {
+    color: colors.text,
+    fontSize: typography.caption.fontSize,
+    lineHeight: typography.caption.lineHeight,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   title: {
     color: colors.text,
     fontSize: typography.subtitle.fontSize,
     fontWeight: typography.subtitle.fontWeight,
   },
-  done: {
-    color: colors.success,
-    fontSize: typography.body.fontSize,
+  quest: {
+    gap: spacing.xs,
   },
-  error: {
-    color: colors.danger,
+  questRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  questLabel: {
+    flex: 1,
+    color: colors.text,
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
   },
@@ -127,6 +241,5 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: typography.caption.fontSize,
     lineHeight: typography.caption.lineHeight,
-    marginTop: spacing.xs,
   },
 });

@@ -55,7 +55,7 @@ While working:
 - Targeted tests first; full suite only at the verify level.
 - Use Turborepo cache and `pnpm --filter` for the touched package.
 - Coverage only in CI, not in the local fast loop.
-- No web build/mobile build in `fast`; build is `full`/nightly.
+- No web build/mobile build in `fast`; the web build (~1 min) runs in `core`, mobile builds are nightly.
 - Keep `fast` under ~60 s; if it grows, split steps.
 - Batch independent tool calls; avoid re-reading unchanged files.
 - Use the strongest model for architecture/debugging and a fast model for mechanical edits;

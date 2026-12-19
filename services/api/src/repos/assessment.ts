@@ -33,12 +33,15 @@ export class InMemoryAssessmentRepository implements AssessmentStore {
   readonly skillStates: SkillStateRecord[] = [];
   readonly conceptStates: ConceptStateRecord[] = [];
 
-  constructor(items: readonly AssessmentItem[] = []) {
+  constructor(
+    items: readonly AssessmentItem[] = [],
+    private readonly clock: () => Date = () => new Date(),
+  ) {
     this.items = items;
   }
 
   async listApprovedItems(userId: string, targetLang: string): Promise<readonly AssessmentItem[]> {
-    const now = new Date().toISOString();
+    const now = this.clock().toISOString();
     const generated = this.generated
       .filter(
         (entry) =>
@@ -56,7 +59,7 @@ export class InMemoryAssessmentRepository implements AssessmentStore {
     conceptId: string,
     limit: number,
   ): Promise<readonly AssessmentItem[]> {
-    const now = new Date().toISOString();
+    const now = this.clock().toISOString();
     return [...this.items, ...this.generated.filter((entry) => entry.ownerUserId === userId && entry.expiresAt > now).map((entry) => entry.item)]
       .filter((item) => item.targetLang === targetLang && item.conceptId === conceptId)
       .sort((left, right) => left.difficultyB - right.difficultyB || left.id.localeCompare(right.id))

@@ -18,6 +18,8 @@ apps/desktop/src-tauri/target/
 supabase/.temp/
 supabase/.branches/
 apps/app/.expo/
+apps/app/android/
+apps/app/ios/
 .vercel/
 
 

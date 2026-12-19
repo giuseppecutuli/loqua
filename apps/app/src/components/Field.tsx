@@ -17,7 +17,7 @@ export function Field({ label, ...rest }: FieldProps) {
         {label}
       </Text>
       <Input
-        accessibilityLabel={label}
+        aria-label={label}
         minHeight={44}
         borderWidth={1}
         borderColor={colors.border}

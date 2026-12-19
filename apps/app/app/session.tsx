@@ -114,7 +114,7 @@ export default function SessionScreen() {
   const rationale = isRationale(current.rationale)
     ? t(RATIONALE_LABELS[current.rationale])
     : current.rationale;
-  const eyebrow = `${t(BLOCK_LABELS[current.block])} � ${rationale}`;
+  const eyebrow = `${t(BLOCK_LABELS[current.block])} · ${rationale}`;
 
   return (
     <Screen title={t('session.title')}>
