@@ -195,6 +195,25 @@ describe('acceptGeneratedDrafts', () => {
     expect(validateFoundationItems(accepted, [listeningB2])).toEqual([]);
   });
 
+  it('treats the same listening audio as a duplicate even with another question', () => {
+    const audio = 'Sorry, I’m running a bit late — start without me.';
+    const make = (prompt: string) =>
+      draft({
+        type: 'listening_mcq',
+        prompt,
+        audioText: audio,
+        answers: ['Start without them', 'Wait for them', 'Cancel', 'Call back'],
+      });
+    const { accepted, rejected } = acceptGeneratedDrafts({
+      drafts: [make('Voice note: what should you do?'), make('Late friend: what do they ask?')],
+      spec: { ...spec, conceptId: listeningB2.id, types: ['listening_mcq'] },
+      concept: listeningB2,
+      existing: [],
+    });
+    expect(accepted).toHaveLength(1);
+    expect(rejected.map((entry) => entry.reason)).toEqual(['duplicate']);
+  });
+
   it('drops duplicates of the bank and inside the batch, ignoring case and punctuation', () => {
     const existing = FOUNDATION_ITEMS[0];
     if (!existing) throw new Error('bank is empty');
@@ -219,7 +238,7 @@ describe('planGeneration', () => {
     maxPerConcept: 100,
   };
 
-  it('fills each level up to its share of the target, without overshooting', () => {
+  it('fills each level exactly up to its share of the target', () => {
     const plan = planGeneration(FOUNDATION_ITEMS, ALL_CONCEPTS, base);
     const level = (id: string) => ALL_CONCEPTS.find((concept) => concept.id === id)?.level;
     for (const purpose of ['practice', 'assessment'] as const) {
@@ -232,15 +251,9 @@ describe('planGeneration', () => {
         const planned = plan
           .filter((entry) => entry.purpose === purpose && level(entry.conceptId) === cefr)
           .reduce((total, entry) => total + entry.count, 0);
-        expect(planned).toBeLessThanOrEqual(
-          Math.max(0, Math.round(target * LEVEL_SHARE[purpose][cefr]) - now),
-        );
+        expect(planned).toBe(Math.max(0, Math.round(target * LEVEL_SHARE[purpose][cefr]) - now));
       }
     }
-    const c1Practice = plan.filter(
-      (entry) => entry.purpose === 'practice' && level(entry.conceptId) === 'C1',
-    );
-    expect(c1Practice.reduce((total, entry) => total + entry.count, 0)).toBeGreaterThan(200);
   });
 
   it('starts with the thinnest concepts and only uses generation-ready skills', () => {

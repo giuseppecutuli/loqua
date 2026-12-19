@@ -427,6 +427,10 @@ export function acceptGeneratedDrafts(input: {
   const { spec, concept } = input;
   const seen = new Set(input.existing.map(generationDedupeKey));
   const usedPrompts = new Set(input.existing.map((item) => bankPromptKey(item.prompt)));
+  // Audio is the content of a listening item: the same audio is a duplicate whatever the question.
+  const usedAudio = new Set(
+    input.existing.flatMap((item) => (item.audioText ? [words(item.audioText).join(' ')] : [])),
+  );
   const accepted: FoundationItem[] = [];
   const rejected: DraftRejection[] = [];
 
@@ -440,9 +444,11 @@ export function acceptGeneratedDrafts(input: {
       prompt: draft.prompt,
       ...(draft.audioText ? { audioText: draft.audioText } : {}),
     });
-    const prompt = seen.has(key)
-      ? null
-      : disambiguatePrompt(draft.prompt, draft.topic, usedPrompts, draft.audioText ?? undefined);
+    const audioKey = draft.audioText ? words(draft.audioText).join(' ') : null;
+    const prompt =
+      seen.has(key) || (audioKey !== null && usedAudio.has(audioKey))
+        ? null
+        : disambiguatePrompt(draft.prompt, draft.topic, usedPrompts, draft.audioText ?? undefined);
     if (prompt === null) {
       rejected.push({ prompt: draft.prompt, reason: 'duplicate' });
       continue;
@@ -475,6 +481,7 @@ export function acceptGeneratedDrafts(input: {
     }
     seen.add(key);
     usedPrompts.add(bankPromptKey(prompt));
+    if (audioKey !== null) usedAudio.add(audioKey);
     accepted.push(item);
   }
   return { accepted, rejected };
