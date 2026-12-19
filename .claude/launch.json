@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "loqua-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@loqua/app", "exec", "node", "../../tools/env/run.mjs", "expo", "start", "--web", "--port", "8081"],
+      "port": 8081
+    }
+  ]
+}

@@ -15,3 +15,5 @@ coverage
 !.env.example
 *.log
 apps/desktop/src-tauri/target
+apps/app/android
+apps/app/ios
