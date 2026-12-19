@@ -109,3 +109,10 @@ export const MEDIA_DISLIKE_LABELS: Record<MediaDislike, TranslationKey> = {
   musical: 'media.dislike.musical',
   slow_pace: 'media.dislike.slow_pace',
 };
+
+export const QUEST_LABELS: Record<string, TranslationKey> = {
+  'daily.streak': 'gamification.quest.streak',
+  'daily.correct': 'gamification.quest.correct',
+  'daily.fast': 'gamification.quest.fast',
+  'weekly.consistency': 'gamification.mission.consistency',
+};

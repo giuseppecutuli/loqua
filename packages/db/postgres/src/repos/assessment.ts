@@ -1,6 +1,7 @@
 import {
   assessmentItemSchema,
   cefrLevelSchema,
+  isAnswerMode,
   placementResultSchema,
   placementStageSchema,
   placementStateSchema,
@@ -8,6 +9,7 @@ import {
   speakingTaskSchema,
   writingEvaluationSchema,
   writingTaskSchema,
+  type AnswerMode,
   type AssessmentItem,
   type CefrLevel,
   type PlacementResult,
@@ -286,7 +288,7 @@ function parsePrompt(
   prompt: string;
   options: { id: string; text: string }[];
   audioText?: string;
-  answerMode?: 'mcq' | 'text' | 'order';
+  answerMode?: AnswerMode;
   wordBank?: string[];
 } | null {
   if (!isRecord(value)) return null;
@@ -304,7 +306,7 @@ function parsePrompt(
   const audioText = value.audioText;
   if (audioText !== undefined && typeof audioText !== 'string') return null;
   const answerMode = value.answerMode;
-  if (answerMode !== undefined && answerMode !== 'mcq' && answerMode !== 'text' && answerMode !== 'order') return null;
+  if (answerMode !== undefined && !isAnswerMode(answerMode)) return null;
   const rawWordBank = value.wordBank;
   let wordBank: string[] | undefined;
   if (rawWordBank !== undefined) {
@@ -341,6 +343,8 @@ function mapItem(row: ItemRow): AssessmentItem | null {
     difficultyB: row.difficulty_b,
     prompt: prompt.prompt,
     ...(prompt.audioText ? { audioText: prompt.audioText } : {}),
+    ...(prompt.answerMode ? { answerMode: prompt.answerMode } : {}),
+    ...(prompt.wordBank ? { wordBank: prompt.wordBank } : {}),
     options: prompt.options,
     correctOptionId,
     explanation: row.explanation_target,

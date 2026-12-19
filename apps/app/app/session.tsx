@@ -4,11 +4,11 @@ import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
 import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
 import { SessionExerciseCard } from '../src/features/session/SessionExerciseCard';
+import { SessionSummaryCard } from '../src/features/session/SessionSummaryCard';
 import { useSession } from '../src/features/session/useSession';
 import { trackEvent } from '../src/features/events/api';
 import { useProfile } from '../src/providers/ProfileProvider';
@@ -91,11 +91,13 @@ export default function SessionScreen() {
   if (!session.session.current && session.session.status === 'completed') {
     return (
       <Screen title={t('session.title')}>
-        <Card>
-          <Text style={styles.title}>{t('session.completed')}</Text>
-          <Text style={styles.body}>{t('session.completedHint')}</Text>
-          <Button label={t('session.backToday')} onPress={() => router.replace('/(tabs)')} />
-        </Card>
+        <SessionSummaryCard
+          results={session.results}
+          total={session.session.total}
+          onAnother={session.reload}
+          onTalk={() => router.replace('/(tabs)/talk')}
+          onDone={() => router.replace('/(tabs)')}
+        />
       </Screen>
     );
   }
@@ -124,10 +126,13 @@ export default function SessionScreen() {
         eyebrow={eyebrow}
         selected={session.selected}
         feedback={session.feedback}
+        production={session.production}
         busy={session.busy}
         error={session.error}
+        errorCode={session.errorCode}
         phraseSaved={session.phraseSaved}
         onChoose={(answer) => void session.choose(answer)}
+        onSkip={() => void session.skip()}
         onSavePhrase={(text) => void session.saveCurrentPhrase(text, current.itemId)}
         onAdvance={session.advance}
       />

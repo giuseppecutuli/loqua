@@ -55,6 +55,7 @@
     "content:coverage:target": "node tools/content/coverage.mjs --target=beta",
     "content:review": "node tools/content/review.mjs",
     "content:promote": "node tools/content/promote.mjs",
+    "content:batch": "pnpm --filter @loqua/api exec tsx scripts/content-batch.ts",
     "placement:timing": "node tools/content/placement-timing.mjs",
     "content:pack": "node tools/content/packs.mjs",
     "seed:content": "pnpm --filter @loqua/api exec tsx scripts/seed-content.ts",

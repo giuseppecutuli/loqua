@@ -57,7 +57,7 @@ try {
       failures.push(`${item.id}: prompt is missing or too short`);
     }
     const minOptions =
-      prompt?.answerMode === 'text' || prompt?.answerMode === 'order' ? 1 : 2;
+      prompt?.answerMode === undefined || prompt?.answerMode === 'mcq' ? 2 : 1;
     if (options.length < minOptions) failures.push(`${item.id}: fewer than ${minOptions} options`);
     if (!optionIds.has(answer?.correctOptionId)) {
       failures.push(`${item.id}: correctOptionId is not an option`);

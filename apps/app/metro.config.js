@@ -26,5 +26,9 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
 module.exports = withTamagui(config, {
   components: ['tamagui'],
   config: './tamagui.config.ts',
+  // The compiler emits atomic class names on web but their CSS never reaches the bundle
+  // (tamagui.generated.css stays empty), so extracted styles such as screen titles were lost.
+  // Runtime styling is correct on web and native.
+  disable: true,
 });
 

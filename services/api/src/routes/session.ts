@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
 import { errorResponse } from '../http.js';
-import { recordSessionAttempt } from '../services/session/attempt.js';
+import { recordSessionAttempt, skipSessionItem } from '../services/session/attempt.js';
 import { ensureSession, loadItems, type SessionDeps } from '../services/session/planning.js';
 import { currentView } from '../services/session/view.js';
 
@@ -14,12 +14,17 @@ const attemptSchema = z
     sessionItemId: z.string().min(1).max(120),
     optionId: z.string().min(1).max(40).optional(),
     text: z.string().trim().min(1).max(2000).optional(),
+    audioBase64: z.string().min(1).max(8_000_000).optional(),
     latencyMs: z.number().int().nonnegative().max(600_000).optional(),
     hintUsed: z.boolean().optional(),
   })
-  .refine((value) => value.optionId !== undefined || value.text !== undefined, {
-    message: 'optionId or text is required',
-  });
+  .refine(
+    (value) =>
+      value.optionId !== undefined || value.text !== undefined || value.audioBase64 !== undefined,
+    {
+      message: 'optionId, text or audioBase64 is required',
+    },
+  );
 
 export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -36,6 +41,7 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
       snapshot.profile.id,
       snapshot.profile.targetLang,
       snapshot.profile.dailyMinutes,
+      snapshot.consents,
     );
     if (!loaded) {
       return c.json(errorResponse('content_unavailable', 'No approved session items'), 503);
@@ -71,6 +77,20 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
       return c.json(errorResponse(result.code, result.message), result.status);
     }
     return c.json(result.response);
+  });
+
+  app.post('/:id/items/:sessionItemId/skip', async (c) => {
+    const user = c.get('user');
+    const result = await skipSessionItem(
+      deps,
+      user.id,
+      c.req.param('id'),
+      c.req.param('sessionItemId'),
+    );
+    if (!result.ok) {
+      return c.json(errorResponse(result.code, result.message), result.status);
+    }
+    return c.json({ session: result.session });
   });
 
   return app;

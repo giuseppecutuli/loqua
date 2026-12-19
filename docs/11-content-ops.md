@@ -69,6 +69,23 @@ ContentPlanner -> foundation/cache -> if no fit -> ContentRequest
 - No free-text PII in specs; use typed interests/context.
 - Per-session/day caps; deterministic fallback on cap/timeout.
 
+### 2.2 Offline batch generation (foundation bank)
+
+`pnpm content:batch` grows the foundation bank towards the beta targets (practice 2400,
+assessment 600) with `exercise.generate`:
+
+- `plan [--purpose=] [--level=] [--skill=] [--batches=20] [--per-concept=1]`: dry run. Fills each
+  level's share of the target, emptiest concepts first, and prints calls, items and estimated cost.
+- `generate [same filters] [--max-usd=0.50]`: live DeepSeek through the gateway, with a hard cost
+  cap. It writes `packages/content/generated/<batch>.json` with every item `pending` and logs
+  the reason for each rejected draft.
+- `review [--batch=]`: prints pending items (prompt, options, answer, explanation).
+- `approve|reject --batch=<id> (--ids=a,b | --all)`: records the decision in the batch file and
+  regenerates `packages/content/src/bank/generated.ts`. Then run `pnpm seed:content`.
+
+Generated items carry the `generated` tag. The maintainer reviews every batch before approval;
+the AI self-check and the deterministic gates do not replace that review.
+
 ## 3. Required metadata
 
 Every item carries:

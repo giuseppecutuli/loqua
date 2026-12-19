@@ -7,6 +7,12 @@ import {
 
 import { parseBody, parseEnvelope, request } from '../../lib/http';
 
+export interface SessionAnswer {
+  readonly optionId?: string;
+  readonly text?: string;
+  readonly audioBase64?: string;
+}
+
 export async function startSession(): Promise<SessionView> {
   const body: unknown = await (await request('/v1/sessions', { method: 'POST' })).json();
   return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
@@ -15,7 +21,7 @@ export async function startSession(): Promise<SessionView> {
 export async function submitSessionAttempt(
   sessionId: string,
   sessionItemId: string,
-  answer: { readonly optionId?: string; readonly text?: string },
+  answer: SessionAnswer,
   latencyMs: number,
 ): Promise<SessionAttemptResponse> {
   const body: unknown = await (
@@ -25,4 +31,17 @@ export async function submitSessionAttempt(
     })
   ).json();
   return parseBody(body, sessionAttemptResponseSchema, 'invalid_session');
+}
+
+export async function skipSessionItem(
+  sessionId: string,
+  sessionItemId: string,
+): Promise<SessionView> {
+  const body: unknown = await (
+    await request(
+      `/v1/sessions/${encodeURIComponent(sessionId)}/items/${encodeURIComponent(sessionItemId)}/skip`,
+      { method: 'POST' },
+    )
+  ).json();
+  return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
 }
