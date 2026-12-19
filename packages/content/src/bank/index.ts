@@ -11,6 +11,7 @@ import {
   DEPTH_READING_PRAGMATICS_BANK,
   DEPTH_READING_PRAGMATICS_CONCEPTS,
 } from './depth-reading-pragmatics.js';
+import { CONVERSATION_BANK, CONVERSATION_CONCEPTS } from './conversation.js';
 import { DEPTH_VOCABULARY_BANK, DEPTH_VOCABULARY_CONCEPTS } from './depth-vocabulary.js';
 import { EXERCISE_MODES_BANK } from './exercise-modes.js';
 import { GRAMMAR_BANK } from './grammar.js';
@@ -31,6 +32,8 @@ export {
   ASSESSMENT_B1_BANK,
   ASSESSMENT_B2_BANK,
   ASSESSMENT_C1_BANK,
+  CONVERSATION_BANK,
+  CONVERSATION_CONCEPTS,
   DEPTH_GRAMMAR_A1A2_BANK,
   DEPTH_GRAMMAR_B1C1_BANK,
   DEPTH_READING_PRAGMATICS_BANK,
@@ -72,6 +75,7 @@ export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
   M2_LISTENING_BANK,
   EXERCISE_MODES_BANK,
   PRODUCTION_MODES_BANK,
+  CONVERSATION_BANK,
 ];
 
 const ALL_CONCEPTS_BY_ID = new Map(
@@ -80,6 +84,7 @@ const ALL_CONCEPTS_BY_ID = new Map(
     ...LEGACY_CONCEPTS,
     ...DEPTH_READING_PRAGMATICS_CONCEPTS,
     ...DEPTH_VOCABULARY_CONCEPTS,
+    ...CONVERSATION_CONCEPTS,
   ].map((concept) => [concept.id, concept]),
 );
 
