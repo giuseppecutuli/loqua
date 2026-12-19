@@ -5,7 +5,7 @@ import { cors } from 'hono/cors';
 import { authMiddleware, type AppEnv, type JwtVerifier } from './auth.js';
 import { errorResponse } from './http.js';
 import { createAccountRoutes } from './routes/account.js';
-import type { StreamingTranscriberLike } from './services/conversation/streaming.js';
+import type { StreamingTokenIssuer } from './services/conversation/streaming.js';
 import type { TtsSynthesizer } from './services/tts.js';
 import type { AccountRepository } from './repos/account.js';
 import type { AssessmentStore } from './repos/assessment.js';
@@ -41,12 +41,8 @@ export interface AppDeps {
     audio: Uint8Array,
     languageCode?: string,
   ) => Promise<{ text: string; durationSec: number; languageCode: string | null }>;
-  readonly streamSecret?: string;
   readonly tts?: TtsSynthesizer;
-  readonly createStreamingTranscriber?: (opts: {
-    readonly languageCode: string;
-    readonly sampleRate: number;
-  }) => StreamingTranscriberLike;
+  readonly streaming?: StreamingTokenIssuer;
   readonly now?: () => Date;
   readonly corsOrigins?: readonly string[];
 }
@@ -70,20 +66,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.get('/health', (c) => c.json({ status: 'ok', service: 'loqua-api', version: '0.1.0' }));
 
   const authenticate = authMiddleware(deps.auth);
+  app.use('/v1/*', authenticate);
   app.use('/v1/*', async (c, next) => {
-    // Browser WebSocket clients cannot set an Authorization header; the stream
-    // route authenticates with its short-lived signed ticket instead.
-    if (/^\/v1\/conversations\/[^/]+\/stream$/.test(c.req.path)) {
-      await next();
-      return;
-    }
-    return await authenticate(c, next);
-  });
-  app.use('/v1/*', async (c, next) => {
-    if (/^\/v1\/conversations\/[^/]+\/stream$/.test(c.req.path)) {
-      await next();
-      return;
-    }
     const deviceId = c.req.header('x-device-id');
     if (deviceId) {
       const revoked = await deps.account.isDeviceRevoked(c.get('user').id, deviceId);
@@ -119,8 +103,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       assessments: deps.assessments,
       sessions: deps.sessions,
       transcribe: deps.transcribe,
-      streamSecret: deps.streamSecret,
-      createStreamingTranscriber: deps.createStreamingTranscriber,
+      ...(deps.streaming ? { streaming: deps.streaming } : {}),
       now,
     }),
   );

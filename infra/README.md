@@ -59,9 +59,11 @@ API container overrides:
 - `API_DATABASE_URL` points at `host.docker.internal:54322`.
 - `API_DEBUG_ERRORS=1` prints API stack traces in the container logs; keep it `0` in
   production.
-- `STREAM_TICKET_SECRET` enables short-lived WebSocket streaming tickets; generate a long
-  random value. `ASSEMBLYAI_API_KEY` enables the streaming transcriber; without it the app
-  falls back to utterance upload/Web Speech.
+- `ASSEMBLYAI_API_KEY` lets the API mint short-lived streaming tokens; the browser then
+  streams the microphone straight to AssemblyAI (ADR-026). Without it the app falls back to
+  utterance upload/Web Speech.
+- Production does not need this stack: the same API runs as the Supabase Edge Function `api`
+  (see `docs/14-observability-ops.md`). Docker stays for local development.
 
 ## Image versions
 

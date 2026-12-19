@@ -90,7 +90,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
 
       const estimatedTokensIn = Math.ceil(user.length / 4);
       const estimatedUsd = estimateCostUsd(model, estimatedTokensIn, 400);
-      if (options.budget && !(await options.budget.canSpend(estimatedUsd))) {
+      if (options.budget && !(await options.budget.canSpend(estimatedUsd, request.userId ?? null))) {
         const blockedMeta: AiMeta = {
           provider: options.provider.name,
           model,
@@ -199,7 +199,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
           repairs: attempt,
           status: 'ok',
         };
-        await options.budget?.record(costUsd);
+        await options.budget?.record(costUsd, request.userId ?? null);
         await options.costSink?.record({
           ...meta,
           userId: request.userId ?? null,
@@ -223,7 +223,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
         repairs: maxRepairs,
         status: 'schema_error',
       };
-      await options.budget?.record(costUsd);
+      await options.budget?.record(costUsd, request.userId ?? null);
       await options.costSink?.record({
         ...failedMeta,
         userId: request.userId ?? null,

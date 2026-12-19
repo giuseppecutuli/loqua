@@ -39,6 +39,7 @@ export class InMemoryCostSink implements CostSink {
   }
 }
 
+/** Single-process budget for tests, scripts and local dev; a global limit, users not split. */
 export class InMemoryDailyBudget implements BudgetGuard {
   private readonly spendByDay = new Map<string, number>();
 
