@@ -308,9 +308,6 @@ importers:
       '@loqua/core':
         specifier: workspace:*
         version: link:../core
-      assemblyai:
-        specifier: ^4.42.0
-        version: 4.42.0
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -371,9 +368,6 @@ importers:
       '@loqua/db-postgres':
         specifier: workspace:*
         version: link:../../packages/db/postgres
-      assemblyai:
-        specifier: 4.42.0
-        version: 4.42.0
       hono:
         specifier: 4.13.16
         version: 4.13.16
@@ -383,9 +377,6 @@ importers:
       pg:
         specifier: 8.23.1
         version: 8.23.1
-      ws:
-        specifier: ^8.22.1
-        version: 8.22.1
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -393,9 +384,9 @@ importers:
       '@types/pg':
         specifier: 8.23.1
         version: 8.23.1
-      '@types/ws':
-        specifier: ^8.18.2
-        version: 8.18.2
+      esbuild:
+        specifier: 0.28.1
+        version: 0.28.1
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -3018,9 +3009,6 @@ packages:
   '@types/react@19.3.0':
     resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
 
-  '@types/ws@8.18.2':
-    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
-
   '@types/yargs-parser@21.0.3':
     resolution: {integrity: sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ==}
 
@@ -3412,10 +3400,6 @@ packages:
 
   asap@2.0.6:
     resolution: {integrity: sha512-BSHWgDSAiKs50o2Re8ppvp3seVHXSRM44cdSsT9FfNEUUZLOGWVCsiWaRPWM1Znn+mqZ1OfVZ3z3DWEzSp7hRA==}
-
-  assemblyai@4.42.0:
-    resolution: {integrity: sha512-JgbR+YpfsFW7S8O3uzt8t1D53NhU1SCpu9fK99NIHCqJ6HDJUAvN9S0+JwFH7AuiRyQQWi9v7r+5OP1R+u9EaQ==}
-    engines: {node: '>=18'}
 
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
@@ -10120,10 +10104,6 @@ snapshots:
     dependencies:
       csstype: 3.2.3
 
-  '@types/ws@8.18.2':
-    dependencies:
-      '@types/node': 26.6.6
-
   '@types/yargs-parser@21.0.3': {}
 
   '@types/yargs@17.0.35':
@@ -10427,13 +10407,6 @@ snapshots:
   array-flatten@1.1.1: {}
 
   asap@2.0.6: {}
-
-  assemblyai@4.42.0:
-    dependencies:
-      ws: 8.22.1
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   assertion-error@2.0.1: {}
 

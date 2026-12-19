@@ -416,3 +416,7 @@ enabled = true
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
 
 
+
+# The API verifies Supabase JWTs itself (JWKS) and serves /health without auth.
+[functions.api]
+verify_jwt = false

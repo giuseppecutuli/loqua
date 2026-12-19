@@ -12,6 +12,8 @@ import {
 } from '@loqua/content';
 import pg from 'pg';
 
+import { databaseNeedsTls } from '../src/bootstrap.js';
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
 for (const file of ['.env.local', '.env']) {
@@ -30,7 +32,10 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-const client = new pg.Client({ connectionString: databaseUrl });
+const client = new pg.Client({
+  connectionString: databaseUrl,
+  ssl: databaseNeedsTls(databaseUrl) ? { rejectUnauthorized: false } : undefined,
+});
 const timestamp = new Date().toISOString();
 await client.connect();
 try {
