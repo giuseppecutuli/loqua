@@ -61,7 +61,7 @@ behavior; use a development build for notification/permission checks.
 ### Full: development build (recommended for M7)
 
 ```bash
-pnpm android:build   # expo run:android; prebuilds apps/app/android (gitignored)
+pnpm android:build   # prebuild + local.properties (sdk.dir, cmake.dir) + expo run:android
 pnpm android:dev     # subsequent Metro starts with --dev-client
 ```
 
@@ -71,7 +71,22 @@ which fails with `manifest 'build.ninja' still dirty after 100 tries` even with
 `LongPathsEnabled=1`. Never fix this with hand-made junctions (`node_modules/.pnpm` ->
 `C:\p`, packages moved elsewhere): Metro cannot resolve packages through them and web/Android
 bundling breaks. Use a CMake whose bundled ninja is >= 1.12 via `cmake.dir` in
-`android/local.properties` instead.
+`android/local.properties` instead: `sdkmanager "cmake;3.31.6"`, then `pnpm android:build`
+(`tools/android/local-properties.mjs` writes `cmake.dir` after prebuild). The doctor checks it.
+
+Android 17 debug builds load the bundle from Metro over the local network: if the app shows
+"Unable to load script" after the "Nearby devices" prompt was denied, run
+`adb shell pm grant app.loqua.mobile android.permission.ACCESS_LOCAL_NETWORK`.
+
+Start Metro without `CI=1`: CI mode disables file watching, so the device keeps getting the
+old bundle after edits. Use `--clear` once after dependency or Tamagui changes.
+
+## Hermes gaps
+
+Hermes on Android ships a partial `Intl` (no `PluralRules`) and no Web Crypto. The UI
+package falls back to one/other plural rules (`selectPluralCategory`) and
+`apps/app/src/lib/crypto-polyfill.ts` installs `expo-crypto` `getRandomValues` before any
+UUID v7 is generated. Web works without them, so test new `Intl`/`crypto` usage on Android.
 
 First build downloads Gradle 9.4.x and Android dependencies. `apps/app/android/`
 is generated and ignored; never commit it. A debug build permits cleartext
@@ -79,6 +94,11 @@ localhost HTTP. If Gradle complains about Java, set `JAVA_HOME` to the Android
 Studio JBR (or install JDK 17/21).
 
 ## Local test checklist
+
+For screens that need history (Progress, error notebook, phrases), run
+`pnpm seed:demo --android`: it creates `demo@loqua.test` through the API (placement, three
+sessions, phrases; no AI calls) and opens the emulator app signed in as that user.
+`--reset` recreates it.
 
 - First launch -> anonymous session -> onboarding.
 - Sign-in: `/login` magic link arrives in Mailpit (`http://127.0.0.1:54324`);
@@ -91,7 +111,8 @@ Studio JBR (or install JDK 17/21).
   in-app banners without re-prompting.
 - Media: taste form, recommendations, reflection.
 - Verify the device receives requests: if API/Supabase fail, rerun
-  `pnpm android:reverse` and confirm `adb reverse --list`.
+  `pnpm android:reverse` and confirm `adb reverse --list`. If requests reach the API but
+  fail (CORS, missing route), run `pnpm api:check` and rebuild the API image.
 
 ## Maestro (optional E2E)
 

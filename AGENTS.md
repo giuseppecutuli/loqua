@@ -66,6 +66,7 @@ pnpm supabase:start        # full local Docker stack (Postgres/Auth/Storage)
 pnpm supabase:local:reset  # migrations + seed on the full stack (port 54322)
 pnpm supabase:reset        # fast test Postgres + RLS (port 54329)
 pnpm infra:up              # API + Caddy (Docker)
+pnpm api:check             # warn when the API image is older than its sources
 pnpm infra:monitoring      # optional Uptime Kuma profile
 pnpm smoke:e2e             # local auth + RLS + API export
 pnpm smoke:account         # Postgres account + placement store
@@ -76,7 +77,7 @@ pnpm dev
 pnpm android
 pnpm android:doctor       # SDK/adb/emulator/JDK/AVD preflight
 pnpm android:reverse      # map emulator localhost ports to the host
-pnpm android:build        # expo run:android development build
+pnpm android:build        # prebuild + local.properties (cmake.dir) + expo run:android
 pnpm android:dev          # Metro for the installed dev build
 pnpm web
 pnpm test            # Vitest, watch locally
@@ -92,6 +93,7 @@ pnpm db:backup-drill # local pg_dump/restore drill (throwaway database)
 pnpm ops:retention  # retention dry-run; add --apply to mutate
 pnpm seed
 pnpm seed:content          # content graph + authored item bank
+pnpm seed:demo             # local demo learner with history (--reset, --android)
 pnpm content:coverage      # baseline item/level/skill coverage
 pnpm content:coverage:target # beta coverage gap report
 pnpm content:review           # 10% approved-item review sample
@@ -121,8 +123,8 @@ If a command does not exist yet (phase 0), do not invent it: add the script to
 ## Autonomous verification
 
 - `fast` after every edit: typecheck, lint, unit, schema drift.
-- `core` before claiming done: fast + Supabase reset, RLS two-user, recorded eval.
-- `full` before a PR/release candidate: core + web build + web E2E.
+- `core` before claiming done: fast + Supabase reset, RLS two-user, recorded eval, web build.
+- `full` before a PR/release candidate: core + web E2E.
 - `nightly`: full + mobile E2E + sampled live eval (only with `--live`).
 - Missing scripts are `SKIP` unless `--strict`; never invent a pass.
 - Never weaken/delete a test to pass. No network by default. No production data.

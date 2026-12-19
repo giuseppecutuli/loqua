@@ -117,6 +117,7 @@ pnpm db:backup-drill # local pg_dump/restore drill (throwaway database)
 pnpm ops:retention   # retention dry-run; --apply to mutate
 pnpm seed
 pnpm seed:content      # 822 authored items + content graph
+pnpm seed:demo         # demo learner with placement, sessions, phrases (--reset, --android)
 pnpm content:coverage  # coverage matrix and gaps
 pnpm eval:recorded   # fixture-based eval for CI (no network, no cost)
 node tools/verify/verify.mjs --level=fast|core|full
@@ -130,6 +131,7 @@ pnpm supabase:local:reset # apply migrations to the full local stack
 pnpm build:web            # static web for Caddy
 pnpm infra:monitoring     # optional Uptime Kuma profile
 pnpm infra:up             # API + Caddy
+pnpm api:check           # is the API image older than services/api + packages?
 pnpm smoke:e2e            # local Supabase auth + RLS + API export
 pnpm smoke:account        # Postgres account + placement store
 pnpm smoke:ai             # live DeepSeek correction (needs DEEPSEEK_API_KEY)
