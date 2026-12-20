@@ -5,7 +5,7 @@
   "costUsd": 0.00390796,
   "items": [
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.advice_nervous_flyer",
         "targetLang": "en",
@@ -35,7 +35,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.electronics_purchase.a2.video_call_noisy_speaker",
         "targetLang": "en",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.b1.our_guest_running_late",
         "targetLang": "en",
@@ -94,7 +94,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.remote_work.b2.choosing_shared_team_desk",
         "targetLang": "en",

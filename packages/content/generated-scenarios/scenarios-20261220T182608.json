@@ -5,7 +5,7 @@
   "costUsd": 0.09679586000000001,
   "items": [
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a1.choosing_hot_drink",
         "targetLang": "en",
@@ -33,7 +33,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a1.missing_slice_cake",
         "targetLang": "en",
@@ -61,7 +61,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a1.planning_friday_dinner_together",
         "targetLang": "en",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.a1.picking_quick_dinner",
         "targetLang": "en",
@@ -121,7 +121,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.calling_next_tram",
         "targetLang": "en",
@@ -149,7 +149,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.helping_visitor_phone",
         "targetLang": "en",
@@ -177,7 +177,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.changing_plans_short_notice",
         "targetLang": "en",
@@ -205,7 +205,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.room_family",
         "targetLang": "en",
@@ -234,7 +234,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.after_late_arrival",
         "targetLang": "en",
@@ -263,7 +263,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.complaining_cold_meal",
         "targetLang": "en",
@@ -292,7 +292,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.wrong_gallery_ticket",
         "targetLang": "en",
@@ -322,7 +322,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.which_view_better",
         "targetLang": "en",
@@ -352,7 +352,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.need_slow_tour",
         "targetLang": "en",
@@ -382,7 +382,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.thanks_castle_tip",
         "targetLang": "en",
@@ -412,7 +412,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.a1.wanting_later_weekend_breakfast",
         "targetLang": "en",
@@ -441,7 +441,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clothes_shopping.a1.holding_jacket_friday",
         "targetLang": "en",
@@ -470,7 +470,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clothes_shopping.a1.button_missing",
         "targetLang": "en",
@@ -499,7 +499,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.directions.a1.first_time_swimming_pool",
         "targetLang": "en",
@@ -528,7 +528,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.directions.a1.bus_does_not_stop_here",
         "targetLang": "en",
@@ -557,7 +557,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.directions.a1.phone_call_party",
         "targetLang": "en",
@@ -586,7 +586,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.a1.cancelled_sunday_walk",
         "targetLang": "en",
@@ -617,7 +617,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.a1.cinema_park_today",
         "targetLang": "en",
@@ -648,7 +648,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.a1.sorry_said_tuesday",
         "targetLang": "en",
@@ -679,7 +679,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.supermarket_market.a1.wrong_change_market",
         "targetLang": "en",
@@ -708,7 +708,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.supermarket_market.a1.which_bread_toast",
         "targetLang": "en",
@@ -737,7 +737,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.post_office.a1.helping_grandad_send_parcel",
         "targetLang": "en",
@@ -766,7 +766,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.post_office.a1.post_office_closes_early_today",
         "targetLang": "en",
@@ -795,7 +795,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.a1.advice_birthday_gift",
         "targetLang": "en",
@@ -825,7 +825,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.a1.complaining_late_friend",
         "targetLang": "en",
@@ -855,7 +855,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a2.requesting_room_desk",
         "targetLang": "en",
@@ -884,7 +884,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a2.following_forgotten_item",
         "targetLang": "en",
@@ -914,7 +914,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.a2.helping_neighbour_soup",
         "targetLang": "en",
@@ -943,7 +943,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.a2.change_plans_dinner",
         "targetLang": "en",
@@ -972,7 +972,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.a2.pasta_omelette_tonight",
         "targetLang": "en",
@@ -1001,7 +1001,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cinema_theatre.a1.calling_film_times",
         "targetLang": "en",
@@ -1029,7 +1029,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cinema_theatre.a1.helping_friend_choose_show",
         "targetLang": "en",
@@ -1057,7 +1057,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a2.clearing_wrong_table_number",
         "targetLang": "en",
@@ -1086,7 +1086,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a2.first_gin_tonic",
         "targetLang": "en",
@@ -1117,7 +1117,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.car_taxi.a2.asking_quiet_taxi_ride",
         "targetLang": "en",
@@ -1147,7 +1147,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.first_visit_pharmacy_counter",
         "targetLang": "en",
@@ -1178,7 +1178,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.broken_bottle_bag",
         "targetLang": "en",
@@ -1209,7 +1209,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.borrowing_pen_counter",
         "targetLang": "en",
@@ -1240,7 +1240,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.travel_planning.a2.picking_weekend_city_break",
         "targetLang": "en",
@@ -1262,11 +1262,14 @@
         ],
         "openingLine": "Look, I found two nice trips for the weekend. One is a beach town, and one is a big city. What do you think?",
         "maxTurns": 8,
-        "safetyNotes": ["All trip details are fictional.", "No real booking or payment is made."]
+        "safetyNotes": [
+          "All trip details are fictional.",
+          "No real booking or payment is made."
+        ]
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.travel_planning.a2.booking_hostel_before_midnight",
         "targetLang": "en",
@@ -1295,7 +1298,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dentist_optician.a2.helping_dad_his_eye_drops",
         "targetLang": "en",
@@ -1324,7 +1327,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dentist_optician.a2.optician_visit_moved_earlier",
         "targetLang": "en",
@@ -1353,7 +1356,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a2.advice_squeaky_gate",
         "targetLang": "en",
@@ -1383,7 +1386,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a2.planning_share_lift",
         "targetLang": "en",
@@ -1406,11 +1409,14 @@
         ],
         "openingLine": "Hi! Are you going shopping this week?",
         "maxTurns": 8,
-        "safetyNotes": ["Use fictional times and places.", "No real personal details or addresses."]
+        "safetyNotes": [
+          "Use fictional times and places.",
+          "No real personal details or addresses."
+        ]
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a2.back_after_sore_throat_spray",
         "targetLang": "en",
@@ -1441,7 +1447,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a2.advising_friend_cold",
         "targetLang": "en",
@@ -1472,7 +1478,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a2.complaining_wrong_label",
         "targetLang": "en",
@@ -1503,7 +1509,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a2.first_time_open_top_bus",
         "targetLang": "en",
@@ -1532,7 +1538,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a2.lost_ticket_tower_gate",
         "targetLang": "en",
@@ -1561,7 +1567,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a2.asking_guide_photo",
         "targetLang": "en",
@@ -1590,7 +1596,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.repairs_home.a2.electrician_went_flat",
         "targetLang": "en",
@@ -1619,7 +1625,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clothes_shopping.a2.helping_grandma_find_cardigan",
         "targetLang": "en",
@@ -1650,7 +1656,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.a2.broken_shower_head_flat",
         "targetLang": "en",
@@ -1681,7 +1687,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a2.returning_after_back_strain",
         "targetLang": "en",
@@ -1710,7 +1716,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a2.suggesting_class_friend",
         "targetLang": "en",
@@ -1739,7 +1745,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.electronics_purchase.a2.faulty_tablet_screen",
         "targetLang": "en",
@@ -1766,7 +1772,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.electronics_purchase.a2.borrowing_friends_charger",
         "targetLang": "en",
@@ -1793,7 +1799,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.electronics_purchase.a2.video_call_faulty_camera",
         "targetLang": "en",
@@ -1820,7 +1826,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.parties_events.a2.picking_costume_theme",
         "targetLang": "en",
@@ -1851,7 +1857,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.supermarket_market.a2.thanks_market_tip",
         "targetLang": "en",
@@ -1881,7 +1887,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.a2.word_late_arrival",
         "targetLang": "en",
@@ -1911,7 +1917,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.a2.confirming_sunday_walk_details",
         "targetLang": "en",
@@ -1941,7 +1947,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.phone_internet.a2.advising_phone_plan_upgrade",
         "targetLang": "en",
@@ -1971,7 +1977,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.bank.a2.complaining_wrong_charge",
         "targetLang": "en",
@@ -2002,7 +2008,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.a2.helping_newcomer_hobby_fair",
         "targetLang": "en",
@@ -2031,7 +2037,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.a2.choosing_between_two_evening_classes",
         "targetLang": "en",
@@ -2060,7 +2066,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.a2.sorry_meant_other_caf",
         "targetLang": "en",
@@ -2089,7 +2095,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.first_day.a2.choosing_teams_lunch_spot",
         "targetLang": "en",
@@ -2119,7 +2125,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.first_day.a2.finishing_welcome_form_before_noon",
         "targetLang": "en",
@@ -2149,7 +2155,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cinema_theatre.a2.sound_screen",
         "targetLang": "en",
@@ -2178,7 +2184,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cinema_theatre.a2.asking_borrow_headphones",
         "targetLang": "en",
@@ -2207,7 +2213,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cinema_theatre.a2.calling_tonights_show",
         "targetLang": "en",
@@ -2236,7 +2242,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.outdoors.a2.first_rock_climbing",
         "targetLang": "en",
@@ -2266,7 +2272,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.outdoors.a2.fixing_broken_bike_chain",
         "targetLang": "en",
@@ -2296,7 +2302,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.a2.choosing_mystery_book",
         "targetLang": "en",
@@ -2324,7 +2330,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.a2.giving_opinion_series",
         "targetLang": "en",
@@ -2345,11 +2351,14 @@
         ],
         "openingLine": "So, what did you think of the first episode?",
         "maxTurns": 8,
-        "safetyNotes": ["Series details are fictional.", "No spoilers for real shows."]
+        "safetyNotes": [
+          "Series details are fictional.",
+          "No spoilers for real shows."
+        ]
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.b1.advice_new_date_spot",
         "targetLang": "en",
@@ -2380,7 +2389,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.b1.complaining_delayed_order",
         "targetLang": "en",
@@ -2411,7 +2420,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.b1.allergy_safe_options_new_thai_place",
         "targetLang": "en",
@@ -2442,7 +2451,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.b1.following_cold_late_order",
         "targetLang": "en",
@@ -2473,7 +2482,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.b1.advising_friend_delivery_problem",
         "targetLang": "en",
@@ -2504,7 +2513,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.car_taxi.b1.clearing_double_booking",
         "targetLang": "en",
@@ -2533,7 +2542,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.car_taxi.b1.giving_opinion_ride_share",
         "targetLang": "en",
@@ -2562,7 +2571,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.car_taxi.b1.rushing_driving_test",
         "targetLang": "en",
@@ -2591,7 +2600,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.b1.coaching_friend_through_curry",
         "targetLang": "en",
@@ -2622,7 +2631,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.b1.helping_neighbour_plan_dinner",
         "targetLang": "en",
@@ -2653,7 +2662,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.b1.first_visit_roman_baths",
         "targetLang": "en",
@@ -2684,7 +2693,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.b1.polite_complaint_view",
         "targetLang": "en",
@@ -2712,7 +2721,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.b1.arranging_wake_call_breakfast",
         "targetLang": "en",
@@ -2740,7 +2749,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.b1.fixing_broken_air_conditioning",
         "targetLang": "en",
@@ -2768,7 +2777,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.b1.asking_borrow_adapter",
         "targetLang": "en",
@@ -2796,7 +2805,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.repairs_home.b1.plumbers_van_breaks_down",
         "targetLang": "en",
@@ -2826,7 +2835,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.food_culture.b1.cousins_spicy_food_overload",
         "targetLang": "en",
@@ -2856,7 +2865,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.food_culture.b1.after_shared_kitchen_cleanup",
         "targetLang": "en",
@@ -2886,7 +2895,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.b1.noisy_building_work",
         "targetLang": "en",
@@ -2916,7 +2925,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.b1.planning_key_handover",
         "targetLang": "en",
@@ -2946,7 +2955,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.b1.following_missed_collection",
         "targetLang": "en",
@@ -2975,7 +2984,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.b1.advising_friend_packing",
         "targetLang": "en",
@@ -3004,7 +3013,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.b1.borrowing_trainers_stopwatch",
         "targetLang": "en",
@@ -3034,7 +3043,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clothes_shopping.b1.torn_seam_new_jacket",
         "targetLang": "en",
@@ -3064,7 +3073,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.b1.guiding_new_neighbours_morning",
         "targetLang": "en",
@@ -3094,7 +3103,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.doctor_gp.b1.explaining_need_longer_visits",
         "targetLang": "en",
@@ -3124,7 +3133,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.doctor_gp.b1.after_appointment_back",
         "targetLang": "en",
@@ -3154,7 +3163,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.second_hand.b1.clarifying_bundle_mix",
         "targetLang": "en",
@@ -3183,7 +3192,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.wellbeing.b1.talking_through_tight_deadline",
         "targetLang": "en",
@@ -3214,7 +3223,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.job_interview.b1.complaint_interview_delay",
         "targetLang": "en",
@@ -3242,7 +3251,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.first_day.b1.choosing_welcome_buddy",
         "targetLang": "en",
@@ -3271,7 +3280,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.electronics_purchase.b1.opinion_second_hand_console",
         "targetLang": "en",
@@ -3302,7 +3311,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.b1.debating_weekend_plan",
         "targetLang": "en",
@@ -3332,7 +3341,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.language_school.b1.fixing_broken_online_lesson_link",
         "targetLang": "en",
@@ -3361,7 +3370,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.language_school.b1.asking_teacher_extra_speaking_time",
         "targetLang": "en",
@@ -3390,7 +3399,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.language_school.b1.requesting_course_transfer_phone",
         "targetLang": "en",
@@ -3419,7 +3428,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.university.b1.explaining_need_group_work_space",
         "targetLang": "en",
@@ -3449,7 +3458,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.parties_events.b1.first_time_bonfire_night",
         "targetLang": "en",
@@ -3479,7 +3488,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.helping_friends.b1.planning_visit_after_breakup",
         "targetLang": "en",
@@ -3510,7 +3519,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clients_customers.b1.stepping_sick_colleague",
         "targetLang": "en",
@@ -3541,7 +3550,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meeting_people.b1.locked_out_cooking_class",
         "targetLang": "en",
@@ -3572,7 +3581,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.phone_internet.b1.cancelling_contract_because_im_moving",
         "targetLang": "en",
@@ -3603,7 +3612,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.post_office.b1.advising_international_shipping",
         "targetLang": "en",
@@ -3632,7 +3641,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.post_office.b1.complaining_late_delivery",
         "targetLang": "en",
@@ -3661,7 +3670,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cinema_theatre.b1.watching_trailer_together_video_call",
         "targetLang": "en",
@@ -3690,7 +3699,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sports_clubs.b1.requesting_wheelchair_accessible_locker",
         "targetLang": "en",
@@ -3719,7 +3728,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.library_research.b1.helping_friend_get_library_access",
         "targetLang": "en",
@@ -3750,7 +3759,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.library_research.b1.fixing_locked_study_room_booking",
         "targetLang": "en",
@@ -3781,7 +3790,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.bank.b1.choosing_between_two_bank_plans",
         "targetLang": "en",
@@ -3812,7 +3821,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.tech_support.b1.opinion_shared_laptop_setup",
         "targetLang": "en",
@@ -3843,7 +3852,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hobbies.b1.damaged_watercolour_prints_printer",
         "targetLang": "en",
@@ -3873,7 +3882,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hobbies.b1.asking_borrow_spare_easel",
         "targetLang": "en",
@@ -3903,7 +3912,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.b1.rain_cancels_picnic",
         "targetLang": "en",
@@ -3933,7 +3942,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.b1.choosing_dinner_venue",
         "targetLang": "en",
@@ -3963,7 +3972,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.b1.sorting_out_maybe",
         "targetLang": "en",
@@ -3993,7 +4002,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.environment.b1.picking_green_electricity_plan",
         "targetLang": "en",
@@ -4022,7 +4031,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.environment.b1.sorting_out_recycling_bin_mix",
         "targetLang": "en",
@@ -4051,7 +4060,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.b2.advising_colleague_dinner_spot",
         "targetLang": "en",
@@ -4081,7 +4090,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.b2.room_without_carpet",
         "targetLang": "en",
@@ -4112,7 +4121,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.b1.opinion_new_fantasy_series",
         "targetLang": "en",
@@ -4142,7 +4151,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.b1.review_deadline_book_club",
         "targetLang": "en",
@@ -4172,7 +4181,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.community.b1.planning_library_book_swap",
         "targetLang": "en",
@@ -4203,7 +4212,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.b2.guiding_neighbour_through_risotto",
         "targetLang": "en",
@@ -4232,7 +4241,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.travel_planning.b2.rescuing_group_itinerary_before_fare_deadline",
         "targetLang": "en",
@@ -4263,7 +4272,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.electronics_purchase.b2.chasing_repair_that_never_started",
         "targetLang": "en",
@@ -4293,7 +4302,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.second_hand.b2.explaining_need_used_sewing_machine",
         "targetLang": "en",
@@ -4322,7 +4331,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.wellbeing.b2.helping_colleague_set_boundaries",
         "targetLang": "en",
@@ -4352,7 +4361,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.car_taxi.b2.asking_colleague_lift_home",
         "targetLang": "en",
@@ -4383,7 +4392,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.repairs_home.b2.helping_neighbour_compare_quotes",
         "targetLang": "en",
@@ -4413,7 +4422,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.repairs_home.b2.rescheduling_tiler_last_minute",
         "targetLang": "en",
@@ -4444,7 +4453,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.repairs_home.b2.choosing_between_repair_options",
         "targetLang": "en",
@@ -4475,7 +4484,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.b2.first_tenancy_agreement",
         "targetLang": "en",
@@ -4504,7 +4513,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.b2.water_damage_after_moving",
         "targetLang": "en",
@@ -4534,7 +4543,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meetings.b2.opinion_new_dashboard",
         "targetLang": "en",
@@ -4564,7 +4573,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meetings.b2.negotiating_tight_sign_off_deadline",
         "targetLang": "en",
@@ -4595,7 +4604,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.colleagues.b2.first_time_hosting_team_coffee",
         "targetLang": "en",
@@ -4625,7 +4634,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.colleagues.b2.fixing_broken_coffee_machine",
         "targetLang": "en",
@@ -4655,7 +4664,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.university.b2.complaining_unclear_lab_instructions",
         "targetLang": "en",
@@ -4684,7 +4693,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.b2.advising_new_flat",
         "targetLang": "en",
@@ -4715,7 +4724,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.b2.complaining_removal_company",
         "targetLang": "en",
@@ -4746,7 +4755,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.b2.arranging_viewing_after_move",
         "targetLang": "en",
@@ -4777,7 +4786,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.negotiation.b2.clarifying_mixed_invoice",
         "targetLang": "en",
@@ -4807,7 +4816,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.b2.rescheduling_cancelled_dinner_date",
         "targetLang": "en",
@@ -4836,7 +4845,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.b2.asking_partners_sister_help",
         "targetLang": "en",
@@ -4865,7 +4874,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.b2.video_call_meeting_family",
         "targetLang": "en",
@@ -4894,7 +4903,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.phone_internet.b2.weighing_provider_switch_before_deadline",
         "targetLang": "en",
@@ -4924,7 +4933,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.b2.borrowing_projector_evening",
         "targetLang": "en",
@@ -4955,7 +4964,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.making_plans.b2.video_call_group_ski_weekend",
         "targetLang": "en",
@@ -4986,7 +4995,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.police_emergencies.b2.choosing_safer_route_home",
         "targetLang": "en",
@@ -5017,7 +5026,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.police_emergencies.b2.clearing_wrong_report",
         "targetLang": "en",
@@ -5048,7 +5057,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.police_emergencies.b2.friends_view_reporting",
         "targetLang": "en",
@@ -5079,7 +5088,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hobbies.b2.complaint_faulty_camera_lens",
         "targetLang": "en",
@@ -5109,7 +5118,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hobbies.b2.planning_watercolour_weekend_together",
         "targetLang": "en",
@@ -5139,7 +5148,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.tech_support.b2.guiding_mum_through_video_call",
         "targetLang": "en",
@@ -5169,7 +5178,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.tech_support.b2.moving_training_session",
         "targetLang": "en",
@@ -5199,7 +5208,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sports_clubs.b2.clearing_mixed_doubles_confusion",
         "targetLang": "en",
@@ -5230,7 +5239,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.news_trends.b2.pitching_paper_first_reading_habit",
         "targetLang": "en",
@@ -5261,7 +5270,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.b2.helping_hesitant_reader_finish",
         "targetLang": "en",
@@ -5291,7 +5300,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.b2.sudden_change_game_night",
         "targetLang": "en",
@@ -5321,7 +5330,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.b2.choosing_series_read_together",
         "targetLang": "en",
@@ -5351,7 +5360,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.digital_life.b2.recommending_digital_detox_plan",
         "targetLang": "en",
@@ -5382,7 +5391,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.tech_at_work.b2.walking_colleague_through_screen_sharing",
         "targetLang": "en",
@@ -5413,7 +5422,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.tech_at_work.b2.explaining_security_alert_manager",
         "targetLang": "en",
@@ -5444,7 +5453,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.c1.arranging_inventory_check",
         "targetLang": "en",
@@ -5471,7 +5480,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.renting_flat.c1.leaking_kitchen_tap",
         "targetLang": "en",
@@ -5498,7 +5507,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.community.b2.video_call_food_drive",
         "targetLang": "en",
@@ -5529,7 +5538,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.travel_planning.c1.following_after_trek_was_postponed",
         "targetLang": "en",
@@ -5559,7 +5568,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clients_customers.c1.introducing_first_time_client_our_process",
         "targetLang": "en",
@@ -5590,7 +5599,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.wellbeing.c1.returning_faulty_ergonomic_chair",
         "targetLang": "en",
@@ -5620,7 +5629,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.wellbeing.c1.negotiating_later_start_time",
         "targetLang": "en",
@@ -5650,7 +5659,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meetings.c1.complaining_unproductive_meetings",
         "targetLang": "en",
@@ -5680,7 +5689,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meetings.c1.arranging_follow_details_after_conference",
         "targetLang": "en",
@@ -5710,7 +5719,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.meetings.c1.resolving_booking_error_team_workshop",
         "targetLang": "en",
@@ -5740,7 +5749,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.food_culture.c1.guidance_new_volunteer",
         "targetLang": "en",
@@ -5771,7 +5780,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.presentations.c1.querying_shortened_slot",
         "targetLang": "en",
@@ -5802,7 +5811,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.presentations.c1.agreeing_arrangements_follow",
         "targetLang": "en",
@@ -5833,7 +5842,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.job_interview.c1.unexpected_panel_member_change",
         "targetLang": "en",
@@ -5861,7 +5870,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.job_interview.c1.clarifying_misunderstood_qualification",
         "targetLang": "en",
@@ -5889,7 +5898,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.job_interview.c1.sharing_contrarian_view_interview",
         "targetLang": "en",
@@ -5917,7 +5926,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.job_interview.c1.handling_deadline_question_under_pressure",
         "targetLang": "en",
@@ -5945,7 +5954,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.negotiation.c1.helping_colleague_prepare_supplier_meeting",
         "targetLang": "en",
@@ -5974,7 +5983,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.negotiation.c1.rescheduling_product_launch_meeting",
         "targetLang": "en",
@@ -6003,7 +6012,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.negotiation.c1.choosing_venue_team_offsite",
         "targetLang": "en",
@@ -6032,7 +6041,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.negotiation.c1.clarifying_misunderstanding_project_roles",
         "targetLang": "en",
@@ -6061,7 +6070,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.university.c1.advising_friend_placement_abroad",
         "targetLang": "en",
@@ -6092,7 +6101,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.university.c1.complaining_student_union_caf",
         "targetLang": "en",
@@ -6123,7 +6132,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.c1.weighing_full_service_versus_self_pack",
         "targetLang": "en",
@@ -6152,7 +6161,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.c1.untangling_double_charge_invoice",
         "targetLang": "en",
@@ -6181,7 +6190,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.c1.weighing_neighbourhoods_pros_cons",
         "targetLang": "en",
@@ -6210,7 +6219,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.c1.pushing_completion_date_before_deadline",
         "targetLang": "en",
@@ -6239,7 +6248,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.moving_house.c1.explaining_why_you_need_late_morning",
         "targetLang": "en",
@@ -6268,7 +6277,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.exams.c1.persuading_board_waive_late_withdrawal_fee",
         "targetLang": "en",
@@ -6299,7 +6308,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.bank.c1.after_fraud_call_reversing_refund",
         "targetLang": "en",
@@ -6330,7 +6339,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.c1.extending_review_deadline",
         "targetLang": "en",
@@ -6360,7 +6369,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.books_series.c1.explaining_reading_needs",
         "targetLang": "en",
@@ -6390,7 +6399,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.public_offices.c1.correcting_mistake_permit_card",
         "targetLang": "en",
@@ -6420,7 +6429,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.public_offices.c1.requesting_fee_waiver_document",
         "targetLang": "en",
@@ -6450,7 +6459,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.remote_work.c1.choosing_between_two_hybrid_schedules",
         "targetLang": "en",
@@ -6481,7 +6490,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.helping_friends.c1.advising_against_risky_flat_share",
         "targetLang": "en",
@@ -6512,7 +6521,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.community.c1.should_hall_host_sunday_market",
         "targetLang": "en",
@@ -6543,7 +6552,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.ethics_debates.c1.guiding_friend_through_moral_dilemma",
         "targetLang": "en",
@@ -6573,7 +6582,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.ethics_debates.c1.rescheduling_panel_debate_short_notice",
         "targetLang": "en",
@@ -6603,7 +6612,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.ethics_debates.c1.clarifying_misunderstood_debate_position",
         "targetLang": "en",

@@ -5,7 +5,7 @@
   "costUsd": 0.009262679999999999,
   "items": [
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a1.first_cappuccino_order",
         "targetLang": "en",
@@ -33,7 +33,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a1.wrong_drink_bar",
         "targetLang": "en",
@@ -61,7 +61,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a1.calling_book_table",
         "targetLang": "en",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cafe_bar.a1.helping_friend_order",
         "targetLang": "en",
@@ -117,7 +117,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.late_bus_complaint",
         "targetLang": "en",
@@ -145,7 +145,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.planning_saturday_train_trip",
         "targetLang": "en",
@@ -173,7 +173,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.first_time_underground",
         "targetLang": "en",
@@ -201,7 +201,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.ticket_machine_problem",
         "targetLang": "en",
@@ -229,7 +229,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.train_bus.a1.asking_change_ticket",
         "targetLang": "en",
@@ -257,7 +257,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a1.wrong_soup_order",
         "targetLang": "en",
@@ -285,7 +285,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a1.choosing_dessert",
         "targetLang": "en",
@@ -313,7 +313,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a1.lunch_break_rush",
         "targetLang": "en",
@@ -341,7 +341,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a1.dairy_please",
         "targetLang": "en",
@@ -369,7 +369,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.choosing_seat_check",
         "targetLang": "en",
@@ -398,7 +398,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.clearing_security_alarm",
         "targetLang": "en",
@@ -427,7 +427,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.asking_delayed_flight",
         "targetLang": "en",
@@ -456,7 +456,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.rushing_boarding_gate",
         "targetLang": "en",
@@ -485,7 +485,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.requesting_special_meal",
         "targetLang": "en",
@@ -514,7 +514,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.arriving_day_early",
         "targetLang": "en",
@@ -544,7 +544,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.choosing_room_type",
         "targetLang": "en",
@@ -574,7 +574,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.clearing_room_mix",
         "targetLang": "en",
@@ -604,7 +604,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.asking_breakfast",
         "targetLang": "en",
@@ -634,7 +634,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hotel_stay.a1.leaving_before_check_out_time",
         "targetLang": "en",
@@ -664,7 +664,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.helping_friend_find_museum",
         "targetLang": "en",
@@ -692,7 +692,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.changing_tour_time",
         "targetLang": "en",
@@ -720,7 +720,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.choosing_museum_pass",
         "targetLang": "en",
@@ -748,7 +748,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.clearing_ticket_mix",
         "targetLang": "en",
@@ -776,7 +776,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.sightseeing.a1.asking_guided_tour",
         "targetLang": "en",
@@ -804,7 +804,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.directions.a1.first_time_market",
         "targetLang": "en",
@@ -832,7 +832,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.directions.a1.lost_park",
         "targetLang": "en",
@@ -861,7 +861,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a1.returning_borrowed_drill",
         "targetLang": "en",
@@ -889,7 +889,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a1.suggesting_local_cafe",
         "targetLang": "en",
@@ -917,7 +917,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a1.complaining_noise",
         "targetLang": "en",
@@ -945,7 +945,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a1.arranging_coffee_chat",
         "targetLang": "en",
@@ -973,7 +973,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.neighbours.a1.welcoming_new_neighbour",
         "targetLang": "en",
@@ -1001,7 +1001,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.buying_sugar_free_cough_syrup",
         "targetLang": "en",
@@ -1029,7 +1029,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.picking_prescription_refill",
         "targetLang": "en",
@@ -1057,7 +1057,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.choosing_vitamin_tiredness",
         "targetLang": "en",
@@ -1085,7 +1085,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.complaining_wrong_item",
         "targetLang": "en",
@@ -1113,7 +1113,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.pharmacy.a1.arranging_repeat_prescription_pickup",
         "targetLang": "en",
@@ -1141,7 +1141,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a1.borrowing_water_bottle",
         "targetLang": "en",
@@ -1169,7 +1169,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a1.calling_gym_hours",
         "targetLang": "en",
@@ -1197,7 +1197,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a1.showing_new_machine",
         "targetLang": "en",
@@ -1225,7 +1225,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a1.cancelling_class",
         "targetLang": "en",
@@ -1253,7 +1253,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a1.choosing_gym_class",
         "targetLang": "en",
@@ -1281,7 +1281,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.a1.weekend_call_grandma",
         "targetLang": "en",
@@ -1310,7 +1310,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.a1.helping_dad_kitchen",
         "targetLang": "en",
@@ -1339,7 +1339,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.a1.change_plans_saturday",
         "targetLang": "en",
@@ -1368,7 +1368,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.a1.choosing_dinner_family",
         "targetLang": "en",
@@ -1390,11 +1390,14 @@
         ],
         "openingLine": "Hi! What do you want for dinner tonight?",
         "maxTurns": 8,
-        "safetyNotes": ["Keep meal choices simple and fictional.", "No allergy or health advice."]
+        "safetyNotes": [
+          "Keep meal choices simple and fictional.",
+          "No allergy or health advice."
+        ]
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.family_routines.a1.clearing_school_run_mix",
         "targetLang": "en",
@@ -1423,7 +1426,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.a1.ordering_pizza_tonight",
         "targetLang": "en",
@@ -1453,7 +1456,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.a1.first_time_using_delivery_app",
         "targetLang": "en",
@@ -1483,7 +1486,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.a1.missing_fries_bag",
         "targetLang": "en",
@@ -1513,7 +1516,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.a1.asking_neighbour_collect_food",
         "targetLang": "en",
@@ -1543,7 +1546,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.takeaway_delivery.a1.calling_late_delivery",
         "targetLang": "en",

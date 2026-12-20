@@ -5,7 +5,7 @@
   "costUsd": 0.0024304,
   "items": [
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.airport_flight.a1.seat_power",
         "targetLang": "en",
@@ -33,7 +33,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.directions.a2.helping_friend_video_call",
         "targetLang": "en",

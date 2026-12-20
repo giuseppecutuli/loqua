@@ -5,7 +5,7 @@
   "costUsd": 0.01110578,
   "items": [
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.clothes_shopping.a1.trousers_broken_button",
         "targetLang": "en",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.fitness_gym.a1.rushing_before_gym_closes",
         "targetLang": "en",
@@ -65,7 +65,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.restaurant.a2.clearing_wrong_dish",
         "targetLang": "en",
@@ -96,7 +96,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.cooking_recipes.a2.choosing_soup_recipe",
         "targetLang": "en",
@@ -127,7 +127,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.colleagues.b1.rain_cancels_our_friday_walk",
         "targetLang": "en",
@@ -157,7 +157,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.tech_support.a2.choosing_phone_plan_together",
         "targetLang": "en",
@@ -187,7 +187,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.travel_planning.b1.clearing_boat_tour_mix",
         "targetLang": "en",
@@ -218,7 +218,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.c1.defining_boundaries_before_moving",
         "targetLang": "en",
@@ -248,7 +248,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.c1.talking_after_family_introduction",
         "targetLang": "en",
@@ -279,7 +279,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.dating.c1.advising_friend_reconnection",
         "targetLang": "en",
@@ -310,7 +310,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.helping_friends.b2.asking_quiet_support",
         "targetLang": "en",
@@ -340,7 +340,7 @@
       }
     },
     {
-      "status": "pending",
+      "status": "approved",
       "scenario": {
         "id": "en.scenario.hair_beauty.b1.booking_cut_sister",
         "targetLang": "en",
