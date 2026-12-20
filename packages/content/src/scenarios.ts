@@ -1,5 +1,8 @@
 import type { CefrLevel } from '@loqua/core';
 
+import { GENERATED_SCENARIOS } from './scenarios-generated.js';
+import type { ScenarioTopic } from './scenario-topics.js';
+
 export const CONVERSATION_REGISTERS = ['casual', 'neutral', 'formal'] as const;
 
 export type ConversationRegister = (typeof CONVERSATION_REGISTERS)[number];
@@ -14,6 +17,9 @@ export interface ConversationScenario {
   readonly learnerRole: string;
   readonly tutorRole: string;
   readonly register: ConversationRegister;
+  readonly topic: ScenarioTopic;
+  /** Generation area (see scenario-topics.ts); absent on hand-authored scenarios. */
+  readonly domain?: string;
   readonly targetPhrases: readonly string[];
   readonly openingLine: string;
   readonly maxTurns: number;
@@ -31,6 +37,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Customer',
     tutorRole: 'Barista',
     register: 'casual',
+    topic: 'food',
     targetPhrases: [
       'Can I have a coffee, please?',
       "I'd like a cheese sandwich.",
@@ -55,6 +62,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Patient',
     tutorRole: 'Doctor',
     register: 'neutral',
+    topic: 'health',
     targetPhrases: [
       "I've had a sore throat for three days.",
       'I have a headache and I feel very tired.',
@@ -79,6 +87,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Passenger',
     tutorRole: 'Check-in agent',
     register: 'neutral',
+    topic: 'travel',
     targetPhrases: [
       "I'd like to check in for my flight, please.",
       'Can I take this bag as hand luggage?',
@@ -103,6 +112,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'New neighbour',
     tutorRole: 'Long-term neighbour',
     register: 'casual',
+    topic: 'home',
     targetPhrases: [
       "Hi, I'm new here.",
       'I live in apartment 4B.',
@@ -127,6 +137,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Team member',
     tutorRole: 'Team lead',
     register: 'neutral',
+    topic: 'work',
     targetPhrases: [
       'Yesterday I finished the onboarding screens.',
       "Today I'm working on the empty state.",
@@ -151,6 +162,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Pull request author',
     tutorRole: 'Senior reviewer',
     register: 'neutral',
+    topic: 'work',
     targetPhrases: [
       'Thanks for the detailed review.',
       'I chose batching here to reduce database calls.',
@@ -176,6 +188,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Candidate',
     tutorRole: 'Hiring manager',
     register: 'formal',
+    topic: 'work',
     targetPhrases: [
       "I'd say my strongest contribution was the redesign of the onboarding flow.",
       'Looking back, I would have involved support earlier.',
@@ -201,6 +214,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Customer',
     tutorRole: 'Support supervisor',
     register: 'formal',
+    topic: 'services',
     targetPhrases: [
       "I'm calling because the delivery is now ten days late.",
       "I appreciate that, but I've already been promised a callback twice.",
@@ -226,6 +240,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Caller',
     tutorRole: 'Restaurant host',
     register: 'neutral',
+    topic: 'services',
     targetPhrases: [
       "I'd like to book a table for four, please.",
       'Would seven thirty work?',
@@ -251,6 +266,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Passenger',
     tutorRole: 'Station assistant',
     register: 'neutral',
+    topic: 'travel',
     targetPhrases: [
       'My train was delayed, so I missed the connection.',
       'Are there any later trains this evening?',
@@ -275,6 +291,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Guest',
     tutorRole: 'Another guest who is friendly and curious',
     register: 'casual',
+    topic: 'social',
     targetPhrases: [
       'How do you know Sara?',
       'So, what do you do?',
@@ -299,6 +316,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Colleague',
     tutorRole: 'Chatty colleague',
     register: 'casual',
+    topic: 'social',
     targetPhrases: [
       'Not bad, thanks. I went to the lake with some friends.',
       'It was pretty relaxing.',
@@ -323,6 +341,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Friend',
     tutorRole: 'Friend who is busy on Saturday',
     register: 'casual',
+    topic: 'social',
     targetPhrases: [
       'Are you free this weekend?',
       'How about Sunday instead?',
@@ -348,6 +367,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'New member of the group',
     tutorRole: 'Easy-going friend of a friend',
     register: 'casual',
+    topic: 'social',
     targetPhrases: [
       "What a week! I'm so glad it's Friday.",
       'Have you got any plans for the summer?',
@@ -373,6 +393,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Guest',
     tutorRole: 'Host who loves cooking',
     register: 'casual',
+    topic: 'social',
     targetPhrases: [
       'This smells amazing!',
       'Can I give you a hand with anything?',
@@ -397,6 +418,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Friend',
     tutorRole: 'Friend who watches a lot of series',
     register: 'casual',
+    topic: 'leisure',
     targetPhrases: [
       'Have you seen anything good lately?',
       'You should definitely watch it.',
@@ -421,6 +443,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     learnerRole: 'Old friend',
     tutorRole: 'Old friend who moved abroad',
     register: 'casual',
+    topic: 'social',
     targetPhrases: [
       "It's been ages! You haven't changed a bit.",
       'So much has happened since we last met.',
@@ -437,7 +460,15 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
   },
 ];
 
-const SCENARIOS_BY_ID = new Map(CONVERSATION_SCENARIOS.map((scenario) => [scenario.id, scenario]));
+/** Hand-authored scenarios first, then reviewed generated ones (scenarios-generated.ts). */
+export const ALL_CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
+  ...CONVERSATION_SCENARIOS,
+  ...GENERATED_SCENARIOS,
+];
+
+const SCENARIOS_BY_ID = new Map(
+  ALL_CONVERSATION_SCENARIOS.map((scenario) => [scenario.id, scenario]),
+);
 
 export function getConversationScenario(id: string): ConversationScenario | undefined {
   return SCENARIOS_BY_ID.get(id);

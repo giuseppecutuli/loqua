@@ -6,7 +6,9 @@ import {
   CONVERSATION_REGISTERS,
   CONVERSATION_SCENARIOS,
   getConversationScenario,
+  ALL_CONVERSATION_SCENARIOS,
 } from '../src/scenarios.js';
+import { SCENARIO_TOPICS } from '../src/scenario-topics.js';
 
 describe('conversation scenarios', () => {
   it('defines exactly ten scenarios with unique ids', () => {
@@ -68,6 +70,18 @@ describe('conversation scenarios', () => {
 
   it('keeps maxTurns between 8 and 12', () => {
     for (const scenario of CONVERSATION_SCENARIOS) {
+      expect(scenario.maxTurns).toBeGreaterThanOrEqual(8);
+      expect(scenario.maxTurns).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it('gives every scenario, authored or generated, a valid topic and a unique id', () => {
+    const ids = new Set(ALL_CONVERSATION_SCENARIOS.map((scenario) => scenario.id));
+    expect(ids.size).toBe(ALL_CONVERSATION_SCENARIOS.length);
+    for (const scenario of ALL_CONVERSATION_SCENARIOS) {
+      expect(SCENARIO_TOPICS).toContain(scenario.topic);
+      expect(CEFR_LEVELS).toContain(scenario.level);
+      expect(scenario.targetPhrases.length).toBeGreaterThanOrEqual(3);
       expect(scenario.maxTurns).toBeGreaterThanOrEqual(8);
       expect(scenario.maxTurns).toBeLessThanOrEqual(12);
     }
