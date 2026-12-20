@@ -371,6 +371,13 @@ try {
      VALUES ('ai-call-forged', 'x', 1, 'x', 'x', 'cheap', 'ok', 0, 0, 0, 0, false, 0, 'h', now())`,
   );
   await expectFailure('user A cannot run retention', 'SELECT public.run_retention(true)');
+  await expectFailure('user A cannot read the TTS audio cache', 'SELECT count(*) FROM tts_audio');
+  await expectFailure(
+    'user A cannot write the TTS audio cache',
+    `INSERT INTO tts_audio (key, target_lang, provider, model, voice, content_type, audio,
+       characters, created_at, updated_at)
+     VALUES ('forged', 'en', 'x', 'x', 'x', 'audio/mpeg', '\\x00', 1, now(), now())`,
+  );
 
   await asUser(userB);
   const otherAiCalls = await client.query('SELECT count(*)::int AS n FROM ai_calls');

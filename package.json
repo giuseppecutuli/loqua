@@ -60,6 +60,7 @@
     "content:batch": "pnpm --filter @loqua/api exec tsx scripts/content-batch.ts",
     "placement:timing": "node tools/content/placement-timing.mjs",
     "content:pack": "node tools/content/packs.mjs",
+    "tts:warm": "pnpm --filter @loqua/api exec tsx scripts/tts-warm.ts",
     "seed:content": "pnpm --filter @loqua/api exec tsx scripts/seed-content.ts",
     "ops:events": "node tools/ops/events-report.mjs",
     "ops:latency": "node tools/ops/conversation-latency.mjs",

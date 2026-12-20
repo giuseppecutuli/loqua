@@ -753,7 +753,7 @@ Batch voice transcription still polls AssemblyAI inside the request and is the f
 | Domain                | Pure TypeScript + Vitest                                                         | deterministic, no network                        |
 | AI                    | Own gateway + Zod in Hono API, JWT-gated; DeepSeek primary                       | cheapest credible text tier, provider-agnostic   |
 | STT                   | AssemblyAI -> Web Speech                                                         | credits + low cost + free fallback               |
-| TTS                   | SpeechSynthesis (browser)                                                        | free by default, no extra provider               |
+| TTS                   | ElevenLabs neural voice, cached in Postgres -> device SpeechSynthesis            | native accent; paid once per sentence (ADR-027)  |
 | Infra                 | Docker Compose: Supabase CLI, Hono, Caddy; optional Uptime Kuma                  | self-hosted only                                 |
 | SRS                   | ts-fsrs v6 (FSRS-7)                                                              | standard, maintained; Node 26 LTS                |
 | Sync                  | None; online-first                                                               | PowerSync/offline queue removed by ADR-023       |
@@ -775,3 +775,28 @@ Batch voice transcription still polls AssemblyAI inside the request and is the f
 - Stack: Expo docs (SDK 58), Supabase, Drizzle.
 - AI pricing: OpenAI, Google, DeepSeek, Groq, AssemblyAI price lists (November 2026).
 - LLM-as-judge: arXiv 2306.05685; Whisper: arXiv 2212.04356.
+
+---
+
+## ADR-027 - Native neural TTS (ElevenLabs) with a persistent sentence cache
+
+**Context.** Device voices (`expo-speech` / browser `SpeechSynthesis`) sound robotic and vary
+by device; on Windows and many Android phones listening exercises did not sound like a native
+speaker, which undermines listening practice.
+
+**Decision.**
+
+- `POST /v1/tts` synthesizes with ElevenLabs (`eleven_multilingual_v2`, one premade native voice
+  per target language, overridable with `ELEVENLABS_VOICE_<LANG>`). The key lives only in API
+  secrets.
+- Audio is content, not learner data: stored once per `sha256(lang, provider:model:voice, text)`
+  in `tts_audio` (Postgres, RLS on, no client grants) and shared by every learner.
+- Bank listening sentences are pre-generated offline (`pnpm tts:warm --apply`, resumable,
+  `--max-chars` cap); dynamic text (conversation turns, saved phrases) is generated on first play.
+- Live synthesis goes through the AI budget guard and is logged in `ai_calls` (`tts.synthesize`).
+- The client always falls back to the device voice (offline, signed out, budget, provider error,
+  >6 s wait).
+
+**Consequences.** Supersedes the browser-first TTS line of ADR-010. A one-off cost of ~52k
+characters for the current bank; changing model or voice invalidates the cache by design.
+

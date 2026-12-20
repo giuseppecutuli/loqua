@@ -111,7 +111,7 @@ they are not required to run the core loop.
 | balanced | DeepSeek `deepseek-chat`       | Gemini Flash              | same price class, one provider |
 | reason   | DeepSeek `deepseek-reasoner`   | Gemini Flash / GPT-5-mini | correction and planning        |
 | stt      | AssemblyAI Universal-Streaming | Groq Whisper, Web Speech  | credits + quality              |
-| tts      | SpeechSynthesis (browser)      | —                         | free by default                |
+| tts      | ElevenLabs `eleven_multilingual_v2` | device SpeechSynthesis | native neural voice, cached once per sentence |
 
 Indicative prices (USD, November 2026; verify price lists before release):
 
@@ -127,6 +127,7 @@ Indicative prices (USD, November 2026; verify price lists before release):
 | AssemblyAI streaming EN      |        0.15/hour |          — |
 | AssemblyAI async             |        0.21/hour |          — |
 | OpenAI tts-1                 | 15/1M characters |          — |
+| ElevenLabs multilingual v2   | ~180/1M characters (plan credits) | — |
 
 Routing is configurable in `settings.model_prefs_json`, but tiers stay abstract: the learner
 chooses "economy / balanced", not the exact model. `packages/ai/src/cost.ts` holds the single
@@ -136,7 +137,9 @@ Providers:
 
 - `DEEPSEEK_API_KEY` + `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`).
 - `GEMINI_API_KEY` / `OPENAI_API_KEY` are optional and empty by default.
-- STT remains AssemblyAI; TTS stays browser-first to keep cost at zero.
+- STT remains AssemblyAI. TTS uses ElevenLabs (`ELEVENLABS_API_KEY`, optional
+  `ELEVENLABS_MODEL`, `ELEVENLABS_VOICE_<LANG>`) through `POST /v1/tts`; without a key the
+  client keeps the device voice (ADR-027).
 
 ## 5. Structured output
 
@@ -210,7 +213,8 @@ Below 95%, block the prompt release.
 - Postgres cache for the gateway, configurable TTL.
 - `temperature = 0` for correction, evaluation, CEFR estimation: cacheable.
 - Do not cache conversation (depends on history), except the opener per scenario.
-- TTS cache by text hash + voice.
+- TTS cache by text hash + provider/model/voice, persisted in `tts_audio` (content, shared by
+  all learners). Bank sentences are pre-generated offline with `pnpm tts:warm --apply`.
 - Cache scope: include `user_id`/`profile_id` for anything personalized (media guides,
   reflections). Never serve one learner's personalized output to another.
 - Media explanations are cached per `(media_id, level_band, taste_bucket)`; guides per
@@ -314,10 +318,10 @@ Scenario: 20 minutes/day, 15 conversation turns, 2 written productions, 5 minute
 | AssemblyAI streaming STT       | 0.33 h × $0.15/h        |     $0.050 |
 | Conversation (DeepSeek chat)   | ~16k in / 10k out       |     $0.009 |
 | Correction (DeepSeek reasoner) | ~8k in / 2k out         |     $0.009 |
-| TTS                            | browser SpeechSynthesis |         $0 |
-| **Total**                      |                         | **~$0.07** |
+| TTS (bank pre-generated)       | ~900 uncached chars × $0.18/1k | $0.16 |
+| **Total**                      |                         | **~$0.23** |
 
-≈ $2.1/month (~€2.0) per active user, with headroom for peaks. Cost stays below €20/month
+≈ $7/month per active user at worst (the conversation share of TTS shrinks as the cache warms), with headroom for peaks. Cost stays below €20/month
 even at double usage. The $50 AssemblyAI credits cover weeks of STT.
 
 One-off item bank cost: 500 items × ~600 output tokens ≈ 300k tokens -> ~$0.45 with

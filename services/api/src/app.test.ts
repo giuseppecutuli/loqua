@@ -1088,9 +1088,12 @@ describe('Hono API', () => {
   it('caches synthesized phrase audio', async () => {
     let calls = 0;
     const tts: TtsSynthesizer = {
+      provider: 'fake',
+      model: 'fake-tts',
+      resolveVoice: (targetLang) => (targetLang === 'en' ? 'voice-en' : null),
       synthesize: async () => {
         calls += 1;
-        return { audioBase64: 'YXVkaW8=', contentType: 'audio/mpeg' };
+        return { audio: new TextEncoder().encode('audio'), contentType: 'audio/mpeg' };
       },
     };
     const { app } = createTestApp({ withProfile: true, tts });
@@ -1105,7 +1108,11 @@ describe('Hono API', () => {
       body: JSON.stringify(payload),
     });
     expect(first.status).toBe(200);
-    expect(await first.json()).toMatchObject({ cached: false, contentType: 'audio/mpeg' });
+    expect(await first.json()).toMatchObject({
+      cached: false,
+      contentType: 'audio/mpeg',
+      audioBase64: 'YXVkaW8=',
+    });
     const second = await app.request('/v1/tts', {
       method: 'POST',
       headers: authHeaders,
@@ -1114,6 +1121,42 @@ describe('Hono API', () => {
     expect(second.status).toBe(200);
     expect(await second.json()).toMatchObject({ cached: true });
     expect(calls).toBe(1);
+  });
+
+  it('rejects TTS for a language without a native voice', async () => {
+    const tts: TtsSynthesizer = {
+      provider: 'fake',
+      model: 'fake-tts',
+      resolveVoice: () => null,
+      synthesize: async () => ({ audio: new Uint8Array([1]), contentType: 'audio/mpeg' }),
+    };
+    const { app } = createTestApp({ withProfile: true, tts });
+    const response = await app.request('/v1/tts', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ text: 'Hola', targetLang: 'es' }),
+    });
+    expect(response.status).toBe(422);
+    expect(await response.json()).toMatchObject({ error: { code: 'tts_unsupported_language' } });
+  });
+
+  it('maps TTS provider failures to a 502 without leaking details', async () => {
+    const tts: TtsSynthesizer = {
+      provider: 'fake',
+      model: 'fake-tts',
+      resolveVoice: () => 'voice-en',
+      synthesize: async () => {
+        throw new Error('secret upstream detail');
+      },
+    };
+    const { app } = createTestApp({ withProfile: true, tts });
+    const response = await app.request('/v1/tts', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ text: 'Hello', targetLang: 'en' }),
+    });
+    expect(response.status).toBe(502);
+    expect(JSON.stringify(await response.json())).not.toContain('secret upstream detail');
   });
 
   it('reports server TTS unavailable when no synthesizer is configured', async () => {

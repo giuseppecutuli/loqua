@@ -12,5 +12,6 @@ export * from './prompts/media.guide.js';
 export * from './prompts/media.reflect.js';
 export * from './providers/assemblyai.js';
 export * from './providers/deepseek.js';
+export * from './providers/elevenlabs.js';
 export * from './registry.js';
 export * from './types.js';

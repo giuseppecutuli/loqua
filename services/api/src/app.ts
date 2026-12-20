@@ -6,7 +6,8 @@ import { authMiddleware, type AppEnv, type JwtVerifier } from './auth.js';
 import { errorResponse } from './http.js';
 import { createAccountRoutes } from './routes/account.js';
 import type { StreamingTokenIssuer } from './services/conversation/streaming.js';
-import type { TtsSynthesizer } from './services/tts.js';
+import { InMemoryTtsAudioStore, type TtsAudioStore } from './repos/tts-audio.js';
+import type { TtsSynthesizer, TtsUsage } from './services/tts.js';
 import type { AccountRepository } from './repos/account.js';
 import type { AssessmentStore } from './repos/assessment.js';
 import type { NotificationStore } from './repos/notifications.js';
@@ -42,6 +43,9 @@ export interface AppDeps {
     languageCode?: string,
   ) => Promise<{ text: string; durationSec: number; languageCode: string | null }>;
   readonly tts?: TtsSynthesizer;
+  /** Persistent speech cache; defaults to memory (tests, local without a database). */
+  readonly ttsStore?: TtsAudioStore;
+  readonly ttsUsage?: TtsUsage;
   readonly streaming?: StreamingTokenIssuer;
   readonly now?: () => Date;
   readonly corsOrigins?: readonly string[];
@@ -153,7 +157,14 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     }),
   );
   app.route('/v1/events', createEventRoutes({ events: deps.events, now }));
-  app.route('/v1/tts', createTtsRoutes({ tts: deps.tts, now }));
+  app.route(
+    '/v1/tts',
+    createTtsRoutes({
+      tts: deps.tts,
+      store: deps.ttsStore ?? new InMemoryTtsAudioStore(),
+      usage: deps.ttsUsage,
+    }),
+  );
   app.route(
     '/v1/content',
     createContentRoutes({

@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
   boolean,
+  customType,
   check,
   index,
   integer,
@@ -810,6 +811,29 @@ export const aiCalls = pgTable(
     index('idx_ai_calls_time').on(table.createdAt),
     check('ai_calls_cost_check', sql`${table.costUsd} >= 0`),
   ],
+).enableRLS();
+
+const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+  dataType: () => 'bytea',
+});
+
+// Content cache of synthesized speech, keyed by hash(target_lang, model:voice, text). Shared by
+// every learner, holds no user data, and is reachable only through the API (no client grants).
+export const ttsAudio = pgTable(
+  'tts_audio',
+  {
+    key: text('key').primaryKey(),
+    targetLang: text('target_lang').notNull(),
+    provider: text('provider').notNull(),
+    model: text('model').notNull(),
+    voice: text('voice').notNull(),
+    contentType: text('content_type').notNull(),
+    audio: bytea('audio').notNull(),
+    characters: integer('characters').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull(),
+  },
+  (table) => [check('tts_audio_characters_check', sql`${table.characters} > 0`)],
 ).enableRLS();
 
 // Derived daily spend, checked before every AI call. scope is a user id or 'global'.
