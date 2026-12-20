@@ -10,6 +10,9 @@ const PRICING_PER_MILLION: Record<string, { readonly input: number; readonly out
   'gpt-5-mini': { input: 0.25, output: 2 },
   'assemblyai-universal': { input: 0, output: 0 },
   'browser-speech': { input: 0, output: 0 },
+  // TTS is billed per character: tokensIn carries the character count.
+  eleven_multilingual_v2: { input: 180, output: 0 },
+  eleven_flash_v2_5: { input: 90, output: 0 },
 };
 
 export const MODEL_BY_TIER: Record<ModelTier, string> = {
@@ -17,7 +20,7 @@ export const MODEL_BY_TIER: Record<ModelTier, string> = {
   balanced: 'deepseek-chat',
   reason: 'deepseek-reasoner',
   stt: 'assemblyai-universal',
-  tts: 'browser-speech',
+  tts: 'eleven_multilingual_v2',
 };
 
 export function estimateCostUsd(model: string, tokensIn: number, tokensOut: number): number {
