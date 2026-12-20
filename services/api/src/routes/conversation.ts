@@ -6,7 +6,8 @@ import {
 } from '@loqua/ai';
 import { RULES } from '@loqua/content';
 import {
-  CONVERSATION_SCENARIOS,
+  ALL_CONVERSATION_SCENARIOS,
+  SCENARIO_TOPICS,
   getConversationScenario,
   type ConversationScenario,
 } from '@loqua/content';
@@ -18,10 +19,8 @@ import {
   isUnsafeConversationText,
   generateUuidV7,
   buildConversationContext,
-  orderByLevelFit,
   type ConversationReply,
   type ConversationReport,
-  type ConversationScenarioView,
   type ConversationView,
   type LearnerProfile,
 } from '@loqua/core';
@@ -31,6 +30,11 @@ import { z } from 'zod';
 import type { AppEnv } from '../auth.js';
 import { acceptRephrasing } from '../services/feedback/rephrasing.js';
 import { maybeRecordStreakRepair } from '../services/gamification/streak-repair.js';
+import {
+  listScenarios,
+  RECENT_SCENARIO_DAYS,
+  SCENARIO_PAGE_MAX,
+} from '../services/conversation/scenarios.js';
 import type { StreamingTokenIssuer } from '../services/conversation/streaming.js';
 import { errorResponse } from '../http.js';
 import { aiErrorStatus } from '../http/ai-error.js';
@@ -72,21 +76,12 @@ const voiceTurnSchema = z.object({
   durationSec: z.number().positive().max(120),
 });
 
-function scenarioView(scenario: ConversationScenario): ConversationScenarioView {
-  return {
-    id: scenario.id,
-    level: scenario.level,
-    title: scenario.title,
-    setting: scenario.setting,
-    goal: scenario.goal,
-    learnerRole: scenario.learnerRole,
-    tutorRole: scenario.tutorRole,
-    register: scenario.register,
-    targetPhrases: [...scenario.targetPhrases],
-    openingLine: scenario.openingLine,
-    maxTurns: scenario.maxTurns,
-  };
-}
+const scenarioListSchema = z.object({
+  level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']).optional(),
+  topic: z.enum(SCENARIO_TOPICS).optional(),
+  cursor: z.coerce.number().int().min(0).max(100_000).optional(),
+  limit: z.coerce.number().int().min(1).max(SCENARIO_PAGE_MAX).optional(),
+});
 
 function turnView(turn: SessionTurnRecord): ConversationView['turns'][number] {
   return {
@@ -231,14 +226,24 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     const progress = snapshot.profile
       ? await deps.assessments.getProgress(user.id, snapshot.profile.id)
       : null;
-    const scenarios = CONVERSATION_SCENARIOS.filter(
+    const query = scenarioListSchema.safeParse(c.req.query());
+    if (!query.success) {
+      return c.json(errorResponse('invalid_request', 'Invalid scenario filters'), 400);
+    }
+    const now = deps.now();
+    const since = new Date(now.getTime() - RECENT_SCENARIO_DAYS * 86_400_000).toISOString();
+    const recentIds = await deps.sessions.listRecentScenarioIds(user.id, since);
+    const bank = ALL_CONVERSATION_SCENARIOS.filter(
       (scenario) => scenario.targetLang === targetLang,
     );
-    return c.json({
-      scenarios: orderByLevelFit(scenarios, progress?.latest?.overallLevel ?? null).map(
-        scenarioView,
-      ),
-    });
+    return c.json(
+      listScenarios(bank, query.data, {
+        userId: user.id,
+        learnerLevel: progress?.latest?.overallLevel ?? null,
+        recentIds,
+        now,
+      }),
+    );
   });
 
   app.post('/', async (c) => {

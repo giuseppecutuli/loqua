@@ -207,6 +207,18 @@ export class InMemorySessionRepository implements SessionStore {
     return [...this.conceptStates.values()].filter((state) => state.userId === userId);
   }
 
+  async listRecentScenarioIds(userId: string, since: string): Promise<readonly string[]> {
+    const ids = [...this.sessions.values()]
+      .filter(
+        (session) =>
+          session.userId === userId &&
+          session.kind === 'conversation' &&
+          session.createdAt >= since,
+      )
+      .flatMap((session) => (session.scenarioId ? [session.scenarioId] : []));
+    return [...new Set(ids)];
+  }
+
   async countConversationTurnsSince(userId: string, since: string): Promise<number> {
     const sessionIds = new Set(
       [...this.sessions.values()]

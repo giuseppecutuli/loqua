@@ -1521,6 +1521,28 @@ describe('placement assessment API', () => {
     expect(attemptBody.session.total).toBe(createdBody.session.total + 1);
   });
 
+  it('filters scenarios by level and rejects unknown topics', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const filtered = await app.request('/v1/conversations/scenarios?level=A1&limit=5', {
+      headers: authHeaders,
+    });
+    expect(filtered.status).toBe(200);
+    const body = z
+      .object({
+        mode: z.string(),
+        scenarios: z.array(z.object({ level: z.string(), topic: z.string() })),
+      })
+      .parse(await filtered.json());
+    expect(body.mode).toBe('browse');
+    expect(body.scenarios.length).toBeGreaterThan(0);
+    expect(body.scenarios.every((scenario) => scenario.level === 'A1')).toBe(true);
+
+    const invalid = await app.request('/v1/conversations/scenarios?topic=politics', {
+      headers: authHeaders,
+    });
+    expect(invalid.status).toBe(400);
+  });
+
   it('starts a conversation and returns a tutor turn', async () => {
     const { app } = createTestApp({ items: placementItems(), withProfile: true });
     const scenarios = await app.request('/v1/conversations/scenarios', { headers: authHeaders });
