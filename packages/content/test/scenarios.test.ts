@@ -7,6 +7,7 @@ import {
   CONVERSATION_SCENARIOS,
   getConversationScenario,
   ALL_CONVERSATION_SCENARIOS,
+  parseGeneratedScenarios,
 } from '../src/scenarios.js';
 import { SCENARIO_TOPICS } from '../src/scenario-topics.js';
 
@@ -91,5 +92,46 @@ describe('conversation scenarios', () => {
     expect(getConversationScenario('en.scenario.cafe_order')?.level).toBe('A1');
     expect(getConversationScenario('en.scenario.job_interview')?.register).toBe('formal');
     expect(getConversationScenario('en.scenario.missing')).toBeUndefined();
+  });
+});
+
+describe('parseGeneratedScenarios', () => {
+  const valid = {
+    id: 'en.scenario.cafe_bar.a1.ordering_tea',
+    targetLang: 'en',
+    level: 'A1',
+    title: 'Ordering Tea',
+    setting: 'A small cafe in the afternoon.',
+    goal: 'Order a tea and pay.',
+    learnerRole: 'Customer',
+    tutorRole: 'Barista',
+    register: 'casual',
+    topic: 'food',
+    domain: 'cafe_bar',
+    targetPhrases: ['A tea, please.', 'How much is it?', 'Thank you.'],
+    openingLine: 'Hi! What would you like?',
+    maxTurns: 8,
+    safetyNotes: ['Fictional prices only.'],
+  };
+
+  it('accepts well-formed entries', () => {
+    expect(parseGeneratedScenarios([valid])).toEqual([valid]);
+  });
+
+  it.each([
+    ['level', 'Z9'],
+    ['register', 'rude'],
+    ['topic', 'politics'],
+    ['title', ''],
+    ['targetPhrases', 'not a list'],
+    ['maxTurns', 0],
+  ])('rejects an invalid %s so a bad bank fails at load', (key, value) => {
+    expect(() => parseGeneratedScenarios([{ ...valid, [key]: value }])).toThrow(key);
+  });
+
+  it('serves the approved generated bank with unique ids', () => {
+    const ids = ALL_CONVERSATION_SCENARIOS.map((scenario) => scenario.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ALL_CONVERSATION_SCENARIOS.length).toBeGreaterThanOrEqual(3000);
   });
 });

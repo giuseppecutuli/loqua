@@ -1,7 +1,7 @@
-import type { CefrLevel } from '@loqua/core';
+import { CEFR_LEVELS, type CefrLevel } from '@loqua/core';
 
-import { GENERATED_SCENARIOS } from './scenarios-generated.js';
-import type { ScenarioTopic } from './scenario-topics.js';
+import generatedBank from './scenarios-generated.json' with { type: 'json' };
+import { SCENARIO_TOPICS, type ScenarioTopic } from './scenario-topics.js';
 
 export const CONVERSATION_REGISTERS = ['casual', 'neutral', 'formal'] as const;
 
@@ -460,7 +460,69 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
   },
 ];
 
-/** Hand-authored scenarios first, then reviewed generated ones (scenarios-generated.ts). */
+function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function oneOf<T extends string>(options: readonly T[], value: unknown): value is T {
+  return options.some((option) => option === value);
+}
+
+/**
+ * Validates the reviewed generated bank (scenarios-generated.json) at load. It is data, not
+ * code: a malformed entry fails fast instead of reaching a learner.
+ */
+export function parseGeneratedScenarios(value: unknown): readonly ConversationScenario[] {
+  if (!Array.isArray(value)) throw new Error('generated scenario bank must be an array');
+  return value.map((entry: unknown, index): ConversationScenario => {
+    const fail = (key: string): never => {
+      throw new Error(`generated scenario #${index}: invalid ${key}`);
+    };
+    if (!isRecord(entry)) return fail('entry');
+    const text = (key: string): string => {
+      const field = entry[key];
+      return typeof field === 'string' && field.trim().length > 0 ? field : fail(key);
+    };
+    const texts = (key: string): readonly string[] => {
+      const field = entry[key];
+      return Array.isArray(field) &&
+        field.length > 0 &&
+        field.every((item: unknown) => typeof item === 'string' && item.trim().length > 0)
+        ? field.map(String)
+        : fail(key);
+    };
+    const { level, register, topic, maxTurns, domain } = entry;
+    if (!oneOf(CEFR_LEVELS, level)) return fail('level');
+    if (!oneOf(CONVERSATION_REGISTERS, register)) return fail('register');
+    if (!oneOf(SCENARIO_TOPICS, topic)) return fail('topic');
+    if (typeof maxTurns !== 'number' || !Number.isInteger(maxTurns) || maxTurns < 2) {
+      return fail('maxTurns');
+    }
+    if (domain !== undefined && typeof domain !== 'string') return fail('domain');
+    return {
+      id: text('id'),
+      targetLang: text('targetLang'),
+      level,
+      title: text('title'),
+      setting: text('setting'),
+      goal: text('goal'),
+      learnerRole: text('learnerRole'),
+      tutorRole: text('tutorRole'),
+      register,
+      topic,
+      ...(domain === undefined ? {} : { domain }),
+      targetPhrases: texts('targetPhrases'),
+      openingLine: text('openingLine'),
+      maxTurns,
+      safetyNotes: texts('safetyNotes'),
+    };
+  });
+}
+
+/** Reviewed AI-generated scenarios, written by `pnpm scenario:batch approve`. */
+export const GENERATED_SCENARIOS = parseGeneratedScenarios(generatedBank);
+
+/** Hand-authored scenarios first, then reviewed generated ones. */
 export const ALL_CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
   ...CONVERSATION_SCENARIOS,
   ...GENERATED_SCENARIOS,

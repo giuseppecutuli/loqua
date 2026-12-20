@@ -232,9 +232,9 @@ describe('review workflow', () => {
     expect(sample[1]).toBe(10);
   });
 
-  it('renders a sorted, typed module', () => {
+  it('renders the approved bank as sorted JSON', () => {
     const source = renderGeneratedScenarios([b, a]);
-    expect(source).toContain('export const GENERATED_SCENARIOS: readonly ConversationScenario[]');
+    expect(JSON.parse(source)).toHaveLength(2);
     // 'asking_for_receipt' sorts before 'returning_faulty_kettle'.
     expect(source.indexOf(b.id)).toBeLessThan(source.indexOf(a.id));
   });

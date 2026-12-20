@@ -6,7 +6,7 @@
 //   pnpm scenario:batch approve  --batch=<id> (--ids=a,b | --all)
 //   pnpm scenario:batch reject   --batch=<id> --ids=a,b
 // Drafts stay pending in packages/content/generated-scenarios/ until approved; approval rewrites
-// packages/content/src/scenarios-generated.ts, which the API serves.
+// packages/content/src/scenarios-generated.json, which the API serves.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -38,7 +38,7 @@ import { runScenarioBatch } from '../src/services/content/scenario-batch.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
 const batchesDir = path.join(root, 'packages/content/generated-scenarios');
-const bankFile = path.join(root, 'packages/content/src/scenarios-generated.ts');
+const bankFile = path.join(root, 'packages/content/src/scenarios-generated.json');
 for (const file of ['.env.local', '.env']) {
   try {
     process.loadEnvFile(path.join(root, file));
