@@ -7,6 +7,7 @@ export * from './prompts/conversation.turn.js';
 export * from './prompts/correction.evaluate.js';
 export * from './prompts/exercise.generate.js';
 export * from './prompts/production.evaluate.js';
+export * from './prompts/scenario.generate.js';
 export * from './prompts/media.explain.js';
 export * from './prompts/media.guide.js';
 export * from './prompts/media.reflect.js';
