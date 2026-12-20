@@ -160,7 +160,14 @@ low-stakes.
 | B2    | Argue a position, hedge, negotiate, summarize, infer stance, present data, mediate, write a formal email, give feedback, compare options, hypothesize, answer a counterargument.                              |
 | C1    | Synthesize, reformulate, read implicit meaning, shift register, persuade, chair a meeting, mediate conflict, disagree precisely, write an academic summary, discuss style, handle public Q&A.                 |
 
-## 4. Scenario bank (60)
+## 4. Scenario bank (60 core + generated roleplay bank)
+
+The 60 core scenarios below are vertical slices (tasks + language focus). Conversation roleplay
+also draws on a generated bank of ~3,000 situations (A1 500, A2 650, B1 750, B2 600, C1 500)
+over 12 topics and 64 domains, generated offline with 
+(), validated, deduplicated and spot-checked before approval.
+The Talk tab never lists the whole bank: it shows ~12 daily suggestions fitted to the learner
+and a level/topic browser with paging.
 
 Each scenario is one vertical slice: setting, participants, goal, target phrases, language focus,
 and 8-10 tasks across skills.
