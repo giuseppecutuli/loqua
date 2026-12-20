@@ -3,6 +3,7 @@ import {
   AssemblyAiTranscriber,
   createGateway,
   DeepSeekProvider,
+  ElevenLabsSynthesizer,
   issueAssemblyAiStreamingToken,
   type AiProvider,
   type ProviderRequest,
@@ -16,6 +17,7 @@ import {
   PostgresNotificationStore,
   PostgresProductEventStore,
   PostgresSessionStore,
+  PostgresTtsAudioStore,
 } from '@loqua/db-postgres';
 import type { Hono } from 'hono';
 import { Pool } from 'pg';
@@ -120,6 +122,21 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
     budget: usage,
   });
 
+  // ELEVENLABS_VOICE_<LANG> (e.g. ELEVENLABS_VOICE_EN) overrides the native voice per language.
+  const ttsVoices = Object.fromEntries(
+    Object.entries(env).flatMap(([name, value]) => {
+      const match = /^ELEVENLABS_VOICE_([A-Z]{2,3})$/.exec(name);
+      return match?.[1] && value ? [[match[1].toLowerCase(), value]] : [];
+    }),
+  );
+  const tts = env.ELEVENLABS_API_KEY
+    ? new ElevenLabsSynthesizer({
+        apiKey: env.ELEVENLABS_API_KEY,
+        ...(env.ELEVENLABS_MODEL ? { model: env.ELEVENLABS_MODEL } : {}),
+        voices: ttsVoices,
+      })
+    : undefined;
+
   const configuredOrigins = (env.CORS_ORIGIN ?? 'http://localhost:8081,http://127.0.0.1:8081')
     .split(',')
     .map((origin) => origin.trim())
@@ -145,6 +162,13 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
         }
       : {}),
     ...(streaming ? { streaming } : {}),
+    ...(tts
+      ? {
+          tts,
+          ttsStore: new PostgresTtsAudioStore(pool),
+          ttsUsage: { budget: usage, costSink: { record: (entry) => usage.recordCall(entry) } },
+        }
+      : {}),
     corsOrigins: [...new Set([...configuredOrigins, ...localOrigins])],
   });
   return { app, pool };

@@ -1,67 +1,175 @@
 import { createHash } from 'node:crypto';
 
+import { estimateCostUsd, type BudgetGuard, type CostSink } from '@loqua/ai';
+import type { TtsAudioStore } from '@loqua/db-postgres';
+
+/** Provider-agnostic speech synthesizer (ElevenLabs in production, fakes in tests). */
 export interface TtsSynthesizer {
+  readonly provider: string;
+  readonly model: string;
+  /** Provider voice for a target language, or null when the language has no native voice. */
+  resolveVoice(targetLang: string, voice: string): string | null;
   synthesize(input: {
     readonly text: string;
-    readonly targetLang: string;
-    readonly voice: string;
-  }): Promise<{ readonly audioBase64: string; readonly contentType: string }>;
+    readonly voiceId: string;
+  }): Promise<{ readonly audio: Uint8Array; readonly contentType: string }>;
 }
 
-export interface CachedSpeech {
-  readonly key: string;
-  readonly audioBase64: string;
-  readonly contentType: string;
-  readonly createdAt: string;
-  readonly lastUsedAt: string;
+export interface TtsUsage {
+  readonly budget: BudgetGuard;
+  readonly costSink: CostSink;
 }
 
-export class InMemoryTtsCache {
-  private readonly entries = new Map<string, CachedSpeech>();
+export type TtsErrorCode = 'unsupported_language' | 'budget_exceeded' | 'provider_error';
 
-  get(key: string): CachedSpeech | null {
-    return this.entries.get(key) ?? null;
-  }
+export class TtsError extends Error {
+  readonly code: TtsErrorCode;
 
-  set(entry: CachedSpeech): void {
-    this.entries.set(entry.key, entry);
+  constructor(code: TtsErrorCode, message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = 'TtsError';
+    this.code = code;
   }
+}
 
-  size(): number {
-    return this.entries.size;
-  }
+export const TTS_PROMPT_ID = 'tts.synthesize';
+
+/** Normalizes whitespace so trivially different copies of one sentence share a cache entry. */
+export function normalizeSpeechText(text: string): string {
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 export function ttsCacheKey(text: string, targetLang: string, voice: string): string {
   return createHash('sha256')
-    .update(`${targetLang.trim().toLowerCase()}\u0000${voice.trim().toLowerCase()}\u0000${text.trim()}`)
+    .update(
+      `${targetLang.trim().toLowerCase()}\u0000${voice.trim()}\u0000${normalizeSpeechText(text)}`,
+    )
     .digest('hex');
 }
 
-export async function synthesizeWithCache(input: {
+export interface SpeechRequest {
   readonly text: string;
   readonly targetLang: string;
   readonly voice: string;
-  readonly synthesizer: TtsSynthesizer;
-  readonly cache: InMemoryTtsCache;
-  readonly now: Date;
-}): Promise<{ readonly audioBase64: string; readonly contentType: string; readonly cached: boolean }> {
-  const key = ttsCacheKey(input.text, input.targetLang, input.voice);
-  const cached = input.cache.get(key);
-  if (cached) return { audioBase64: cached.audioBase64, contentType: cached.contentType, cached: true };
+  /** null for offline batches not made on behalf of a learner. */
+  readonly userId: string | null;
+}
 
-  const synthesized = await input.synthesizer.synthesize({
-    text: input.text,
-    targetLang: input.targetLang,
-    voice: input.voice,
-  });
-  const timestamp = input.now.toISOString();
-  input.cache.set({
-    key,
-    audioBase64: synthesized.audioBase64,
+export interface SpeechDeps {
+  readonly synthesizer: TtsSynthesizer;
+  readonly store: TtsAudioStore;
+  readonly usage?: TtsUsage;
+}
+
+export interface SpeechResult {
+  readonly audio: Uint8Array;
+  readonly contentType: string;
+  readonly cached: boolean;
+  readonly characters: number;
+}
+
+export interface ResolvedSpeech {
+  readonly key: string;
+  readonly text: string;
+  readonly voiceId: string;
+}
+
+export function resolveSpeech(
+  synthesizer: TtsSynthesizer,
+  input: Pick<SpeechRequest, 'text' | 'targetLang' | 'voice'>,
+): ResolvedSpeech {
+  const voiceId = synthesizer.resolveVoice(input.targetLang, input.voice);
+  if (!voiceId) throw new TtsError('unsupported_language', 'No native voice for this language');
+  const text = normalizeSpeechText(input.text);
+  const key = ttsCacheKey(
+    text,
+    input.targetLang,
+    `${synthesizer.provider}:${synthesizer.model}:${voiceId}`,
+  );
+  return { key, text, voiceId };
+}
+
+/**
+ * Cache-first speech synthesis. Audio is content (not learner data): one entry per sentence and
+ * voice, shared by every learner and persisted, so each sentence is paid for once.
+ */
+export async function synthesizeSpeech(
+  input: SpeechRequest,
+  deps: SpeechDeps,
+): Promise<SpeechResult> {
+  const resolved = resolveSpeech(deps.synthesizer, input);
+  const cached = await deps.store.get(resolved.key);
+  if (cached) {
+    return {
+      audio: cached.audio,
+      contentType: cached.contentType,
+      cached: true,
+      characters: cached.characters,
+    };
+  }
+
+  const characters = resolved.text.length;
+  const { model, provider } = deps.synthesizer;
+  const costUsd = estimateCostUsd(model, characters, 0);
+  if (deps.usage && !(await deps.usage.budget.canSpend(costUsd, input.userId))) {
+    throw new TtsError('budget_exceeded', 'Daily AI budget reached');
+  }
+
+  const started = Date.now();
+  let synthesized: { readonly audio: Uint8Array; readonly contentType: string };
+  try {
+    synthesized = await deps.synthesizer.synthesize({
+      text: resolved.text,
+      voiceId: resolved.voiceId,
+    });
+  } catch (error) {
+    await deps.usage?.costSink.record({
+      userId: input.userId,
+      provider,
+      model,
+      promptId: TTS_PROMPT_ID,
+      promptVersion: 1,
+      tokensIn: characters,
+      tokensOut: 0,
+      costUsd: 0,
+      latencyMs: Date.now() - started,
+      cached: false,
+      repairs: 0,
+      status: 'provider_error',
+      inputHash: resolved.key,
+      tier: 'tts',
+    });
+    throw new TtsError('provider_error', 'TTS provider failed', { cause: error });
+  }
+
+  await deps.store.put({
+    key: resolved.key,
+    targetLang: input.targetLang.trim().toLowerCase(),
+    provider,
+    model,
+    voice: resolved.voiceId,
     contentType: synthesized.contentType,
-    createdAt: timestamp,
-    lastUsedAt: timestamp,
+    audio: synthesized.audio,
+    characters,
   });
-  return { ...synthesized, cached: false };
+  if (deps.usage) {
+    // The cost sink also books the spend against the daily budget (as for the AI gateway).
+    await deps.usage.costSink.record({
+      userId: input.userId,
+      provider,
+      model,
+      promptId: TTS_PROMPT_ID,
+      promptVersion: 1,
+      tokensIn: characters,
+      tokensOut: 0,
+      costUsd,
+      latencyMs: Date.now() - started,
+      cached: false,
+      repairs: 0,
+      status: 'ok',
+      inputHash: resolved.key,
+      tier: 'tts',
+    });
+  }
+  return { ...synthesized, cached: false, characters };
 }
