@@ -1,0 +1,1601 @@
+{
+  "batchId": "scenarios-20261220T181700",
+  "createdAt": "2026-12-20T18:17:00.059Z",
+  "model": "deepseek-chat",
+  "costUsd": 0.009262679999999999,
+  "items": [
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.cafe_bar.a1.first_cappuccino_order",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "First Cappuccino Order",
+        "setting": "A busy café in the morning, the learner is a customer ordering for the first time.",
+        "goal": "Order a cappuccino and a croissant, and pay.",
+        "learnerRole": "Customer",
+        "tutorRole": "Barista",
+        "register": "casual",
+        "topic": "food",
+        "domain": "cafe_bar",
+        "targetPhrases": [
+          "Hi, can I have a cappuccino, please?",
+          "And a croissant, please.",
+          "How much is that?",
+          "Here you are."
+        ],
+        "openingLine": "Hi there! What can I get you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional prices and payment details.",
+          "The tutor will not ask for real personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.cafe_bar.a1.wrong_drink_bar",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Wrong Drink at the Bar",
+        "setting": "A bar in the evening, the learner receives the wrong drink and needs to fix it.",
+        "goal": "Tell the bartender the drink is wrong and ask for the correct one.",
+        "learnerRole": "Customer",
+        "tutorRole": "Bartender",
+        "register": "neutral",
+        "topic": "food",
+        "domain": "cafe_bar",
+        "targetPhrases": [
+          "Excuse me, this is not my drink.",
+          "I ordered a lemonade, not a cola.",
+          "Can I have a lemonade, please?",
+          "Thank you."
+        ],
+        "openingLine": "Here is your cola. Enjoy!",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The scenario involves a simple drink mix-up, not a complaint about service.",
+          "The tutor will keep the tone friendly and helpful."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.cafe_bar.a1.calling_book_table",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Calling to Book a Table",
+        "setting": "The learner calls a café to book a table for two people.",
+        "goal": "Book a table for two at 7 p.m. and confirm the details.",
+        "learnerRole": "Customer",
+        "tutorRole": "Café Staff",
+        "register": "neutral",
+        "topic": "food",
+        "domain": "cafe_bar",
+        "targetPhrases": [
+          "Hello, I want to book a table, please.",
+          "A table for two at seven o'clock.",
+          "Yes, that's right.",
+          "Thank you, see you then."
+        ],
+        "openingLine": "Good morning, Café Bella. How can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use a fictional name and phone number if asked.",
+          "The tutor will not request real contact details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.cafe_bar.a1.helping_friend_order",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Helping a Friend Order",
+        "setting": "A café, the learner helps a friend who does not speak English order a drink.",
+        "goal": "Help your friend order a tea with milk and sugar.",
+        "learnerRole": "Helper",
+        "tutorRole": "Barista",
+        "register": "casual",
+        "topic": "food",
+        "domain": "cafe_bar",
+        "targetPhrases": [
+          "My friend wants a tea, please.",
+          "With milk and sugar.",
+          "Is that okay?",
+          "Thank you."
+        ],
+        "openingLine": "Hi! What can I get for you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The friend is fictional; no real personal details are needed.",
+          "The tutor will keep the exchange simple and supportive."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.train_bus.a1.late_bus_complaint",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "A Late Bus Complaint",
+        "setting": "At a small bus station ticket window in the afternoon.",
+        "goal": "Tell the clerk the 3 p.m. bus is late and ask for information about the next bus.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Ticket clerk",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "train_bus",
+        "targetPhrases": [
+          "Excuse me, the 3 p.m. bus is late.",
+          "What time is the next bus?",
+          "Can you help me, please?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Hello. How can I help you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional bus times and ticket details.",
+          "The clerk will not give real travel advice or refund promises."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.train_bus.a1.planning_saturday_train_trip",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Planning a Saturday Train Trip",
+        "setting": "On the phone with a friend on Thursday evening.",
+        "goal": "Agree on a time and place to meet for a Saturday train trip.",
+        "learnerRole": "Friend",
+        "tutorRole": "Friend",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "train_bus",
+        "targetPhrases": [
+          "Let's meet at the station at nine.",
+          "What time is good for you?",
+          "See you on Saturday!",
+          "Is ten o'clock OK?"
+        ],
+        "openingLine": "Hi! Are we still going by train on Saturday?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all names, places and times fictional.",
+          "The tutor will not ask for real personal details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.train_bus.a1.first_time_underground",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "First Time on the Underground",
+        "setting": "At the entrance of an underground station on a busy morning.",
+        "goal": "Ask a station worker how to buy a ticket and find the right line for the city centre.",
+        "learnerRole": "New passenger",
+        "tutorRole": "Station worker",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "train_bus",
+        "targetPhrases": [
+          "Excuse me, this is my first time here.",
+          "How do I buy a ticket?",
+          "Which line goes to the city centre?",
+          "Thank you very much."
+        ],
+        "openingLine": "Good morning. You look a little lost. Can I help?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional station names and prices.",
+          "The worker will not give real safety or route advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.train_bus.a1.ticket_machine_problem",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "A Ticket Machine Problem",
+        "setting": "At a ticket machine on a train platform in the evening.",
+        "goal": "Tell the station assistant the machine is not working and ask for help to get a ticket.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Station assistant",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "train_bus",
+        "targetPhrases": [
+          "Excuse me, this machine is not working.",
+          "I need a ticket to the next town.",
+          "Can you help me, please?",
+          "What can I do now?"
+        ],
+        "openingLine": "Hello. Do you need some help with the machine?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional ticket and machine details.",
+          "The assistant will not take real payment or personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.train_bus.a1.asking_change_ticket",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Asking to Change a Ticket",
+        "setting": "At a train station information desk in the morning.",
+        "goal": "Ask the clerk politely to change your ticket to a later train.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Information clerk",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "train_bus",
+        "targetPhrases": [
+          "Excuse me, can I change my ticket?",
+          "I want the 10 a.m. train, please.",
+          "Is that possible?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Good morning. What can I do for you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "All ticket details are fictional.",
+          "The clerk will not promise a real refund or change policy."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.restaurant.a1.wrong_soup_order",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Wrong Soup Order",
+        "setting": "At a small café during lunchtime, a customer receives the wrong soup.",
+        "goal": "The learner must tell the server about the mistake and ask for the correct soup.",
+        "learnerRole": "Customer",
+        "tutorRole": "Server",
+        "register": "casual",
+        "topic": "food",
+        "domain": "restaurant",
+        "targetPhrases": [
+          "Excuse me, this is not my soup.",
+          "I ordered tomato soup, not vegetable soup.",
+          "Can I have the tomato soup, please?",
+          "No problem, thank you."
+        ],
+        "openingLine": "Here is your soup. Enjoy!",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Food items are fictional and simple.",
+          "The tutor will not offer real dietary or medical advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.restaurant.a1.choosing_dessert",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Dessert",
+        "setting": "At a restaurant after dinner, a customer asks the server for a dessert recommendation.",
+        "goal": "The learner must ask for and give an opinion about desserts and choose one.",
+        "learnerRole": "Customer",
+        "tutorRole": "Server",
+        "register": "casual",
+        "topic": "food",
+        "domain": "restaurant",
+        "targetPhrases": [
+          "What desserts do you have?",
+          "I like chocolate. What do you recommend?",
+          "I think chocolate cake sounds good.",
+          "I'll have the chocolate cake, please."
+        ],
+        "openingLine": "Would you like to see the dessert menu?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Dessert options are fictional.",
+          "The tutor will not give real health or allergy advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.restaurant.a1.lunch_break_rush",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Lunch Break Rush",
+        "setting": "At a busy restaurant during a short work lunch break, a customer needs to order quickly.",
+        "goal": "The learner must order a quick meal and ask how long it will take.",
+        "learnerRole": "Customer",
+        "tutorRole": "Server",
+        "register": "neutral",
+        "topic": "food",
+        "domain": "restaurant",
+        "targetPhrases": [
+          "I have only thirty minutes.",
+          "What is quick today?",
+          "How long does the sandwich take?",
+          "Can I have the sandwich, please?"
+        ],
+        "openingLine": "Good afternoon. Are you ready to order?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Times and menu items are fictional.",
+          "The tutor will not rush or pressure the learner."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.restaurant.a1.dairy_please",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "No Dairy, Please",
+        "setting": "At a restaurant, a customer with a dietary need asks about the menu.",
+        "goal": "The learner must explain a personal dietary need and ask for a suitable dish.",
+        "learnerRole": "Customer",
+        "tutorRole": "Server",
+        "register": "neutral",
+        "topic": "food",
+        "domain": "restaurant",
+        "targetPhrases": [
+          "I cannot eat dairy.",
+          "Does this dish have milk or cheese?",
+          "What dishes have no dairy?",
+          "Can I have the salad without cheese, please?"
+        ],
+        "openingLine": "Hello. Can I help you with the menu?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The dietary need is a simple fictional preference, not medical advice.",
+          "The tutor will not guarantee allergy safety; the learner should ask staff in real life."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.airport_flight.a1.choosing_seat_check",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Seat at Check-in",
+        "setting": "At the airport check-in desk, before a short flight.",
+        "goal": "Choose a window seat or an aisle seat for the flight.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Check-in Agent",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "airport_flight",
+        "targetPhrases": [
+          "Can I have a window seat, please?",
+          "I prefer an aisle seat.",
+          "Is a window seat available?",
+          "Yes, that's fine.",
+          "No, thank you."
+        ],
+        "openingLine": "Hi! Where are you flying today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional flight details only.",
+          "The tutor will not ask for real personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.airport_flight.a1.clearing_security_alarm",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Clearing Up a Security Alarm",
+        "setting": "At the airport security checkpoint, after the scanner beeps.",
+        "goal": "Explain that you have no forbidden items and clear up the misunderstanding.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Security Officer",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "airport_flight",
+        "targetPhrases": [
+          "I don't have any liquids.",
+          "It's just my phone.",
+          "I can show you.",
+          "Is this okay?",
+          "Sorry, I didn't understand."
+        ],
+        "openingLine": "Please step aside. The scanner beeped. Do you have anything in your pockets?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all items fictional.",
+          "The tutor will not ask for real identification or personal details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.airport_flight.a1.asking_delayed_flight",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Asking About a Delayed Flight",
+        "setting": "At the airport information desk, after a flight delay is announced.",
+        "goal": "Ask for information about the delay and give your opinion about waiting.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Information Desk Staff",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "airport_flight",
+        "targetPhrases": [
+          "Why is the flight delayed?",
+          "How long is the delay?",
+          "I think it's a long time.",
+          "Is there another flight?",
+          "Thank you for the information."
+        ],
+        "openingLine": "Hello. How can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Flight details are fictional.",
+          "The tutor will not give real travel advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.airport_flight.a1.rushing_boarding_gate",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Rushing to the Boarding Gate",
+        "setting": "At the airport, near the boarding gate, with little time before the gate closes.",
+        "goal": "Ask for help to get to the gate quickly before it closes.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Airport Staff",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "airport_flight",
+        "targetPhrases": [
+          "Excuse me, where is gate 12?",
+          "My flight is boarding now.",
+          "I'm in a hurry.",
+          "Can you help me?",
+          "Thank you very much."
+        ],
+        "openingLine": "Hello. You look worried. Can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Gate numbers and times are fictional.",
+          "The tutor will not give real safety or security instructions."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.airport_flight.a1.requesting_special_meal",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Requesting a Special Meal",
+        "setting": "At the check-in desk, before a long flight.",
+        "goal": "Explain your meal preference and ask if a vegetarian meal is possible.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Check-in Agent",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "airport_flight",
+        "targetPhrases": [
+          "I don't eat meat.",
+          "Can I have a vegetarian meal?",
+          "I prefer vegetarian food.",
+          "Is that possible?",
+          "Thank you."
+        ],
+        "openingLine": "Good morning. May I see your passport, please?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional booking details only.",
+          "The tutor will not ask about real dietary or medical needs."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.a1.arriving_day_early",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Arriving a Day Early",
+        "setting": "At a small hotel reception in the late afternoon. The learner arrives one day before the booking starts.",
+        "goal": "Ask if the learner can stay tonight and change the booking to start today.",
+        "learnerRole": "Guest",
+        "tutorRole": "Receptionist",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "Hi, I have a booking for tomorrow.",
+          "Can I stay tonight too?",
+          "I have a change of plans.",
+          "Is there a room for tonight?",
+          "Can you change my booking?",
+          "Thank you very much."
+        ],
+        "openingLine": "Hello! Welcome to the hotel. How can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional booking details and prices.",
+          "The tutor will not ask for real payment or personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.a1.choosing_room_type",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Room Type",
+        "setting": "At the hotel reception desk in the morning. The learner is booking a room for two nights and must choose between two room options.",
+        "goal": "Compare the two room options and choose one.",
+        "learnerRole": "Guest",
+        "tutorRole": "Receptionist",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "Can I see two options, please?",
+          "How much is the small room?",
+          "Does the big room have a balcony?",
+          "I prefer the room with a view.",
+          "I would like the small room, please.",
+          "That sounds good."
+        ],
+        "openingLine": "Good morning. We have two rooms for you: a small room and a big room. Which one would you like?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Room details and prices are fictional.",
+          "The tutor will not give real financial advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.a1.clearing_room_mix",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Clearing Up the Room Mix-Up",
+        "setting": "At the hotel reception in the evening. The learner thinks the room is not the one booked, but it is a simple misunderstanding.",
+        "goal": "Explain the misunderstanding about the room and confirm the correct room.",
+        "learnerRole": "Guest",
+        "tutorRole": "Receptionist",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "Excuse me, I think there is a mistake.",
+          "My booking says a double room.",
+          "Oh, I see. So this is my room?",
+          "Can you check the booking, please?",
+          "Thank you for your help.",
+          "Sorry, I understand now."
+        ],
+        "openingLine": "Good evening. Is everything OK with your room?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional booking details.",
+          "The tutor will not ask for real names or payment details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.a1.asking_breakfast",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Asking About the Breakfast",
+        "setting": "At the hotel breakfast room in the morning. The learner asks the staff for an opinion about the breakfast food.",
+        "goal": "Ask for the staff member's opinion and choose something to eat.",
+        "learnerRole": "Guest",
+        "tutorRole": "Breakfast staff",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "What do you recommend for breakfast?",
+          "Is the bread fresh?",
+          "Do you like the eggs here?",
+          "I would like some fruit, please.",
+          "That sounds nice.",
+          "Thank you."
+        ],
+        "openingLine": "Good morning! Welcome to breakfast. What would you like today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The tutor will give simple opinions only, not health or diet advice.",
+          "Food options are fictional."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.a1.leaving_before_check_out_time",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Leaving Before the Check-Out Time",
+        "setting": "At the hotel reception early in the morning. The learner has a bus to catch and needs to leave before the normal check-out time.",
+        "goal": "Ask to check out early and return the room key on time.",
+        "learnerRole": "Guest",
+        "tutorRole": "Receptionist",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "Good morning. I need to leave early.",
+          "My bus is at nine o'clock.",
+          "Can I check out now, please?",
+          "Here is my key.",
+          "Is everything OK with the room?",
+          "Thank you. Goodbye."
+        ],
+        "openingLine": "Good morning. How can I help you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional times and booking details.",
+          "The tutor will not discuss real payments or bills."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.sightseeing.a1.helping_friend_find_museum",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Helping a Friend Find the Museum",
+        "setting": "On a street corner near the city museum, mid-morning.",
+        "goal": "Help a lost tourist find the museum entrance and buy a ticket.",
+        "learnerRole": "Local helper",
+        "tutorRole": "Lost tourist",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "sightseeing",
+        "targetPhrases": [
+          "The museum is over there.",
+          "Go straight and turn left.",
+          "Do you need help?",
+          "The ticket office is inside."
+        ],
+        "openingLine": "Excuse me, I'm looking for the museum. Can you help me?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional street names and locations.",
+          "Do not give real directions to actual places."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.sightseeing.a1.changing_tour_time",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Changing the Tour Time",
+        "setting": "At the tour company desk, just before the tour starts.",
+        "goal": "Change the tour booking to a later time because of a sudden problem.",
+        "learnerRole": "Tourist",
+        "tutorRole": "Tour desk staff",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "sightseeing",
+        "targetPhrases": [
+          "I have a problem.",
+          "Can I change my tour time?",
+          "Is there a tour later today?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Good morning. How can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep booking details fictional.",
+          "The tutor will not ask for real payment information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.sightseeing.a1.choosing_museum_pass",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Museum Pass",
+        "setting": "At the museum ticket counter, early afternoon.",
+        "goal": "Choose between a single ticket and a day pass by asking simple questions.",
+        "learnerRole": "Visitor",
+        "tutorRole": "Ticket seller",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "sightseeing",
+        "targetPhrases": [
+          "How much is the day pass?",
+          "What is the difference?",
+          "I want the day pass, please.",
+          "Can I see two museums with this?"
+        ],
+        "openingLine": "Hello! Are you buying a ticket today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Prices and pass details are fictional.",
+          "The tutor will not give real financial advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.sightseeing.a1.clearing_ticket_mix",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Clearing Up a Ticket Mix-Up",
+        "setting": "At the guided tour meeting point, a few minutes before the tour.",
+        "goal": "Explain that you booked the wrong tour and get the correct ticket.",
+        "learnerRole": "Visitor",
+        "tutorRole": "Guide",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "sightseeing",
+        "targetPhrases": [
+          "I think there is a mistake.",
+          "I booked the city tour, not the castle tour.",
+          "This is my ticket.",
+          "Can I join the city tour?"
+        ],
+        "openingLine": "Hello, welcome! Can I see your ticket, please?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Ticket details are fictional.",
+          "The tutor will not ask for real personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.sightseeing.a1.asking_guided_tour",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Asking About a Guided Tour",
+        "setting": "In a tourist information office, late morning.",
+        "goal": "Ask for an opinion about which tour is better and give your own preference.",
+        "learnerRole": "Tourist",
+        "tutorRole": "Information officer",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "sightseeing",
+        "targetPhrases": [
+          "Which tour is better?",
+          "I like walking tours.",
+          "Is the food tour good?",
+          "What do you think?"
+        ],
+        "openingLine": "Hi! Do you need information about tours?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Tour names and details are fictional.",
+          "The tutor will only give general opinions, not real recommendations."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.directions.a1.first_time_market",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "First Time at the Market",
+        "setting": "At a busy outdoor market, a visitor approaches a stallholder for help on a Saturday morning.",
+        "goal": "The learner asks for directions to the fruit section in the market.",
+        "learnerRole": "Market visitor",
+        "tutorRole": "Stallholder",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "directions",
+        "targetPhrases": [
+          "Excuse me, where is the fruit section?",
+          "I'm new here. Can you help me?",
+          "Is it near the entrance?",
+          "Thank you very much."
+        ],
+        "openingLine": "Hello! Welcome to the market. Are you looking for something?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The market layout is fictional.",
+          "The tutor will not give real market information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.directions.a1.lost_park",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Lost in the Park",
+        "setting": "In a large city park, a visitor asks a park worker for help after getting lost.",
+        "goal": "The learner explains they are lost and asks for directions to the exit.",
+        "learnerRole": "Lost visitor",
+        "tutorRole": "Park worker",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "directions",
+        "targetPhrases": [
+          "Excuse me, I'm lost. Can you help me?",
+          "I want to go to the exit.",
+          "Which way is the exit?",
+          "Is it far?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Hello. You look worried. Can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The park and paths are fictional.",
+          "The tutor will not provide real emergency or safety advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.neighbours.a1.returning_borrowed_drill",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Returning a Borrowed Drill",
+        "setting": "At the neighbour's front door on a Saturday morning.",
+        "goal": "Return the drill you borrowed and thank your neighbour.",
+        "learnerRole": "Neighbour who borrowed a drill",
+        "tutorRole": "Neighbour who lent the drill",
+        "register": "casual",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Hi, I'm returning your drill.",
+          "Thank you for lending it to me.",
+          "It worked very well.",
+          "Here you are."
+        ],
+        "openingLine": "Oh, hi! How are you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep the drill fictional; no real tools or instructions.",
+          "The tutor will not give DIY or safety advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.neighbours.a1.suggesting_local_cafe",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Suggesting a Local Cafe",
+        "setting": "In the hallway of the apartment building, afternoon.",
+        "goal": "Recommend a good local cafe to your neighbour.",
+        "learnerRole": "Neighbour giving a recommendation",
+        "tutorRole": "Neighbour new to the area",
+        "register": "casual",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "There is a nice cafe near here.",
+          "The coffee is very good.",
+          "It is cheap and friendly.",
+          "You can try it."
+        ],
+        "openingLine": "Hi! I'm new here. Do you know a good cafe?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional cafe names and places.",
+          "No real recommendations or advertising."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.neighbours.a1.complaining_noise",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Complaining About Noise",
+        "setting": "At the neighbour's door in the evening.",
+        "goal": "Politely ask your neighbour to be quieter at night.",
+        "learnerRole": "Neighbour complaining about noise",
+        "tutorRole": "Neighbour making noise",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Excuse me, can I talk to you?",
+          "The music is very loud at night.",
+          "Can you please be quieter?",
+          "I need to sleep."
+        ],
+        "openingLine": "Hello? Who is it?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep the complaint polite and non-threatening.",
+          "The tutor will not escalate or give legal advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.neighbours.a1.arranging_coffee_chat",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Arranging a Coffee Chat",
+        "setting": "At the entrance of the building, late afternoon.",
+        "goal": "Arrange a time and place to have coffee with your neighbour.",
+        "learnerRole": "Neighbour proposing a coffee",
+        "tutorRole": "Neighbour with a busy schedule",
+        "register": "casual",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Are you free tomorrow?",
+          "Let's meet for coffee.",
+          "What time is good for you?",
+          "See you at the cafe."
+        ],
+        "openingLine": "Hi! Nice to see you. How are things?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all times and places fictional.",
+          "The tutor will not ask for real personal details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.neighbours.a1.welcoming_new_neighbour",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Welcoming a New Neighbour",
+        "setting": "In the building hallway on moving day.",
+        "goal": "Introduce yourself to a new neighbour and welcome them.",
+        "learnerRole": "Neighbour welcoming someone new",
+        "tutorRole": "New neighbour moving in",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Hello, I'm your neighbour.",
+          "Welcome to the building.",
+          "My name is...",
+          "Do you need any help?"
+        ],
+        "openingLine": "Hi! I'm new here. I'm moving in today.",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional names and details.",
+          "The tutor will not ask for real personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.pharmacy.a1.buying_sugar_free_cough_syrup",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Buying Sugar-Free Cough Syrup",
+        "setting": "At the pharmacy counter on a weekday afternoon.",
+        "goal": "Ask for a cough syrup without sugar and buy it.",
+        "learnerRole": "Customer",
+        "tutorRole": "Pharmacy assistant",
+        "register": "casual",
+        "topic": "health",
+        "domain": "pharmacy",
+        "targetPhrases": [
+          "I need cough syrup, please.",
+          "No sugar, please.",
+          "Is this one sugar-free?",
+          "How much is it?"
+        ],
+        "openingLine": "Hi! How can I help you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "All medicines and prices are fictional; the tutor will not give medical advice.",
+          "The tutor will not recommend specific real products or dosages."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.pharmacy.a1.picking_prescription_refill",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Picking Up a Prescription Refill",
+        "setting": "At the pharmacy counter on a Monday morning.",
+        "goal": "Collect a prescription refill that was ordered last week.",
+        "learnerRole": "Customer",
+        "tutorRole": "Pharmacy assistant",
+        "register": "neutral",
+        "topic": "health",
+        "domain": "pharmacy",
+        "targetPhrases": [
+          "I'm here to pick up a prescription.",
+          "It's a refill. I ordered it last week.",
+          "My name is [name].",
+          "Can I have a receipt, please?"
+        ],
+        "openingLine": "Good morning! How can I help?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Prescription details are fictional; the tutor will not ask for real medical information.",
+          "The tutor will not give medical or legal advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.pharmacy.a1.choosing_vitamin_tiredness",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Vitamin for Tiredness",
+        "setting": "At the pharmacy counter on a Saturday morning.",
+        "goal": "Ask for a vitamin recommendation for tiredness and choose one.",
+        "learnerRole": "Customer",
+        "tutorRole": "Pharmacy assistant",
+        "register": "casual",
+        "topic": "health",
+        "domain": "pharmacy",
+        "targetPhrases": [
+          "I'm tired a lot. What vitamin is good?",
+          "I don't like tablets. Is there a drink?",
+          "Is this one good for tiredness?",
+          "I'll take this one, please."
+        ],
+        "openingLine": "Hello! What can I do for you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The tutor will not give medical advice or diagnose tiredness.",
+          "Vitamins and prices are fictional; the learner should not share real health details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.pharmacy.a1.complaining_wrong_item",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Complaining About a Wrong Item",
+        "setting": "At the pharmacy counter on a Wednesday afternoon.",
+        "goal": "Politely complain that the item in the bag is wrong and ask for the correct one.",
+        "learnerRole": "Customer",
+        "tutorRole": "Pharmacy assistant",
+        "register": "neutral",
+        "topic": "health",
+        "domain": "pharmacy",
+        "targetPhrases": [
+          "Excuse me, this is not what I ordered.",
+          "I asked for the cream, not the tablets.",
+          "Can I change it, please?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Hi, how can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The item and receipt are fictional; the tutor will not process real refunds.",
+          "The tutor will stay polite and will not give medical advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.pharmacy.a1.arranging_repeat_prescription_pickup",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Arranging a Repeat Prescription Pickup",
+        "setting": "At the pharmacy counter on a Friday afternoon.",
+        "goal": "Arrange to pick up a repeat prescription next week and confirm the day and time.",
+        "learnerRole": "Customer",
+        "tutorRole": "Pharmacy assistant",
+        "register": "neutral",
+        "topic": "health",
+        "domain": "pharmacy",
+        "targetPhrases": [
+          "Can I order a repeat prescription, please?",
+          "I can come on Monday morning.",
+          "Is 10 o'clock OK?",
+          "So, Monday at 10. Thank you."
+        ],
+        "openingLine": "Good afternoon! How can I help?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "All names, dates and prescription details are fictional.",
+          "The tutor will not give medical advice or ask for real personal details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.fitness_gym.a1.borrowing_water_bottle",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Borrowing a Water Bottle",
+        "setting": "At the gym reception desk, right before a workout.",
+        "goal": "Ask the receptionist to lend you a water bottle because you forgot yours.",
+        "learnerRole": "Gym member",
+        "tutorRole": "Receptionist",
+        "register": "casual",
+        "topic": "health",
+        "domain": "fitness_gym",
+        "targetPhrases": [
+          "Hi, I forgot my water bottle.",
+          "Can I borrow a bottle, please?",
+          "I can bring it back tomorrow.",
+          "Thank you very much."
+        ],
+        "openingLine": "Hi! How can I help you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The bottle is fictional; no real borrowing or payment is involved.",
+          "The tutor will not ask for personal details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.fitness_gym.a1.calling_gym_hours",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Calling About Gym Hours",
+        "setting": "On the phone with the gym front desk, asking about opening times.",
+        "goal": "Find out when the gym opens and closes on the weekend.",
+        "learnerRole": "Caller",
+        "tutorRole": "Gym staff",
+        "register": "neutral",
+        "topic": "health",
+        "domain": "fitness_gym",
+        "targetPhrases": [
+          "Hello, this is a question about your hours.",
+          "What time do you open on Saturday?",
+          "And what time do you close?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Good morning, City Gym. How can I help?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Times and days are fictional and for practice only.",
+          "The tutor will not ask for real contact information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.fitness_gym.a1.showing_new_machine",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Showing a New Machine",
+        "setting": "On the gym floor, a new member looks confused by a treadmill.",
+        "goal": "Help a new member start the treadmill safely and simply.",
+        "learnerRole": "Experienced member",
+        "tutorRole": "New member",
+        "register": "casual",
+        "topic": "health",
+        "domain": "fitness_gym",
+        "targetPhrases": [
+          "Do you need help with the treadmill?",
+          "Press this green button to start.",
+          "Start slow, then go faster.",
+          "Press the red button to stop."
+        ],
+        "openingLine": "Excuse me, I don't know how to start this machine.",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The tutor will not give real medical or safety advice.",
+          "Keep instructions simple; no real equipment is used."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.fitness_gym.a1.cancelling_class",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Cancelling a Class",
+        "setting": "On the phone with the gym, cancelling a class at short notice.",
+        "goal": "Cancel your place in tomorrow's yoga class because you are busy.",
+        "learnerRole": "Gym member",
+        "tutorRole": "Gym staff",
+        "register": "neutral",
+        "topic": "health",
+        "domain": "fitness_gym",
+        "targetPhrases": [
+          "Hello, I can't come to yoga tomorrow.",
+          "I'm sorry for the short notice.",
+          "Can I cancel my place, please?",
+          "Can I book another class?"
+        ],
+        "openingLine": "Good afternoon, City Gym. How can I help?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Class names and times are fictional.",
+          "No real booking or payment is made."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.fitness_gym.a1.choosing_gym_class",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Gym Class",
+        "setting": "At the gym reception, deciding between two classes.",
+        "goal": "Choose between a yoga class and a cycling class after asking about them.",
+        "learnerRole": "Gym member",
+        "tutorRole": "Receptionist",
+        "register": "casual",
+        "topic": "health",
+        "domain": "fitness_gym",
+        "targetPhrases": [
+          "I want to try a class.",
+          "What is the yoga class like?",
+          "Is the cycling class hard?",
+          "I'll take the yoga class, please."
+        ],
+        "openingLine": "Hi! Are you looking for a class today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The tutor will not give health or fitness advice.",
+          "Class details are fictional and simple."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.family_routines.a1.weekend_call_grandma",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Weekend Call to Grandma",
+        "setting": "Sunday afternoon at home; the learner is on a video call with a family member.",
+        "goal": "Ask Grandma about her weekend and tell her one thing you did.",
+        "learnerRole": "Grandchild",
+        "tutorRole": "Grandmother",
+        "register": "casual",
+        "topic": "home",
+        "domain": "family_routines",
+        "targetPhrases": [
+          "Hi Grandma! How are you?",
+          "What did you do this weekend?",
+          "I went to the park with my family.",
+          "It was fun.",
+          "See you soon! Bye!"
+        ],
+        "openingLine": "Hello, dear! It's so nice to see you. How are you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional family details.",
+          "The tutor will not ask for real personal information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.family_routines.a1.helping_dad_kitchen",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Helping Dad in the Kitchen",
+        "setting": "Saturday evening in the kitchen; the family is getting dinner ready.",
+        "goal": "Offer to help and ask what you can do to set the table.",
+        "learnerRole": "Family member",
+        "tutorRole": "Dad",
+        "register": "casual",
+        "topic": "home",
+        "domain": "family_routines",
+        "targetPhrases": [
+          "Can I help you?",
+          "What can I do?",
+          "I can set the table.",
+          "Where are the plates?",
+          "Here you are."
+        ],
+        "openingLine": "Hi! Dinner is almost ready. Can you help me for a minute?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep kitchen tasks simple and safe.",
+          "No real knives or hot things in the roleplay."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.family_routines.a1.change_plans_saturday",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Change of Plans on Saturday",
+        "setting": "Friday evening at home; the learner calls a family member to change Saturday plans.",
+        "goal": "Say that Saturday morning is not good and suggest a new time.",
+        "learnerRole": "Family member",
+        "tutorRole": "Sister",
+        "register": "casual",
+        "topic": "home",
+        "domain": "family_routines",
+        "targetPhrases": [
+          "Are you free on Saturday?",
+          "Sorry, Saturday morning is not good.",
+          "Can we meet on Sunday?",
+          "What time is good for you?",
+          "OK, see you then."
+        ],
+        "openingLine": "Hi! Are we still OK for Saturday morning?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional times and places only.",
+          "The tutor will not make real plans."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.family_routines.a1.choosing_dinner_family",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing Dinner for the Family",
+        "setting": "At home in the evening; the learner and a family member decide what to have for dinner.",
+        "goal": "Choose one of two simple meals and say why.",
+        "learnerRole": "Family member",
+        "tutorRole": "Brother",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "family_routines",
+        "targetPhrases": [
+          "What do you want for dinner?",
+          "Do you want pasta or soup?",
+          "I want pasta, please.",
+          "It's quick and easy.",
+          "OK, pasta it is."
+        ],
+        "openingLine": "Hi! What do you want for dinner tonight?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep meal choices simple and fictional.",
+          "No allergy or health advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.family_routines.a1.clearing_school_run_mix",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Clearing Up the School Run Mix-Up",
+        "setting": "Monday morning at home; the learner and a parent talk about who takes the children to school.",
+        "goal": "Clear up who does the school run today and agree on the plan.",
+        "learnerRole": "Family member",
+        "tutorRole": "Mum",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "family_routines",
+        "targetPhrases": [
+          "I think I take the kids today.",
+          "No, I said I can take them.",
+          "Sorry, I got it wrong.",
+          "So I take them tomorrow?",
+          "OK, that's clear now."
+        ],
+        "openingLine": "Hi! Are you taking the kids to school today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Children and schedules are fictional.",
+          "The tutor will not give real childcare advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.takeaway_delivery.a1.ordering_pizza_tonight",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Ordering Pizza for Tonight",
+        "setting": "A learner is at home on a Friday evening and calls a local pizza shop to order food for later tonight.",
+        "goal": "Order a pizza and a drink for delivery tonight, giving the address and a time.",
+        "learnerRole": "Customer",
+        "tutorRole": "Pizza shop worker",
+        "register": "casual",
+        "topic": "food",
+        "domain": "takeaway_delivery",
+        "targetPhrases": [
+          "Hi, can I order a pizza, please?",
+          "I want a large cheese pizza.",
+          "Can I have a cola, too?",
+          "Deliver it to 12 Green Street.",
+          "Around 7 o'clock, please.",
+          "How much is that?"
+        ],
+        "openingLine": "Hello, Tony's Pizza. What can I get for you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use a made-up address and phone number.",
+          "The tutor will not ask for real payment details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.takeaway_delivery.a1.first_time_using_delivery_app",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "First Time Using a Delivery App",
+        "setting": "A learner is at home and calls a friend for help because they are using a food delivery app for the first time.",
+        "goal": "Ask a friend to explain how to choose food and place a first order on the app.",
+        "learnerRole": "New app user",
+        "tutorRole": "Helpful friend",
+        "register": "casual",
+        "topic": "food",
+        "domain": "takeaway_delivery",
+        "targetPhrases": [
+          "This is my first time. Can you help me?",
+          "Where do I choose the food?",
+          "How do I pay?",
+          "Is delivery free?",
+          "What time does it come?",
+          "Okay, I click here. Now what?"
+        ],
+        "openingLine": "Hi! You said you need help with the food app. What's the problem?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Payment details are fictional; the tutor will not give real financial advice.",
+          "The tutor will not ask for real account or card information."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.takeaway_delivery.a1.missing_fries_bag",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Missing Fries in the Bag",
+        "setting": "A learner is at home after a delivery and calls the restaurant because the fries are missing from the bag.",
+        "goal": "Tell the restaurant that the fries are missing and ask for a fix.",
+        "learnerRole": "Customer",
+        "tutorRole": "Restaurant worker",
+        "register": "neutral",
+        "topic": "food",
+        "domain": "takeaway_delivery",
+        "targetPhrases": [
+          "Hello, my order is not complete.",
+          "The fries are missing.",
+          "I ordered fries with my burger.",
+          "Can you send them, please?",
+          "Can I get a refund for the fries?",
+          "Thank you for your help."
+        ],
+        "openingLine": "Hello, this is Burger House. How can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep order numbers and payment details fictional.",
+          "The tutor will not process a real refund or payment."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.takeaway_delivery.a1.asking_neighbour_collect_food",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Asking a Neighbour to Collect Food",
+        "setting": "A learner is busy at home and asks a neighbour to collect a takeaway order from the shop.",
+        "goal": "Ask the neighbour to collect the order and give clear details.",
+        "learnerRole": "Neighbour asking for a favour",
+        "tutorRole": "Neighbour",
+        "register": "casual",
+        "topic": "food",
+        "domain": "takeaway_delivery",
+        "targetPhrases": [
+          "Are you free this evening?",
+          "Can you collect my food for me?",
+          "It is at the noodle shop on Main Street.",
+          "My name is on the order.",
+          "It is paid already.",
+          "Thanks a lot, I owe you one."
+        ],
+        "openingLine": "Hi! What's up?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional names and a made-up shop.",
+          "The tutor will not ask for real money or personal details."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.takeaway_delivery.a1.calling_late_delivery",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Calling About a Late Delivery",
+        "setting": "A learner calls a delivery service on the phone because their food is 40 minutes late.",
+        "goal": "Ask where the food is and agree a new delivery time.",
+        "learnerRole": "Customer",
+        "tutorRole": "Delivery service worker",
+        "register": "neutral",
+        "topic": "food",
+        "domain": "takeaway_delivery",
+        "targetPhrases": [
+          "Hello, my food is very late.",
+          "I ordered at 7 o'clock.",
+          "Where is my order now?",
+          "Can you call the driver?",
+          "When will it arrive?",
+          "Okay, I can wait until 8."
+        ],
+        "openingLine": "Hello, quick delivery service. How can I help?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use a fictional order number and address.",
+          "The tutor will not share real driver or location details."
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "phrase_too_long_for_level",
+      "title": "Asking for a Glass of Water"
+    },
+    {
+      "reason": "phrase_too_long_for_level",
+      "title": "Follow Up on Reservation"
+    },
+    {
+      "reason": "phrase_too_long_for_level",
+      "title": "Asking a Friend for Directions"
+    },
+    {
+      "reason": "phrase_too_long_for_level",
+      "title": "Complaining About Wrong Directions"
+    },
+    {
+      "reason": "phrase_too_long_for_level",
+      "title": "Planning to Meet at the Museum"
+    }
+  ]
+}

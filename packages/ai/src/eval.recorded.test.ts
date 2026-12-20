@@ -36,6 +36,12 @@ import {
   type ProductionEvaluateInput,
   type ProductionEvaluateOutput,
 } from './prompts/production.evaluate.js';
+import {
+  scenarioGenerateInputSchema,
+  scenarioGenerateOutputSchema,
+  type ScenarioGenerateInput,
+  type ScenarioGenerateOutput,
+} from './prompts/scenario.generate.js';
 import type { AiProvider, ProviderRequest, ProviderResponse } from './types.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -211,6 +217,35 @@ describe('recorded eval: exercise.generate', () => {
     }
     expect(prompts.size).toBe(result.data.items.length);
     expect(costs.entries).toHaveLength(1);
+    expect(costs.entries[0]?.costUsd ?? 1).toBeLessThan(0.002);
+  });
+});
+
+describe('recorded eval: scenario.generate', () => {
+  it('returns distinct, level-shaped scenarios in the requested registers', async () => {
+    const fixture = loadFixture('scenario.generate.recorded.json');
+    const input: ScenarioGenerateInput = scenarioGenerateInputSchema.parse(fixture.input);
+    const costs = new InMemoryCostSink();
+    const gateway = createGateway({ provider: new RecordedProvider(fixture), costSink: costs });
+
+    const result = await gateway.call<ScenarioGenerateInput, ScenarioGenerateOutput>({
+      promptId: fixture.promptId,
+      promptVersion: fixture.promptVersion,
+      tier: 'fast',
+      input,
+      schema: scenarioGenerateOutputSchema,
+    });
+
+    expect(result.data.scenarios).toHaveLength(input.count);
+    const titles = new Set(result.data.scenarios.map((scenario) => scenario.title.toLowerCase()));
+    expect(titles.size).toBe(input.count);
+    for (const scenario of result.data.scenarios) {
+      expect(input.registers).toContain(scenario.register);
+      expect(input.avoidTitles).not.toContain(scenario.title);
+      expect(scenario.maxTurns).toBeGreaterThanOrEqual(9);
+      expect(scenario.maxTurns).toBeLessThanOrEqual(11);
+      expect(scenario.safetyNotes.length).toBeGreaterThan(0);
+    }
     expect(costs.entries[0]?.costUsd ?? 1).toBeLessThan(0.002);
   });
 });

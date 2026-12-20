@@ -1,15 +1,16 @@
 import {
   conversationReplySchema,
   conversationReportSchema,
-  conversationScenarioViewSchema,
+  conversationScenarioListSchema,
   conversationViewSchema,
   type ConversationReply,
   type ConversationReport,
-  type ConversationScenarioView,
+  type CefrLevel,
+  type ConversationScenarioList,
   type ConversationView,
 } from '@loqua/core';
 
-import { field, parseBody, parseCollection, parseEnvelope, request } from '../../lib/http';
+import { field, parseBody, parseEnvelope, request } from '../../lib/http';
 
 /** Direct socket to the speech-to-text provider, opened with a short-lived token. */
 export interface StreamSession {
@@ -22,9 +23,25 @@ export function parseConversationReply(value: unknown): ConversationReply {
   return parseBody(value, conversationReplySchema, 'invalid_conversation');
 }
 
-export async function fetchConversationScenarios(): Promise<readonly ConversationScenarioView[]> {
-  const body: unknown = await (await request('/v1/conversations/scenarios')).json();
-  return parseCollection(body, 'scenarios', conversationScenarioViewSchema, 'invalid_scenarios');
+export interface ScenarioFilter {
+  readonly level?: CefrLevel;
+  readonly topic?: string;
+}
+
+/** No filter: today's suggestions. With a level or topic: one page of the filtered bank. */
+export async function fetchConversationScenarios(
+  filter: ScenarioFilter = {},
+  cursor = 0,
+): Promise<ConversationScenarioList> {
+  const params = new URLSearchParams();
+  if (filter.level) params.set('level', filter.level);
+  if (filter.topic) params.set('topic', filter.topic);
+  if (cursor > 0) params.set('cursor', String(cursor));
+  const query = params.toString();
+  const body: unknown = await (
+    await request(`/v1/conversations/scenarios${query ? `?${query}` : ''}`)
+  ).json();
+  return parseBody(body, conversationScenarioListSchema, 'invalid_scenarios');
 }
 
 export async function startConversation(scenarioId: string): Promise<ConversationView> {

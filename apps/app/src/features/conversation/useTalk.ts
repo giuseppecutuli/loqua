@@ -1,21 +1,19 @@
-import type { ConversationScenarioView } from '@loqua/core';
 import { useCallback, useState } from 'react';
 
 import { startConversation } from './api';
-import { useConversationScenarios } from './useConversationScenarios';
+import {
+  useConversationScenarios,
+  type ConversationScenariosController,
+} from './useConversationScenarios';
 
-export interface TalkController {
-  readonly loading: boolean;
-  readonly error: boolean;
-  readonly scenarios: readonly ConversationScenarioView[];
+export interface TalkController extends ConversationScenariosController {
   readonly starting: string | null;
   readonly startError: boolean;
-  reload(): void;
   start(scenarioId: string): Promise<string | null>;
 }
 
 export function useTalk(): TalkController {
-  const { loading, error, scenarios, reload } = useConversationScenarios();
+  const scenarios = useConversationScenarios();
   const [starting, setStarting] = useState<string | null>(null);
   const [startError, setStartError] = useState(false);
 
@@ -33,5 +31,5 @@ export function useTalk(): TalkController {
     }
   }, []);
 
-  return { loading, error, scenarios, starting, startError, reload, start };
+  return { ...scenarios, starting, startError, start };
 }

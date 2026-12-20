@@ -1,0 +1,30 @@
+{
+  "promptId": "scenario.generate",
+  "promptVersion": 1,
+  "input": {
+    "targetLang": "en",
+    "nativeLang": "it",
+    "proficiencyFramework": "CEFR",
+    "domain": {
+      "id": "repairs_home",
+      "label": "Repairs and tradespeople",
+      "hints": ["plumber", "electrician", "quote", "appointment"]
+    },
+    "level": "B1",
+    "count": 3,
+    "registers": ["casual", "neutral", "formal"],
+    "angles": [
+      "a polite complaint",
+      "arranging details for later",
+      "a misunderstanding to clear up"
+    ],
+    "avoidTitles": ["Booking a Plumber for Monday"]
+  },
+  "responses": [
+    {
+      "text": "{\"scenarios\":[{\"title\":\"Complaining About a Late Electrician\",\"setting\":\"You are at home on a Tuesday afternoon, waiting for an electrician who was due two hours ago.\",\"goal\":\"Call the electrical company and politely complain about the delay, asking for a new arrival time.\",\"learnerRole\":\"Customer\",\"tutorRole\":\"Electrician's receptionist\",\"register\":\"casual\",\"targetPhrases\":[\"Hi, I'm calling about the electrician who was due at two.\",\"He still hasn't arrived and I've been waiting at home.\",\"Could you tell me when he'll actually get here?\",\"I'd appreciate a quick update, please.\",\"If he can't come today, can we reschedule?\"],\"openingLine\":\"Hello, Bright Sparks Electrical, how can I help?\",\"maxTurns\":10,\"safetyNotes\":[\"Use fictional names and addresses only.\",\"The receptionist will not give real technical or safety advice.\"]},{\"title\":\"Agreeing Details for a Kitchen Repair\",\"setting\":\"You are on the phone with a handyman to arrange a time, date and access details for fixing a kitchen cupboard.\",\"goal\":\"Confirm the day, time, price and what the handyman needs from you before the visit.\",\"learnerRole\":\"Homeowner\",\"tutorRole\":\"Handyman\",\"register\":\"neutral\",\"targetPhrases\":[\"Would Thursday morning work for you?\",\"What time exactly can you get here?\",\"How long do you think the job will take?\",\"Do I need to be at home the whole time?\",\"Can you confirm the price before you start?\"],\"openingLine\":\"Hello, this is Dan the handyman. You called about a kitchen cupboard?\",\"maxTurns\":10,\"safetyNotes\":[\"Keep all names, addresses and prices fictional.\",\"The handyman will not give real building or safety advice.\"]},{\"title\":\"Clearing Up a Plumber Mix-Up\",\"setting\":\"You are at the front door when a plumber arrives, but you are expecting a different worker for a different job.\",\"goal\":\"Explain the misunderstanding politely and agree what should happen next.\",\"learnerRole\":\"Resident\",\"tutorRole\":\"Plumber\",\"register\":\"formal\",\"targetPhrases\":[\"I'm sorry, I think there has been a misunderstanding.\",\"I was expecting someone to fix the bathroom tap.\",\"Could you check which address you were sent to?\",\"Perhaps we should call your office to confirm.\",\"I'd rather sort this out before any work starts.\"],\"openingLine\":\"Good morning. I'm here to look at the leak in your kitchen.\",\"maxTurns\":10,\"safetyNotes\":[\"Use fictional names, addresses and job details.\",\"The plumber will not offer real advice about leaks or repairs.\"]}],\"batchSelfCheck\":{\"allDistinct\":true,\"levelConsistent\":true,\"notes\":\"Three distinct repair-domain situations: complaint, arranging details, and misunderstanding; each suitable for B1 with clear goals and different registers.\"}}",
+      "tokensIn": 780,
+      "tokensOut": 623
+    }
+  ]
+}

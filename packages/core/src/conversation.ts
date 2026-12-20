@@ -44,10 +44,23 @@ export const conversationScenarioViewSchema = z.object({
   learnerRole: z.string().min(1),
   tutorRole: z.string().min(1),
   register: z.enum(['casual', 'neutral', 'formal']),
+  topic: z.string().min(1),
   targetPhrases: z.array(z.string().min(1)),
   openingLine: z.string().min(1),
   maxTurns: z.number().int().positive(),
 });
+
+/** Talk tab payload: daily suggestions, or one filtered page when browsing by level/topic. */
+export const conversationScenarioListSchema = z.object({
+  scenarios: z.array(conversationScenarioViewSchema),
+  mode: z.enum(['recommended', 'browse']),
+  nextCursor: z.number().int().nonnegative().nullable(),
+  total: z.number().int().nonnegative(),
+  topics: z.array(z.object({ topic: z.string().min(1), count: z.number().int().nonnegative() })),
+  levels: z.array(z.object({ level: cefrLevelSchema, count: z.number().int().nonnegative() })),
+});
+
+export type ConversationScenarioList = z.infer<typeof conversationScenarioListSchema>;
 
 export const conversationReportSchema = z.object({
   corrections: z.array(

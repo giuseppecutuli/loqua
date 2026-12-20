@@ -1,0 +1,77 @@
+{
+  "batchId": "scenarios-20261220T182900",
+  "createdAt": "2026-12-20T18:29:00.612Z",
+  "model": "deepseek-chat",
+  "costUsd": 0.0024304,
+  "items": [
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.airport_flight.a1.seat_power",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "A Seat with No Power",
+        "setting": "At an airport café near the gate, before a long evening flight.",
+        "goal": "Tell the café staff politely that the power socket at your table does not work and ask for another seat.",
+        "learnerRole": "Passenger",
+        "tutorRole": "Café staff",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "airport_flight",
+        "targetPhrases": [
+          "Excuse me, sorry to bother you.",
+          "The power socket at my table doesn't work.",
+          "Can I sit at another table, please?",
+          "Thank you, that's very kind."
+        ],
+        "openingLine": "Hi there! Is everything okay at your table?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all names and order details fictional.",
+          "The tutor will not give electrical or technical advice."
+        ]
+      }
+    },
+    {
+      "status": "approved",
+      "scenario": {
+        "id": "en.scenario.directions.a2.helping_friend_video_call",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Helping a Friend by Video Call",
+        "setting": "Saturday afternoon, you are on a video call with a friend who is walking to your flat for a barbecue and has got lost nearby.",
+        "goal": "Give your friend simple directions from the square near your building to your front door.",
+        "learnerRole": "Friend giving directions",
+        "tutorRole": "Lost friend",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "directions",
+        "targetPhrases": [
+          "Where are you now?",
+          "Go straight on and turn left at the bakery.",
+          "My building is next to the small park.",
+          "Walk past the coffee shop and then turn right.",
+          "Call me when you see the red door.",
+          "You are very close now."
+        ],
+        "openingLine": "Hi! I'm on your street, I think, but I can't see your building. Where am I?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional street and place names.",
+          "Keep personal details like exact addresses fictional.",
+          "The tutor will not give real travel or safety advice."
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "near_duplicate",
+      "title": "First Visit to the Library"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Video Call About a Rash"
+    }
+  ]
+}

@@ -199,6 +199,8 @@ export interface SessionStore {
   listConceptStates(userId: string): Promise<readonly ConceptStateRecord[]>;
   countErrorEvents(userId: string, errorType: string, since: string): Promise<number>;
   countConversationTurnsSince(userId: string, since: string): Promise<number>;
+  /** Scenario ids of the learner's conversations created since the given instant. */
+  listRecentScenarioIds(userId: string, since: string): Promise<readonly string[]>;
   findSrsCard(
     userId: string,
     profileId: string,
@@ -1072,6 +1074,18 @@ export class PostgresSessionStore implements SessionStore {
         [userId],
       );
       return result.rows.map(mapConceptState);
+    });
+  }
+
+  async listRecentScenarioIds(userId: string, since: string): Promise<readonly string[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<{ scenario_id: string }>(
+        `SELECT DISTINCT scenario_id FROM public.sessions
+         WHERE user_id = $1 AND kind = 'conversation' AND scenario_id IS NOT NULL
+           AND created_at >= $2`,
+        [userId, since],
+      );
+      return result.rows.map((row) => row.scenario_id);
     });
   }
 
