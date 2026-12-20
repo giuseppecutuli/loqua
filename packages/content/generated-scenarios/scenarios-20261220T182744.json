@@ -1,0 +1,1237 @@
+{
+  "batchId": "scenarios-20261220T182744",
+  "createdAt": "2026-12-20T18:27:44.929Z",
+  "model": "deepseek-chat",
+  "costUsd": 0.03491894,
+  "items": [
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.sightseeing.a1.after_castle_tour",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "After the Castle Tour",
+        "setting": "In the museum café right after a guided tour of the castle, on a Saturday afternoon.",
+        "goal": "Thank the guide and say what you liked best about the tour.",
+        "learnerRole": "Visitor",
+        "tutorRole": "Tour guide",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "sightseeing",
+        "targetPhrases": [
+          "Thank you for the tour.",
+          "I liked the tower best.",
+          "It was very interesting.",
+          "The view was beautiful.",
+          "Can I ask you one question?",
+          "Where is the shop?"
+        ],
+        "openingLine": "Hi! How did you like the tour?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The castle and guide details are fictional.",
+          "The tutor will not give real travel bookings or prices."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.a1.suggesting_hotel_friend",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Suggesting a Hotel for a Friend",
+        "setting": "A café in the afternoon; two friends are talking about a weekend trip.",
+        "goal": "The learner recommends a hotel to a friend and answers two simple questions about it.",
+        "learnerRole": "Friend with a hotel tip",
+        "tutorRole": "Friend planning a trip",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "You can try the Blue House Hotel.",
+          "It is near the station.",
+          "The rooms are clean and cheap.",
+          "The breakfast is good.",
+          "You can book online."
+        ],
+        "openingLine": "Hi! I need a hotel for this weekend. Do you know a good one?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional hotel names and details.",
+          "Keep the conversation friendly and simple; the tutor will not give real travel or booking advice."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.supermarket_market.a1.choosing_ready_meal_together",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Choosing a Ready Meal Together",
+        "setting": "In a supermarket aisle in the evening, two friends are shopping for dinner and looking at ready meals.",
+        "goal": "The learner gives their opinion about which ready meal to buy and agrees on one with their friend.",
+        "learnerRole": "Friend",
+        "tutorRole": "Friend",
+        "register": "casual",
+        "topic": "shopping",
+        "domain": "supermarket_market",
+        "targetPhrases": [
+          "I like this one.",
+          "This one is good.",
+          "What do you think?",
+          "I don't like that one.",
+          "Okay, let's get this."
+        ],
+        "openingLine": "Hey, look at these ready meals. What do you think?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional meal choices and prices.",
+          "The tutor will not give real dietary or medical advice."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.directions.a1.guiding_friend_phone",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Guiding a Friend by Phone",
+        "setting": "You are on the phone with a friend who is walking to your house and is lost near the bus stop.",
+        "goal": "Tell your friend the way from the bus stop to your house, step by step.",
+        "learnerRole": "Friend giving directions",
+        "tutorRole": "Lost friend",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "directions",
+        "targetPhrases": [
+          "Go straight.",
+          "Turn left at the shop.",
+          "It's next to the bank.",
+          "My house is number ten.",
+          "You are near my house now."
+        ],
+        "openingLine": "Hi! I'm at the bus stop, but I can't see your street. Where do I go?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use a fictional address and street names only.",
+          "The tutor will not ask for real personal details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.directions.a1.helping_older_neighbour",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Helping an Older Neighbour",
+        "setting": "An older neighbour stops you in the building hallway and asks how to get to the new post office.",
+        "goal": "Explain a simple walking route to the post office and check that the neighbour understands.",
+        "learnerRole": "Helpful neighbour",
+        "tutorRole": "Older neighbour",
+        "register": "neutral",
+        "topic": "travel",
+        "domain": "directions",
+        "targetPhrases": [
+          "Go out of the building and turn right.",
+          "Walk past the bakery.",
+          "The post office is opposite the pharmacy.",
+          "It's about five minutes on foot.",
+          "Do you want me to say it again?"
+        ],
+        "openingLine": "Excuse me, dear. I'm looking for the new post office. Can you help me?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use a fictional neighbourhood layout.",
+          "The tutor will not give real addresses or directions to real places."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.sports_clubs.a1.talking_sundays_match",
+        "targetLang": "en",
+        "level": "A1",
+        "title": "Talking About Sunday's Match",
+        "setting": "Monday afternoon in the club café, right after last Sunday's friendly football match.",
+        "goal": "Tell your teammate how the match went, say what you liked and ask about the next match.",
+        "learnerRole": "Teammate",
+        "tutorRole": "Club friend",
+        "register": "casual",
+        "topic": "leisure",
+        "domain": "sports_clubs",
+        "targetPhrases": [
+          "Hi! How are you?",
+          "The match was good.",
+          "I liked the second half.",
+          "We played well.",
+          "When is the next match?",
+          "See you on Saturday!"
+        ],
+        "openingLine": "Hey! How are you? Did you enjoy the match on Sunday?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "The match, score and players are fictional.",
+          "No health or medical advice.",
+          "The tutor will not ask for personal contact details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.job_interview.a2.asking_friend_interview_practice",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Asking a Friend for Interview Practice",
+        "setting": "At a café on a Saturday morning, the learner meets a friend who works in the same field and asks for help preparing for an upcoming job interview.",
+        "goal": "The learner asks a friend for a favour: to practise interview questions together this week.",
+        "learnerRole": "Job seeker",
+        "tutorRole": "Friend",
+        "register": "casual",
+        "topic": "work",
+        "domain": "job_interview",
+        "targetPhrases": [
+          "Can you help me with something?",
+          "I have a job interview next week.",
+          "Could you practise some questions with me?",
+          "Are you free on Thursday evening?",
+          "It won't take long, I promise.",
+          "Thanks, that would be great."
+        ],
+        "openingLine": "Hey! Good to see you. How are things?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all names, jobs and interview details fictional.",
+          "The tutor stays in the role of a friend and does not give real career advice.",
+          "No real personal or payment details are needed."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.meeting_people.a2.wrong_thursday",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "The Wrong Thursday",
+        "setting": "At a casual coffee meetup in a small café on a Saturday morning, where the learner has just arrived and the tutor is already sitting with a drink, waiting for someone else.",
+        "goal": "The learner must explain that they mixed up the meeting day and clear up the misunderstanding with the person at the table.",
+        "learnerRole": "Newcomer",
+        "tutorRole": "Café Guest",
+        "register": "casual",
+        "topic": "social",
+        "domain": "meeting_people",
+        "targetPhrases": [
+          "Hi, are you waiting for someone?",
+          "I think there is a misunderstanding.",
+          "I am here for the coffee meetup.",
+          "Sorry, I thought it was Thursday.",
+          "Can I sit with you for a minute?",
+          "Maybe I have the wrong day."
+        ],
+        "openingLine": "Hi! Are you looking for someone? I am waiting for a friend, but she is late.",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional names and places.",
+          "The tutor will not ask for real contact details or personal information.",
+          "Keep the conversation friendly and low-pressure."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.neighbours.a2.planning_borrow_drill",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Planning to Borrow a Drill",
+        "setting": "In the hallway of a small apartment building, on a Saturday morning.",
+        "goal": "Agree with your neighbour on a time to borrow their drill and return it.",
+        "learnerRole": "Neighbour who needs a drill",
+        "tutorRole": "Neighbour with a drill",
+        "register": "casual",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Hi! Do you have a drill I can borrow?",
+          "When is a good time for you?",
+          "I can bring it back tomorrow morning.",
+          "Is six o'clock OK for you?",
+          "Thanks a lot! See you then."
+        ],
+        "openingLine": "Hi! You look busy. Do you need something?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all names, times and addresses fictional.",
+          "The tutor will not give advice about tools or safety equipment."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.neighbours.a2.first_time_building_meeting",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "First Time at the Building Meeting",
+        "setting": "In the small meeting room of an apartment building, on a Tuesday evening.",
+        "goal": "Introduce yourself at your first residents' meeting and ask what happens there.",
+        "learnerRole": "New resident",
+        "tutorRole": "Friendly neighbour",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Hello, I'm new here. My name is Luca.",
+          "This is my first meeting. What do we do here?",
+          "How long do the meetings usually take?",
+          "Can I ask a question?",
+          "Thank you for explaining."
+        ],
+        "openingLine": "Hello! I don't think we've met. Are you new in the building?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep the building, names and meeting details fictional.",
+          "The tutor will not discuss real complaints or legal matters."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.post_office.a2.helping_grandmother_collect_parcel",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Helping Grandmother Collect A Parcel",
+        "setting": "At the post office counter on a busy Saturday morning, the learner is collecting a parcel for their grandmother, who is waiting outside.",
+        "goal": "Collect the parcel for someone else by explaining the situation and showing the collection slip.",
+        "learnerRole": "Granddaughter helping out",
+        "tutorRole": "Post office clerk",
+        "register": "casual",
+        "topic": "services",
+        "domain": "post_office",
+        "targetPhrases": [
+          "Hi, I'm here to collect a parcel for my grandmother.",
+          "She's waiting outside. She can't walk very far.",
+          "Here is her collection slip.",
+          "Can I collect it for her?",
+          "Thank you very much. She'll be happy."
+        ],
+        "openingLine": "Good morning! How can I help you today?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only fictional names and details for the grandmother and parcel.",
+          "The tutor will not ask for real ID numbers or personal information."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.post_office.a2.rushing_send_parcel_before_closing",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Rushing To Send A Parcel Before Closing",
+        "setting": "At the post office just before closing time, when the learner arrives with a parcel but learns the usual service is no longer available.",
+        "goal": "Send the parcel today by asking about a faster option and agreeing to a different plan at short notice.",
+        "learnerRole": "Customer in a hurry",
+        "tutorRole": "Post office clerk",
+        "register": "neutral",
+        "topic": "services",
+        "domain": "post_office",
+        "targetPhrases": [
+          "Excuse me, I need to send this parcel today.",
+          "The post office closes in ten minutes, right?",
+          "Is there a faster way to send it?",
+          "How much does the express service cost?",
+          "Okay, I'll take the express service, please."
+        ],
+        "openingLine": "Hello, we close in ten minutes. How can I help you?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional prices and parcel details only.",
+          "The tutor will not give real shipping or payment advice."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.making_plans.a2.splitting_after_party",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Splitting Up After the Party",
+        "setting": "On the phone the morning after a friend's birthday party, two friends are deciding who still has which items.",
+        "goal": "Agree who returns which borrowed items and by when, so nothing gets lost.",
+        "learnerRole": "Friend who has the plates and cups",
+        "tutorRole": "Friend who has the tablecloth",
+        "register": "casual",
+        "topic": "social",
+        "domain": "making_plans",
+        "targetPhrases": [
+          "I've got your plates and cups here.",
+          "Can I bring them round on Monday?",
+          "What time suits you?",
+          "Let's say six o'clock at your place.",
+          "Don't worry, I'll bring the tablecloth too.",
+          "See you Monday then."
+        ],
+        "openingLine": "Hi! Thanks for last night. So, what do you still have from the party?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all addresses, times and items fictional.",
+          "This is only about returning borrowed things, not about money or debts.",
+          "The tutor will not ask for personal details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.train_bus.a2.showing_stranger_bus_stop",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Showing a Stranger the Bus Stop",
+        "setting": "A busy city bus stop on a weekday afternoon, where the learner notices someone looking at a map with a worried face.",
+        "goal": "Help the stranger understand which bus goes to the hospital and where to wait for it.",
+        "learnerRole": "Helpful local",
+        "tutorRole": "Confused visitor",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "train_bus",
+        "targetPhrases": [
+          "Can I help you?",
+          "You need the number 12 bus.",
+          "It stops over there, near the bench.",
+          "It comes every ten minutes.",
+          "This is the right stop for the hospital."
+        ],
+        "openingLine": "Excuse me, sorry — do you know which bus goes to the hospital? I'm a bit lost.",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all place names and bus numbers fictional.",
+          "The tutor will not give real travel or safety advice.",
+          "The learner should only give simple directions, not personal details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.tech_support.a2.clearing_wrong_account_mix",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Clearing Up a Wrong Account Mix-Up",
+        "setting": "A casual phone call between a learner and a friend after the learner accidentally changed the friend's account settings while helping with a laptop.",
+        "goal": "Explain the misunderstanding, apologise, and agree on a simple way to fix the settings together.",
+        "learnerRole": "Friend who made the mistake",
+        "tutorRole": "Friend whose settings changed",
+        "register": "casual",
+        "topic": "tech",
+        "domain": "tech_support",
+        "targetPhrases": [
+          "I think I made a mistake on your laptop.",
+          "I'm really sorry about that.",
+          "I can help you change it back.",
+          "Can we look at the settings together?",
+          "It will only take a few minutes."
+        ],
+        "openingLine": "Hi! My laptop is doing something strange. Did you change something on it yesterday?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use fictional account details only.",
+          "Do not share real passwords or personal information.",
+          "The tutor will not give technical or security advice."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.books_series.a2.picking_book_club",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Picking a Book for the Club",
+        "setting": "At a small café on a Saturday morning, just before the monthly book club meeting starts.",
+        "goal": "Give your opinion about two book choices and help the group pick one for next month.",
+        "learnerRole": "Book club member",
+        "tutorRole": "Club organiser",
+        "register": "casual",
+        "topic": "leisure",
+        "domain": "books_series",
+        "targetPhrases": [
+          "I think the detective story is better.",
+          "I don't really like long books.",
+          "What do you think about the second one?",
+          "Let's choose the shorter book.",
+          "I agree with you."
+        ],
+        "openingLine": "Hi! We have two books for next month. Which one do you prefer?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Use only made-up book titles and authors.",
+          "Keep the discussion friendly and about opinions, not personal details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.books_series.a2.reading_before_library_due_date",
+        "targetLang": "en",
+        "level": "A2",
+        "title": "Reading Before the Library Due Date",
+        "setting": "On the phone with a friend on Thursday evening, two days before the library due date.",
+        "goal": "Ask your friend for help to finish your book in time and agree on a quick plan.",
+        "learnerRole": "Reader",
+        "tutorRole": "Friend",
+        "register": "neutral",
+        "topic": "leisure",
+        "domain": "books_series",
+        "targetPhrases": [
+          "I have to finish the book by Saturday.",
+          "Can you help me read faster?",
+          "I only have fifty pages left.",
+          "Let's read together tonight.",
+          "Thank you for your help."
+        ],
+        "openingLine": "Hi! You sound worried. Is everything okay with your book?",
+        "maxTurns": 8,
+        "safetyNotes": [
+          "Keep all library details fictional.",
+          "The tutor will not give real study or time-management advice."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.hotel_stay.b1.borrowing_phone_charger",
+        "targetLang": "en",
+        "level": "B1",
+        "title": "Borrowing a Phone Charger",
+        "setting": "Late evening at the reception desk of a small city hotel, after the learner has just checked in.",
+        "goal": "Get the receptionist to lend you a phone charger for the night, even though none are officially available.",
+        "learnerRole": "Guest",
+        "tutorRole": "Receptionist",
+        "register": "casual",
+        "topic": "travel",
+        "domain": "hotel_stay",
+        "targetPhrases": [
+          "Sorry to bother you, but I've got a problem.",
+          "My phone's about to die and I didn't bring my charger.",
+          "Do you think there's any chance you could help me out?",
+          "Have you got a spare one lying around somewhere?",
+          "I'll bring it straight back tomorrow morning.",
+          "That would really save me, thanks a lot."
+        ],
+        "openingLine": "Hi there, welcome in — is everything alright with your room?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "Keep all names, room numbers and details fictional.",
+          "This is a simple favour request; the tutor will not offer real security or electronics advice."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.repairs_home.b2.clarifying_misunderstood_repair_quote",
+        "targetLang": "en",
+        "level": "B2",
+        "title": "Clarifying a Misunderstood Repair Quote",
+        "setting": "On the phone with a handyman the day after he gave you a written quote for fixing a broken garden gate.",
+        "goal": "Clarify that the quote includes materials and labour, and agree on a final price and start date.",
+        "learnerRole": "Homeowner",
+        "tutorRole": "Handyman",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "repairs_home",
+        "targetPhrases": [
+          "I think there's been a misunderstanding about the quote.",
+          "Could you confirm whether the price includes materials?",
+          "So the total would be £250, not £350?",
+          "Can we agree on a start date?"
+        ],
+        "openingLine": "Hello, it's Mike the handyman. You wanted to talk about the quote for your gate?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "All names, prices, and addresses are fictional.",
+          "This is a roleplay, not real financial or legal advice.",
+          "The tutor will not ask for real payment details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.online_orders.b1.first_time_using_pickup_point",
+        "targetLang": "en",
+        "level": "B1",
+        "title": "First Time Using a Pickup Point",
+        "setting": "A casual online chat with a shop's customer support on a Saturday morning, right after the learner's very first order was sent to a pickup point instead of home.",
+        "goal": "Understand where the parcel is, confirm the pickup point details, and arrange to collect it this weekend.",
+        "learnerRole": "First-time online shopper",
+        "tutorRole": "Customer support agent",
+        "register": "casual",
+        "topic": "shopping",
+        "domain": "online_orders",
+        "targetPhrases": [
+          "Hi, this is my first time ordering online, so I'm a bit confused.",
+          "The tracking says it's at a pickup point, but I've never done this before.",
+          "Could you tell me exactly where I need to go?",
+          "What do I need to bring with me?",
+          "Can I pick it up on Sunday too?"
+        ],
+        "openingLine": "Hey, thanks for getting in touch! I can see this is your first order with us. What can I help you with today?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "All order, address and pickup point details are fictional.",
+          "The agent only explains the pickup process and does not give real delivery guarantees."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.public_offices.b1.advice_tax_letter",
+        "targetLang": "en",
+        "level": "B1",
+        "title": "Advice on a Tax Letter",
+        "setting": "At a café on a Saturday morning, two friends are chatting over coffee about some paperwork.",
+        "goal": "The learner wants friendly advice about what to do with an unclear letter from the tax office.",
+        "learnerRole": "Friend with a letter",
+        "tutorRole": "Friend with experience",
+        "register": "casual",
+        "topic": "services",
+        "domain": "public_offices",
+        "targetPhrases": [
+          "I got this letter from the tax office and I'm not sure what it means.",
+          "What would you do if you were me?",
+          "Should I call them or go there in person?",
+          "I'm a bit worried about missing a deadline.",
+          "Thanks, that's really helpful advice."
+        ],
+        "openingLine": "Hey, you look a bit stressed. Everything okay?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "The tutor gives general friendly advice only, not legal or financial guidance.",
+          "All names, numbers and office details are fictional.",
+          "The tutor will not tell the learner to ignore official deadlines."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.neighbours.b1.chat_late_night_music",
+        "targetLang": "en",
+        "level": "B1",
+        "title": "Chat About Late Night Music",
+        "setting": "In the shared hallway of an apartment building on a Tuesday evening, after the neighbour's music has been loud for several nights.",
+        "goal": "Politely tell your neighbour that their music keeps you awake and agree on a quieter time for it.",
+        "learnerRole": "Neighbour who cannot sleep",
+        "tutorRole": "Neighbour playing music",
+        "register": "casual",
+        "topic": "home",
+        "domain": "neighbours",
+        "targetPhrases": [
+          "Hi, do you have a minute?",
+          "I wanted to mention something about the music.",
+          "It's been quite loud late at night.",
+          "Could you turn it down after ten, please?",
+          "I don't want to make a big deal of it.",
+          "Thanks, I really appreciate that."
+        ],
+        "openingLine": "Oh, hi! Sorry, I'm just heading out. Did you want to talk about something?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "Keep all names and flat numbers fictional.",
+          "The tutor will not give legal advice or involve building authorities.",
+          "Focus on a friendly, non-confrontational tone."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.job_interview.b1.confirming_next_steps_email",
+        "targetLang": "en",
+        "level": "B1",
+        "title": "Confirming Next Steps by Email",
+        "setting": "A quiet café the day after a relaxed first interview; the learner is emailing the hiring manager to lock down the follow-up call and send a document.",
+        "goal": "Confirm the time and format of the follow-up call, agree on what to send, and set a date for it.",
+        "learnerRole": "Candidate",
+        "tutorRole": "Hiring manager",
+        "register": "casual",
+        "topic": "work",
+        "domain": "job_interview",
+        "targetPhrases": [
+          "Thanks for the chat yesterday, I really enjoyed it.",
+          "Could we do the follow-up call on Thursday afternoon?",
+          "Should I send my portfolio by email or upload it somewhere?",
+          "I'll get that over to you by tomorrow evening.",
+          "Just to check, is it a video call or a phone call?",
+          "What time works best for you?"
+        ],
+        "openingLine": "Hi! Great to hear from you after yesterday. How are things going?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "All names, companies and contact details are fictional.",
+          "No real salary, contract or legal advice is given.",
+          "The tutor will not ask for real personal or bank details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.parties_events.b2.following_charity_gala",
+        "targetLang": "en",
+        "level": "B2",
+        "title": "Following Up on the Charity Gala",
+        "setting": "A quiet café the morning after a charity gala where the learner helped organise the event.",
+        "goal": "The learner must give their friend a balanced debrief of the gala, including one thing that went well and one thing to improve next time.",
+        "learnerRole": "Volunteer organiser",
+        "tutorRole": "Friend and co-organiser",
+        "register": "neutral",
+        "topic": "social",
+        "domain": "parties_events",
+        "targetPhrases": [
+          "Thanks for meeting me to talk about last night.",
+          "Overall, I think the gala went really well.",
+          "One thing that could have gone better was the queue at the entrance.",
+          "People seemed to enjoy the raffle, though.",
+          "Next time, we should start the speeches a bit earlier.",
+          "What did you think of the catering?"
+        ],
+        "openingLine": "So, how are you feeling after last night? I thought the gala was quite an evening.",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "Keep all names, venues and amounts fictional.",
+          "This is a friendly debrief, not a formal evaluation or financial discussion."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.library_research.b2.cancelling_research_consultation",
+        "targetLang": "en",
+        "level": "B2",
+        "title": "Cancelling a Research Consultation",
+        "setting": "A university library desk on a busy Monday morning, just after the learner's supervisor has moved a meeting and the learner needs to change today's plans.",
+        "goal": "Persuade the librarian to cancel today's booked research consultation and rearrange it for later in the week, while keeping a good relationship and getting help with the most urgent question.",
+        "learnerRole": "Student",
+        "tutorRole": "Librarian",
+        "register": "neutral",
+        "topic": "study",
+        "domain": "library_research",
+        "targetPhrases": [
+          "I'm afraid I need to change my plans for today.",
+          "Would it be possible to move our consultation to Thursday?",
+          "I know this is short notice, but something urgent came up.",
+          "Could we still quickly look at one source before I go?",
+          "I'd really appreciate it if you could help me reschedule.",
+          "Is there any chance you have a slot later this week?"
+        ],
+        "openingLine": "Hello, you're here for the ten o'clock research consultation, aren't you? How can I help?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "Keep all names, dates and booking details fictional.",
+          "The tutor will not give academic or financial advice, only library help.",
+          "The learner should not share real personal or contact details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.making_plans.b2.replanning_friends_birthday_outing",
+        "targetLang": "en",
+        "level": "B2",
+        "title": "Replanning a Friend's Birthday Outing",
+        "setting": "A phone call on a Thursday evening, after the learner's friend has just found out the birthday outing planned for Saturday clashes with a family event.",
+        "goal": "Help the friend move the birthday outing to Sunday without losing the group's plans, and agree on a simple new meeting time and place.",
+        "learnerRole": "Friend helping to reorganise",
+        "tutorRole": "Friend whose birthday it is",
+        "register": "neutral",
+        "topic": "social",
+        "domain": "making_plans",
+        "targetPhrases": [
+          "I heard the family thing came up — shall we move it to Sunday?",
+          "I can message the others and check who's free.",
+          "If Sunday works, we could keep the same place, just an hour later.",
+          "Don't worry about the details, I'll sort the booking.",
+          "Let's say we decide by tonight and I'll confirm with everyone.",
+          "That way you don't have to cancel anything."
+        ],
+        "openingLine": "Thanks for calling. I'm really sorry, but something came up with my family on Saturday and I don't know what to do about the birthday plan.",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "All names, places and bookings are fictional.",
+          "The tutor will not give real advice about family or personal matters.",
+          "Keep the conversation about the plan, not about the friend's private situation."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.public_offices.b2.correcting_overdue_fine_notice",
+        "targetLang": "en",
+        "level": "B2",
+        "title": "Correcting an Overdue Fine Notice",
+        "setting": "At the local tax office counter on a weekday morning, after the learner received a fine notice for a payment that was already made on time.",
+        "goal": "Convince the clerk to check the payment record and cancel the fine notice.",
+        "learnerRole": "Taxpayer",
+        "tutorRole": "Tax office clerk",
+        "register": "neutral",
+        "topic": "services",
+        "domain": "public_offices",
+        "targetPhrases": [
+          "I think there has been a mistake with this notice.",
+          "I paid this bill on time, so the fine should not apply.",
+          "Could you check the payment record for my account?",
+          "I have the receipt here if that helps.",
+          "Can you confirm in writing that the fine has been cancelled?",
+          "What is the next step if the record still shows a debt?"
+        ],
+        "openingLine": "Good morning. How can I help you today?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "Use only fictional names, reference numbers and amounts.",
+          "The clerk will not give legal or financial advice.",
+          "No real payment details should be shared."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.phone_internet.b2.chasing_contract_expiry_date",
+        "targetLang": "en",
+        "level": "B2",
+        "title": "Chasing a Contract Expiry Date",
+        "setting": "On the phone with a mobile provider's customer service, mid-morning, three days before the learner's current contract ends.",
+        "goal": "Convince the adviser to confirm in writing that the new contract starts after the old one expires, so the learner is not charged for two contracts at once.",
+        "learnerRole": "Customer",
+        "tutorRole": "Adviser",
+        "register": "neutral",
+        "topic": "services",
+        "domain": "phone_internet",
+        "targetPhrases": [
+          "My current contract ends on Friday, and I can't afford to pay for two contracts at the same time.",
+          "Could you confirm that in writing before the deadline?",
+          "What happens if the switch doesn't go through in time?",
+          "I'd like the new plan to start the day after my old contract ends.",
+          "Can you put a note on my account so nobody charges me twice?",
+          "If this isn't sorted by Friday, I'll need to cancel the new order."
+        ],
+        "openingLine": "Good morning, you're through to customer service. How can I help you today?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "All contract dates, prices and account details are fictional.",
+          "The tutor will not give real legal or financial advice.",
+          "Payment details are never requested or shared."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.public_offices.c1.clarifying_residency_application_video_call",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Clarifying a Residency Application by Video Call",
+        "setting": "A scheduled video call between the learner and a municipal residency officer to discuss the learner's pending residence permit application.",
+        "goal": "The learner must politely clarify why their application is delayed, provide missing information, and agree on a realistic timeline for a decision.",
+        "learnerRole": "Applicant",
+        "tutorRole": "Residency Officer",
+        "register": "formal",
+        "topic": "services",
+        "domain": "public_offices",
+        "targetPhrases": [
+          "Could you clarify what additional documents are required?",
+          "I would appreciate it if you could explain the delay.",
+          "I can provide the missing information by the end of this week.",
+          "What is the expected timeline for a decision?",
+          "Would it be possible to receive written confirmation of our agreed next steps?",
+          "Thank you for your assistance; I will follow up as suggested."
+        ],
+        "openingLine": "Good morning. I understand you are calling about your residence permit application. How can I assist you today?",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "All personal and case details are fictional; do not share real identification numbers or addresses.",
+          "The officer will not provide legal advice or guarantee outcomes; only procedural guidance.",
+          "Keep the discussion focused on the application process, not on personal circumstances beyond what is necessary."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.job_interview.c1.compressed_project_deadline",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "The Compressed Project Deadline",
+        "setting": "In a formal panel interview for a senior project manager role at a consultancy, the final question asks how the learner would handle a client deadline that has just been moved forward by three weeks.",
+        "goal": "Convince the panel that you can protect quality and team morale while still meeting the shortened deadline.",
+        "learnerRole": "Candidate",
+        "tutorRole": "Panel chair",
+        "register": "formal",
+        "topic": "work",
+        "domain": "job_interview",
+        "targetPhrases": [
+          "I would begin by mapping the critical path and identifying what can realistically be descoped.",
+          "My priority would be to renegotiate scope with the client rather than simply absorb the pressure.",
+          "I would communicate the trade-offs transparently to both the team and the stakeholders.",
+          "To protect quality, I would introduce a short daily check-in and escalate risks early.",
+          "If the deadline is fixed, I would propose a phased delivery so the most important elements land first."
+        ],
+        "openingLine": "Thank you for your time today. Let me put a scenario to you: our client has just moved the delivery date forward by three weeks. How would you approach this?",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "The scenario is fictional; no real client, employer or project is involved.",
+          "The tutor will not give real management, legal or financial advice.",
+          "Keep all names, figures and company details invented."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.wellbeing.c1.requesting_quiet_work_space",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Requesting a Quiet Work Space",
+        "setting": "In a formal one-to-one meeting, the learner raises a private request with their line manager about a recurring problem with noise in the shared office.",
+        "goal": "The learner must persuade the manager to approve a temporary quiet working arrangement, ideally two days a week in a small meeting room, by explaining the impact on focus and proposing a workable solution.",
+        "learnerRole": "Employee",
+        "tutorRole": "Line Manager",
+        "register": "formal",
+        "topic": "health",
+        "domain": "wellbeing",
+        "targetPhrases": [
+          "I'd like to raise a sensitive point about my working environment.",
+          "Would you be open to discussing a temporary adjustment?",
+          "I've noticed that the open-plan noise is affecting my concentration.",
+          "Could we trial two quiet days a week for a month?",
+          "I'd be grateful if you could consider this request.",
+          "I'm happy to put the arrangement in writing so it's clear for everyone."
+        ],
+        "openingLine": "Good morning. You asked to see me about something sensitive. Please, go ahead.",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "The scenario is fictional; no real employer or colleague is involved.",
+          "The tutor will not give legal or medical advice.",
+          "No real names, dates or workplace details should be shared."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.meetings.c1.salvaging_undelivered_board_report",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Salvaging an Undelivered Board Report",
+        "setting": "A formal meeting in the executive office of a mid-sized logistics firm, where the quarterly board pack was due to be circulated this morning but the finance annex is missing and the chair is waiting.",
+        "goal": "Persuade the board chair to accept a short postponement of the annex discussion while committing to a concrete revised timeline and a clear owner for the missing figures.",
+        "learnerRole": "Finance Director",
+        "tutorRole": "Board Chair",
+        "register": "formal",
+        "topic": "work",
+        "domain": "meetings",
+        "targetPhrases": [
+          "I'd like to flag an issue with the board pack before we proceed.",
+          "The finance annex is not yet finalised, and I take full responsibility for the delay.",
+          "Could we defer that item to the end of the agenda rather than remove it entirely?",
+          "I can commit to circulating the revised figures by Thursday midday.",
+          "May I propose that we note the delay in the minutes and confirm the new deadline?",
+          "I'd welcome your view on whether that timeline is acceptable to the board."
+        ],
+        "openingLine": "Good morning. I notice the finance annex is missing from the pack we received last night. Before we begin, could you explain what has happened?",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "All figures, dates and company details are fictional and should stay invented.",
+          "The tutor will not offer real financial or legal advice.",
+          "Keep the tone professional; the tutor will not accept vague promises without a concrete timeline."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.dating.c1.explaining_need_slower_pacing",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Explaining a Need for Slower Pacing",
+        "setting": "A second dinner at a restaurant, where the conversation has started moving faster than you'd like.",
+        "goal": "Explain clearly and kindly that you'd prefer to take things more slowly, without making your date feel rejected.",
+        "learnerRole": "Date setting boundaries",
+        "tutorRole": "Date who is keen",
+        "register": "formal",
+        "topic": "social",
+        "domain": "dating",
+        "targetPhrases": [
+          "I'm enjoying this evening, and I'd like to be honest about something.",
+          "I'd prefer to take things a little more slowly than we have been.",
+          "It's not a lack of interest — I just need a bit more time.",
+          "I hope you can understand where I'm coming from.",
+          "Would you be comfortable with that pace?",
+          "I'd rather say this now than let it become an issue later."
+        ],
+        "openingLine": "I've really enjoyed seeing you these past few weeks. I was wondering where you see this going.",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "Keep all personal details fictional and generic.",
+          "The tutor will accept the boundary respectfully and will not pressure the learner.",
+          "No discussion of real ex-partners or identifying details."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.renting_flat.c1.mould_spreading_after_storm",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Mould Spreading After the Storm",
+        "setting": "A phone call on a Monday morning, a week after heavy rain, between a tenant and the letting agent's property manager.",
+        "goal": "Persuade the property manager to arrange an urgent inspection and agree in writing to treat the damp before it spreads to the bedroom.",
+        "learnerRole": "Tenant",
+        "tutorRole": "Property manager",
+        "register": "formal",
+        "topic": "home",
+        "domain": "renting_flat",
+        "targetPhrases": [
+          "I'm calling about a problem that has got noticeably worse since the storm.",
+          "There is mould spreading along the wall behind the wardrobe.",
+          "I'd like to request an inspection within the next few days.",
+          "Could you confirm that in writing, please?",
+          "I'm concerned about the damage getting worse if we wait.",
+          "What times would work for you this week?"
+        ],
+        "openingLine": "Good morning, property management, how can I help you today?",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "The mould problem is fictional; the tutor will not give health or legal advice.",
+          "The tutor will not promise real repairs or real costs; all arrangements are part of the roleplay.",
+          "Personal and payment details mentioned should be invented."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.renting_flat.c1.requesting_rent_payment_plan",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Requesting a Rent Payment Plan",
+        "setting": "An in-person conversation at the letting agent's office, two weeks before the next rent payment is due.",
+        "goal": "Ask the agent to agree to split next month's rent into two payments and to confirm the arrangement in an email.",
+        "learnerRole": "Tenant",
+        "tutorRole": "Letting agent",
+        "register": "formal",
+        "topic": "home",
+        "domain": "renting_flat",
+        "targetPhrases": [
+          "I'd like to ask a favour about next month's rent.",
+          "Would it be possible to pay in two instalments?",
+          "I'd be grateful if we could agree on a date for each payment.",
+          "Could you confirm that by email so we both have a record?",
+          "I understand the contract sets a single date, but I'd appreciate some flexibility this month.",
+          "Thank you for being understanding about this."
+        ],
+        "openingLine": "Thanks for coming in — you mentioned you wanted to discuss something about the rent?",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "Rent amounts and bank details are fictional and should be invented.",
+          "The tutor acts as a letting agent in roleplay only and gives no financial advice.",
+          "The tutor will not pressure the learner into real commitments."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.renting_flat.c1.video_call_broken_entry_intercom",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Video Call About the Broken Entry Intercom",
+        "setting": "A scheduled video call in the evening, with the landlord showing the building entrance on his phone.",
+        "goal": "Explain clearly over the call that the entry intercom has been broken for a week and get the landlord to commit to a repair date.",
+        "learnerRole": "Tenant",
+        "tutorRole": "Landlord",
+        "register": "neutral",
+        "topic": "home",
+        "domain": "renting_flat",
+        "targetPhrases": [
+          "Thanks for taking the call — I wanted to show you the problem.",
+          "The intercom has not worked since last Tuesday.",
+          "Delivery drivers and guests can't reach me at all.",
+          "Could we agree on a date for the repair?",
+          "Would you mind sending me a message to confirm it?",
+          "I'd really appreciate it if this could be sorted this week."
+        ],
+        "openingLine": "Hi, can you hear me okay? You said there was something wrong with the entrance — show me what's happening.",
+        "maxTurns": 10,
+        "safetyNotes": [
+          "The call and the faulty intercom are fictional; no real service visits are arranged.",
+          "The tutor will not ask for real addresses or personal contact details.",
+          "Repair dates discussed are part of the roleplay only."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.ethics_debates.c1.misread_tipping_motion",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Misread on the Tipping Motion",
+        "setting": "A quiet seminar room after a university ethics society debate, where the learner and the opposing speaker stay behind to talk.",
+        "goal": "Clear up the misunderstanding that the learner argued for compulsory tipping, and agree on what each side actually meant.",
+        "learnerRole": "Debate participant",
+        "tutorRole": "Opposing speaker",
+        "register": "formal",
+        "topic": "society",
+        "domain": "ethics_debates",
+        "targetPhrases": [
+          "I think there has been a misunderstanding about my position.",
+          "What I actually argued was that tipping should remain voluntary.",
+          "Perhaps I did not make that distinction clear enough.",
+          "Could you tell me which part of my argument gave that impression?",
+          "I would like to clarify that before we leave.",
+          "I appreciate you raising it directly."
+        ],
+        "openingLine": "Thank you for staying back. I wanted to check something: did you really mean that tipping should be compulsory?",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "Keep all names, institutions and examples fictional.",
+          "This is a practice debate; the tutor will not give real policy or financial advice.",
+          "Stay respectful and avoid personal criticism."
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "scenario": {
+        "id": "en.scenario.tech_at_work.c1.renegotiating_shortened_security_audit_window",
+        "targetLang": "en",
+        "level": "C1",
+        "title": "Renegotiating a Shortened Security Audit Window",
+        "setting": "A formal video meeting on a Monday morning, two weeks before a mandatory security compliance deadline.",
+        "goal": "Persuade the security lead to accept a phased audit plan so the rollout can still meet the deadline without cutting corners.",
+        "learnerRole": "Project manager",
+        "tutorRole": "Security lead",
+        "register": "formal",
+        "topic": "tech",
+        "domain": "tech_at_work",
+        "targetPhrases": [
+          "I appreciate the constraint, but I'd like to propose a phased approach.",
+          "Could we agree on a reduced scope for the first phase?",
+          "That would put the deadline at risk unless we reprioritise.",
+          "I'm confident we can meet the date if we split the audit into two stages.",
+          "Would you be open to a short extension on the final sign-off only?",
+          "Let me summarise what we've agreed so far."
+        ],
+        "openingLine": "Thank you for making time. I understand the deadline is tight, but I'm concerned the full audit simply cannot be completed in two weeks.",
+        "maxTurns": 12,
+        "safetyNotes": [
+          "All company names, dates and compliance details are fictional.",
+          "The tutor will not give legal or security advice; the focus is negotiation language.",
+          "Keep personal and organisational details invented."
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "phrase_too_long_for_level",
+      "title": "Wrong Trousers in the Bag"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Quick Workout Before Closing"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Helping a Friend on the Phone"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Clearing Up a Wrong Order"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Pasta or Curry Tonight"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Video Call About a Used Camera"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Joining the Library on My First Visit"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Advice Before First Flight"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Complaining About a Cold Meal"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Changing the Dinner Plan"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Sorting Out a Date Mix-Up"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Sharing an Opinion on a Help App"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Video Call About a Rash"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Choosing Between Team Meeting Formats"
+    },
+    {
+      "reason": "generation_failed:schema_error",
+      "title": "hair_beauty/B1"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "After-Work Drinks Postponed"
+    },
+    {
+      "reason": "generation_failed:schema_error",
+      "title": "helping_friends/B2"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Deciding Before the Wedding RSVP"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Checking In After the Awkward Introduction"
+    },
+    {
+      "reason": "near_duplicate",
+      "title": "Advising a Friend on a Dating Profile"
+    }
+  ]
+}
