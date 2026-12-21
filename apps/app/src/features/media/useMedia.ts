@@ -1,6 +1,6 @@
-import type { TasteProfile } from '@loqua/core';
+import type { MediaKind, TasteProfile } from '@loqua/core';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import {
   deleteMediaTaste,
@@ -26,7 +26,11 @@ import type {
 
 export type { MediaReflectionInput };
 
+const RECOMMENDATIONS = 6;
+
 export interface MediaController {
+  readonly kind: MediaKind | null;
+  setKind(kind: MediaKind | null): void;
   readonly loading: boolean;
   readonly error: boolean;
   readonly taste: MediaTaste | null;
@@ -58,6 +62,7 @@ function upsertProgress(
 }
 
 export function useMedia(): MediaController {
+  const [kind, setKind] = useState<MediaKind | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [taste, setTaste] = useState<MediaTaste | null>(null);
@@ -70,13 +75,15 @@ export function useMedia(): MediaController {
   const [busy, setBusy] = useState(false);
   const [reflection, setReflection] = useState<MediaReflectionView | null>(null);
 
+  const loaded = useRef(false);
   const load = useCallback(async () => {
-    setLoading(true);
+    // Changing filter or coming back keeps the page on screen while it refreshes.
+    if (!loaded.current) setLoading(true);
     setError(false);
     try {
       const [nextTaste, nextRecommendations, nextProgress, nextPlan] = await Promise.all([
         fetchMediaTaste(),
-        fetchMediaRecommendations(5),
+        fetchMediaRecommendations(RECOMMENDATIONS, kind),
         fetchMediaProgress(),
         fetchMediaPlan(),
       ]);
@@ -84,18 +91,19 @@ export function useMedia(): MediaController {
       setRecommendations(nextRecommendations.recommendations);
       setProgress(nextProgress);
       setPlan(nextPlan);
+      loaded.current = true;
     } catch {
       setError(true);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [kind]);
 
   const refresh = useCallback(async () => {
     try {
       const [nextTaste, nextRecommendations, nextProgress, nextPlan] = await Promise.all([
         fetchMediaTaste(),
-        fetchMediaRecommendations(5),
+        fetchMediaRecommendations(RECOMMENDATIONS, kind),
         fetchMediaProgress(),
         fetchMediaPlan(),
       ]);
@@ -106,7 +114,7 @@ export function useMedia(): MediaController {
     } catch {
       setError(true);
     }
-  }, []);
+  }, [kind]);
 
   useFocusEffect(
     useCallback(() => {
@@ -256,6 +264,8 @@ export function useMedia(): MediaController {
       : (progress.find((item) => item.mediaId === selected.media.id) ?? null);
 
   return {
+    kind,
+    setKind,
     loading,
     error,
     taste,

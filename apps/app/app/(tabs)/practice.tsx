@@ -1,8 +1,10 @@
-import { colors, spacing, typography } from '@loqua/ui';
+import type { MediaKind } from '@loqua/core';
+import { colors, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../src/components/Button';
+import { Chip } from '../../src/components/Chip';
 import { Screen } from '../../src/components/Screen';
 import { StateCard } from '../../src/components/StateCard';
 import { MediaCard } from '../../src/features/media/MediaCard';
@@ -13,6 +15,14 @@ import { TasteForm } from '../../src/features/media/TasteForm';
 import { useMedia } from '../../src/features/media/useMedia';
 import { SavedPhrasesCard } from '../../src/features/phrases/SavedPhrasesCard';
 import { useProfile } from '../../src/providers/ProfileProvider';
+
+const KIND_FILTERS: readonly { readonly kind: MediaKind | null; readonly label: TranslationKey }[] =
+  [
+    { kind: null, label: 'practice.media.all' },
+    { kind: 'movie', label: 'practice.media.movies' },
+    { kind: 'series', label: 'practice.media.seriesList' },
+    { kind: 'book', label: 'practice.media.books' },
+  ];
 
 export default function PracticeScreen() {
   const { t } = useProfile();
@@ -44,45 +54,24 @@ export default function PracticeScreen() {
     );
   }
 
-  if (media.taste === null) {
-    return (
-      <Screen title={title} subtitle={subtitle}>
-        <SavedPhrasesCard />
-        <Text style={styles.sectionTitle}>{t('practice.media.recs')}</Text>
-        <TasteForm
-          initial={null}
-          onSave={media.saveTaste}
-          onReset={media.resetTaste}
-          busy={media.busy}
-        />
-        <Text style={styles.meta}>{t('practice.media.consent')}</Text>
-      </Screen>
-    );
-  }
-
   return (
     <Screen title={title} subtitle={subtitle}>
-      <SavedPhrasesCard />
-      {media.plan ? <MediaPlanCard plan={media.plan} /> : null}
-
-      <Button
-        label={showTaste ? t('common.cancel') : t('practice.media.taste.edit')}
-        variant="secondary"
-        onPress={() => setShowTaste((current) => !current)}
-      />
-      {showTaste ? (
-        <TasteForm
-          initial={media.taste}
-          onSave={media.saveTaste}
-          onReset={async () => {
-            await media.resetTaste();
-            setShowTaste(false);
-          }}
-          busy={media.busy}
-        />
+      <Text style={styles.sectionTitle}>{t('practice.media.section')}</Text>
+      <View style={styles.filters}>
+        {KIND_FILTERS.map(({ kind, label }) => (
+          <Chip
+            key={label}
+            label={t(label)}
+            selected={media.kind === kind}
+            onPress={() => media.setKind(kind)}
+          />
+        ))}
+      </View>
+      {media.taste === null ? (
+        <Text style={styles.meta}>{t('practice.media.tasteHint')}</Text>
       ) : null}
+      {media.taste !== null && media.plan ? <MediaPlanCard plan={media.plan} /> : null}
 
-      <Text style={styles.sectionTitle}>{t('practice.media.recs')}</Text>
       {media.recommendations.length === 0 ? (
         <StateCard message={t('practice.media.empty')} />
       ) : (
@@ -98,6 +87,35 @@ export default function PracticeScreen() {
           />
         ))
       )}
+
+      <Button
+        testID="media-taste-toggle"
+        label={t(
+          showTaste
+            ? 'common.cancel'
+            : media.taste === null
+              ? 'practice.media.taste.add'
+              : 'practice.media.taste.edit',
+        )}
+        variant="secondary"
+        onPress={() => setShowTaste((current) => !current)}
+      />
+      {showTaste ? (
+        <TasteForm
+          initial={media.taste}
+          onSave={async (taste) => {
+            await media.saveTaste(taste);
+            setShowTaste(false);
+          }}
+          onReset={async () => {
+            await media.resetTaste();
+            setShowTaste(false);
+          }}
+          busy={media.busy}
+        />
+      ) : null}
+
+      <SavedPhrasesCard />
 
       <MediaProgressList
         progress={media.progress}
@@ -125,6 +143,7 @@ export default function PracticeScreen() {
 }
 
 const styles = StyleSheet.create({
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   sectionTitle: {
     color: colors.text,
     fontSize: typography.subtitle.fontSize,
