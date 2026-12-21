@@ -13,6 +13,7 @@ import { MediaPlanCard } from '../../src/features/media/MediaPlanCard';
 import { MediaProgressList } from '../../src/features/media/MediaProgressList';
 import { TasteForm } from '../../src/features/media/TasteForm';
 import { useMedia } from '../../src/features/media/useMedia';
+import { ExamStartCard } from '../../src/features/session/ExamStartCard';
 import { SavedPhrasesCard } from '../../src/features/phrases/SavedPhrasesCard';
 import { useProfile } from '../../src/providers/ProfileProvider';
 
@@ -43,6 +44,7 @@ export default function PracticeScreen() {
   if (media.error) {
     return (
       <Screen title={title} subtitle={subtitle}>
+        <ExamStartCard />
         <SavedPhrasesCard />
         <StateCard
           variant="error"
@@ -114,6 +116,8 @@ export default function PracticeScreen() {
           busy={media.busy}
         />
       ) : null}
+
+      <ExamStartCard />
 
       <SavedPhrasesCard />
 

@@ -292,7 +292,7 @@ export async function recordSessionAttempt(
     entry.id === sessionItem.id ? { ...entry, status: 'answered' as const } : entry,
   );
 
-  if (!correct && shouldTriggerErrorDrill(previousErrors)) {
+  if (!correct && session.kind !== 'assessment' && shouldTriggerErrorDrill(previousErrors)) {
     const used = new Set(updatedItems.map((entry) => entry.itemId));
     const drill = selectDrillItem(
       [...itemsById.values()].map((candidate) => ({

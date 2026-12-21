@@ -16,6 +16,8 @@ export const sessionItemViewSchema = z.object({
 
 export const sessionViewSchema = z.object({
   id: z.string().min(1),
+  /** Absent from older servers, which only had lessons. */
+  mode: z.enum(['lesson', 'exam']).optional(),
   status: sessionStatusSchema,
   total: z.number().int().nonnegative(),
   answered: z.number().int().nonnegative(),

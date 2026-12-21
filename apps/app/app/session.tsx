@@ -1,12 +1,13 @@
-import type { SessionRationaleCode } from '@loqua/core';
+import { examReport, isExamLevel, type SessionRationaleCode } from '@loqua/core';
 import { colors, typography, type TranslationKey } from '@loqua/ui';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { Card } from '../src/components/Card';
 import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
+import { ExamReportCard } from '../src/features/session/ExamReportCard';
 import { SessionExerciseCard } from '../src/features/session/SessionExerciseCard';
 import { SessionSummaryCard } from '../src/features/session/SessionSummaryCard';
 import { useSession } from '../src/features/session/useSession';
@@ -27,6 +28,7 @@ function isRationale(value: string): value is SessionRationaleCode {
     case 'production_practice':
     case 'fallback_foundation':
     case 'error_drill':
+    case 'exam':
       return true;
     default:
       return false;
@@ -40,11 +42,15 @@ const RATIONALE_LABELS: Record<SessionRationaleCode, TranslationKey> = {
   production_practice: 'session.rationale.production_practice',
   fallback_foundation: 'session.rationale.fallback_foundation',
   error_drill: 'session.rationale.error_drill',
+  exam: 'session.rationale.exam',
 };
 
 export default function SessionScreen() {
   const { t } = useProfile();
-  const session = useSession();
+  const params = useLocalSearchParams<{ exam?: string }>();
+  const examLevel = isExamLevel(params.exam) ? params.exam : null;
+  const title = examLevel ? t('exam.screenTitle', { level: examLevel }) : t('session.title');
+  const session = useSession(examLevel);
   const completedSessionId = useRef<string | null>(null);
 
   useEffect(() => {
@@ -54,14 +60,14 @@ export default function SessionScreen() {
     if (completedSessionId.current === value.id) return;
     completedSessionId.current = value.id;
     void trackEvent('session_completed', {
-      kind: 'lesson',
+      kind: value.mode ?? 'lesson',
       items: value.total,
     });
   }, [session.session]);
 
   if (session.loading) {
     return (
-      <Screen title={t('session.title')}>
+      <Screen title={title}>
         <StateCard variant="loading" message={t('session.loading')} />
       </Screen>
     );
@@ -69,7 +75,7 @@ export default function SessionScreen() {
 
   if (session.error && !session.session) {
     return (
-      <Screen title={t('session.title')}>
+      <Screen title={title}>
         <StateCard
           variant="error"
           message={t('session.error')}
@@ -82,7 +88,7 @@ export default function SessionScreen() {
 
   if (!session.session) {
     return (
-      <Screen title={t('session.title')}>
+      <Screen title={title}>
         <StateCard message={t('session.empty')} />
       </Screen>
     );
@@ -90,8 +96,12 @@ export default function SessionScreen() {
 
   if (!session.session.current && session.session.status === 'completed') {
     return (
-      <Screen title={t('session.title')}>
+      <Screen title={title}>
+        {examLevel && session.results.answers.length > 0 ? (
+          <ExamReportCard report={examReport(session.results.answers)} />
+        ) : null}
         <SessionSummaryCard
+          exam={examLevel !== null}
           results={session.results}
           total={session.session.total}
           onAnother={session.reload}
@@ -104,7 +114,7 @@ export default function SessionScreen() {
 
   if (!session.session.current) {
     return (
-      <Screen title={t('session.title')}>
+      <Screen title={title}>
         <Card>
           <Text style={styles.body}>{t('session.empty')}</Text>
         </Card>
@@ -120,7 +130,7 @@ export default function SessionScreen() {
 
   return (
     <Screen
-      title={t('session.title')}
+      title={title}
       close={{ label: t('session.exit'), onPress: () => router.replace('/(tabs)') }}
     >
       <SessionExerciseCard

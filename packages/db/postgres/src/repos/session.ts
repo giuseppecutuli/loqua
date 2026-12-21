@@ -170,7 +170,7 @@ export interface RecordAttemptInput {
 
 export interface SessionStore {
   createSession(record: SessionRecord): Promise<void>;
-  // The open practice session (lesson or micro); tutor conversations are never returned.
+  // The open practice session (lesson or micro); conversations and mock exams never are.
   findActiveSession(userId: string, profileId: string): Promise<SessionRecord | null>;
   getSession(userId: string, id: string): Promise<SessionRecord | null>;
   getConversationSession(userId: string, id: string): Promise<SessionRecord | null>;
@@ -709,7 +709,7 @@ export class PostgresSessionStore implements SessionStore {
       const result = await client.query<SessionRow>(
         `SELECT * FROM public.sessions
          WHERE user_id = $1 AND profile_id = $2
-           AND kind <> 'conversation'
+           AND kind NOT IN ('conversation', 'assessment')
            AND status IN ('planned', 'in_progress')
            AND deleted_at IS NULL
          ORDER BY created_at DESC

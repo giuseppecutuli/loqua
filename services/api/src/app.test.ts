@@ -2255,6 +2255,41 @@ describe('AI-scored speaking and writing session items', () => {
     return sessionShape.parse(await created.json()).session;
   }
 
+  it('runs a mock exam at the chosen level without touching the daily session', async () => {
+    const grammar = Array.from({ length: 3 }, (_, index) => ({
+      ...writeItem,
+      id: `exam-grammar-${index}`,
+      skill: 'grammar' as const,
+      skillId: 'skill-en-grammar',
+      conceptId: `en.gram.exam_${index}`,
+      answerMode: 'mcq' as const,
+      clue: 'A clue nobody should see in an exam.',
+      options: [
+        { id: 'a', text: 'went' },
+        { id: 'b', text: 'gone' },
+      ],
+    }));
+    const { app } = createTestApp({ items: [...grammar, writeItem], withProfile: true });
+    const invalid = await app.request('/v1/sessions/exam', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ level: 'Z9' }),
+    });
+    expect(invalid.status).toBe(400);
+
+    const created = await app.request('/v1/sessions/exam', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ level: 'A2' }),
+    });
+    expect(created.status).toBe(201);
+    const raw: unknown = await created.json();
+    expect(raw).toMatchObject({ session: { mode: 'exam', total: 4 } });
+    expect(JSON.stringify(raw)).not.toContain('nobody should see');
+    const daily = await start(app);
+    expect(daily.id).not.toBe(sessionShape.parse(raw).session.id);
+  });
+
   it('scores a written answer with rule-checked corrections and keeps no free text', async () => {
     const { app, sessions, costs } = createTestApp({ items: [writeItem], withProfile: true });
     const session = await start(app);

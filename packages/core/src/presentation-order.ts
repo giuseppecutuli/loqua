@@ -13,6 +13,11 @@ function hash(value: string): number {
   return (result ^ (result >>> 16)) >>> 0;
 }
 
+/** A stable shuffle: the same seed always gives the same order. */
+export function rankBySeed<T>(values: readonly T[], seed: string): readonly T[] {
+  return shuffled(values, seed);
+}
+
 function shuffled<T>(values: readonly T[], seed: string): readonly T[] {
   return values
     .map((value, index) => ({ value, index, rank: hash(`${index}|${seed}`) }))

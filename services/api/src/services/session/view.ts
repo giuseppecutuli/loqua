@@ -28,6 +28,7 @@ export function currentView(
   const pending = items.find((item) => item.status === 'pending');
   const item = pending ? itemsById.get(pending.itemId) : undefined;
   const block = pending ? narrowBlock(pending.block) : null;
+  const exam = session.kind === 'assessment';
   const current: SessionItemView | null =
     pending && item && block
       ? {
@@ -36,11 +37,12 @@ export function currentView(
           block,
           rationale: pending.rationaleCode,
           status: pending.status,
-          item: toPracticeItem(item),
+          item: exam ? { ...toPracticeItem(item), hints: undefined } : toPracticeItem(item),
         }
       : null;
   return {
     id: session.id,
+    mode: exam ? 'exam' : 'lesson',
     status: session.status,
     total: items.length,
     answered,

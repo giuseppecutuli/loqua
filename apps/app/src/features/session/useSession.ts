@@ -1,9 +1,21 @@
-import type { PlacementFeedback, ProductionFeedback, SessionView } from '@loqua/core';
+import type {
+  ExamAnswer,
+  ExamLevel,
+  PlacementFeedback,
+  ProductionFeedback,
+  SessionView,
+} from '@loqua/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { savePhrase } from '../phrases/api';
 import { ApiError } from '../../lib/http';
-import { skipSessionItem, startSession, submitSessionAttempt, type SessionAnswer } from './api';
+import {
+  skipSessionItem,
+  startExam,
+  startSession,
+  submitSessionAttempt,
+  type SessionAnswer,
+} from './api';
 
 export interface MissedItem {
   readonly prompt: string;
@@ -15,9 +27,11 @@ export interface SessionResults {
   readonly answered: number;
   readonly correct: number;
   readonly missed: readonly MissedItem[];
+  /** One entry per question met, skipped ones included. */
+  readonly answers: readonly ExamAnswer[];
 }
 
-const EMPTY_RESULTS: SessionResults = { answered: 0, correct: 0, missed: [] };
+const EMPTY_RESULTS: SessionResults = { answered: 0, correct: 0, missed: [], answers: [] };
 
 export interface SessionController {
   readonly loading: boolean;
@@ -37,7 +51,8 @@ export interface SessionController {
   reload(): void;
 }
 
-export function useSession(): SessionController {
+/** With `examLevel` it runs a mock exam: every answer moves straight on, without feedback. */
+export function useSession(examLevel: ExamLevel | null = null): SessionController {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [session, setSession] = useState<SessionView | null>(null);
@@ -62,13 +77,13 @@ export function useSession(): SessionController {
     setPhraseSaved(false);
     setResults(EMPTY_RESULTS);
     try {
-      setSession(await startSession());
+      setSession(await (examLevel ? startExam(examLevel) : startSession()));
     } catch {
       setError(true);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [examLevel]);
 
   useEffect(() => {
     void load();
@@ -93,9 +108,14 @@ export function useSession(): SessionController {
           answer,
           Math.max(0, Date.now() - itemStartedAt.current),
         );
-        setPendingSession(response.session);
-        setFeedback(response.feedback);
-        setProduction(response.production ?? null);
+        if (examLevel) {
+          setSession(response.session);
+          setSelected(null);
+        } else {
+          setPendingSession(response.session);
+          setFeedback(response.feedback);
+          setProduction(response.production ?? null);
+        }
         const result = response.feedback;
         const answerText =
           result.correctAnswer ??
@@ -104,6 +124,7 @@ export function useSession(): SessionController {
         setResults((previous) => ({
           answered: previous.answered + 1,
           correct: previous.correct + (result.correct ? 1 : 0),
+          answers: [...previous.answers, { skill: current.item.skill, correct: result.correct }],
           missed: result.correct
             ? previous.missed
             : [
@@ -123,7 +144,7 @@ export function useSession(): SessionController {
         setBusy(false);
       }
     },
-    [busy, feedback, session],
+    [busy, examLevel, feedback, session],
   );
 
   const saveCurrentPhrase = useCallback(
@@ -147,6 +168,10 @@ export function useSession(): SessionController {
     setErrorCode(null);
     try {
       setSession(await skipSessionItem(session.id, current.id));
+      setResults((previous) => ({
+        ...previous,
+        answers: [...previous.answers, { skill: current.item.skill, correct: false }],
+      }));
       setSelected(null);
       setPhraseSaved(false);
     } catch (caught) {

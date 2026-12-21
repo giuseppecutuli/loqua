@@ -50,6 +50,7 @@ export class InMemorySessionRepository implements SessionStore {
           session.userId === userId &&
           session.profileId === profileId &&
           session.kind !== 'conversation' &&
+          session.kind !== 'assessment' &&
           (session.status === 'planned' || session.status === 'in_progress') &&
           session.deletedAt === null,
       )
