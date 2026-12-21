@@ -290,6 +290,8 @@ function parsePrompt(
   audioText?: string;
   answerMode?: AnswerMode;
   wordBank?: string[];
+  clue?: string;
+  choices?: string[];
 } | null {
   if (!isRecord(value)) return null;
   const prompt = value.prompt;
@@ -319,6 +321,10 @@ function parsePrompt(
     ...(audioText ? { audioText } : {}),
     ...(answerMode ? { answerMode } : {}),
     ...(wordBank ? { wordBank } : {}),
+    ...(typeof value.clue === 'string' && value.clue ? { clue: value.clue } : {}),
+    ...(Array.isArray(value.choices)
+      ? { choices: value.choices.filter((entry): entry is string => typeof entry === 'string') }
+      : {}),
   };
 }
 
@@ -345,6 +351,8 @@ function mapItem(row: ItemRow): AssessmentItem | null {
     ...(prompt.audioText ? { audioText: prompt.audioText } : {}),
     ...(prompt.answerMode ? { answerMode: prompt.answerMode } : {}),
     ...(prompt.wordBank ? { wordBank: prompt.wordBank } : {}),
+    ...(prompt.clue ? { clue: prompt.clue } : {}),
+    ...(prompt.choices ? { choices: prompt.choices } : {}),
     options: prompt.options,
     correctOptionId,
     explanation: row.explanation_target,

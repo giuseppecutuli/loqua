@@ -1,6 +1,24 @@
 import { FOUNDATION_ITEMS } from '@loqua/content';
 import { presentOptions, presentWordBank } from '@loqua/core';
+import { toPublicItem } from './items.js';
 import { describe, expect, it } from 'vitest';
+
+describe('public items', () => {
+  it('gives every multiple-choice item its options', () => {
+    for (const item of FOUNDATION_ITEMS) {
+      const view = toPublicItem({
+        ...item,
+        targetLang: 'en',
+        skillId: item.skill,
+        wordBank: undefined,
+        choices: undefined,
+        options: [...item.options],
+      });
+      const choice = (item.answerMode ?? 'mcq') === 'mcq';
+      expect(view.options.length, item.id).toBe(choice ? item.options.length : 0);
+    }
+  });
+});
 
 describe('answer position in the shipped bank', () => {
   it('does not leak the correct option through its position', () => {

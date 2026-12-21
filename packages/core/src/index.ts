@@ -31,6 +31,7 @@ export * from './session-summary.js';
 export * from './production.js';
 export * from './level-fit.js';
 export * from './presentation-order.js';
+export * from './hints.js';
 export * from './scenario-recommendation.js';
 export * from './skills.js';
 export * from './srs.js';

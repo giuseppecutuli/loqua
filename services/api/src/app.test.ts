@@ -2015,6 +2015,22 @@ describe('media API', () => {
     expect(await after.json()).toEqual({ taste: null });
   });
 
+  it('recommends titles before tastes are saved and filters by kind', async () => {
+    const { app } = createTestApp({ withProfile: true });
+    const response = await app.request('/v1/media/recommendations?limit=5&kind=book', {
+      headers: authHeaders,
+    });
+    expect(response.status).toBe(200);
+    const body = z
+      .object({
+        taste: z.null(),
+        recommendations: z.array(z.object({ media: z.object({ kind: z.string() }) })),
+      })
+      .parse(await response.json());
+    expect(body.recommendations.length).toBeGreaterThan(0);
+    expect(body.recommendations.every((entry) => entry.media.kind === 'book')).toBe(true);
+  });
+
   it('returns region-legal deterministic recommendations and removes rejected titles', async () => {
     const { app } = createTestApp({ withProfile: true });
     expect((await saveMediaTaste(app)).status).toBe(200);

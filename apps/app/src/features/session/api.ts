@@ -11,6 +11,7 @@ export interface SessionAnswer {
   readonly optionId?: string;
   readonly text?: string;
   readonly audioBase64?: string;
+  readonly hintUsed?: boolean;
 }
 
 export async function startSession(): Promise<SessionView> {

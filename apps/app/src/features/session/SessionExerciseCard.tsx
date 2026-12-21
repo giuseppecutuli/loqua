@@ -16,6 +16,7 @@ import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
 import type { SessionAnswer } from './api';
 import { ExerciseHeader } from './ExerciseHeader';
+import { HintLadder } from './HintLadder';
 import { ProductionExerciseCard } from './ProductionExerciseCard';
 
 export interface SessionExerciseCardProps {
@@ -36,13 +37,26 @@ export interface SessionExerciseCardProps {
 }
 
 export function SessionExerciseCard(props: SessionExerciseCardProps) {
-  const { item, feedback, busy, onChoose, onAdvance } = props;
+  const { item, feedback, busy, onAdvance } = props;
   const { t } = useProfile();
   const [text, setText] = useState('');
   // Positions in the word bank, not words: a sentence may use the same word twice.
   const [picked, setPicked] = useState<readonly number[]>([]);
 
+  const [hintsShown, setHintsShown] = useState(0);
+  const onChoose = (answer: SessionAnswer) =>
+    props.onChoose({ ...answer, ...(hintsShown > 0 ? { hintUsed: true } : {}) });
+  const hints = feedback ? null : (
+    <HintLadder
+      hints={item.hints}
+      shown={hintsShown}
+      disabled={busy}
+      onReveal={() => setHintsShown((current) => current + 1)}
+    />
+  );
+
   useEffect(() => {
+    setHintsShown(0);
     setText('');
     setPicked([]);
   }, [item.id]);
@@ -59,6 +73,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         error={props.error}
         errorCode={props.errorCode}
         phraseSaved={props.phraseSaved}
+        hints={hints}
         onChoose={onChoose}
         onSkip={props.onSkip}
         onAdvance={onAdvance}
@@ -78,6 +93,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         busy={busy}
         error={props.error}
         phraseSaved={props.phraseSaved}
+        hints={hints}
         onChoose={(optionId) => onChoose({ optionId })}
         onAdvance={onAdvance}
         onSavePhrase={() => props.onSavePhrase(feedback?.correctAnswer ?? '')}
@@ -86,6 +102,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
   }
 
   const isOrder = item.answerMode === 'order';
+  const isGap = item.prompt.includes('___');
   const wordBank = item.wordBank ?? [];
   const answerText = isOrder ? picked.map((index) => wordBank[index] ?? '').join(' ') : text;
   const canSubmit = answerText.trim().length > 0 && !busy && !feedback;
@@ -151,12 +168,19 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
           value={text}
           onChangeText={setText}
           editable={!busy && !feedback}
-          multiline
-          placeholder={t('session.exercise.placeholder')}
+          multiline={!isGap}
+          autoCapitalize={isGap ? 'none' : 'sentences'}
+          autoCorrect={false}
+          onSubmitEditing={isGap ? submit : undefined}
+          placeholder={t(
+            isGap ? 'session.exercise.gapPlaceholder' : 'session.exercise.placeholder',
+          )}
           placeholderTextColor={colors.textMuted}
           style={styles.input}
         />
       )}
+
+      {hints}
 
       {feedback ? (
         <View style={styles.feedback}>

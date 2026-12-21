@@ -1,4 +1,5 @@
 import {
+  answerHints,
   presentOptions,
   presentWordBank,
   type AssessmentItem,
@@ -18,19 +19,8 @@ export function toPublicItem(item: AssessmentItem): PlacementItem {
     prompt: item.prompt,
     ...(item.audioText ? { audioText: item.audioText } : {}),
     options:
-      item.answerMode === 'text' ||
-      item.answerMode === 'order' ||
-      [
-        'transformation',
-        'word_order',
-        'dictation',
-        'reuse_lexicon',
-        'free_writing',
-        'roleplay',
-        'shadowing',
-      ].includes(item.type)
-        ? []
-        : presentOptions(item.options, item.id),
+      // Same rule as grading: only an explicit answer mode hides the options.
+      (item.answerMode ?? 'mcq') === 'mcq' ? presentOptions(item.options, item.id) : [],
     ...(item.answerMode ? { answerMode: item.answerMode } : {}),
     ...(item.wordBank
       ? {
@@ -42,4 +32,10 @@ export function toPublicItem(item: AssessmentItem): PlacementItem {
         }
       : {}),
   };
+}
+
+/** Practice view: the level check never offers help, a session does. */
+export function toPracticeItem(item: AssessmentItem): PlacementItem {
+  const hints = answerHints(item);
+  return { ...toPublicItem(item), ...(hints ? { hints } : {}) };
 }

@@ -6,7 +6,7 @@ import {
   type PlacementStart,
 } from '@loqua/core';
 import { colors, radii, spacing, typography } from '@loqua/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
@@ -27,6 +27,7 @@ export interface PlacementQuestionCardProps {
   readonly phraseSaved?: boolean;
   /** Level check only: lets the learner skip a guess. */
   readonly allowUnknown?: boolean;
+  readonly hints?: ReactNode;
   onChoose(optionId: string): void;
   onAdvance(): void;
   onSavePhrase?(): void;
@@ -42,6 +43,7 @@ export function PlacementQuestionCard({
   error,
   phraseSaved = false,
   allowUnknown = false,
+  hints,
   onChoose,
   onAdvance,
   onSavePhrase,
@@ -134,6 +136,7 @@ export function PlacementQuestionCard({
         })}
       </View>
 
+      {hints}
       {allowUnknown && !feedback ? (
         <Button
           testID="placement-unknown"

@@ -8,7 +8,7 @@ import {
 import type { TranslationKey } from '@loqua/ui';
 import { colors, radii, spacing, typography } from '@loqua/ui';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
@@ -33,6 +33,7 @@ export interface ProductionExerciseCardProps {
   readonly error: boolean;
   readonly errorCode: string | null;
   readonly phraseSaved: boolean;
+  readonly hints?: ReactNode;
   onChoose(answer: SessionAnswer): void;
   onSkip(): void;
   onAdvance(): void;
@@ -92,6 +93,7 @@ export function ProductionExerciseCard(props: ProductionExerciseCardProps) {
           <Text style={styles.hint}>
             {t(speaking ? 'session.production.speakHint' : 'session.production.writeHint')}
           </Text>
+          {props.hints}
           {speaking ? (
             <ConversationVoiceButton
               busy={busy}

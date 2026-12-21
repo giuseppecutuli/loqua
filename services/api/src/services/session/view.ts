@@ -5,7 +5,7 @@ import type {
   SessionView,
 } from '@loqua/core';
 
-import { toPublicItem } from '../../items.js';
+import { toPracticeItem } from '../../items.js';
 import type { SessionItemRecord, SessionRecord } from '../../repos/session.js';
 
 function narrowBlock(value: SessionItemRecord['block']): SessionBlockKind | null {
@@ -36,7 +36,7 @@ export function currentView(
           block,
           rationale: pending.rationaleCode,
           status: pending.status,
-          item: toPublicItem(item),
+          item: toPracticeItem(item),
         }
       : null;
   return {
