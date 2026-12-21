@@ -1,4 +1,9 @@
-import type { AssessmentItem, PlacementItem } from '@loqua/core';
+import {
+  presentOptions,
+  presentWordBank,
+  type AssessmentItem,
+  type PlacementItem,
+} from '@loqua/core';
 
 export function toPublicItem(item: AssessmentItem): PlacementItem {
   return {
@@ -15,12 +20,26 @@ export function toPublicItem(item: AssessmentItem): PlacementItem {
     options:
       item.answerMode === 'text' ||
       item.answerMode === 'order' ||
-      ['transformation', 'word_order', 'dictation', 'reuse_lexicon', 'free_writing', 'roleplay', 'shadowing'].includes(
-        item.type,
-      )
+      [
+        'transformation',
+        'word_order',
+        'dictation',
+        'reuse_lexicon',
+        'free_writing',
+        'roleplay',
+        'shadowing',
+      ].includes(item.type)
         ? []
-        : item.options,
+        : presentOptions(item.options, item.id),
     ...(item.answerMode ? { answerMode: item.answerMode } : {}),
-    ...(item.wordBank ? { wordBank: item.wordBank } : {}),
+    ...(item.wordBank
+      ? {
+          wordBank: presentWordBank(
+            item.wordBank,
+            item.options.find((option) => option.id === item.correctOptionId)?.text ?? '',
+            item.id,
+          ),
+        }
+      : {}),
   };
 }

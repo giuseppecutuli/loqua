@@ -1928,6 +1928,26 @@ describe('placement assessment API', () => {
     });
     expect(unknown.status).toBe(400);
   });
+
+  it('accepts "I do not know" in the level check as a wrong answer', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const started = await app.request('/v1/assessments/placement/start', {
+      method: 'POST',
+      headers: authHeaders,
+    });
+    const start = startResponseSchema.parse(await started.json());
+    if (!start.item) throw new Error('missing item');
+    const response = await app.request(`/v1/assessments/${start.assessmentId}/answer`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ itemId: start.item.id, optionId: 'unknown' }),
+    });
+    expect(response.status).toBe(200);
+    const body = z
+      .object({ feedback: z.object({ correct: z.boolean() }) })
+      .parse(await response.json());
+    expect(body.feedback.correct).toBe(false);
+  });
 });
 
 describe('media API', () => {

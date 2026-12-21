@@ -1,5 +1,6 @@
 import {
   isPlacementComplete,
+  PLACEMENT_UNKNOWN_OPTION_ID,
   recordPlacementAnswer,
   selectNextPlacementItem,
   type AssessmentItem,
@@ -42,7 +43,10 @@ export async function answerPlacement(
   if (!item) {
     return failure(409, 'assessment_incomplete', 'Assessment item is missing');
   }
-  if (!item.options.some((option) => option.id === optionId)) {
+  if (
+    optionId !== PLACEMENT_UNKNOWN_OPTION_ID &&
+    !item.options.some((option) => option.id === optionId)
+  ) {
     return failure(400, 'invalid_request', 'Unknown option');
   }
 

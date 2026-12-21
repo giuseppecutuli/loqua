@@ -104,6 +104,8 @@ function conversationView(
     level: scenario.level,
     status: session.status,
     maxTurns: scenario.maxTurns,
+    goal: scenario.goal,
+    targetPhrases: [...scenario.targetPhrases],
     turns: turns.map(turnView),
   };
 }
