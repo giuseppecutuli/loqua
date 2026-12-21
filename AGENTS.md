@@ -100,6 +100,7 @@ pnpm seed:demo             # local demo learner with history (--reset, --android
 pnpm content:coverage      # baseline item/level/skill coverage
 pnpm content:coverage:target # beta coverage gap report
 pnpm content:review           # 10% approved-item review sample
+pnpm content:audit            # offline AI review of the item bank (item.review); needs a key
 pnpm content:pack --apply=<manifest.json> | --rollback=<code> --to=<version>
 pnpm content:promote  # list/approve/reject pending generated items
 pnpm content:batch plan|generate|review|approve|reject # offline exercise.generate batches

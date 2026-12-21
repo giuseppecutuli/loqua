@@ -1,5 +1,6 @@
 import type { FoundationItem, FoundationItemPack } from '../item-bank.js';
 import { CONCEPTS, type Concept } from '../knowledge-graph.js';
+import { applyRevisions, type ItemRevisions } from '../revisions.js';
 
 import { ASSESSMENT_A1A2_BANK } from './assessment-a1a2.js';
 import { ASSESSMENT_B1_BANK } from './assessment-b1.js';
@@ -33,6 +34,7 @@ import { M2_PRACTICE_C_BANK } from './m2-practice-c.js';
 import { M2_LISTENING_BANK } from './m2-listening.js';
 import { PRODUCTION_MODES_BANK } from './production-modes.js';
 import { READING_PRAGMATICS_BANK } from './reading-pragmatics.js';
+import REVISIONS_JSON from './revisions.json' with { type: 'json' };
 import { VOCABULARY_BANK } from './vocabulary.js';
 
 export {
@@ -124,6 +126,16 @@ const ALL_CONCEPTS_BY_ID = new Map(
 
 export const ALL_CONCEPTS: readonly Concept[] = [...ALL_CONCEPTS_BY_ID.values()];
 
-export const FOUNDATION_ITEMS: readonly FoundationItem[] = FOUNDATION_BANKS.flatMap(
+const REVISIONS: ItemRevisions = REVISIONS_JSON;
+
+/** The banks as authored, before the editorial review. */
+export const SOURCE_ITEMS: readonly FoundationItem[] = FOUNDATION_BANKS.flatMap(
   (bank) => bank.items,
 );
+
+export const FOUNDATION_ITEMS: readonly FoundationItem[] = applyRevisions(SOURCE_ITEMS, REVISIONS);
+
+/** Items a review withdrew: copies already seeded must be retired, not left behind. */
+export const RETIRED_ITEM_IDS: readonly string[] = SOURCE_ITEMS.filter(
+  (item) => Object.hasOwn(REVISIONS, item.id) && REVISIONS[item.id]?.retire,
+).map((item) => item.id);

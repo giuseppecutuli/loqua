@@ -8,6 +8,7 @@ import {
   CORE_SKILLS,
   FOUNDATION_ITEMS,
   MEDIA_CATALOG,
+  RETIRED_ITEM_IDS,
   validateFoundationItems,
 } from '@loqua/content';
 import pg from 'pg';
@@ -113,6 +114,8 @@ try {
           ...(item.audioText ? { audioText: item.audioText } : {}),
           ...(item.answerMode ? { answerMode: item.answerMode } : {}),
           ...(item.wordBank ? { wordBank: item.wordBank } : {}),
+          ...(item.clue ? { clue: item.clue } : {}),
+          ...(item.choices ? { choices: item.choices } : {}),
         }),
         JSON.stringify({ correctOptionId: item.correctOptionId }),
         item.explanation,
@@ -130,6 +133,13 @@ try {
       [item.id, item.conceptId],
     );
   }
+
+  // Reviews never delete an item: past attempts still point to it.
+  await client.query(
+    `UPDATE public.items SET retired_at = $2, updated_at = $2
+     WHERE id = ANY($1::text[]) AND retired_at IS NULL`,
+    [RETIRED_ITEM_IDS, timestamp],
+  );
 
   for (const media of MEDIA_CATALOG) {
     await client.query(

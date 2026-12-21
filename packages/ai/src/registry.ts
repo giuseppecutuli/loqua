@@ -3,6 +3,7 @@ import { contentGeneratePrompt } from './prompts/content.generate.js';
 import { conversationTurnPrompt } from './prompts/conversation.turn.js';
 import { correctionEvaluatePrompt } from './prompts/correction.evaluate.js';
 import { exerciseGeneratePrompt } from './prompts/exercise.generate.js';
+import { itemReviewPrompt } from './prompts/item.review.js';
 import { mediaExplainPrompt } from './prompts/media.explain.js';
 import { mediaGuidePrompt } from './prompts/media.guide.js';
 import { mediaReflectPrompt } from './prompts/media.reflect.js';
@@ -51,6 +52,7 @@ const PROMPTS: readonly RegisteredPrompt[] = [
   toRegistered(productionEvaluatePrompt),
   toRegistered(exerciseGeneratePrompt),
   toRegistered(scenarioGeneratePrompt),
+  toRegistered(itemReviewPrompt),
 ];
 
 const REGISTRY = new Map(PROMPTS.map((prompt) => [`${prompt.id}@${prompt.version}`, prompt]));
