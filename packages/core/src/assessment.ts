@@ -207,6 +207,9 @@ export const placementResultSchema = z.object({
 
 export type PlacementResult = z.infer<typeof placementResultSchema>;
 
+/** "I don't know": scored as not correct, so nobody has to guess in the level check. */
+export const PLACEMENT_UNKNOWN_OPTION_ID = 'unknown';
+
 export const placementProgressSchema = z.object({
   answered: z.number().int().nonnegative(),
   target: z.number().int().positive(),
@@ -499,8 +502,10 @@ export function buildPlacementResult(state: PlacementState): PlacementResult {
       if (!entry.level) return [];
       return [{ skill: entry.skill, level: entry.level, theta: entry.theta }];
     });
+  // A skill cannot be both a priority and a strength.
+  const priorityIds = new Set(priorities.map((entry) => entry.skill));
   const strengths = withEvidence
-    .slice()
+    .filter((entry) => !priorityIds.has(entry.skill))
     .sort((a, b) => b.theta - a.theta || a.skill.localeCompare(b.skill))
     .slice(0, 3)
     .flatMap((entry) => {

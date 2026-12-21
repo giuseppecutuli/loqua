@@ -16,6 +16,8 @@ export const conversationViewSchema = z.object({
   level: cefrLevelSchema,
   status: z.enum(['planned', 'in_progress', 'completed', 'abandoned']),
   maxTurns: z.number().int().positive(),
+  goal: z.string().optional(),
+  targetPhrases: z.array(z.string()).optional(),
   turns: z.array(conversationTurnViewSchema),
 });
 

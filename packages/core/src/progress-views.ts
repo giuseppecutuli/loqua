@@ -90,6 +90,8 @@ export const errorHeatmapEntrySchema = z.object({
   key: z.string().min(1),
   ruleId: z.string().nullable(),
   errorType: z.string().min(1),
+  /** Learner-facing name of the rule or concept; null when unknown. */
+  title: z.string().nullable().optional(),
   count: z.number().int().positive(),
   lastSeenAt: z.iso.datetime({ offset: false }),
 });

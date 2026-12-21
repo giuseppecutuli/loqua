@@ -219,7 +219,9 @@ describe('placement completion and result', () => {
     expect(result.measured.filter((entry) => entry.measured)).toHaveLength(5);
     expect(result.unmeasured).toEqual(['speaking', 'writing']);
     expect(result.priorities).toHaveLength(3);
-    expect(result.strengths).toHaveLength(3);
+    expect(result.strengths).toHaveLength(2);
+    const priorityIds = result.priorities.map((entry) => entry.skill);
+    expect(result.strengths.some((entry) => priorityIds.includes(entry.skill))).toBe(false);
     expect(result.strengths[0]?.theta).toBeGreaterThanOrEqual(result.strengths[1]?.theta ?? 0);
     expect(result.confidence).toBeGreaterThan(0);
     for (const entry of result.measured) {
