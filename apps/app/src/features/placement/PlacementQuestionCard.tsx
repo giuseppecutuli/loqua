@@ -11,6 +11,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { PromptText } from '../../components/PromptText';
 import { ProgressBar } from '../../components/ProgressBar';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText, stopSpeaking } from '../../lib/speech';
@@ -91,7 +92,7 @@ export function PlacementQuestionCard({
       <Text style={styles.skill}>
         {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
       </Text>
-      <Text style={styles.question}>{item.prompt}</Text>
+      <PromptText prompt={item.prompt} />
 
       {item.audioText ? (
         <Button
@@ -208,12 +209,6 @@ const styles = StyleSheet.create({
     lineHeight: typography.caption.lineHeight,
     fontWeight: '700',
     textTransform: 'uppercase',
-  },
-  question: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
   },
   options: {
     gap: spacing.sm,

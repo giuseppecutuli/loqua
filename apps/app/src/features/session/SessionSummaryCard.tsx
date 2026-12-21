@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   nextQuest,
   sessionEncouragement,
+  splitPassage,
   type GamificationSnapshot,
   type SessionEncouragement,
 } from '@loqua/core';
@@ -123,7 +124,7 @@ export function SessionSummaryCard({
           <Text style={styles.muted}>{t('session.summary.reviewHint')}</Text>
           {results.missed.map((item, index) => (
             <View key={`${item.prompt}-${index}`} style={styles.missed}>
-              <Text style={styles.body}>{item.prompt}</Text>
+              <Text style={styles.body}>{splitPassage(item.prompt).question}</Text>
               <Text style={styles.answer}>
                 {t('session.summary.correctAnswer', { answer: item.answer })}
               </Text>

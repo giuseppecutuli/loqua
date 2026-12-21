@@ -1,4 +1,5 @@
 import type { AssessmentItem } from './assessment.js';
+import { splitPassage } from './passage.js';
 import { rankBySeed } from './presentation-order.js';
 import type { CefrLevel, SkillDomain } from './skills.js';
 
@@ -39,8 +40,8 @@ export interface ExamInput {
 /** Questions on the same passage or recording share a source; any other item is its own. */
 function sourceOf(item: AssessmentItem): string {
   if (item.audioText) return `audio:${item.audioText}`;
-  const [passage, question] = item.prompt.split('\n\nQuestion:');
-  return question === undefined ? item.id : `text:${passage}`;
+  const { passage } = splitPassage(item.prompt);
+  return passage === null ? item.id : `text:${passage}`;
 }
 
 function pickSection(input: ExamInput, section: ExamSection, seen: ReadonlySet<string>) {

@@ -567,7 +567,7 @@ export function deterministicExplanation(
   const percentage = Math.round(coverage * 100);
   const genres = candidate.genres.slice(0, 2);
   const themes = candidate.themes.slice(0, 2);
-  const interestParts = [...genres, ...themes];
+  const interestParts = [...genres, ...themes].map((part) => part.replaceAll('_', ' '));
 
   const whyItFits =
     interestParts.length > 0

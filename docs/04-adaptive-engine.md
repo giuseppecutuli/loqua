@@ -438,6 +438,15 @@ Rules:
 - Per-session/day caps; deterministic fallback on cap or timeout.
 - Offline: queue requests, keep the session usable with cached items.
 
+### 5.8 Mock exam
+
+`POST /v1/sessions/exam {level}` starts a test at one level (A1-C1): 4 reading, 4 listening,
+4 grammar, 3 vocabulary, 1 writing and 1 speaking item. Questions on the same text or recording
+stay together and unseen material comes first. There are no hints, no error drills and no
+feedback until the end; the pass mark is 60% and skipped questions count as wrong. It is stored
+as a session of kind `assessment`, so it never replaces the daily session. Speaking and writing
+items appear only with the matching consents.
+
 ## 6. Spaced repetition (FSRS-7)
 
 ### 6.1 Rules

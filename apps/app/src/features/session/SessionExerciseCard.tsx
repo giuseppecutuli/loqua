@@ -11,6 +11,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { PromptText } from '../../components/PromptText';
 import { speakText } from '../../lib/speech';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
@@ -125,7 +126,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
       <Text style={styles.skill}>
         {t('session.exercise.title')} - {item.cefrLevel}
       </Text>
-      <Text style={styles.question}>{item.prompt}</Text>
+      <PromptText prompt={item.prompt} />
 
       {item.audioText ? (
         <Button
@@ -176,7 +177,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
             isGap ? 'session.exercise.gapPlaceholder' : 'session.exercise.placeholder',
           )}
           placeholderTextColor={colors.textMuted}
-          style={styles.input}
+          style={[styles.input, isGap ? styles.gapInput : null]}
         />
       )}
 
@@ -239,12 +240,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textTransform: 'uppercase',
   },
-  question: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-  },
   body: {
     color: colors.text,
     fontSize: typography.body.fontSize,
@@ -261,6 +256,7 @@ const styles = StyleSheet.create({
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
   },
+  gapInput: { minHeight: 52 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   composed: {
     flexDirection: 'row',
