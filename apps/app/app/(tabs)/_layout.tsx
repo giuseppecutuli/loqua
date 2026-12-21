@@ -47,16 +47,25 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: t('nav.today'), tabBarIcon: tabIcon('today', 'today-outline') }}
+        options={{
+          title: t('nav.today'),
+          tabBarAccessibilityLabel: t('nav.today'),
+          tabBarIcon: tabIcon('today', 'today-outline'),
+        }}
       />
       <Tabs.Screen
         name="practice"
-        options={{ title: t('nav.practice'), tabBarIcon: tabIcon('barbell', 'barbell-outline') }}
+        options={{
+          title: t('nav.practice'),
+          tabBarAccessibilityLabel: t('nav.practice'),
+          tabBarIcon: tabIcon('barbell', 'barbell-outline'),
+        }}
       />
       <Tabs.Screen
         name="talk"
         options={{
           title: t('nav.talk'),
+          tabBarAccessibilityLabel: t('nav.talk'),
           tabBarIcon: tabIcon('chatbubbles', 'chatbubbles-outline'),
         }}
       />
@@ -64,12 +73,17 @@ export default function TabsLayout() {
         name="progress"
         options={{
           title: t('nav.progress'),
+          tabBarAccessibilityLabel: t('nav.progress'),
           tabBarIcon: tabIcon('stats-chart', 'stats-chart-outline'),
         }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: t('nav.settings'), tabBarIcon: tabIcon('settings', 'settings-outline') }}
+        options={{
+          title: t('nav.settings'),
+          tabBarAccessibilityLabel: t('nav.settings'),
+          tabBarIcon: tabIcon('settings', 'settings-outline'),
+        }}
       />
     </Tabs>
   );

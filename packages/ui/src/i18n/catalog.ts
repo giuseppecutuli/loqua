@@ -116,6 +116,7 @@ export const it = {
   'talk.hint': 'Suggerimento',
   'talk.loading': 'Prepariamo la conversazione...',
   'talk.error': 'Non riusciamo a caricare la conversazione.',
+  'talk.actionError': 'Il tutor non risponde in questo momento. Riprova tra poco.',
   'talk.goal': 'Obiettivo',
   'talk.level': 'Livello',
   'talk.listen': 'Ascolta',

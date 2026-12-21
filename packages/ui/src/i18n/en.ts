@@ -117,6 +117,7 @@ export const en: Catalog = {
   'talk.hint': 'Hint',
   'talk.loading': 'Preparing the conversation...',
   'talk.error': 'We could not load the conversation.',
+  'talk.actionError': 'The tutor is not answering right now. Try again in a moment.',
   'talk.goal': 'Goal',
   'placement.feedback.unknown': 'That is fine: here is the right answer.',
   'placement.unknown': "I don't know",

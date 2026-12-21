@@ -132,6 +132,7 @@ export default function SessionScreen() {
     <Screen
       title={title}
       close={{ label: t('session.exit'), onPress: () => router.replace('/(tabs)') }}
+      revealEnd={session.feedback !== null && session.production === null}
     >
       <SessionExerciseCard
         item={current.item}

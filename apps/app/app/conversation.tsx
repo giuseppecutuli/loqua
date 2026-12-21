@@ -67,8 +67,8 @@ export default function ConversationScreen() {
   async function send() {
     const value = text.trim();
     if (value.length === 0) return;
-    await conversation.send(value);
-    setText('');
+    // Keep the text when sending fails, so the learner can retry without typing it again.
+    if (await conversation.send(value)) setText('');
   }
 
   return (
@@ -210,7 +210,7 @@ export default function ConversationScreen() {
         </Card>
       ) : null}
 
-      {conversation.error ? <Text style={styles.error}>{t('talk.error')}</Text> : null}
+      {conversation.error ? <Text style={styles.error}>{t('talk.actionError')}</Text> : null}
     </Screen>
   );
 }
