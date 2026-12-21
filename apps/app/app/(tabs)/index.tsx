@@ -47,8 +47,6 @@ export default function TodayScreen() {
       title={t('today.title')}
       subtitle={t.formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}
     >
-      <NotificationBanner />
-
       <View style={styles.hero} testID="today-hero">
         {planDay ? (
           <>
@@ -103,6 +101,8 @@ export default function TodayScreen() {
           />
         </View>
       ) : null}
+
+      <NotificationBanner />
 
       {quests.length > 0 ? (
         <Card>

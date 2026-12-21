@@ -27,10 +27,9 @@ export function PlacementResultCard({ result, onContinue, onRedo }: PlacementRes
           {result.overallRange ?? result.overallLevel ?? '-'}
         </Text>
         <Text style={styles.body}>
-          {t('placement.result.overall')}: {result.overallLevel ?? '-'}
-        </Text>
-        <Text style={styles.meta}>
-          {t('placement.result.range')}: {result.overallRange ?? '-'}
+          {result.overallRange && result.overallRange !== result.overallLevel
+            ? `${t('placement.result.overall')}: ${result.overallLevel ?? '-'}`
+            : t('placement.result.overall')}
         </Text>
         <Text style={styles.meta}>
           {t('placement.result.confidence')}: {Math.round(result.confidence * 100)}%

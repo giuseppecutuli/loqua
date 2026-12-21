@@ -83,7 +83,9 @@ export function SessionSummaryCard({
       </View>
 
       <Card>
-        <Text style={styles.sectionTitle}>{t('session.summary.nextGoal')}</Text>
+        {gamification ? (
+          <Text style={styles.sectionTitle}>{t('session.summary.nextGoal')}</Text>
+        ) : null}
         {goal ? (
           <View style={styles.goal}>
             <View style={styles.goalRow}>
@@ -100,9 +102,9 @@ export function SessionSummaryCard({
               label={t(QUEST_LABELS[goal.id] ?? 'gamification.quest.streak')}
             />
           </View>
-        ) : (
+        ) : gamification ? (
           <Text style={styles.body}>{t('session.summary.allGoals')}</Text>
-        )}
+        ) : null}
         <View style={styles.actions}>
           <Button label={t('session.summary.another')} onPress={onAnother} />
           <Button label={t('session.summary.talk')} variant="secondary" onPress={onTalk} />

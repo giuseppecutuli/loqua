@@ -21,10 +21,9 @@ export function ErrorHeatmapCard({ errors }: ErrorHeatmapCardProps) {
         errors.map((entry) => (
           <View key={entry.key} style={styles.row}>
             <View style={styles.header}>
-              <Text style={styles.label}>{entry.ruleId ?? t('progress.error.unknownType')}</Text>
+              <Text style={styles.label}>{entry.title ?? t('progress.error.unknownType')}</Text>
               <Text style={styles.count}>{t('progress.error.count', { count: entry.count })}</Text>
             </View>
-            {entry.errorType ? <Text style={styles.meta}>{entry.errorType}</Text> : null}
             <Text style={styles.meta}>
               {t('progress.error.lastSeen', {
                 date: t.formatDate(new Date(entry.lastSeenAt), { day: 'numeric', month: 'short' }),

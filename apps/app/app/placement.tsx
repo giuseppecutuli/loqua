@@ -111,6 +111,7 @@ export default function PlacementScreen() {
         feedback={placement.feedback}
         busy={placement.busy}
         error={placement.error}
+        allowUnknown
         onChoose={(optionId) => void placement.choose(optionId)}
         onAdvance={placement.advance}
       />

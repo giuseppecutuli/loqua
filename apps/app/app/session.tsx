@@ -119,7 +119,10 @@ export default function SessionScreen() {
   const eyebrow = `${t(BLOCK_LABELS[current.block])} · ${rationale}`;
 
   return (
-    <Screen title={t('session.title')}>
+    <Screen
+      title={t('session.title')}
+      close={{ label: t('session.exit'), onPress: () => router.replace('/(tabs)') }}
+    >
       <SessionExerciseCard
         item={current.item}
         progress={{ answered: session.session.answered, target: session.session.total }}

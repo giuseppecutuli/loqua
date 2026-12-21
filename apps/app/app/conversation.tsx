@@ -75,6 +75,8 @@ export default function ConversationScreen() {
     <Screen
       title={conversation.conversation.title}
       subtitle={t('talk.level') + ': ' + conversation.conversation.level}
+      stickToEnd={!conversation.done}
+      close={{ label: t('talk.leave'), onPress: () => router.replace('/(tabs)/talk') }}
       footer={
         conversation.done ? undefined : (
           <View style={styles.composer}>
@@ -152,6 +154,17 @@ export default function ConversationScreen() {
         )
       }
     >
+      {conversation.conversation.goal ? (
+        <Card>
+          <Text style={styles.body}>
+            {t('talk.goal')}: {conversation.conversation.goal}
+          </Text>
+          <Text style={styles.meta}>
+            {t('talk.phrases')}: {(conversation.conversation.targetPhrases ?? []).join(' · ')}
+          </Text>
+        </Card>
+      ) : null}
+
       {conversation.conversation.turns.map((turn) => (
         <View
           key={turn.id}

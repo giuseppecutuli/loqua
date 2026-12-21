@@ -1,5 +1,7 @@
 import { colors, layout, spacing, typography } from '@loqua/ui';
-import type { ReactNode } from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useRef, type ComponentRef, type ReactNode } from 'react';
+import { Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScrollView, Text, YStack } from 'tamagui';
 
@@ -9,9 +11,21 @@ export interface ScreenProps {
   readonly children: ReactNode;
   readonly footer?: ReactNode;
   readonly scroll?: boolean;
+  /** Keeps the newest content visible (chat). */
+  readonly stickToEnd?: boolean;
+  readonly close?: { readonly label: string; onPress(): void };
 }
 
-export function Screen({ title, subtitle, children, footer, scroll = true }: ScreenProps) {
+export function Screen({
+  title,
+  subtitle,
+  children,
+  footer,
+  scroll = true,
+  stickToEnd = false,
+  close,
+}: ScreenProps) {
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const content = (
     <YStack
       style={{
@@ -23,6 +37,23 @@ export function Screen({ title, subtitle, children, footer, scroll = true }: Scr
       }}
     >
       <YStack gap={spacing.xs}>
+        {close ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={close.label}
+            onPress={close.onPress}
+            hitSlop={8}
+            style={{
+              width: layout.minTouchTarget,
+              height: layout.minTouchTarget,
+              marginStart: -spacing.sm,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Ionicons name="arrow-back" size={24} color={colors.text} />
+          </Pressable>
+        ) : null}
         <Text
           role="heading"
           color={colors.text}
@@ -53,7 +84,12 @@ export function Screen({ title, subtitle, children, footer, scroll = true }: Scr
     >
       {scroll ? (
         <ScrollView
+          ref={scrollRef}
           flex={1}
+          keyboardShouldPersistTaps="handled"
+          onContentSizeChange={
+            stickToEnd ? () => scrollRef.current?.scrollToEnd({ animated: true }) : undefined
+          }
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
             flexGrow: 1,

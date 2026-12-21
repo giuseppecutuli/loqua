@@ -34,12 +34,13 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          height: 64 + insets.bottom,
-          paddingTop: 8,
-          paddingBottom: 8 + insets.bottom,
+          // Icon (28) + label (18) + item padding (10) + bar padding: less height clips the labels.
+          height: 72 + insets.bottom,
+          paddingTop: 6,
+          paddingBottom: 6 + insets.bottom,
         },
         tabBarLabelStyle: {
-          fontSize: typography.caption.fontSize - 1,
+          fontSize: typography.caption.fontSize - 2,
           fontWeight: '600',
         },
       }}
