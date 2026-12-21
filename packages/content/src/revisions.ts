@@ -5,7 +5,7 @@ import type { FoundationItem } from './item-bank.js';
  * leaves an auditable record of what a review changed and why.
  */
 export interface ItemRevision {
-  readonly retire?: true;
+  readonly retire?: boolean;
   readonly issues?: readonly string[];
   readonly prompt?: string;
   readonly correct?: string;

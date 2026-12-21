@@ -35,6 +35,12 @@ import { M2_LISTENING_BANK } from './m2-listening.js';
 import { PRODUCTION_MODES_BANK } from './production-modes.js';
 import { READING_PRAGMATICS_BANK } from './reading-pragmatics.js';
 import REVISIONS_JSON from './revisions.json' with { type: 'json' };
+import { VOCAB_TOPICS_A2B1_BANK, VOCAB_TOPICS_A2B1_CONCEPTS } from './vocab-topics-a2b1.js';
+import { VOCAB_TOPICS_B2C1_BANK, VOCAB_TOPICS_B2C1_CONCEPTS } from './vocab-topics-b2c1.js';
+import { GRAMMAR_MORE_BANK, GRAMMAR_MORE_CONCEPTS } from './grammar-more.js';
+import { READING_MORE_BANK, READING_MORE_CONCEPTS } from './reading-more.js';
+import { LISTENING_LONG_BANK, LISTENING_LONG_CONCEPTS } from './listening-long.js';
+import { PRODUCTION_TOPICS_BANK, PRODUCTION_TOPICS_CONCEPTS } from './production-topics.js';
 import { VOCABULARY_BANK } from './vocabulary.js';
 
 export {
@@ -75,6 +81,18 @@ export {
   PRODUCTION_MODES_BANK,
   READING_PRAGMATICS_BANK,
   VOCABULARY_BANK,
+  PRODUCTION_TOPICS_BANK,
+  PRODUCTION_TOPICS_CONCEPTS,
+  LISTENING_LONG_BANK,
+  LISTENING_LONG_CONCEPTS,
+  READING_MORE_BANK,
+  READING_MORE_CONCEPTS,
+  GRAMMAR_MORE_BANK,
+  GRAMMAR_MORE_CONCEPTS,
+  VOCAB_TOPICS_B2C1_BANK,
+  VOCAB_TOPICS_B2C1_CONCEPTS,
+  VOCAB_TOPICS_A2B1_BANK,
+  VOCAB_TOPICS_A2B1_CONCEPTS,
 };
 
 export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
@@ -107,6 +125,12 @@ export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
   PRODUCTION_TASKS_MORE_BANK,
   LISTENING_MORE_BANK,
   GENERATED_BANK,
+  VOCAB_TOPICS_A2B1_BANK,
+  VOCAB_TOPICS_B2C1_BANK,
+  GRAMMAR_MORE_BANK,
+  READING_MORE_BANK,
+  LISTENING_LONG_BANK,
+  PRODUCTION_TOPICS_BANK,
 ];
 
 const ALL_CONCEPTS_BY_ID = new Map(
@@ -121,6 +145,12 @@ const ALL_CONCEPTS_BY_ID = new Map(
     ...LISTENING_MORE_CONCEPTS,
     ...PLAIN_SPEECH_CONCEPTS,
     ...EVERYDAY_VOCAB_CONCEPTS,
+    ...VOCAB_TOPICS_A2B1_CONCEPTS,
+    ...VOCAB_TOPICS_B2C1_CONCEPTS,
+    ...GRAMMAR_MORE_CONCEPTS,
+    ...READING_MORE_CONCEPTS,
+    ...LISTENING_LONG_CONCEPTS,
+    ...PRODUCTION_TOPICS_CONCEPTS,
   ].map((concept) => [concept.id, concept]),
 );
 
