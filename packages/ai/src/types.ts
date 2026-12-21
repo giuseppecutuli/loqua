@@ -9,6 +9,8 @@ export interface AiMeta {
   readonly promptVersion: number;
   readonly tokensIn: number;
   readonly tokensOut: number;
+  /** Part of tokensIn served from the provider's prompt cache at a reduced price. */
+  readonly tokensInCached?: number;
   readonly costUsd: number;
   readonly latencyMs: number;
   readonly cached: boolean;
@@ -56,6 +58,10 @@ export interface PromptSpec<TInput, TOutput> {
   readonly version: number;
   readonly modelTier: ModelTier;
   readonly temperature: number;
+  /** Hard cap on billed output, reasoning included. */
+  readonly maxOutputTokens: number;
+  /** Same input gives an equally good answer: a repeated request may reuse the last one. */
+  readonly cacheable?: boolean;
   readonly inputSchema: ZodType<TInput>;
   readonly outputSchema: ZodType<TOutput>;
   readonly systemPrompt: string;
@@ -68,6 +74,7 @@ export interface ProviderRequest {
   readonly model: string;
   readonly tier: ModelTier;
   readonly temperature: number;
+  readonly maxOutputTokens?: number;
   readonly attempt: number;
   readonly previousError?: string;
   readonly signal?: AbortSignal;
@@ -79,6 +86,7 @@ export interface ProviderResponse {
   readonly model: string;
   readonly tokensIn: number;
   readonly tokensOut: number;
+  readonly tokensInCached?: number;
   readonly requestId?: string;
 }
 

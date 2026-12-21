@@ -39,9 +39,11 @@ export const productionEvaluatePrompt: PromptSpec<
   ProductionEvaluateOutput
 > = {
   id: 'production.evaluate',
-  version: 1,
+  version: 2,
   modelTier: 'fast',
   temperature: 0.1,
+  maxOutputTokens: 1_500,
+  cacheable: true,
   inputSchema: productionEvaluateInputSchema,
   outputSchema: productionEvaluateOutputSchema,
   systemPrompt: [
@@ -59,6 +61,7 @@ export const productionEvaluatePrompt: PromptSpec<
   ].join('\n'),
   renderUser: (input) =>
     [
+      `<rule_bank>${JSON.stringify(input.rules)}</rule_bank>`,
       `<language_context>${JSON.stringify({
         targetLang: input.targetLang,
         nativeLang: input.nativeLang,
@@ -67,7 +70,6 @@ export const productionEvaluatePrompt: PromptSpec<
         cefrLevel: input.cefrLevel,
         mode: input.mode,
       })}</language_context>`,
-      `<rule_bank>${JSON.stringify(input.rules)}</rule_bank>`,
       `<task>${input.taskPrompt}</task>`,
       `<learner_text>${input.learnerText}</learner_text>`,
     ].join('\n'),

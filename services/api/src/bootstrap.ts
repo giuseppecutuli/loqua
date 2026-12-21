@@ -1,6 +1,7 @@
 import {
   assemblyAiStreamingUrl,
   AssemblyAiTranscriber,
+  BoundedTtlCache,
   createGateway,
   DeepSeekProvider,
   ElevenLabsSynthesizer,
@@ -25,6 +26,10 @@ import { Pool } from 'pg';
 import { createApp } from './app.js';
 import { createSupabaseJwksVerifier, createSupabaseJwtVerifier, type AppEnv } from './auth.js';
 import type { StreamingTokenIssuer } from './services/conversation/streaming.js';
+
+/** Reopening a report or retrying an answer within the hour does not pay for it twice. */
+const AI_CACHE_ENTRIES = 500;
+const AI_CACHE_TTL_MS = 3_600_000;
 
 export type ApiEnv = Readonly<Record<string, string | undefined>>;
 
@@ -118,6 +123,7 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
           model: env.DEEPSEEK_MODEL,
         })
       : new UnconfiguredProvider(),
+    cache: new BoundedTtlCache({ maxEntries: AI_CACHE_ENTRIES, ttlMs: AI_CACHE_TTL_MS }),
     costSink: { record: (entry) => usage.recordCall(entry) },
     budget: usage,
   });
@@ -136,6 +142,14 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
         voices: ttsVoices,
       })
     : undefined;
+  const liveTts =
+    env.ELEVENLABS_API_KEY && env.ELEVENLABS_LIVE_MODEL
+      ? new ElevenLabsSynthesizer({
+          apiKey: env.ELEVENLABS_API_KEY,
+          model: env.ELEVENLABS_LIVE_MODEL,
+          voices: ttsVoices,
+        })
+      : undefined;
 
   const configuredOrigins = (env.CORS_ORIGIN ?? 'http://localhost:8081,http://127.0.0.1:8081')
     .split(',')
@@ -165,6 +179,7 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
     ...(tts
       ? {
           tts,
+          liveTts,
           ttsStore: new PostgresTtsAudioStore(pool),
           ttsUsage: { budget: usage, costSink: { record: (entry) => usage.recordCall(entry) } },
         }

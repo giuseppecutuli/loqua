@@ -747,7 +747,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -776,7 +776,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'conversation.turn',
-        promptVersion: 1,
+        promptVersion: 2,
         tier: 'fast',
         input: {},
       }),
@@ -793,7 +793,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: { learnerText: 'x'.repeat(20_001) },
       }),
@@ -1236,7 +1236,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -1275,7 +1275,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: { learnerText: '' },
       }),

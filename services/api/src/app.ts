@@ -43,6 +43,7 @@ export interface AppDeps {
     languageCode?: string,
   ) => Promise<{ text: string; durationSec: number; languageCode: string | null }>;
   readonly tts?: TtsSynthesizer;
+  readonly liveTts?: TtsSynthesizer;
   /** Persistent speech cache; defaults to memory (tests, local without a database). */
   readonly ttsStore?: TtsAudioStore;
   readonly ttsUsage?: TtsUsage;
@@ -161,6 +162,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     '/v1/tts',
     createTtsRoutes({
       tts: deps.tts,
+      liveTts: deps.liveTts,
       store: deps.ttsStore ?? new InMemoryTtsAudioStore(),
       usage: deps.ttsUsage,
     }),

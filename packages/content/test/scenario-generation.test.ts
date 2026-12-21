@@ -211,7 +211,7 @@ describe('review workflow', () => {
   const batch: ScenarioBatch = {
     batchId: 'b1',
     createdAt: '2026-12-20T00:00:00.000Z',
-    model: 'deepseek-chat',
+    model: 'deepseek-flash',
     costUsd: 0,
     items: [
       { status: 'pending', scenario: a },

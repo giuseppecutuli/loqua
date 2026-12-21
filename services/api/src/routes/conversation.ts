@@ -19,6 +19,7 @@ import {
   isUnsafeConversationText,
   generateUuidV7,
   buildConversationContext,
+  selectTurnsToCorrect,
   type ConversationReply,
   type ConversationReport,
   type ConversationView,
@@ -126,12 +127,13 @@ async function submitLearnerTurn(
     throw new ConversationTurnLimitError();
   }
   const context = buildConversationContext(turns, {
-    maxRecentTurns: 8,
+    // A sliding window would change the prompt prefix every turn and lose the provider cache.
+    maxRecentTurns: 40,
     maxChars: 6_000,
   });
   const result = await deps.ai.call({
     promptId: 'conversation.turn',
-    promptVersion: 1,
+    promptVersion: 2,
     tier: 'fast',
     input: {
       targetLang: scenario.targetLang,
@@ -177,7 +179,7 @@ async function submitLearnerTurn(
     transcriptMeta: {
       latencyMs: Date.now() - startedAt,
       promptId: 'conversation.turn',
-      promptVersion: 1,
+      promptVersion: 2,
       tokensIn: result.meta.tokensIn,
       tokensOut: result.meta.tokensOut,
       costUsd: result.meta.costUsd,
@@ -529,7 +531,11 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
       return c.json(errorResponse('consent_required', 'AI processing consent is required'), 403);
     }
     const turns = await deps.sessions.listSessionTurns(user.id, session.id);
-    const learnerTurns = turns.filter((turn) => turn.role === 'user').slice(-3);
+    const learnerTurns = selectTurnsToCorrect(
+      turns.filter((turn) => turn.role === 'user'),
+      3,
+      scenario.targetLang,
+    );
     const corrections: ConversationReport['corrections'] = [];
     const rephrasings: ConversationReport['rephrasings'] = [];
     const ruleBank = RULES.filter((rule) => rule.id.startsWith(`${scenario.targetLang}.`));
@@ -538,7 +544,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
       for (const turn of learnerTurns) {
         const result = await deps.ai.call({
           promptId: 'correction.evaluate',
-          promptVersion: 4,
+          promptVersion: 5,
           tier: 'fast',
           input: {
             targetLang: scenario.targetLang,

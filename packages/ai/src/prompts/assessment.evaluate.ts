@@ -50,9 +50,10 @@ export type AssessmentEvaluation = z.infer<typeof assessmentEvaluationSchema>;
 
 export const assessmentEvaluatePrompt: PromptSpec<AssessmentEvaluateInput, AssessmentEvaluation> = {
   id: 'assessment.evaluate',
-  version: 1,
+  version: 2,
   modelTier: 'reason',
   temperature: 0,
+  maxOutputTokens: 16_000,
   inputSchema: assessmentEvaluateInputSchema,
   outputSchema: assessmentEvaluationSchema,
   systemPrompt: [
@@ -70,6 +71,7 @@ export const assessmentEvaluatePrompt: PromptSpec<AssessmentEvaluateInput, Asses
   ].join('\n'),
   renderUser: (input) =>
     [
+      `<allowed_rule_ids>${JSON.stringify(input.ruleIds)}</allowed_rule_ids>`,
       `<language_context>${JSON.stringify({
         targetLang: input.targetLang,
         nativeLang: input.nativeLang,
@@ -80,7 +82,6 @@ export const assessmentEvaluatePrompt: PromptSpec<AssessmentEvaluateInput, Asses
         durationSec: input.durationSec ?? null,
       })}</language_context>`,
       `<task>${input.taskPrompt}</task>`,
-      `<allowed_rule_ids>${JSON.stringify(input.ruleIds)}</allowed_rule_ids>`,
       `<response>${input.responseText}</response>`,
     ].join('\n'),
 };

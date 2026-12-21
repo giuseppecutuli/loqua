@@ -55,6 +55,7 @@ export const mediaGuidePrompt: PromptSpec<MediaGuideInput, MediaGuide> = {
   version: 1,
   modelTier: 'balanced',
   temperature: 0.3,
+  maxOutputTokens: 4_000,
   inputSchema: mediaGuideInputSchema,
   outputSchema: mediaGuideSchema,
   systemPrompt: [

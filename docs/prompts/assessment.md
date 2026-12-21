@@ -117,10 +117,10 @@ Manual test: 30 items reviewed by a human; every item with an ambiguous answer i
 
 ## B. `assessment.evaluate`
 
-> Implemented as `packages/ai/src/prompts/assessment.evaluate.ts` v1 with a recorded fixture;
+> Implemented as `packages/ai/src/prompts/assessment.evaluate.ts` v2 with a recorded fixture;
 > placement uses two passes at temperature 0 and takes the lower level.
 
-- **Version:** 1
+- **Version:** 2 (`allowed_rule_ids` comes first in the user prompt, for the provider cache)
 - **Level scope:** A1-C1
 - **Tier:** reason
 - **Temperature:** 0.0

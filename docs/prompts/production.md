@@ -1,6 +1,6 @@
 # production.evaluate
 
-- **Version:** 1
+- **Version:** 2 (`rule_bank` comes first in the user prompt, for the provider cache)
 - **Tier:** fast
 - **Temperature:** 0.1
 - **Cacheable:** yes (deterministic input)

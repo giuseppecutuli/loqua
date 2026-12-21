@@ -74,7 +74,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 4,
+      promptVersion: 5,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,
@@ -97,7 +97,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 4,
+      promptVersion: 5,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,
@@ -116,7 +116,7 @@ describe('AI gateway', () => {
     await expect(
       gateway.call({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input,
         schema: correctionOutputSchema,
@@ -134,7 +134,7 @@ describe('AI gateway', () => {
     await expect(
       gateway.call({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input,
         schema: correctionOutputSchema,
@@ -149,7 +149,7 @@ describe('AI gateway', () => {
     const { gateway } = createTestGateway(provider);
     const request = {
       promptId: 'correction.evaluate',
-      promptVersion: 4,
+      promptVersion: 5,
       tier: 'fast' as const,
       input,
       schema: correctionOutputSchema,
@@ -162,6 +162,49 @@ describe('AI gateway', () => {
     expect(second.meta.cached).toBe(true);
     expect(second.meta.costUsd).toBe(0);
     expect(provider.requests).toHaveLength(1);
+  });
+
+  it('never shares a cached answer between learners, even with a caller-supplied key', async () => {
+    const provider = new ScriptedProvider([JSON.stringify(validOutput)]);
+    const { gateway } = createTestGateway(provider);
+    const request = {
+      promptId: 'correction.evaluate',
+      promptVersion: 5,
+      tier: 'fast' as const,
+      input,
+      schema: correctionOutputSchema,
+      cacheKey: 'guessable',
+    };
+
+    await gateway.call({ ...request, userId: 'user-1' });
+    const other = await gateway.call({ ...request, userId: 'user-2' });
+
+    expect(other.meta.cached).toBe(false);
+    expect(provider.requests).toHaveLength(2);
+  });
+
+  it('prices an unknown versioned model name as the requested model', async () => {
+    const provider: AiProvider = {
+      name: 'versioned',
+      complete: async () => ({
+        text: JSON.stringify(validOutput),
+        provider: 'versioned',
+        model: 'deepseek-flash-9999',
+        tokensIn: 1000,
+        tokensOut: 100,
+      }),
+    };
+    const { gateway } = createTestGateway(provider);
+
+    const result = await gateway.call({
+      promptId: 'correction.evaluate',
+      promptVersion: 5,
+      tier: 'fast',
+      input,
+      schema: correctionOutputSchema,
+    });
+
+    expect(result.meta.costUsd).toBeGreaterThan(0);
   });
 
   it('keeps learner text delimited and treats it as data', () => {

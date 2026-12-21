@@ -73,6 +73,24 @@ describe('synthesizeSpeech', () => {
     expect(costSink.entries[0]?.costUsd).toBeGreaterThan(0);
   });
 
+  it('prefers stored bank audio, then pays the live model for one-off sentences', async () => {
+    const bank = { calls: 0 };
+    const live = { calls: 0 };
+    const store = new InMemoryTtsAudioStore();
+    const synthesizer = fakeSynthesizer(bank);
+    const liveSynthesizer = { ...fakeSynthesizer(live), model: 'eleven_flash_v2_5' };
+    await synthesizeSpeech(request, { synthesizer, store });
+
+    const stored = await synthesizeSpeech(request, { synthesizer, liveSynthesizer, store });
+    const reply = { ...request, text: 'What would you like to drink?' };
+    const first = await synthesizeSpeech(reply, { synthesizer, liveSynthesizer, store });
+    const second = await synthesizeSpeech(reply, { synthesizer, liveSynthesizer, store });
+
+    expect(stored.cached).toBe(true);
+    expect([first.cached, second.cached]).toEqual([false, true]);
+    expect([bank.calls, live.calls]).toEqual([1, 1]);
+  });
+
   it('blocks synthesis when the daily budget is exhausted, without calling the provider', async () => {
     const counter = { calls: 0 };
     const guard = budget(false);

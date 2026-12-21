@@ -57,6 +57,7 @@ export const mediaReflectPrompt: PromptSpec<MediaReflectInput, MediaReflection> 
   version: 1,
   modelTier: 'reason',
   temperature: 0,
+  maxOutputTokens: 1_500,
   inputSchema: mediaReflectInputSchema,
   outputSchema: mediaReflectionSchema,
   systemPrompt: [

@@ -230,7 +230,7 @@ production, widening RLS, or adding a third-party service/telemetry.
 
 ## AI rules
 
-- Default text provider is DeepSeek (`deepseek-chat`, `deepseek-reasoner`) for cost; Gemini
+- Default text provider is DeepSeek (`deepseek-flash`, thinking only on the `reason` tier) for cost; Gemini
   and OpenAI are optional fallbacks. Keep the price table in `packages/ai/src/cost.ts`.
 - Every prompt lives in `docs/prompts/<id>.md` and `packages/ai/prompts/<id>.ts` with
   `id`, `version`, `modelTier`, `temperature`, `outputSchema`.

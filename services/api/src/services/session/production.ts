@@ -138,7 +138,7 @@ export async function gradeProduction(
     output = (
       await deps.ai.call({
         promptId: 'production.evaluate',
-        promptVersion: 1,
+        promptVersion: 2,
         tier: 'fast',
         input: {
           targetLang: item.targetLang,

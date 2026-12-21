@@ -28,7 +28,7 @@ export async function evaluateSubmission(
   const [first, second] = await Promise.all([
     ai.call({
       promptId: 'assessment.evaluate',
-      promptVersion: 1,
+      promptVersion: 2,
       tier: 'reason',
       input,
       schema: assessmentEvaluationSchema,
@@ -37,7 +37,7 @@ export async function evaluateSubmission(
     }),
     ai.call({
       promptId: 'assessment.evaluate',
-      promptVersion: 1,
+      promptVersion: 2,
       tier: 'reason',
       input,
       schema: assessmentEvaluationSchema,

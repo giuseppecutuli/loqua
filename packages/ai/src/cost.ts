@@ -1,9 +1,26 @@
 import type { BudgetGuard, CostLogEntry, CostSink, ModelTier } from './types.js';
 
-const PRICING_PER_MILLION: Record<string, { readonly input: number; readonly output: number }> = {
-  'deepseek-chat': { input: 0.28, output: 0.42 },
-  'deepseek-flash': { input: 0.28, output: 0.42 },
-  'deepseek-reasoner': { input: 0.55, output: 2.19 },
+interface ModelPrice {
+  readonly input: number;
+  readonly output: number;
+  /** Input tokens the provider served from its own prompt cache. */
+  readonly cachedInput?: number;
+  /** Applied to every rate during the provider's peak hours. */
+  readonly peakMultiplier?: number;
+}
+
+// DeepSeek list prices, checked 2026-12-21: https://api-docs.deepseek.com/quick_start/pricing
+const DEEPSEEK_FLASH: ModelPrice = {
+  input: 0.15,
+  cachedInput: 0.003,
+  output: 0.6,
+  peakMultiplier: 2,
+};
+
+const PRICING_PER_MILLION: Readonly<Record<string, ModelPrice>> = {
+  'deepseek-flash': DEEPSEEK_FLASH,
+  'deepseek-v4-flash': DEEPSEEK_FLASH,
+  'deepseek-v4-pro': { input: 0.66, cachedInput: 0.022, output: 1.98, peakMultiplier: 2 },
   'gemini-2.5-flash-lite': { input: 0.1, output: 0.4 },
   'gemini-2.5-flash': { input: 0.3, output: 2.5 },
   'gemini-2.5-pro': { input: 1.25, output: 10 },
@@ -16,18 +33,49 @@ const PRICING_PER_MILLION: Record<string, { readonly input: number; readonly out
 };
 
 export const MODEL_BY_TIER: Record<ModelTier, string> = {
-  fast: 'deepseek-chat',
-  balanced: 'deepseek-chat',
-  reason: 'deepseek-reasoner',
+  fast: 'deepseek-flash',
+  balanced: 'deepseek-flash',
+  reason: 'deepseek-flash',
   stt: 'assemblyai-universal',
   tts: 'eleven_multilingual_v2',
 };
 
-export function estimateCostUsd(model: string, tokensIn: number, tokensOut: number): number {
+/** DeepSeek doubles its rates on weekdays, 01:00-04:00 and 06:00-10:00 UTC. */
+export function isDeepSeekPeak(at: Date): boolean {
+  const day = at.getUTCDay();
+  if (day === 0 || day === 6) return false;
+  const hour = at.getUTCHours();
+  return (hour >= 1 && hour < 4) || (hour >= 6 && hour < 10);
+}
+
+export function isPricedModel(model: string): boolean {
+  return Object.hasOwn(PRICING_PER_MILLION, model);
+}
+
+export interface CostOptions {
+  /** Part of tokensIn that the provider billed as prompt-cache hits. */
+  readonly cachedTokensIn?: number;
+  /** When the call ran; without it the peak rate is assumed, so estimates are never too low. */
+  readonly at?: Date;
+}
+
+export function estimateCostUsd(
+  model: string,
+  tokensIn: number,
+  tokensOut: number,
+  options: CostOptions = {},
+): number {
   const price = PRICING_PER_MILLION[model];
   if (!price) return 0;
-  const cost = (tokensIn / 1_000_000) * price.input + (tokensOut / 1_000_000) * price.output;
-  return Number(cost.toFixed(8));
+  const cached = Math.min(tokensIn, Math.max(0, options.cachedTokensIn ?? 0));
+  const multiplier =
+    price.peakMultiplier && (!options.at || isDeepSeekPeak(options.at)) ? price.peakMultiplier : 1;
+  const cost =
+    ((tokensIn - cached) * price.input +
+      cached * (price.cachedInput ?? price.input) +
+      tokensOut * price.output) /
+    1_000_000;
+  return Number((cost * multiplier).toFixed(8));
 }
 
 export class InMemoryCostSink implements CostSink {

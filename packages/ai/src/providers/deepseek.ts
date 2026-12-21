@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { MODEL_BY_TIER } from '../cost.js';
 import type { AiProvider, ModelTier, ProviderRequest, ProviderResponse } from '../types.js';
 
 const deepSeekResponseSchema = z.object({
@@ -18,6 +19,7 @@ const deepSeekResponseSchema = z.object({
     .object({
       prompt_tokens: z.number().int().nonnegative().optional(),
       completion_tokens: z.number().int().nonnegative().optional(),
+      prompt_cache_hit_tokens: z.number().int().nonnegative().optional(),
     })
     .optional(),
   error: z
@@ -37,10 +39,9 @@ export interface DeepSeekProviderOptions {
   readonly fetchImpl?: typeof fetch;
 }
 
-function modelForTier(tier: ModelTier, override?: string): string {
-  if (override) return override;
-  if (tier === 'reason') return 'deepseek-reasoner';
-  return 'deepseek-chat';
+/** Thinking is on by default at the provider and billed as output; only this tier pays for it. */
+function usesThinking(tier: ModelTier): boolean {
+  return tier === 'reason';
 }
 
 export class DeepSeekProvider implements AiProvider {
@@ -56,7 +57,7 @@ export class DeepSeekProvider implements AiProvider {
   }
 
   async complete(request: ProviderRequest): Promise<ProviderResponse> {
-    const model = modelForTier(request.tier, this.options.model);
+    const model = this.options.model ?? MODEL_BY_TIER[request.tier];
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
     const signal = request.signal ?? controller.signal;
@@ -81,9 +82,9 @@ export class DeepSeekProvider implements AiProvider {
           ],
           temperature: request.temperature,
           stream: false,
-          ...(model === 'deepseek-chat'
-            ? { response_format: { type: 'json_object' } }
-            : {}),
+          thinking: { type: usesThinking(request.tier) ? 'enabled' : 'disabled' },
+          response_format: { type: 'json_object' },
+          ...(request.maxOutputTokens ? { max_tokens: request.maxOutputTokens } : {}),
         }),
         signal,
       });
@@ -123,6 +124,7 @@ export class DeepSeekProvider implements AiProvider {
         model: parsed.data.model ?? model,
         tokensIn: parsed.data.usage?.prompt_tokens ?? 0,
         tokensOut: parsed.data.usage?.completion_tokens ?? 0,
+        tokensInCached: parsed.data.usage?.prompt_cache_hit_tokens ?? 0,
         requestId: parsed.data.id,
       };
     } catch (error) {

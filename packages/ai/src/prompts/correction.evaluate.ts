@@ -44,9 +44,11 @@ export type CorrectionOutput = z.infer<typeof correctionOutputSchema>;
 
 export const correctionEvaluatePrompt: PromptSpec<CorrectionInput, CorrectionOutput> = {
   id: 'correction.evaluate',
-  version: 4,
+  version: 5,
   modelTier: 'fast',
   temperature: 0.1,
+  maxOutputTokens: 2_000,
+  cacheable: true,
   inputSchema: correctionInputSchema,
   outputSchema: correctionOutputSchema,
   systemPrompt: [
@@ -66,6 +68,7 @@ export const correctionEvaluatePrompt: PromptSpec<CorrectionInput, CorrectionOut
   ].join('\n'),
   renderUser: (input) =>
     [
+      `<rule_bank>${JSON.stringify(input.rules)}</rule_bank>`,
       `<language_context>${JSON.stringify({
         targetLang: input.targetLang,
         nativeLang: input.nativeLang,
@@ -74,7 +77,6 @@ export const correctionEvaluatePrompt: PromptSpec<CorrectionInput, CorrectionOut
         cefrLevel: input.cefrLevel,
         scenario: input.scenario ?? null,
       })}</language_context>`,
-      `<rule_bank>${JSON.stringify(input.rules)}</rule_bank>`,
       `<learner_text>${input.learnerText}</learner_text>`,
     ].join('\n'),
 };

@@ -16,6 +16,8 @@ export interface RegisteredPrompt {
   readonly version: number;
   readonly modelTier: ModelTier;
   readonly temperature: number;
+  readonly maxOutputTokens: number;
+  readonly cacheable: boolean;
   readonly systemPrompt: string;
   readonly outputSchema: OutputParser<unknown>;
   parseInput(value: unknown): unknown;
@@ -28,6 +30,8 @@ function toRegistered<TInput, TOutput>(spec: PromptSpec<TInput, TOutput>): Regis
     version: spec.version,
     modelTier: spec.modelTier,
     temperature: spec.temperature,
+    maxOutputTokens: spec.maxOutputTokens,
+    cacheable: spec.cacheable ?? false,
     systemPrompt: spec.systemPrompt,
     outputSchema: {
       safeParse: (value) => {

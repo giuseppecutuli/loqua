@@ -65,6 +65,7 @@ export const itemReviewPrompt: PromptSpec<ItemReviewInput, ItemReviewOutput> = {
   version: 1,
   modelTier: 'reason',
   temperature: 0,
+  maxOutputTokens: 4_000,
   inputSchema: itemReviewInputSchema,
   outputSchema: itemReviewOutputSchema,
   systemPrompt: [
