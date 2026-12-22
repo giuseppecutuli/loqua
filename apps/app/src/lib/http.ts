@@ -1,3 +1,5 @@
+import { withRetry } from '@loqua/core';
+
 import { getOrCreateDeviceId } from './identity';
 import { supabase } from './supabase';
 
@@ -39,7 +41,24 @@ export async function hasAuthSession(): Promise<boolean> {
   return (await authHeaders()) !== null;
 }
 
+// Phones lose the network for a moment when they wake up or switch cell: reads are tried again
+// before showing an error. Writes are never repeated, the first one may have reached the server.
+const READ_RETRY_DELAYS_MS = [600, 1_800] as const;
+const PASSING_STATUSES = new Set([0, 502, 503, 504]);
+
+function isRead(init: RequestInit): boolean {
+  return (init.method ?? 'GET').toUpperCase() === 'GET';
+}
+
 export async function request(path: string, init: RequestInit = {}): Promise<Response> {
+  return withRetry(() => send(path, init), {
+    delaysMs: isRead(init) ? READ_RETRY_DELAYS_MS : [],
+    shouldRetry: (error) => error instanceof ApiError && PASSING_STATUSES.has(error.status),
+    wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  });
+}
+
+async function send(path: string, init: RequestInit): Promise<Response> {
   const headers = await authHeaders();
   if (!headers) throw new ApiError(401, 'unauthorized');
 

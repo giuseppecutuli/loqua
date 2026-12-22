@@ -188,6 +188,13 @@ export function MediaDetail({
                 ? t('practice.media.reflection.production')
                 : t('practice.media.reflection.notProduction')}
             </Text>
+            {result.reflection.praise ? (
+              <Text style={styles.body}>{result.reflection.praise}</Text>
+            ) : null}
+            <GuideList
+              title={t('practice.media.reflection.nextFocus')}
+              items={result.reflection.nextFocus}
+            />
             {result.savedPhrases.map((phrase) => (
               <Text key={phrase.id} style={styles.meta}>
                 {phrase.text}
