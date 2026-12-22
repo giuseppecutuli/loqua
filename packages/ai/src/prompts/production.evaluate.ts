@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
+import { atMost, optionalText } from '../output-schema.js';
 import type { PromptSpec } from '../types.js';
-import { correctionSchema } from './correction.evaluate.js';
+import { correctionSchema, MAX_NATURAL_CHARS } from './correction.evaluate.js';
 
 export const productionEvaluateInputSchema = z.object({
   targetLang: z.string().min(2),
@@ -27,8 +28,8 @@ export const productionEvaluateInputSchema = z.object({
 export const productionEvaluateOutputSchema = z.object({
   taskAchieved: z.boolean(),
   comment: z.string().min(1).max(400),
-  natural: z.string().min(1).max(300).nullable(),
-  corrections: z.array(correctionSchema).max(5),
+  natural: optionalText(MAX_NATURAL_CHARS),
+  corrections: atMost(correctionSchema, 5),
 });
 
 export type ProductionEvaluateInput = z.infer<typeof productionEvaluateInputSchema>;

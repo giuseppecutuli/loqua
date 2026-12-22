@@ -118,7 +118,7 @@ describe('recorded eval: assessment.evaluate', () => {
     const result = await gateway.call<AssessmentEvaluateInput, AssessmentEvaluation>({
       promptId: fixture.promptId,
       promptVersion: fixture.promptVersion,
-      tier: 'reason',
+      tier: 'fast',
       input,
       schema: assessmentEvaluationSchema,
     });

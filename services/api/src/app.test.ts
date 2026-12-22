@@ -776,7 +776,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'conversation.turn',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: {},
       }),
@@ -1263,7 +1263,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'missing.prompt',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: {},
       }),

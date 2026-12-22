@@ -38,7 +38,7 @@ export const productionFeedbackSchema = z.object({
       }),
     )
     .max(5),
-  natural: z.string().min(1).max(300).nullable(),
+  natural: z.string().min(1).max(1500).nullable(),
   comment: z.string().min(1).max(400).nullable(),
 });
 

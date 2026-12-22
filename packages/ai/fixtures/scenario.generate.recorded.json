@@ -1,6 +1,6 @@
 {
   "promptId": "scenario.generate",
-  "promptVersion": 1,
+  "promptVersion": 2,
   "input": {
     "targetLang": "en",
     "nativeLang": "it",

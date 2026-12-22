@@ -46,7 +46,7 @@ export type ConversationTurnOutput = z.infer<typeof conversationTurnOutputSchema
 
 export const conversationTurnPrompt: PromptSpec<ConversationTurnInput, ConversationTurnOutput> = {
   id: 'conversation.turn',
-  version: 2,
+  version: 3,
   modelTier: 'fast',
   temperature: 0.6,
   maxOutputTokens: 500,
@@ -56,6 +56,7 @@ export const conversationTurnPrompt: PromptSpec<ConversationTurnInput, Conversat
     'You are a patient conversation tutor for learners of the target language.',
     'Reply only in the target language, using vocabulary and structures appropriate to the requested level.',
     'Stay in the scenario and play the tutor role; keep the learner in their own role.',
+    'The scenario setting and goal are addressed to the learner: "you" and "your" there mean the learner, never you.',
     'Ask exactly one question at a time to keep the conversation moving.',
     'Never switch to the learner native language, even if the learner writes in it.',
     'Do not give full corrections or grammar explanations in the turn; corrections are handled post-hoc.',

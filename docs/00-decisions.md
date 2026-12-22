@@ -813,5 +813,9 @@ output, doubles its price at peak hours and charges cached prompt prefixes at 2%
 Prompts put shared data first and conversation history is append-only. Every prompt has an output
 cap. Cost logs use cached tokens and the time of the call; budget checks assume the peak rate.
 
-**Consequences.** Supersedes the model names of ADR-020. The live eval is still to be run: the
-provider account had no balance when this was written, so only recorded evals back the change.
+**Consequences.** Supersedes the model names of ADR-020.
+
+**Update 2026-12-22 (live eval).** Ratings no longer think: with the evidence asked for before the
+level, `assessment.evaluate` without thinking matched thinking on 22 synthetic answers (40/63 over three runs against
+14/21 exact, all within one level) at about a quarter of the cost and in 2 s instead of 7-25 s. Only the
+offline `item.review` still uses `reason`.

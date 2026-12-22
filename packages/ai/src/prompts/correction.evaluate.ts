@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
+import { atMost, optionalText } from '../output-schema.js';
 import type { PromptSpec } from '../types.js';
+
+/** Room for the rewrite of the longest practice answer (150 words). */
+export const MAX_NATURAL_CHARS = 1_500;
 
 export const correctionInputSchema = z.object({
   targetLang: z.string().min(2),
@@ -9,7 +13,7 @@ export const correctionInputSchema = z.object({
   proficiencyFramework: z.string().min(1),
   cefrLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']),
   learnerText: z.string().min(1).max(4000),
-  scenario: z.string().max(200).optional(),
+  scenario: z.string().max(600).optional(),
   // The rule bank for targetLang: the model may only cite these ids, and the server drops any
   // correction whose ruleId is not in this list.
   rules: z
@@ -33,10 +37,10 @@ export const correctionSchema = z.object({
 });
 
 export const correctionOutputSchema = z.object({
-  corrections: z.array(correctionSchema).max(8),
+  corrections: atMost(correctionSchema, 8),
   // A shorter, more direct way a proficient speaker would say the same thing; omitted when the
   // learner text is already natural.
-  natural: z.string().min(1).max(300).nullable().optional(),
+  natural: optionalText(MAX_NATURAL_CHARS).optional(),
 });
 
 export type CorrectionInput = z.infer<typeof correctionInputSchema>;

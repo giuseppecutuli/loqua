@@ -1,6 +1,6 @@
 # scenario.generate
 
-- **Version:** 1
+- **Version:** 2 (`setting` and `goal` address the learner as "you")
 - **Level scope:** A1-C1
 - **Tier:** fast
 - **Temperature:** 0.8 (variety; every draft is validated and deduplicated by code)

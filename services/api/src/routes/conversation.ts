@@ -29,6 +29,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
+import { dropOverlaps } from '../services/feedback/overlaps.js';
 import { acceptRephrasing } from '../services/feedback/rephrasing.js';
 import { maybeRecordStreakRepair } from '../services/gamification/streak-repair.js';
 import {
@@ -133,7 +134,7 @@ async function submitLearnerTurn(
   });
   const result = await deps.ai.call({
     promptId: 'conversation.turn',
-    promptVersion: 2,
+    promptVersion: 3,
     tier: 'fast',
     input: {
       targetLang: scenario.targetLang,
@@ -179,7 +180,7 @@ async function submitLearnerTurn(
     transcriptMeta: {
       latencyMs: Date.now() - startedAt,
       promptId: 'conversation.turn',
-      promptVersion: 2,
+      promptVersion: 3,
       tokensIn: result.meta.tokensIn,
       tokensOut: result.meta.tokensOut,
       costUsd: result.meta.costUsd,
@@ -559,7 +560,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
           schema: correctionOutputSchema,
           userId: user.id,
         });
-        for (const correction of result.data.corrections) {
+        for (const correction of dropOverlaps(result.data.corrections)) {
           if (corrections.length >= 5) break;
           if (!turn.content.includes(correction.span)) continue;
           if (!allowedRuleIds.has(correction.ruleId)) continue;

@@ -1,6 +1,6 @@
 {
   "promptId": "assessment.evaluate",
-  "promptVersion": 2,
+  "promptVersion": 3,
   "input": {
     "taskKind": "writing",
     "taskPrompt": "Write about a decision you made recently. Explain what you decided and why. Aim for about 60-120 words.",

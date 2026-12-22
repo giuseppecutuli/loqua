@@ -46,4 +46,4 @@ transcript) and `rules` (the target-language rule bank as `{id, title}[]`).
 
 ## Eval
 
-`pnpm eval:recorded` validates the golden output. The live runner is not implemented yet.
+`pnpm eval:recorded` validates the golden output. `pnpm eval` also runs it live on answers of 60-90 words.

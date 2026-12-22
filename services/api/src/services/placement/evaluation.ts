@@ -7,14 +7,18 @@ import {
 import { RULES } from '@loqua/content';
 import { mergeWritingEvaluations, type WritingEvaluation } from '@loqua/core';
 
+import { dropOverlaps } from '../feedback/overlaps.js';
+
 export function sanitizeEvaluation(evaluation: AssessmentEvaluation, text: string): WritingEvaluation {
   return {
     ...evaluation,
-    errors: evaluation.errors.filter(
-      (error) =>
-        text.includes(error.span) &&
-        error.ruleId !== null &&
-        RULES.some((rule) => rule.id === error.ruleId),
+    errors: dropOverlaps(
+      evaluation.errors.filter(
+        (error) =>
+          text.includes(error.span) &&
+          error.ruleId !== null &&
+          RULES.some((rule) => rule.id === error.ruleId),
+      ),
     ),
   };
 }
@@ -28,8 +32,8 @@ export async function evaluateSubmission(
   const [first, second] = await Promise.all([
     ai.call({
       promptId: 'assessment.evaluate',
-      promptVersion: 2,
-      tier: 'reason',
+      promptVersion: 3,
+      tier: 'fast',
       input,
       schema: assessmentEvaluationSchema,
       userId,
@@ -37,8 +41,8 @@ export async function evaluateSubmission(
     }),
     ai.call({
       promptId: 'assessment.evaluate',
-      promptVersion: 2,
-      tier: 'reason',
+      promptVersion: 3,
+      tier: 'fast',
       input,
       schema: assessmentEvaluationSchema,
       userId,
