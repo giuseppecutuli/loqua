@@ -7,26 +7,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const recorded = process.argv.includes('--recorded');
 
-if (!recorded) {
-  const hasKey = Boolean(process.env.GEMINI_API_KEY ?? process.env.OPENAI_API_KEY);
-  if (!hasKey) {
-    console.error('eval: live mode needs GEMINI_API_KEY or OPENAI_API_KEY; use --recorded');
-    process.exit(1);
-  }
-  console.error('eval: live runner is not implemented yet; use --recorded');
-  process.exit(1);
-}
+// Node runs the tools directly: a package-manager binary is not on every PATH.
+const [args, cwd] = recorded
+  ? [
+      ['node_modules/vitest/vitest.mjs', 'run', 'packages/ai/src/eval.recorded.test.ts', '--reporter=dot'],
+      root,
+    ]
+  : [['--import', 'tsx', 'scripts/eval-live.ts'], path.join(root, 'services/api')];
 
-const command = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm';
-const result = spawnSync(
-  command,
-  ['exec', 'vitest', 'run', 'packages/ai/src/eval.recorded.test.ts', '--reporter=dot'],
-  {
-    cwd: root,
-    stdio: 'inherit',
-    shell: false,
-    env: { ...process.env, CI: '1', NO_COLOR: '1' },
-  },
-);
+const result = spawnSync(process.execPath, args, {
+  cwd,
+  stdio: 'inherit',
+  env: { ...process.env, ...(recorded ? { CI: '1' } : {}), NO_COLOR: '1' },
+});
+if (result.error) console.error(`eval: ${result.error.message}`);
 
 process.exit(result.status ?? 1);
