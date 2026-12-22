@@ -261,7 +261,7 @@ export const CONVERSATION_SCENARIOS: readonly ConversationScenario[] = [
     level: 'B2',
     title: 'A Missed Connection',
     setting:
-      'A train station service desk after a delayed train made the learner miss a connection.',
+      'A train station service desk after a delayed train made you miss a connection.',
     goal: 'Explain what happened, ask about later trains, and request a refund or overnight help.',
     learnerRole: 'Passenger',
     tutorRole: 'Station assistant',
