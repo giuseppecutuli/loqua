@@ -1,4 +1,4 @@
-import { mediaFeedbackSchema, tasteProfileSchema } from '@loqua/core';
+import { mediaFeedbackSchema, mediaKindSchema, tasteProfileSchema } from '@loqua/core';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 
@@ -22,6 +22,7 @@ const tasteInputSchema = z.object({ taste: tasteProfileSchema });
 
 const recommendationQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(10).default(5),
+  kind: mediaKindSchema.optional(),
 });
 
 const feedbackInputSchema = mediaFeedbackSchema.extend({
@@ -62,9 +63,12 @@ export function createMediaRoutes(deps: MediaRoutesDeps): Hono<AppEnv> {
 
   app.get('/recommendations', async (c) => {
     const user = c.get('user');
-    const parsed = recommendationQuerySchema.safeParse({ limit: c.req.query('limit') });
+    const parsed = recommendationQuerySchema.safeParse({
+      limit: c.req.query('limit'),
+      kind: c.req.query('kind'),
+    });
     if (!parsed.success) return invalid(c);
-    return handle(c, () => listRecommendations(deps, user.id, parsed.data.limit));
+    return handle(c, () => listRecommendations(deps, user.id, parsed.data.limit, parsed.data.kind));
   });
 
   app.get('/progress', async (c) => {

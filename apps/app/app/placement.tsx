@@ -103,7 +103,11 @@ export default function PlacementScreen() {
   }
 
   return (
-    <Screen title={t('placement.title')} subtitle={t('placement.subtitle')}>
+    <Screen
+      title={t('placement.title')}
+      subtitle={t('placement.subtitle')}
+      revealEnd={placement.feedback !== null}
+    >
       <PlacementQuestionCard
         item={placement.session.item}
         progress={placement.session.progress}
@@ -111,6 +115,7 @@ export default function PlacementScreen() {
         feedback={placement.feedback}
         busy={placement.busy}
         error={placement.error}
+        allowUnknown
         onChoose={(optionId) => void placement.choose(optionId)}
         onAdvance={placement.advance}
       />

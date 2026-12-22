@@ -5,7 +5,7 @@ import {
   createSrsCard,
   generateUuidV7,
   countWords,
-  isAnswerAccepted,
+  isTypedAnswerCorrect,
   isProductionMode,
   masteryFromTheta,
   ratingForAttempt,
@@ -127,7 +127,7 @@ export async function recordSessionAttempt(
     : answerMode === 'mcq'
       ? input.optionId === item.correctOptionId
       : input.text !== undefined &&
-        item.options.some((option) => isAnswerAccepted(option.text, input.text ?? ''));
+        isTypedAnswerCorrect(item, input.text);
   const score = production ? production.feedback.score : correct ? 1 : 0;
   const topCorrection = production?.topCorrection ?? null;
   const now = deps.now();
@@ -292,7 +292,7 @@ export async function recordSessionAttempt(
     entry.id === sessionItem.id ? { ...entry, status: 'answered' as const } : entry,
   );
 
-  if (!correct && shouldTriggerErrorDrill(previousErrors)) {
+  if (!correct && session.kind !== 'assessment' && shouldTriggerErrorDrill(previousErrors)) {
     const used = new Set(updatedItems.map((entry) => entry.itemId));
     const drill = selectDrillItem(
       [...itemsById.values()].map((candidate) => ({

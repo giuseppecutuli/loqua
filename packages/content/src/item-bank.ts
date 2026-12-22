@@ -19,6 +19,10 @@ export interface FoundationItem {
   readonly topic: string;
   readonly register?: 'casual' | 'neutral' | 'formal';
   readonly tags: readonly string[];
+  /** Nudge for a stuck learner; never contains the answer. */
+  readonly clue?: string;
+  /** Typed gaps: the words offered as the last hint. */
+  readonly choices?: readonly string[];
 }
 
 export interface FoundationItemPack {

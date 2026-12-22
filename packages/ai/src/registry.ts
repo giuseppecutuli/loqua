@@ -3,6 +3,7 @@ import { contentGeneratePrompt } from './prompts/content.generate.js';
 import { conversationTurnPrompt } from './prompts/conversation.turn.js';
 import { correctionEvaluatePrompt } from './prompts/correction.evaluate.js';
 import { exerciseGeneratePrompt } from './prompts/exercise.generate.js';
+import { itemReviewPrompt } from './prompts/item.review.js';
 import { mediaExplainPrompt } from './prompts/media.explain.js';
 import { mediaGuidePrompt } from './prompts/media.guide.js';
 import { mediaReflectPrompt } from './prompts/media.reflect.js';
@@ -15,6 +16,8 @@ export interface RegisteredPrompt {
   readonly version: number;
   readonly modelTier: ModelTier;
   readonly temperature: number;
+  readonly maxOutputTokens: number;
+  readonly cacheable: boolean;
   readonly systemPrompt: string;
   readonly outputSchema: OutputParser<unknown>;
   parseInput(value: unknown): unknown;
@@ -27,6 +30,8 @@ function toRegistered<TInput, TOutput>(spec: PromptSpec<TInput, TOutput>): Regis
     version: spec.version,
     modelTier: spec.modelTier,
     temperature: spec.temperature,
+    maxOutputTokens: spec.maxOutputTokens,
+    cacheable: spec.cacheable ?? false,
     systemPrompt: spec.systemPrompt,
     outputSchema: {
       safeParse: (value) => {
@@ -51,6 +56,7 @@ const PROMPTS: readonly RegisteredPrompt[] = [
   toRegistered(productionEvaluatePrompt),
   toRegistered(exerciseGeneratePrompt),
   toRegistered(scenarioGeneratePrompt),
+  toRegistered(itemReviewPrompt),
 ];
 
 const REGISTRY = new Map(PROMPTS.map((prompt) => [`${prompt.id}@${prompt.version}`, prompt]));

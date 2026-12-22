@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { answerHintsSchema } from './hints.js';
 
 import { placementDecisionsSchema } from './placement-decisions.js';
 import { speakingResultSchema, speakingTaskSchema } from './speaking.js';
@@ -95,6 +96,10 @@ const assessmentItemBaseSchema = z.object({
   options: z.array(assessmentOptionSchema).min(0).max(5),
   correctOptionId: z.string().min(1).max(40),
   explanation: z.string().min(1).max(1500),
+  /** Nudge for a stuck learner; never contains the answer. */
+  clue: z.string().min(1).max(300).optional(),
+  /** Typed gaps: the words offered as the last hint. */
+  choices: z.array(z.string().min(1).max(500)).max(5).optional(),
 });
 
 export const assessmentItemSchema = assessmentItemBaseSchema.refine(
@@ -113,10 +118,9 @@ export function isPlacementItem(item: AssessmentItem): boolean {
   );
 }
 
-export const placementItemSchema = assessmentItemBaseSchema.omit({
-  correctOptionId: true,
-  explanation: true,
-});
+export const placementItemSchema = assessmentItemBaseSchema
+  .omit({ correctOptionId: true, explanation: true, clue: true, choices: true })
+  .extend({ hints: answerHintsSchema.optional() });
 
 export type PlacementItem = z.infer<typeof placementItemSchema>;
 
@@ -206,6 +210,9 @@ export const placementResultSchema = z.object({
 });
 
 export type PlacementResult = z.infer<typeof placementResultSchema>;
+
+/** "I don't know": scored as not correct, so nobody has to guess in the level check. */
+export const PLACEMENT_UNKNOWN_OPTION_ID = 'unknown';
 
 export const placementProgressSchema = z.object({
   answered: z.number().int().nonnegative(),
@@ -499,8 +506,10 @@ export function buildPlacementResult(state: PlacementState): PlacementResult {
       if (!entry.level) return [];
       return [{ skill: entry.skill, level: entry.level, theta: entry.theta }];
     });
+  // A skill cannot be both a priority and a strength.
+  const priorityIds = new Set(priorities.map((entry) => entry.skill));
   const strengths = withEvidence
-    .slice()
+    .filter((entry) => !priorityIds.has(entry.skill))
     .sort((a, b) => b.theta - a.theta || a.skill.localeCompare(b.skill))
     .slice(0, 3)
     .flatMap((entry) => {

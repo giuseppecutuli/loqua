@@ -800,3 +800,18 @@ speaker, which undermines listening practice.
 **Consequences.** Supersedes the browser-first TTS line of ADR-010. A one-off cost of ~52k
 characters for the current bank; changing model or voice invalidates the cache by design.
 
+
+---
+
+## ADR-028 - One text model, thinking only where it pays, prefix-cached prompts
+
+**Context.** DeepSeek's price list (checked 2026-12-21) no longer lists `deepseek-chat` or
+`deepseek-reasoner`: the affordable model is `deepseek-flash`. It thinks by default, bills that as
+output, doubles its price at peak hours and charges cached prompt prefixes at 2% of the input rate.
+
+**Decision.** All text tiers use `deepseek-flash` in JSON mode; only `reason` enables thinking.
+Prompts put shared data first and conversation history is append-only. Every prompt has an output
+cap. Cost logs use cached tokens and the time of the call; budget checks assume the peak rate.
+
+**Consequences.** Supersedes the model names of ADR-020. The live eval is still to be run: the
+provider account had no balance when this was written, so only recorded evals back the change.

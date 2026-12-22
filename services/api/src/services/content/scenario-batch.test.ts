@@ -85,7 +85,7 @@ function run(provider: AiProvider, specs: readonly ScenarioGenerationSpec[], max
     existing: CONVERSATION_SCENARIOS,
     language,
     batchId: 'scenario-test',
-    model: 'deepseek-chat',
+    model: 'deepseek-flash',
     concurrency: 2,
     now: () => new Date('2026-12-20T10:00:00.000Z'),
   });

@@ -1,11 +1,15 @@
 import {
   buildDailySession,
+  buildExam,
   dailyBacklogCap,
   generateUuidV7,
   canProcessAi,
   canUseVoice,
+  isProductionMode,
   type AssessmentItem,
   type ConsentRecord,
+  type ExamLevel,
+  type SessionBlockKind,
   type SessionConceptEvidence,
   type SessionLearnerModel,
   type SessionCandidate,
@@ -146,13 +150,69 @@ export async function ensureSession(
   });
   if (plan.items.length === 0) return null;
 
+  return createSession(
+    deps,
+    { userId, profileId, targetLang, kind: 'lesson' },
+    plan.items.map((item) => ({
+      itemId: item.itemId,
+      block: item.block,
+      rationale: item.rationale,
+      sourceType: item.sourceType,
+    })),
+    itemsById,
+  );
+}
+
+/** Every request starts a new exam: an interrupted one is not resumed, as with a paper exam. */
+export async function startExam(
+  deps: SessionDeps,
+  userId: string,
+  profileId: string,
+  targetLang: string,
+  level: ExamLevel,
+  consents: readonly ConsentRecord[],
+): Promise<LoadedSession | null> {
+  const itemsById = await loadItems(deps, userId, targetLang);
+  const attempts = await deps.sessions.listAttemptsSince(userId, EPOCH);
+  const exam = buildExam({
+    items: [...itemsById.values()].filter((item) =>
+      canServeItem(item, consents, deps.ai !== undefined),
+    ),
+    level,
+    seenItemIds: attempts.map((attempt) => attempt.itemId),
+    seed: `${userId}:${deps.now().toISOString()}`,
+  });
+  if (exam.length === 0) return null;
+  return createSession(
+    deps,
+    { userId, profileId, targetLang, kind: 'assessment' },
+    exam.map((item) => ({
+      itemId: item.id,
+      block: isProductionMode(item.answerMode) ? 'production' : 'input',
+      rationale: 'exam',
+      sourceType: 'foundation',
+    })),
+    itemsById,
+  );
+}
+
+interface PlannedItem {
+  readonly itemId: string;
+  readonly block: SessionBlockKind;
+  readonly rationale: string;
+  readonly sourceType: string;
+}
+
+async function createSession(
+  deps: SessionDeps,
+  owner: Pick<SessionRecord, 'userId' | 'profileId' | 'targetLang' | 'kind'>,
+  planned: readonly PlannedItem[],
+  itemsById: Map<string, AssessmentItem>,
+): Promise<LoadedSession> {
   const timestamp = deps.now().toISOString();
   const session: SessionRecord = {
     id: generateUuidV7(),
-    userId,
-    profileId,
-    targetLang,
-    kind: 'lesson',
+    ...owner,
     status: 'in_progress',
     startedAt: timestamp,
     endedAt: null,
@@ -165,7 +225,7 @@ export async function ensureSession(
     deletedAt: null,
   };
   await deps.sessions.createSession(session);
-  const sessionItems: SessionItemRecord[] = plan.items.map((item, index) => ({
+  const sessionItems: SessionItemRecord[] = planned.map((item, index) => ({
     id: generateUuidV7(),
     sessionId: session.id,
     itemId: item.itemId,
@@ -178,6 +238,6 @@ export async function ensureSession(
     answeredAt: null,
     createdAt: timestamp,
   }));
-  const inserted = await deps.sessions.addSessionItems(userId, session.id, sessionItems);
+  const inserted = await deps.sessions.addSessionItems(owner.userId, session.id, sessionItems);
   return { session, items: inserted, itemsById };
 }

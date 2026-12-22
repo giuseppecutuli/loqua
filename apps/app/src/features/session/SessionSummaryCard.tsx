@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   nextQuest,
   sessionEncouragement,
+  splitPassage,
   type GamificationSnapshot,
   type SessionEncouragement,
 } from '@loqua/core';
@@ -26,6 +27,7 @@ const ENCOURAGEMENT_KEYS: Record<SessionEncouragement, TranslationKey> = {
 export interface SessionSummaryCardProps {
   readonly results: SessionResults;
   readonly total: number;
+  readonly exam?: boolean;
   onAnother(): void;
   onTalk(): void;
   onDone(): void;
@@ -34,6 +36,7 @@ export interface SessionSummaryCardProps {
 export function SessionSummaryCard({
   results,
   total,
+  exam = false,
   onAnother,
   onTalk,
   onDone,
@@ -54,8 +57,8 @@ export function SessionSummaryCard({
   }, []);
 
   // A resumed session only knows the answers given on this screen; fall back to the total.
-  const answered = results.answered > 0 ? results.answered : total;
-  const correct = results.answered > 0 ? results.correct : total;
+  const answered = exam ? total : results.answered > 0 ? results.answered : total;
+  const correct = exam || results.answered > 0 ? results.correct : total;
   const encouragement = sessionEncouragement(correct, answered);
   const goal = gamification
     ? nextQuest([...gamification.quests, gamification.weeklyMission])
@@ -69,9 +72,9 @@ export function SessionSummaryCard({
           size={32}
           color={colors.primaryContrast}
         />
-        <Text style={styles.heroTitle}>{t('session.summary.title')}</Text>
+        <Text style={styles.heroTitle}>{t(exam ? 'exam.done' : 'session.summary.title')}</Text>
         <Text style={styles.score}>{t('session.summary.score', { correct, total: answered })}</Text>
-        <Text style={styles.heroBody}>{t(ENCOURAGEMENT_KEYS[encouragement])}</Text>
+        {exam ? null : <Text style={styles.heroBody}>{t(ENCOURAGEMENT_KEYS[encouragement])}</Text>}
         {gamification ? (
           <View style={styles.heroStats}>
             <Text style={styles.heroStat}>{t('today.xp', { xp: gamification.xpToday })}</Text>
@@ -83,7 +86,9 @@ export function SessionSummaryCard({
       </View>
 
       <Card>
-        <Text style={styles.sectionTitle}>{t('session.summary.nextGoal')}</Text>
+        {gamification ? (
+          <Text style={styles.sectionTitle}>{t('session.summary.nextGoal')}</Text>
+        ) : null}
         {goal ? (
           <View style={styles.goal}>
             <View style={styles.goalRow}>
@@ -100,11 +105,14 @@ export function SessionSummaryCard({
               label={t(QUEST_LABELS[goal.id] ?? 'gamification.quest.streak')}
             />
           </View>
-        ) : (
+        ) : gamification ? (
           <Text style={styles.body}>{t('session.summary.allGoals')}</Text>
-        )}
+        ) : null}
         <View style={styles.actions}>
-          <Button label={t('session.summary.another')} onPress={onAnother} />
+          <Button
+            label={t(exam ? 'exam.another' : 'session.summary.another')}
+            onPress={onAnother}
+          />
           <Button label={t('session.summary.talk')} variant="secondary" onPress={onTalk} />
           <Button label={t('session.backToday')} variant="ghost" onPress={onDone} />
         </View>
@@ -116,7 +124,7 @@ export function SessionSummaryCard({
           <Text style={styles.muted}>{t('session.summary.reviewHint')}</Text>
           {results.missed.map((item, index) => (
             <View key={`${item.prompt}-${index}`} style={styles.missed}>
-              <Text style={styles.body}>{item.prompt}</Text>
+              <Text style={styles.body}>{splitPassage(item.prompt).question}</Text>
               <Text style={styles.answer}>
                 {t('session.summary.correctAnswer', { answer: item.answer })}
               </Text>

@@ -52,6 +52,7 @@ export const scenarioGeneratePrompt: PromptSpec<ScenarioGenerateInput, ScenarioG
   version: 1,
   modelTier: 'fast',
   temperature: 0.8,
+  maxOutputTokens: 8_000,
   inputSchema: scenarioGenerateInputSchema,
   outputSchema: scenarioGenerateOutputSchema,
   systemPrompt: [

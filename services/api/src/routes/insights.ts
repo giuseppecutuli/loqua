@@ -1,3 +1,4 @@
+import { ALL_CONCEPTS, RULES } from '@loqua/content';
 import { buildWeekInsights } from '@loqua/core';
 import { Hono } from 'hono';
 
@@ -11,6 +12,9 @@ export interface InsightsRoutesDeps {
   readonly sessions: SessionStore;
   readonly now: () => Date;
 }
+
+/** Rule and concept ids are internal: the learner sees their titles. */
+const TITLES = new Map([...ALL_CONCEPTS, ...RULES].map((entry) => [entry.id, entry.title]));
 
 export function createInsightsRoutes(deps: InsightsRoutesDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -45,7 +49,11 @@ export function createInsightsRoutes(deps: InsightsRoutesDeps): Hono<AppEnv> {
         errorType: error.errorType,
       })),
     });
-    return c.json({ insights });
+    const errorHeatmap = insights.errorHeatmap.map((entry) => ({
+      ...entry,
+      title: TITLES.get(entry.ruleId ?? entry.errorType) ?? null,
+    }));
+    return c.json({ insights: { ...insights, errorHeatmap } });
   });
 
   return app;

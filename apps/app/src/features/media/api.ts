@@ -1,3 +1,4 @@
+import type { MediaKind } from '@loqua/core';
 import {
   mediaCandidateSchema,
   tasteProfileSchema,
@@ -181,12 +182,17 @@ export async function deleteMediaTaste(): Promise<boolean> {
   return booleanField(body, 'deleted') ?? false;
 }
 
-export async function fetchMediaRecommendations(limit = 5): Promise<{
+export async function fetchMediaRecommendations(
+  limit = 5,
+  kind: MediaKind | null = null,
+): Promise<{
   readonly taste: MediaTaste | null;
   readonly recommendations: readonly MediaRecommendationView[];
 }> {
   const body: unknown = await (
-    await request(`/v1/media/recommendations?limit=${encodeURIComponent(limit)}`)
+    await request(
+      `/v1/media/recommendations?limit=${encodeURIComponent(limit)}${kind ? `&kind=${kind}` : ''}`,
+    )
   ).json();
   const value = field(body, 'recommendations');
   if (!Array.isArray(value)) throw new Error('invalid_media_recommendations');

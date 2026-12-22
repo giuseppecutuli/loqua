@@ -1,6 +1,6 @@
 # correction.evaluate
 
-- **Version:** 4 (v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
+- **Version:** 5 (v5: `rule_bank` comes first in the user prompt, for the provider cache; v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
   the server drops any correction whose `ruleId` is not in that list. v4: optional `natural`, a
   shorter and more direct rewrite of the learner text, shown as "More natural" in the report when
   it differs from the original, is at most 3 words longer and passes the safety filters)

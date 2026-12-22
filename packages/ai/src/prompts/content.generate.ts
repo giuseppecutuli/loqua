@@ -75,6 +75,7 @@ export const contentGeneratePrompt: PromptSpec<ContentGenerateInput, ContentGene
   version: 1,
   modelTier: 'fast',
   temperature: 0.4,
+  maxOutputTokens: 6_000,
   inputSchema: contentGenerateInputSchema,
   outputSchema: contentGenerateOutputSchema,
   systemPrompt: [

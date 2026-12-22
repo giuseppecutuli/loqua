@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   buildConversationContext,
+  selectTurnsToCorrect,
   isPromptInjection,
   isUnsafeConversationText,
 } from '../src/conversation.js';
@@ -40,5 +41,25 @@ describe('conversation context window', () => {
     const context = buildConversationContext(turns, { maxRecentTurns: 8, maxChars: 1_000 });
     expect(context.truncated).toBe(true);
     expect(context.estimatedTokens).toBeLessThanOrEqual(250);
+  });
+});
+describe('selectTurnsToCorrect', () => {
+  const turns = (...texts: string[]) => texts.map((content) => ({ content }));
+
+  it('skips trivial and repeated answers and keeps the latest ones', () => {
+    const selected = selectTurnsToCorrect(
+      turns('I have went home.', 'Yes.', 'I like the tea.', 'OK, thanks!', 'i like the tea.', 'She go to work.', 'We was late.'),
+      3,
+      'en',
+    );
+    expect(selected.map((turn) => turn.content)).toEqual([
+      'I like the tea.',
+      'She go to work.',
+      'We was late.',
+    ]);
+  });
+
+  it('counts words in languages written without spaces', () => {
+    expect(selectTurnsToCorrect(turns('我昨天去了商店'), 3, 'zh')).toHaveLength(1);
   });
 });

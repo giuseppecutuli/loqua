@@ -2,9 +2,11 @@
 // Bundles the API (and the workspace packages it uses) into one ESM file that the Supabase
 // Edge Function imports. Deno runs Node built-ins through `node:` specifiers, and CommonJS
 // dependencies (pg) get a real `require` via createRequire.
+import { readFile } from 'node:fs/promises';
 import { builtinModules } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 import { build } from 'esbuild';
 
@@ -23,6 +25,27 @@ const nodePrefix = {
   },
 };
 
+// The hosted deploy API rejects large uploads (6.7 MB got HTTP 413), so the generated scenario
+// bank is embedded gzipped and unpacked once at startup.
+const MAX_BUNDLE_MB = 4.5;
+const compressedBank = {
+  name: 'compressed-bank',
+  setup(pluginBuild) {
+    pluginBuild.onLoad({ filter: /scenarios-generated\.json$/ }, async (args) => {
+      const bank = JSON.stringify(JSON.parse(await readFile(args.path, 'utf8')));
+      const packed = gzipSync(bank, { level: 9 }).toString('base64');
+      return {
+        loader: 'js',
+        contents: [
+          "import { Buffer } from 'node:buffer';",
+          "import { gunzipSync } from 'node:zlib';",
+          `export default JSON.parse(gunzipSync(Buffer.from('${packed}', 'base64')).toString('utf8'));`,
+        ].join('\n'),
+      };
+    });
+  },
+};
+
 const result = await build({
   entryPoints: [path.join(root, 'services/api/src/edge.ts')],
   outfile,
@@ -30,7 +53,9 @@ const result = await build({
   format: 'esm',
   platform: 'node',
   target: 'es2022',
-  minify: false,
+  // Identifiers stay readable in production stack traces.
+  minifyWhitespace: true,
+  minifySyntax: true,
   sourcemap: false,
   legalComments: 'none',
   // Optional native/runtime-specific modules pg probes for and never needs here.
@@ -47,11 +72,14 @@ const result = await build({
       'globalThis.global ??= globalThis;',
     ].join('\n'),
   },
-  plugins: [nodePrefix],
+  plugins: [nodePrefix, compressedBank],
   metafile: true,
   logLevel: 'warning',
 });
 const bytes = Object.values(result.metafile.outputs).reduce((sum, out) => sum + out.bytes, 0);
-console.log(
-  `edge bundle: ${path.relative(root, outfile)} (${(bytes / 1024 / 1024).toFixed(2)} MB)`,
-);
+const megabytes = bytes / 1024 / 1024;
+console.log(`edge bundle: ${path.relative(root, outfile)} (${megabytes.toFixed(2)} MB)`);
+if (megabytes > MAX_BUNDLE_MB) {
+  console.error(`edge bundle exceeds ${MAX_BUNDLE_MB} MB: the hosted deploy would be rejected`);
+  process.exit(1);
+}

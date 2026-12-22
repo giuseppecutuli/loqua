@@ -34,28 +34,38 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          height: 64 + insets.bottom,
-          paddingTop: 8,
-          paddingBottom: 8 + insets.bottom,
+          // Icon (28) + label (18) + item padding (10) + bar padding: less height clips the labels.
+          height: 72 + insets.bottom,
+          paddingTop: 6,
+          paddingBottom: 6 + insets.bottom,
         },
         tabBarLabelStyle: {
-          fontSize: typography.caption.fontSize - 1,
+          fontSize: typography.caption.fontSize - 2,
           fontWeight: '600',
         },
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{ title: t('nav.today'), tabBarIcon: tabIcon('today', 'today-outline') }}
+        options={{
+          title: t('nav.today'),
+          tabBarAccessibilityLabel: t('nav.today'),
+          tabBarIcon: tabIcon('today', 'today-outline'),
+        }}
       />
       <Tabs.Screen
         name="practice"
-        options={{ title: t('nav.practice'), tabBarIcon: tabIcon('barbell', 'barbell-outline') }}
+        options={{
+          title: t('nav.practice'),
+          tabBarAccessibilityLabel: t('nav.practice'),
+          tabBarIcon: tabIcon('barbell', 'barbell-outline'),
+        }}
       />
       <Tabs.Screen
         name="talk"
         options={{
           title: t('nav.talk'),
+          tabBarAccessibilityLabel: t('nav.talk'),
           tabBarIcon: tabIcon('chatbubbles', 'chatbubbles-outline'),
         }}
       />
@@ -63,12 +73,17 @@ export default function TabsLayout() {
         name="progress"
         options={{
           title: t('nav.progress'),
+          tabBarAccessibilityLabel: t('nav.progress'),
           tabBarIcon: tabIcon('stats-chart', 'stats-chart-outline'),
         }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: t('nav.settings'), tabBarIcon: tabIcon('settings', 'settings-outline') }}
+        options={{
+          title: t('nav.settings'),
+          tabBarAccessibilityLabel: t('nav.settings'),
+          tabBarIcon: tabIcon('settings', 'settings-outline'),
+        }}
       />
     </Tabs>
   );

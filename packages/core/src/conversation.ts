@@ -16,6 +16,8 @@ export const conversationViewSchema = z.object({
   level: cefrLevelSchema,
   status: z.enum(['planned', 'in_progress', 'completed', 'abandoned']),
   maxTurns: z.number().int().positive(),
+  goal: z.string().optional(),
+  targetPhrases: z.array(z.string()).optional(),
   turns: z.array(conversationTurnViewSchema),
 });
 
@@ -118,6 +120,30 @@ export type ConversationView = z.infer<typeof conversationViewSchema>;
 export type ConversationReply = z.infer<typeof conversationReplySchema>;
 export type ConversationScenarioView = z.infer<typeof conversationScenarioViewSchema>;
 
+const MIN_WORDS_TO_CORRECT = 3;
+
+/**
+ * The latest distinct learner turns worth an AI correction. "Yes" or "OK, thanks" would cost a
+ * call and leave nothing to learn from.
+ */
+export function selectTurnsToCorrect<T extends { readonly content: string }>(
+  learnerTurns: readonly T[],
+  limit: number,
+  locale: string,
+): readonly T[] {
+  const segmenter = new Intl.Segmenter(locale, { granularity: 'word' });
+  const seen = new Set<string>();
+  return learnerTurns
+    .filter((turn) => {
+      const key = turn.content.trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      const words = [...segmenter.segment(key)].filter((part) => part.isWordLike);
+      return words.length >= MIN_WORDS_TO_CORRECT;
+    })
+    .slice(-limit);
+}
+
 export interface ConversationContextTurn {
   readonly role: 'user' | 'tutor' | 'system';
   readonly content: string;
@@ -149,7 +175,7 @@ export function buildConversationContext(
       content: turn.content.trim(),
     }))
     .filter((turn) => turn.content.length > 0);
-  const maxRecentTurns = Math.max(1, Math.min(8, options.maxRecentTurns ?? 8));
+  const maxRecentTurns = Math.max(1, Math.min(40, options.maxRecentTurns ?? 8));
   const maxChars = Math.max(1_000, Math.min(12_000, options.maxChars ?? 6_000));
   const older = filtered.slice(0, Math.max(0, filtered.length - maxRecentTurns));
   const recent = filtered.slice(-maxRecentTurns);

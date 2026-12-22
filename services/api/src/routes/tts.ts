@@ -10,6 +10,7 @@ import { synthesizeSpeech, TtsError, type TtsSynthesizer, type TtsUsage } from '
 
 export interface TtsRoutesDeps {
   readonly tts?: TtsSynthesizer;
+  readonly liveTts?: TtsSynthesizer;
   readonly store: TtsAudioStore;
   readonly usage?: TtsUsage;
 }
@@ -47,7 +48,12 @@ export function createTtsRoutes(deps: TtsRoutesDeps): Hono<AppEnv> {
           voice: parsed.data.voice ?? 'default',
           userId: c.get('user').id,
         },
-        { synthesizer: deps.tts, store: deps.store, usage: deps.usage },
+        {
+          synthesizer: deps.tts,
+          liveSynthesizer: deps.liveTts,
+          store: deps.store,
+          usage: deps.usage,
+        },
       );
       return c.json({
         audioBase64: toBase64(result.audio),

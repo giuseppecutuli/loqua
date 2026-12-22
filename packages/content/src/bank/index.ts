@@ -1,5 +1,6 @@
 import type { FoundationItem, FoundationItemPack } from '../item-bank.js';
 import { CONCEPTS, type Concept } from '../knowledge-graph.js';
+import { applyRevisions, type ItemRevisions } from '../revisions.js';
 
 import { ASSESSMENT_A1A2_BANK } from './assessment-a1a2.js';
 import { ASSESSMENT_B1_BANK } from './assessment-b1.js';
@@ -33,6 +34,13 @@ import { M2_PRACTICE_C_BANK } from './m2-practice-c.js';
 import { M2_LISTENING_BANK } from './m2-listening.js';
 import { PRODUCTION_MODES_BANK } from './production-modes.js';
 import { READING_PRAGMATICS_BANK } from './reading-pragmatics.js';
+import REVISIONS_JSON from './revisions.json' with { type: 'json' };
+import { VOCAB_TOPICS_A2B1_BANK, VOCAB_TOPICS_A2B1_CONCEPTS } from './vocab-topics-a2b1.js';
+import { VOCAB_TOPICS_B2C1_BANK, VOCAB_TOPICS_B2C1_CONCEPTS } from './vocab-topics-b2c1.js';
+import { GRAMMAR_MORE_BANK, GRAMMAR_MORE_CONCEPTS } from './grammar-more.js';
+import { READING_MORE_BANK, READING_MORE_CONCEPTS } from './reading-more.js';
+import { LISTENING_LONG_BANK, LISTENING_LONG_CONCEPTS } from './listening-long.js';
+import { PRODUCTION_TOPICS_BANK, PRODUCTION_TOPICS_CONCEPTS } from './production-topics.js';
 import { VOCABULARY_BANK } from './vocabulary.js';
 
 export {
@@ -73,6 +81,18 @@ export {
   PRODUCTION_MODES_BANK,
   READING_PRAGMATICS_BANK,
   VOCABULARY_BANK,
+  PRODUCTION_TOPICS_BANK,
+  PRODUCTION_TOPICS_CONCEPTS,
+  LISTENING_LONG_BANK,
+  LISTENING_LONG_CONCEPTS,
+  READING_MORE_BANK,
+  READING_MORE_CONCEPTS,
+  GRAMMAR_MORE_BANK,
+  GRAMMAR_MORE_CONCEPTS,
+  VOCAB_TOPICS_B2C1_BANK,
+  VOCAB_TOPICS_B2C1_CONCEPTS,
+  VOCAB_TOPICS_A2B1_BANK,
+  VOCAB_TOPICS_A2B1_CONCEPTS,
 };
 
 export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
@@ -105,6 +125,12 @@ export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
   PRODUCTION_TASKS_MORE_BANK,
   LISTENING_MORE_BANK,
   GENERATED_BANK,
+  VOCAB_TOPICS_A2B1_BANK,
+  VOCAB_TOPICS_B2C1_BANK,
+  GRAMMAR_MORE_BANK,
+  READING_MORE_BANK,
+  LISTENING_LONG_BANK,
+  PRODUCTION_TOPICS_BANK,
 ];
 
 const ALL_CONCEPTS_BY_ID = new Map(
@@ -119,11 +145,27 @@ const ALL_CONCEPTS_BY_ID = new Map(
     ...LISTENING_MORE_CONCEPTS,
     ...PLAIN_SPEECH_CONCEPTS,
     ...EVERYDAY_VOCAB_CONCEPTS,
+    ...VOCAB_TOPICS_A2B1_CONCEPTS,
+    ...VOCAB_TOPICS_B2C1_CONCEPTS,
+    ...GRAMMAR_MORE_CONCEPTS,
+    ...READING_MORE_CONCEPTS,
+    ...LISTENING_LONG_CONCEPTS,
+    ...PRODUCTION_TOPICS_CONCEPTS,
   ].map((concept) => [concept.id, concept]),
 );
 
 export const ALL_CONCEPTS: readonly Concept[] = [...ALL_CONCEPTS_BY_ID.values()];
 
-export const FOUNDATION_ITEMS: readonly FoundationItem[] = FOUNDATION_BANKS.flatMap(
+const REVISIONS: ItemRevisions = REVISIONS_JSON;
+
+/** The banks as authored, before the editorial review. */
+export const SOURCE_ITEMS: readonly FoundationItem[] = FOUNDATION_BANKS.flatMap(
   (bank) => bank.items,
 );
+
+export const FOUNDATION_ITEMS: readonly FoundationItem[] = applyRevisions(SOURCE_ITEMS, REVISIONS);
+
+/** Items a review withdrew: copies already seeded must be retired, not left behind. */
+export const RETIRED_ITEM_IDS: readonly string[] = SOURCE_ITEMS.filter(
+  (item) => Object.hasOwn(REVISIONS, item.id) && REVISIONS[item.id]?.retire,
+).map((item) => item.id);

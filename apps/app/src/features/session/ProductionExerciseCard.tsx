@@ -8,7 +8,7 @@ import {
 import type { TranslationKey } from '@loqua/ui';
 import { colors, radii, spacing, typography } from '@loqua/ui';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
@@ -20,6 +20,9 @@ import { ConversationVoiceButton } from '../conversation/ConversationVoiceButton
 import type { SessionAnswer } from './api';
 import { ExerciseHeader } from './ExerciseHeader';
 
+/** From here up the task was mostly done: the tone is "nearly", not "wrong". */
+const ALMOST_SCORE = 0.5;
+
 export interface ProductionExerciseCardProps {
   readonly item: PlacementItem;
   readonly progress: PlacementStart['progress'];
@@ -30,6 +33,7 @@ export interface ProductionExerciseCardProps {
   readonly error: boolean;
   readonly errorCode: string | null;
   readonly phraseSaved: boolean;
+  readonly hints?: ReactNode;
   onChoose(answer: SessionAnswer): void;
   onSkip(): void;
   onAdvance(): void;
@@ -89,6 +93,7 @@ export function ProductionExerciseCard(props: ProductionExerciseCardProps) {
           <Text style={styles.hint}>
             {t(speaking ? 'session.production.speakHint' : 'session.production.writeHint')}
           </Text>
+          {props.hints}
           {speaking ? (
             <ConversationVoiceButton
               busy={busy}
@@ -150,10 +155,17 @@ function ProductionResult({
 }: ProductionResultProps) {
   const { t } = useProfile();
   const sample = feedback.correctAnswer;
+  const almost = !feedback.correct && production.score >= ALMOST_SCORE;
   return (
     <View style={styles.answer}>
-      <Text style={feedback.correct ? styles.correct : styles.wrong}>
-        {t(feedback.correct ? 'placement.feedback.correct' : 'placement.feedback.wrong')}
+      <Text style={feedback.correct ? styles.correct : almost ? styles.almost : styles.wrong}>
+        {t(
+          feedback.correct
+            ? 'placement.feedback.correct'
+            : almost
+              ? 'session.production.almost'
+              : 'placement.feedback.wrong',
+        )}
         {'  '}
         <Text style={styles.meta}>
           {t('session.production.score', { score: Math.round(production.score * 100) })}
@@ -324,6 +336,7 @@ const styles = StyleSheet.create({
   phraseMuted: { color: colors.text, fontWeight: '400' },
   icon: { padding: spacing.xs },
   correct: { color: colors.success, fontWeight: '700', fontSize: typography.body.fontSize },
+  almost: { color: colors.warning, fontWeight: '700', fontSize: typography.body.fontSize },
   wrong: { color: colors.danger, fontWeight: '700', fontSize: typography.body.fontSize },
   error: { color: colors.danger, fontSize: typography.body.fontSize },
 });

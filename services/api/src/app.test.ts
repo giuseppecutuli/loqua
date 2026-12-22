@@ -747,7 +747,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -776,7 +776,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'conversation.turn',
-        promptVersion: 1,
+        promptVersion: 2,
         tier: 'fast',
         input: {},
       }),
@@ -793,7 +793,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: { learnerText: 'x'.repeat(20_001) },
       }),
@@ -1236,7 +1236,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -1275,7 +1275,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 4,
+        promptVersion: 5,
         tier: 'fast',
         input: { learnerText: '' },
       }),
@@ -1928,6 +1928,26 @@ describe('placement assessment API', () => {
     });
     expect(unknown.status).toBe(400);
   });
+
+  it('accepts "I do not know" in the level check as a wrong answer', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const started = await app.request('/v1/assessments/placement/start', {
+      method: 'POST',
+      headers: authHeaders,
+    });
+    const start = startResponseSchema.parse(await started.json());
+    if (!start.item) throw new Error('missing item');
+    const response = await app.request(`/v1/assessments/${start.assessmentId}/answer`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ itemId: start.item.id, optionId: 'unknown' }),
+    });
+    expect(response.status).toBe(200);
+    const body = z
+      .object({ feedback: z.object({ correct: z.boolean() }) })
+      .parse(await response.json());
+    expect(body.feedback.correct).toBe(false);
+  });
 });
 
 describe('media API', () => {
@@ -1993,6 +2013,22 @@ describe('media API', () => {
 
     const after = await app.request('/v1/media/taste', { headers: authHeaders });
     expect(await after.json()).toEqual({ taste: null });
+  });
+
+  it('recommends titles before tastes are saved and filters by kind', async () => {
+    const { app } = createTestApp({ withProfile: true });
+    const response = await app.request('/v1/media/recommendations?limit=5&kind=book', {
+      headers: authHeaders,
+    });
+    expect(response.status).toBe(200);
+    const body = z
+      .object({
+        taste: z.null(),
+        recommendations: z.array(z.object({ media: z.object({ kind: z.string() }) })),
+      })
+      .parse(await response.json());
+    expect(body.recommendations.length).toBeGreaterThan(0);
+    expect(body.recommendations.every((entry) => entry.media.kind === 'book')).toBe(true);
   });
 
   it('returns region-legal deterministic recommendations and removes rejected titles', async () => {
@@ -2218,6 +2254,41 @@ describe('AI-scored speaking and writing session items', () => {
     expect(created.status).toBe(201);
     return sessionShape.parse(await created.json()).session;
   }
+
+  it('runs a mock exam at the chosen level without touching the daily session', async () => {
+    const grammar = Array.from({ length: 3 }, (_, index) => ({
+      ...writeItem,
+      id: `exam-grammar-${index}`,
+      skill: 'grammar' as const,
+      skillId: 'skill-en-grammar',
+      conceptId: `en.gram.exam_${index}`,
+      answerMode: 'mcq' as const,
+      clue: 'A clue nobody should see in an exam.',
+      options: [
+        { id: 'a', text: 'went' },
+        { id: 'b', text: 'gone' },
+      ],
+    }));
+    const { app } = createTestApp({ items: [...grammar, writeItem], withProfile: true });
+    const invalid = await app.request('/v1/sessions/exam', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ level: 'Z9' }),
+    });
+    expect(invalid.status).toBe(400);
+
+    const created = await app.request('/v1/sessions/exam', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ level: 'A2' }),
+    });
+    expect(created.status).toBe(201);
+    const raw: unknown = await created.json();
+    expect(raw).toMatchObject({ session: { mode: 'exam', total: 4 } });
+    expect(JSON.stringify(raw)).not.toContain('nobody should see');
+    const daily = await start(app);
+    expect(daily.id).not.toBe(sessionShape.parse(raw).session.id);
+  });
 
   it('scores a written answer with rule-checked corrections and keeps no free text', async () => {
     const { app, sessions, costs } = createTestApp({ items: [writeItem], withProfile: true });

@@ -11,11 +11,13 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { PromptText } from '../../components/PromptText';
 import { speakText } from '../../lib/speech';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
 import type { SessionAnswer } from './api';
 import { ExerciseHeader } from './ExerciseHeader';
+import { HintLadder } from './HintLadder';
 import { ProductionExerciseCard } from './ProductionExerciseCard';
 
 export interface SessionExerciseCardProps {
@@ -36,14 +38,28 @@ export interface SessionExerciseCardProps {
 }
 
 export function SessionExerciseCard(props: SessionExerciseCardProps) {
-  const { item, feedback, busy, onChoose, onAdvance } = props;
+  const { item, feedback, busy, onAdvance } = props;
   const { t } = useProfile();
   const [text, setText] = useState('');
-  const [tokens, setTokens] = useState<readonly string[]>([]);
+  // Positions in the word bank, not words: a sentence may use the same word twice.
+  const [picked, setPicked] = useState<readonly number[]>([]);
+
+  const [hintsShown, setHintsShown] = useState(0);
+  const onChoose = (answer: SessionAnswer) =>
+    props.onChoose({ ...answer, ...(hintsShown > 0 ? { hintUsed: true } : {}) });
+  const hints = feedback ? null : (
+    <HintLadder
+      hints={item.hints}
+      shown={hintsShown}
+      disabled={busy}
+      onReveal={() => setHintsShown((current) => current + 1)}
+    />
+  );
 
   useEffect(() => {
+    setHintsShown(0);
     setText('');
-    setTokens([]);
+    setPicked([]);
   }, [item.id]);
 
   if (isProductionMode(item.answerMode)) {
@@ -58,6 +74,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         error={props.error}
         errorCode={props.errorCode}
         phraseSaved={props.phraseSaved}
+        hints={hints}
         onChoose={onChoose}
         onSkip={props.onSkip}
         onAdvance={onAdvance}
@@ -77,6 +94,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         busy={busy}
         error={props.error}
         phraseSaved={props.phraseSaved}
+        hints={hints}
         onChoose={(optionId) => onChoose({ optionId })}
         onAdvance={onAdvance}
         onSavePhrase={() => props.onSavePhrase(feedback?.correctAnswer ?? '')}
@@ -85,13 +103,15 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
   }
 
   const isOrder = item.answerMode === 'order';
-  const answerText = isOrder ? tokens.join(' ') : text;
+  const isGap = item.prompt.includes('___');
+  const wordBank = item.wordBank ?? [];
+  const answerText = isOrder ? picked.map((index) => wordBank[index] ?? '').join(' ') : text;
   const canSubmit = answerText.trim().length > 0 && !busy && !feedback;
 
-  function toggleToken(token: string) {
-    if (feedback) return;
-    setTokens((current) =>
-      current.includes(token) ? current.filter((entry) => entry !== token) : [...current, token],
+  function toggleToken(index: number) {
+    if (feedback || busy) return;
+    setPicked((current) =>
+      current.includes(index) ? current.filter((entry) => entry !== index) : [...current, index],
     );
   }
 
@@ -106,7 +126,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
       <Text style={styles.skill}>
         {t('session.exercise.title')} - {item.cefrLevel}
       </Text>
-      <Text style={styles.question}>{item.prompt}</Text>
+      <PromptText prompt={item.prompt} />
 
       {item.audioText ? (
         <Button
@@ -117,32 +137,51 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
       ) : null}
 
       {isOrder ? (
-        <View style={styles.wrap}>
-          {(item.wordBank ?? []).map((token, index) => (
-            <Pressable
-              key={`${token}-${index}`}
-              accessibilityRole="button"
-              accessibilityLabel={token}
-              accessibilityState={{ selected: tokens.includes(token) }}
-              onPress={() => toggleToken(token)}
-              style={[styles.token, tokens.includes(token) ? styles.tokenSelected : null]}
-            >
-              <Text style={styles.tokenText}>{token}</Text>
-            </Pressable>
-          ))}
-        </View>
+        <>
+          <View
+            style={styles.composed}
+            accessibilityLabel={`${t('session.exercise.composed')}: ${answerText}`}
+          >
+            {picked.length === 0 ? (
+              <Text style={styles.composeHint}>{t('session.exercise.composeHint')}</Text>
+            ) : (
+              picked.map((index) => (
+                <WordToken
+                  key={index}
+                  word={wordBank[index] ?? ''}
+                  selected
+                  onPress={() => toggleToken(index)}
+                />
+              ))
+            )}
+          </View>
+          <View style={styles.wrap}>
+            {wordBank.map((word, index) =>
+              picked.includes(index) ? null : (
+                <WordToken key={index} word={word} onPress={() => toggleToken(index)} />
+              ),
+            )}
+          </View>
+        </>
       ) : (
         <TextInput
           testID="session-text-input"
           value={text}
           onChangeText={setText}
           editable={!busy && !feedback}
-          multiline
-          placeholder={t('session.exercise.placeholder')}
+          multiline={!isGap}
+          autoCapitalize={isGap ? 'none' : 'sentences'}
+          autoCorrect={false}
+          onSubmitEditing={isGap ? submit : undefined}
+          placeholder={t(
+            isGap ? 'session.exercise.gapPlaceholder' : 'session.exercise.placeholder',
+          )}
           placeholderTextColor={colors.textMuted}
-          style={styles.input}
+          style={[styles.input, isGap ? styles.gapInput : null]}
         />
       )}
+
+      {hints}
 
       {feedback ? (
         <View style={styles.feedback}>
@@ -171,6 +210,28 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
   );
 }
 
+function WordToken({
+  word,
+  selected = false,
+  onPress,
+}: {
+  readonly word: string;
+  readonly selected?: boolean;
+  onPress(): void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={word}
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={[styles.token, selected ? styles.tokenSelected : null]}
+    >
+      <Text style={styles.tokenText}>{word}</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   skill: {
     color: colors.primary,
@@ -178,12 +239,6 @@ const styles = StyleSheet.create({
     lineHeight: typography.caption.lineHeight,
     fontWeight: '700',
     textTransform: 'uppercase',
-  },
-  question: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
   },
   body: {
     color: colors.text,
@@ -201,8 +256,22 @@ const styles = StyleSheet.create({
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
   },
+  gapInput: { minHeight: 52 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  composed: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: spacing.sm,
+    minHeight: 60,
+    paddingVertical: spacing.sm,
+    borderBottomWidth: 2,
+    borderBottomColor: colors.border,
+  },
+  composeHint: { color: colors.textMuted, fontSize: typography.body.fontSize },
   token: {
+    minHeight: 44,
+    justifyContent: 'center',
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.md,

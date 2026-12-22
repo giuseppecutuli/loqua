@@ -19,6 +19,7 @@ export const SESSION_RATIONALE_CODES = [
   'production_practice',
   'fallback_foundation',
   'error_drill',
+  'exam',
 ] as const;
 
 export type SessionRationaleCode = (typeof SESSION_RATIONALE_CODES)[number];

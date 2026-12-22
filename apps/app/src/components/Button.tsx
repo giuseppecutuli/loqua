@@ -38,10 +38,10 @@ export function Button({ label, variant = 'primary', disabled, onPress, testID }
       borderColor={variant === 'secondary' ? colors.border : BACKGROUND[variant]}
       borderWidth={1}
       borderRadius={radii.pill}
-      height={layout.minTouchTarget}
+      height="auto"
       minHeight={layout.minTouchTarget}
       paddingHorizontal={spacing.lg}
-      paddingVertical={spacing.md}
+      paddingVertical={spacing.xs}
       opacity={disabled ? 0.5 : 1}
     >
       <Text

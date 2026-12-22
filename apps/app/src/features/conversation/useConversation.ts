@@ -34,7 +34,8 @@ export interface ConversationController {
   readonly done: boolean;
   readonly partialTranscript: string | null;
   readonly streaming: boolean;
-  send(text: string): Promise<void>;
+  /** Resolves to false when the turn was not delivered. */
+  send(text: string): Promise<boolean>;
   sendVoice(audioBase64: string, durationSec: number): Promise<void>;
   sendVoiceStreaming(): Promise<boolean>;
   stopVoiceStreaming(): void;
@@ -80,8 +81,8 @@ export function useConversation(id: string | null): ConversationController {
   }, [load]);
 
   const send = useCallback(
-    async (text: string) => {
-      if (!conversation || busy || done || text.trim().length === 0) return;
+    async (text: string): Promise<boolean> => {
+      if (!conversation || busy || done || text.trim().length === 0) return false;
       setBusy(true);
       setError(false);
       try {
@@ -89,8 +90,10 @@ export function useConversation(id: string | null): ConversationController {
         setConversation(reply.session);
         setHint(reply.hint);
         setDone(reply.done);
+        return true;
       } catch {
         setError(true);
+        return false;
       } finally {
         setBusy(false);
       }

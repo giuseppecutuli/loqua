@@ -1,10 +1,17 @@
-import type { PlacementFeedback, PlacementItem, PlacementStart } from '@loqua/core';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import {
+  PLACEMENT_UNKNOWN_OPTION_ID,
+  type PlacementFeedback,
+  type PlacementItem,
+  type PlacementStart,
+} from '@loqua/core';
 import { colors, radii, spacing, typography } from '@loqua/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { PromptText } from '../../components/PromptText';
 import { ProgressBar } from '../../components/ProgressBar';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText, stopSpeaking } from '../../lib/speech';
@@ -19,6 +26,9 @@ export interface PlacementQuestionCardProps {
   readonly busy: boolean;
   readonly error: boolean;
   readonly phraseSaved?: boolean;
+  /** Level check only: lets the learner skip a guess. */
+  readonly allowUnknown?: boolean;
+  readonly hints?: ReactNode;
   onChoose(optionId: string): void;
   onAdvance(): void;
   onSavePhrase?(): void;
@@ -33,12 +43,15 @@ export function PlacementQuestionCard({
   busy,
   error,
   phraseSaved = false,
+  allowUnknown = false,
+  hints,
   onChoose,
   onAdvance,
   onSavePhrase,
 }: PlacementQuestionCardProps) {
   const { t } = useProfile();
   const [speaking, setSpeaking] = useState(false);
+  const unknown = selected === PLACEMENT_UNKNOWN_OPTION_ID;
 
   useEffect(() => {
     stopSpeaking();
@@ -79,7 +92,7 @@ export function PlacementQuestionCard({
       <Text style={styles.skill}>
         {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
       </Text>
-      <Text style={styles.question}>{item.prompt}</Text>
+      <PromptText prompt={item.prompt} />
 
       {item.audioText ? (
         <Button
@@ -112,15 +125,43 @@ export function PlacementQuestionCard({
               ]}
             >
               <Text style={styles.optionText}>{option.text}</Text>
+              {isCorrect || isWrong ? (
+                <Ionicons
+                  name={isCorrect ? 'checkmark-circle' : 'close-circle'}
+                  size={20}
+                  color={isCorrect ? colors.success : colors.danger}
+                />
+              ) : null}
             </Pressable>
           );
         })}
       </View>
 
+      {hints}
+      {allowUnknown && !feedback ? (
+        <Button
+          testID="placement-unknown"
+          label={t('placement.unknown')}
+          variant="ghost"
+          onPress={() => onChoose(PLACEMENT_UNKNOWN_OPTION_ID)}
+          disabled={busy}
+        />
+      ) : null}
+
       {feedback ? (
         <View style={styles.feedback}>
-          <Text style={feedback.correct ? styles.correct : styles.wrong}>
-            {feedback.correct ? t('placement.feedback.correct') : t('placement.feedback.wrong')}
+          <Text
+            style={
+              feedback.correct ? styles.correct : unknown ? styles.feedbackNeutral : styles.wrong
+            }
+          >
+            {t(
+              feedback.correct
+                ? 'placement.feedback.correct'
+                : unknown
+                  ? 'placement.feedback.unknown'
+                  : 'placement.feedback.wrong',
+            )}
           </Text>
           <Text style={styles.body}>{feedback.explanation}</Text>
           {onSavePhrase ? (
@@ -169,12 +210,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textTransform: 'uppercase',
   },
-  question: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-  },
   options: {
     gap: spacing.sm,
   },
@@ -186,7 +221,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,
     minHeight: 44,
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
   },
   optionPressed: {
     backgroundColor: colors.surfaceMuted,
@@ -204,12 +241,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   optionText: {
+    flex: 1,
     color: colors.text,
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
   },
   feedback: {
     gap: spacing.sm,
+  },
+  feedbackNeutral: {
+    color: colors.text,
+    fontSize: typography.body.fontSize,
+    lineHeight: typography.body.lineHeight,
+    fontWeight: '700',
   },
   correct: {
     color: colors.success,

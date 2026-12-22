@@ -100,6 +100,7 @@ pnpm seed:demo             # local demo learner with history (--reset, --android
 pnpm content:coverage      # baseline item/level/skill coverage
 pnpm content:coverage:target # beta coverage gap report
 pnpm content:review           # 10% approved-item review sample
+pnpm content:audit            # offline AI review of the item bank (item.review); needs a key
 pnpm content:pack --apply=<manifest.json> | --rollback=<code> --to=<version>
 pnpm content:promote  # list/approve/reject pending generated items
 pnpm content:batch plan|generate|review|approve|reject # offline exercise.generate batches
@@ -229,7 +230,7 @@ production, widening RLS, or adding a third-party service/telemetry.
 
 ## AI rules
 
-- Default text provider is DeepSeek (`deepseek-chat`, `deepseek-reasoner`) for cost; Gemini
+- Default text provider is DeepSeek (`deepseek-flash`, thinking only on the `reason` tier) for cost; Gemini
   and OpenAI are optional fallbacks. Keep the price table in `packages/ai/src/cost.ts`.
 - Every prompt lives in `docs/prompts/<id>.md` and `packages/ai/prompts/<id>.ts` with
   `id`, `version`, `modelTier`, `temperature`, `outputSchema`.

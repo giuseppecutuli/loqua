@@ -6,6 +6,7 @@ export * from './rule-bank.js';
 export * from './scenarios.js';
 export * from './skills.js';
 export * from './item-bank.js';
+export * from './revisions.js';
 export * from './generation.js';
 export * from './media-catalog.js';
 export * from './bank/index.js';

@@ -69,7 +69,7 @@ try {
     },
     body: JSON.stringify({
       promptId: 'correction.evaluate',
-      promptVersion: 2,
+      promptVersion: 5,
       tier: 'fast',
       input: {
         targetLang: 'en',

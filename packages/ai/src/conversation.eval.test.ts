@@ -80,7 +80,7 @@ describe('conversation level eval set', () => {
   it('keeps a 10-turn conversation under the cost target', () => {
     const tokensIn = 10 * 1_200;
     const tokensOut = 10 * 240;
-    const costUsd = estimateCostUsd('deepseek-chat', tokensIn, tokensOut);
+    const costUsd = estimateCostUsd('deepseek-flash', tokensIn, tokensOut);
     expect(costUsd).toBeLessThanOrEqual(0.1);
     expect(costUsd).toBeGreaterThan(0);
   });

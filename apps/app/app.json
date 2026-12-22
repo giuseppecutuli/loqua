@@ -3,7 +3,7 @@
     "name": "Loqua",
     "slug": "loqua",
     "scheme": "loqua",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "app.loqua.mobile",
+      "versionCode": 2,
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"

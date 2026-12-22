@@ -1,13 +1,21 @@
+import { EXAM_LEVELS } from '@loqua/core';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
 import { errorResponse } from '../http.js';
 import { recordSessionAttempt, skipSessionItem } from '../services/session/attempt.js';
-import { ensureSession, loadItems, type SessionDeps } from '../services/session/planning.js';
+import {
+  ensureSession,
+  loadItems,
+  startExam,
+  type SessionDeps,
+} from '../services/session/planning.js';
 import { currentView } from '../services/session/view.js';
 
 export type SessionRoutesDeps = SessionDeps;
+
+const examSchema = z.object({ level: z.enum(EXAM_LEVELS) });
 
 const attemptSchema = z
   .object({
@@ -45,6 +53,30 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
     );
     if (!loaded) {
       return c.json(errorResponse('content_unavailable', 'No approved session items'), 503);
+    }
+    return c.json({ session: currentView(loaded.session, loaded.items, loaded.itemsById) }, 201);
+  });
+
+  app.post('/exam', async (c) => {
+    const user = c.get('user');
+    const parsed = examSchema.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) {
+      return c.json(errorResponse('invalid_request', 'Invalid exam level'), 400);
+    }
+    const snapshot = await deps.account.getSnapshot(user.id);
+    if (!snapshot.profile) {
+      return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
+    }
+    const loaded = await startExam(
+      deps,
+      user.id,
+      snapshot.profile.id,
+      snapshot.profile.targetLang,
+      parsed.data.level,
+      snapshot.consents,
+    );
+    if (!loaded) {
+      return c.json(errorResponse('content_unavailable', 'No approved exam items'), 503);
     }
     return c.json({ session: currentView(loaded.session, loaded.items, loaded.itemsById) }, 201);
   });

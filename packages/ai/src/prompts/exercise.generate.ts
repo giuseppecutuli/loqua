@@ -73,6 +73,7 @@ export const exerciseGeneratePrompt: PromptSpec<ExerciseGenerateInput, ExerciseG
   version: 1,
   modelTier: 'fast',
   temperature: 0.4,
+  maxOutputTokens: 8_000,
   inputSchema: exerciseGenerateInputSchema,
   outputSchema: exerciseGenerateOutputSchema,
   systemPrompt: [

@@ -1,8 +1,10 @@
 import {
+  defaultTasteProfile,
   deterministicExplanation,
   generateUuidV7,
   rankMedia,
   type MediaCandidate,
+  type MediaKind,
   type RankMediaRequest,
   type ScoredRecommendation,
 } from '@loqua/core';
@@ -24,6 +26,8 @@ import {
   type MediaServiceDeps,
 } from './context.js';
 
+const DEFAULT_REGION = 'IT';
+
 export interface RecommendationView {
   readonly recommendationId: string;
   readonly status: RecommendationStatus;
@@ -42,24 +46,24 @@ export async function listRecommendations(
   deps: MediaServiceDeps,
   userId: string,
   limit: number,
+  kind?: MediaKind,
 ): Promise<RecommendationList> {
   const { profile } = await requireProfile(deps, userId);
   const tasteRecord = await deps.media.getTasteProfile(profile.id);
-  if (!tasteRecord) {
-    return { taste: null, recommendations: [] };
-  }
-
-  const taste = toTaste(tasteRecord);
+  // Titles at the right level are useful before the learner says anything about their tastes.
+  const taste = tasteRecord ? toTaste(tasteRecord) : defaultTasteProfile(DEFAULT_REGION);
   const now = deps.now();
   const level = await resolveLevel(deps, userId, profile);
   const { weakConcepts, recentErrorTypes } = await loadWeakConcepts(deps, userId);
   const { history } = await loadHistory(deps, profile.id, profile.timezone);
-  const candidates = await loadCandidates(deps, profile.targetLang, taste.region, now);
+  const candidates = (await loadCandidates(deps, profile.targetLang, taste.region, now)).filter(
+    (candidate) => !kind || candidate.kind === kind,
+  );
 
   const request: RankMediaRequest = {
     targetLang: profile.targetLang,
     level,
-    tastes: taste,
+    tastes: kind ? { ...taste, formats: [kind] } : taste,
     weakConcepts,
     recentErrorTypes,
     region: taste.region,

@@ -1,6 +1,7 @@
 import {
   sessionAttemptResponseSchema,
   sessionViewSchema,
+  type ExamLevel,
   type SessionAttemptResponse,
   type SessionView,
 } from '@loqua/core';
@@ -11,10 +12,18 @@ export interface SessionAnswer {
   readonly optionId?: string;
   readonly text?: string;
   readonly audioBase64?: string;
+  readonly hintUsed?: boolean;
 }
 
 export async function startSession(): Promise<SessionView> {
   const body: unknown = await (await request('/v1/sessions', { method: 'POST' })).json();
+  return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
+}
+
+export async function startExam(level: ExamLevel): Promise<SessionView> {
+  const body: unknown = await (
+    await request('/v1/sessions/exam', { method: 'POST', body: JSON.stringify({ level }) })
+  ).json();
   return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
 }
 

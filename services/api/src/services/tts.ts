@@ -57,6 +57,8 @@ export interface SpeechRequest {
 
 export interface SpeechDeps {
   readonly synthesizer: TtsSynthesizer;
+  /** Cheaper model for text that has no stored audio yet (chat replies, learner sentences). */
+  readonly liveSynthesizer?: TtsSynthesizer;
   readonly store: TtsAudioStore;
   readonly usage?: TtsUsage;
 }
@@ -97,8 +99,12 @@ export async function synthesizeSpeech(
   input: SpeechRequest,
   deps: SpeechDeps,
 ): Promise<SpeechResult> {
-  const resolved = resolveSpeech(deps.synthesizer, input);
-  const cached = await deps.store.get(resolved.key);
+  const stored = resolveSpeech(deps.synthesizer, input);
+  const synthesizer = deps.liveSynthesizer ?? deps.synthesizer;
+  const resolved = resolveSpeech(synthesizer, input);
+  const cached =
+    (await deps.store.get(stored.key)) ??
+    (resolved.key === stored.key ? null : await deps.store.get(resolved.key));
   if (cached) {
     return {
       audio: cached.audio,
@@ -109,7 +115,7 @@ export async function synthesizeSpeech(
   }
 
   const characters = resolved.text.length;
-  const { model, provider } = deps.synthesizer;
+  const { model, provider } = synthesizer;
   const costUsd = estimateCostUsd(model, characters, 0);
   if (deps.usage && !(await deps.usage.budget.canSpend(costUsd, input.userId))) {
     throw new TtsError('budget_exceeded', 'Daily AI budget reached');
@@ -118,7 +124,7 @@ export async function synthesizeSpeech(
   const started = Date.now();
   let synthesized: { readonly audio: Uint8Array; readonly contentType: string };
   try {
-    synthesized = await deps.synthesizer.synthesize({
+    synthesized = await synthesizer.synthesize({
       text: resolved.text,
       voiceId: resolved.voiceId,
     });

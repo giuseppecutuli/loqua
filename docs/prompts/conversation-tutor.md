@@ -1,6 +1,6 @@
 # conversation.turn / conversation.opener
 
-- **Version:** 1
+- **Version:** 2 (append-only history, for the provider cache)
 - **Tier:** fast
 - **Temperature:** 0.7
 - **Max output:** 220 tokens
@@ -9,16 +9,17 @@
 - **Output schema:** plain streaming text (no JSON)
 - **Golden set:** `conversation.v1`
 
-## Implementation note (v1)
+## Implementation note (v2)
 
 Implemented in `packages/ai/src/prompts/conversation.turn.ts` and registered as
-`conversation.turn@1`. This note wins over the draft details below where they differ.
+`conversation.turn@2`. This note wins over the draft details below where they differ.
 
 - **Tier / temperature:** `fast`, `0.6`. Schema repairs are handled by the gateway (max 2).
 - **Input schema:** `conversationTurnInputSchema` — `targetLang`, `nativeLang`,
   `explanationMode`, `proficiencyFramework`, `level` (A1-C1), `scenario`
   (`id`, `title`, `setting`, `goal`, `learnerRole`, `tutorRole`, `targetPhrases`,
-  `openingLine`), `recentTurns` (max 8 `{ role: 'learner' | 'tutor', content }`), and
+  `openingLine`), `recentTurns` (max 40 `{ role: 'learner' | 'tutor', content }`, rendered one JSON object per line with the
+  learner message last), and
   `learnerMessage` (untrusted).
 - **Output schema:** `conversationTurnOutputSchema` — JSON object
   `{ reply: string, hint?: string }`. `reply` is required, 1-3 short sentences in the target

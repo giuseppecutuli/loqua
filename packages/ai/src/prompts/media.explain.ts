@@ -58,6 +58,8 @@ export const mediaExplainPrompt: PromptSpec<MediaExplainInput, MediaExplanation>
   version: 1,
   modelTier: 'fast',
   temperature: 0.3,
+  maxOutputTokens: 1_200,
+  cacheable: true,
   inputSchema: mediaExplainInputSchema,
   outputSchema: mediaExplanationSchema,
   systemPrompt: [

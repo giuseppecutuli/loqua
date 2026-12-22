@@ -107,18 +107,19 @@ they are not required to run the core loop.
 
 | Tier     | Primary                        | Fallback                  | Why                            |
 | -------- | ------------------------------ | ------------------------- | ------------------------------ |
-| fast     | DeepSeek `deepseek-chat`       | Gemini Flash-Lite         | cheapest credible JSON model   |
-| balanced | DeepSeek `deepseek-chat`       | Gemini Flash              | same price class, one provider |
-| reason   | DeepSeek `deepseek-reasoner`   | Gemini Flash / GPT-5-mini | correction and planning        |
+| fast     | DeepSeek `deepseek-flash`      | Gemini Flash-Lite         | cheapest credible JSON model   |
+| balanced | DeepSeek `deepseek-flash`      | Gemini Flash              | same price class, one provider |
+| reason   | `deepseek-flash` + thinking    | Gemini Flash / GPT-5-mini | correction and planning        |
 | stt      | AssemblyAI Universal-Streaming | Groq Whisper, Web Speech  | credits + quality              |
 | tts      | ElevenLabs `eleven_multilingual_v2` | device SpeechSynthesis | native neural voice, cached once per sentence |
 
-Indicative prices (USD, November 2026; verify price lists before release):
+Indicative prices (USD, DeepSeek checked 2026-12-21, the rest November 2026; verify price lists before release):
 
 | Model                        |        Input /1M | Output /1M |
 | ---------------------------- | ---------------: | ---------: |
-| DeepSeek `deepseek-chat`     |             0.28 |       0.42 |
-| DeepSeek `deepseek-reasoner` |             0.55 |       2.19 |
+| DeepSeek `deepseek-flash`, off-peak |      0.15 |       0.60 |
+| same, prompt-cache hit       |            0.003 |          — |
+| same, peak (weekdays 01-04 and 06-10 UTC) | x2  |         x2 |
 | Gemini 3.1 Flash-Lite        |             0.25 |       1.50 |
 | Gemini 3 Flash               |             0.50 |       3.00 |
 | GPT-4.1-mini                 |             0.40 |       1.60 |
@@ -219,6 +220,24 @@ Below 95%, block the prompt release.
   reflections). Never serve one learner's personalized output to another.
 - Media explanations are cached per `(media_id, level_band, taste_bucket)`; guides per
   `(media_id, level_band)`; both are invalidated on catalog changes.
+
+### 7.1 Spending less per call
+
+- **Provider prompt cache.** DeepSeek bills a repeated prompt prefix at 2% of the input price. The
+  user prompt therefore starts with what every learner shares (`rule_bank`,
+  `allowed_rule_ids`), and `conversation.turn` only appends to the previous turn's prompt.
+  `packages/ai/src/prompt-prefix.test.ts` fails if a change breaks this order.
+- **Thinking off** on `fast`/`balanced`: the provider enables it by default and bills it as output.
+- **`maxOutputTokens`** is required on every prompt and sent as `max_tokens`.
+- **Gateway cache.** `cacheable` prompts (correction, production, media explanation) are kept in
+  process for one hour, scoped per learner. Conversation and the double assessment rating never are.
+- **No call for nothing.** The conversation report skips repeated answers and those under 3 words.
+- **`ELEVENLABS_LIVE_MODEL`** (optional) voices text without stored audio with a cheaper model.
+
+Offline estimate (characters / 4, off-peak, prefix served from cache, assumed output of 250 tokens
+for ratings and 60 for a reply): correction $0.00034 -> $0.00016, production $0.00036 -> $0.00017,
+10-turn conversation $0.0016 -> $0.0005. The provider cache is best effort: measure the real hit
+rate with `usage.prompt_cache_hit_tokens`, exposed as `meta.tokensInCached`.
 
 ## 8. Batch and pre-generation
 

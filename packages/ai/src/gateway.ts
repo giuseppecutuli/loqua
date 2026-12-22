@@ -1,6 +1,6 @@
 import { canonicalize, sha256Hex } from '@loqua/core';
 
-import { estimateCostUsd, MODEL_BY_TIER } from './cost.js';
+import { estimateCostUsd, isPricedModel, MODEL_BY_TIER } from './cost.js';
 import { getPrompt, type RegisteredPrompt } from './registry.js';
 import type {
   AiCache,
@@ -44,6 +44,9 @@ export interface AiGateway {
   call<TInput, TOutput>(request: AiRequest<TInput, TOutput>): Promise<AiResult<TOutput>>;
 }
 
+/** Output assumed by the pre-call budget check; the real usage is recorded afterwards. */
+const ESTIMATED_TOKENS_OUT = 1_000;
+
 export function createGateway(options: GatewayOptions): AiGateway {
   const now = options.now ?? (() => Date.now());
 
@@ -77,7 +80,11 @@ export function createGateway(options: GatewayOptions): AiGateway {
           canonicalize({ promptId: request.promptId, promptVersion: request.promptVersion, input }),
         ));
 
-      const cached = await options.cache?.get(cacheKey);
+      // Scoped per learner and prompt: a caller-supplied key must never reach another learner's data.
+      const cache = prompt.cacheable ? options.cache : undefined;
+      const storageKey = [request.userId ?? '', request.promptId, request.promptVersion, cacheKey].join('|');
+
+      const cached = await cache?.get(storageKey);
       if (cached) {
         const parsed = request.schema.safeParse(cached.data);
         if (parsed.success) {
@@ -88,8 +95,12 @@ export function createGateway(options: GatewayOptions): AiGateway {
         }
       }
 
-      const estimatedTokensIn = Math.ceil(user.length / 4);
-      const estimatedUsd = estimateCostUsd(model, estimatedTokensIn, 400);
+      const estimatedTokensIn = Math.ceil((prompt.systemPrompt.length + user.length) / 4);
+      const estimatedUsd = estimateCostUsd(
+        model,
+        estimatedTokensIn,
+        Math.min(prompt.maxOutputTokens, ESTIMATED_TOKENS_OUT),
+      );
       if (options.budget && !(await options.budget.canSpend(estimatedUsd, request.userId ?? null))) {
         const blockedMeta: AiMeta = {
           provider: options.provider.name,
@@ -118,6 +129,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
       const startedAt = now();
       let tokensIn = 0;
       let tokensOut = 0;
+      let tokensInCached = 0;
       let costUsd = 0;
       let previousError: string | undefined;
       let providerName = options.provider.name;
@@ -132,6 +144,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
             model,
             tier: request.tier,
             temperature: prompt.temperature,
+            maxOutputTokens: prompt.maxOutputTokens,
             attempt,
             previousError,
             signal: request.signal,
@@ -144,12 +157,15 @@ export function createGateway(options: GatewayOptions): AiGateway {
             promptVersion: request.promptVersion,
             tokensIn,
             tokensOut,
+            tokensInCached,
             costUsd,
             latencyMs: now() - startedAt,
             cached: false,
             repairs: attempt,
             status: 'provider_error',
           };
+          // Earlier attempts were billed even though this one failed.
+          if (costUsd > 0) await options.budget?.record(costUsd, request.userId ?? null);
           await options.costSink?.record({
             ...meta,
             userId: request.userId ?? null,
@@ -167,7 +183,14 @@ export function createGateway(options: GatewayOptions): AiGateway {
         responseModel = response.model;
         tokensIn += response.tokensIn;
         tokensOut += response.tokensOut;
-        costUsd += estimateCostUsd(response.model, response.tokensIn, response.tokensOut);
+        tokensInCached += response.tokensInCached ?? 0;
+        // Providers may answer with a versioned model name; it must never be priced as free.
+        costUsd += estimateCostUsd(
+          isPricedModel(response.model) ? response.model : model,
+          response.tokensIn,
+          response.tokensOut,
+          { cachedTokensIn: response.tokensInCached, at: new Date(now()) },
+        );
 
         let parsedJson: unknown;
         try {
@@ -193,6 +216,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
           promptVersion: request.promptVersion,
           tokensIn,
           tokensOut,
+          tokensInCached,
           costUsd,
           latencyMs: now() - startedAt,
           cached: false,
@@ -206,7 +230,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
           inputHash: cacheKey,
           tier: request.tier,
         });
-        await options.cache?.set(cacheKey, { data: parsed.data, meta });
+        await cache?.set(storageKey, { data: parsed.data, meta });
         return { data: parsed.data, meta };
       }
 
@@ -217,6 +241,7 @@ export function createGateway(options: GatewayOptions): AiGateway {
         promptVersion: request.promptVersion,
         tokensIn,
         tokensOut,
+        tokensInCached,
         costUsd,
         latencyMs: now() - startedAt,
         cached: false,

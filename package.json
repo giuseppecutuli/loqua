@@ -58,6 +58,7 @@
     "content:review": "node tools/content/review.mjs",
     "content:promote": "node tools/content/promote.mjs",
     "content:batch": "pnpm --filter @loqua/api exec tsx scripts/content-batch.ts",
+    "content:audit": "pnpm --filter @loqua/api exec tsx scripts/content-audit.ts",
     "placement:timing": "node tools/content/placement-timing.mjs",
     "scenario:batch": "pnpm --filter @loqua/api exec tsx scripts/scenario-batch.ts",
     "content:pack": "node tools/content/packs.mjs",

@@ -103,6 +103,19 @@ export function isAnswerAccepted(expected: string, actual: string): boolean {
   return false;
 }
 
+/** Typed answers. Gaps test a form, so a near miss (write/wrote) is an error, not a typo. */
+export function isTypedAnswerCorrect(
+  item: { readonly options: readonly { readonly text: string }[]; readonly choices?: readonly string[] },
+  actual: string,
+): boolean {
+  if (!item.choices) return item.options.some((option) => isAnswerAccepted(option.text, actual));
+  const typed = withoutApostrophes(normalizeAnswerText(actual));
+  return (
+    typed.length > 0 &&
+    item.options.some((option) => withoutApostrophes(normalizeAnswerText(option.text)) === typed)
+  );
+}
+
 export function dailyBacklogCap(dailyMinutes: number): number {
   return Math.min(SRS_BACKLOG_HARD_CAP, Math.max(1, Math.round(2 * dailyMinutes)));
 }
