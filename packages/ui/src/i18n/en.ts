@@ -57,7 +57,7 @@ export const en: Catalog = {
   'today.streak': 'Streak: {days, plural, one {# day} other {# days}}',
   'today.xp': 'XP today: {xp}',
   'today.level': 'Level {level}',
-  'gamification.quest.streak': 'Complete today\'s session',
+  'gamification.quest.streak': "Complete today's session",
   'gamification.quest.correct': 'Correct answers',
   'gamification.quest.fast': 'Fast correct answers',
   'gamification.mission.consistency': '5 active days this week',
@@ -70,7 +70,8 @@ export const en: Catalog = {
   'practice.phrases.title': 'Your words',
   'practice.phrases.loading': 'Loading your words…',
   'practice.phrases.error': 'Could not load them. Tap to try again.',
-  'practice.phrases.empty': 'During sessions tap “Save phrase”: new words will land here, ready to replay.',
+  'practice.phrases.empty':
+    'During sessions tap “Save phrase”: new words will land here, ready to replay.',
   'practice.phrases.hint':
     '{count, plural, one {# saved phrase} other {# saved phrases}}. Tap the speaker to hear them and repeat aloud.',
   'practice.phrases.listen': 'Listen: {text}',
@@ -106,7 +107,8 @@ export const en: Catalog = {
   'talk.report.phrases': 'Useful phrases',
   'talk.report.empty': 'No errors to correct: nice.',
   'talk.report.natural': 'More natural',
-  'talk.report.naturalHint': 'How a native speaker would say it: shorter and more direct. Listen and repeat.',
+  'talk.report.naturalHint':
+    'How a native speaker would say it: shorter and more direct. Listen and repeat.',
   'talk.report.youSaid': 'You said',
   'talk.report.save': 'Save to your words',
   'talk.report.saved': 'Saved to your words',
@@ -130,13 +132,23 @@ export const en: Catalog = {
   'session.hint.opening': 'It starts like this: {text}',
   'session.hint.openingWords': 'It starts like this: {text} ({count} words in total)',
   'session.hint.choices': 'It is one of these: {text}',
+  'session.hint.translate': 'Show the translation',
+  'glossary.close': 'Close',
+  'glossary.translate': 'Show the translation',
+  'glossary.save': 'Save word',
+  'glossary.saved': 'Word saved',
+  'glossary.saveError': 'We could not save it. Try again.',
+  'glossary.withheld':
+    'This is the word the exercise asks about: see its meaning after you answer.',
+  'glossary.missing': 'Not in the dictionary: it may be a name. You can listen to it.',
   'session.exercise.gapPlaceholder': 'Type what is missing',
   'practice.media.all': 'All',
   'practice.media.movies': 'Films',
   'practice.media.seriesList': 'TV series',
   'practice.media.books': 'Books',
   'practice.media.section': 'Films, series and books',
-  'practice.media.tasteHint': 'Picked for your level. Tell us what you like for more personal picks.',
+  'practice.media.tasteHint':
+    'Picked for your level. Tell us what you like for more personal picks.',
   'practice.media.taste.add': 'Personalise my picks',
   'talk.leave': 'Back to situations',
   'talk.phrases': 'Phrases to try',
@@ -325,7 +337,8 @@ export const en: Catalog = {
   'progress.skills': 'Skills',
   'progress.events': 'Recent activity',
   'progress.week.title': 'This week',
-  'progress.week.summary': '{days, plural, one {# active day} other {# active days}} · {attempts} answers · {rate}% correct',
+  'progress.week.summary':
+    '{days, plural, one {# active day} other {# active days}} · {attempts} answers · {rate}% correct',
   'progress.week.xp': '{xp} XP',
   'progress.week.errors': '{errors, plural, one {# error} other {# errors}}',
   'progress.week.heatmap': 'Last 28 days',
@@ -354,11 +367,13 @@ export const en: Catalog = {
   'session.summary.keepGoing':
     'Mistakes are the fastest way to learn: you will review them soon, until they feel easy.',
   'session.summary.nextGoal': 'Next goal',
-  'session.summary.allGoals': 'You completed all of today’s goals. Every extra session strengthens memory.',
+  'session.summary.allGoals':
+    'You completed all of today’s goals. Every extra session strengthens memory.',
   'session.summary.another': 'Do another session',
   'session.summary.talk': 'Talk with the tutor',
   'session.summary.review': 'To review',
-  'session.summary.reviewHint': 'Read the right answer again: these will come back in your reviews.',
+  'session.summary.reviewHint':
+    'Read the right answer again: these will come back in your reviews.',
   'session.summary.correctAnswer': 'Right answer: {answer}',
   'session.savePhrase': 'Save phrase',
   'session.exercise.title': 'Exercise',
@@ -375,9 +390,11 @@ export const en: Catalog = {
   'session.production.skip': 'Skip this exercise',
   'session.production.error.tooShort': 'A bit too short: add a few words.',
   'session.production.error.tooLong': 'Too long: try saying it in fewer words.',
-  'session.production.error.budget': 'You have reached today’s AI limit. You can skip this exercise.',
+  'session.production.error.budget':
+    'You have reached today’s AI limit. You can skip this exercise.',
   'session.production.error.noSpeech': 'I didn’t hear anything. Try again or skip.',
-  'session.production.error.consent': 'This exercise needs AI and microphone consent (in Settings). You can skip it.',
+  'session.production.error.consent':
+    'This exercise needs AI and microphone consent (in Settings). You can skip it.',
   'session.production.error.generic': 'I couldn’t check your answer. Try again or skip.',
   'session.savedPhrase': 'Phrase saved',
   'session.empty': 'No exercises available right now.',
@@ -450,8 +467,7 @@ export const en: Catalog = {
   'practice.media.progress.finish': 'Mark as finished',
   'practice.media.progress.abandon': 'Abandon',
   'practice.media.reflection.title': 'Reflection',
-  'practice.media.reflection.hint':
-    'Write or tell what you understood, without looking back.',
+  'practice.media.reflection.hint': 'Write or tell what you understood, without looking back.',
   'practice.media.reflection.placeholder': 'Write your reflection...',
   'practice.media.reflection.words': '{count, plural, one {# word} other {# words}}',
   'practice.media.reflection.submit': 'Submit reflection',
@@ -464,8 +480,7 @@ export const en: Catalog = {
   'practice.media.reflection.nextFocus': 'Next time',
   'practice.media.reflection.xp': '+{xp} XP',
   'practice.media.plan.title': 'Your plan',
-  'practice.media.plan.weekly':
-    '{minutes, plural, one {# minute a week} other {# minutes a week}}',
+  'practice.media.plan.weekly': '{minutes, plural, one {# minute a week} other {# minutes a week}}',
   'practice.media.plan.continue': 'Continue the chosen title.',
   'practice.media.plan.start': 'Start a new title.',
   'practice.media.plan.empty': 'Choose a title to start.',

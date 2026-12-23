@@ -1,5 +1,7 @@
 import {
   isProductionMode,
+  testedWords,
+  tokenizeText,
   type PlacementFeedback,
   type PlacementItem,
   type PlacementStart,
@@ -11,8 +13,10 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
-import { PromptText } from '../../components/PromptText';
+import { LookupText, PromptText, type WordLookup } from '../../components/PromptText';
 import { speakText } from '../../lib/speech';
+import { useItemTranslation } from '../glossary/useItemTranslation';
+import { useOpenWord } from '../glossary/GlossaryProvider';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
 import type { SessionAnswer } from './api';
@@ -27,6 +31,8 @@ export interface SessionExerciseCardProps {
   readonly selected: string | null;
   readonly feedback: PlacementFeedback | null;
   readonly production: ProductionFeedback | null;
+  /** False in an exam: no hints, meanings or translations. */
+  readonly assisted: boolean;
   readonly busy: boolean;
   readonly error: boolean;
   readonly errorCode: string | null;
@@ -38,26 +44,42 @@ export interface SessionExerciseCardProps {
 }
 
 export function SessionExerciseCard(props: SessionExerciseCardProps) {
-  const { item, feedback, busy, onAdvance } = props;
+  const { item, assisted, feedback, busy, onAdvance } = props;
   const { t } = useProfile();
   const [text, setText] = useState('');
   // Positions in the word bank, not words: a sentence may use the same word twice.
   const [picked, setPicked] = useState<readonly number[]>([]);
 
+  const openWord = useOpenWord();
+  const translation = useItemTranslation(item);
+  const lookup: WordLookup | undefined = assisted
+    ? {
+        targetLang: item.targetLang,
+        level: item.cefrLevel,
+        withheld: feedback ? [] : testedWords(item),
+      }
+    : undefined;
+
   const [hintsShown, setHintsShown] = useState(0);
+  // Reading the translation once the answer is in is no longer help.
+  const [answeredHints, setAnsweredHints] = useState(0);
   const onChoose = (answer: SessionAnswer) =>
     props.onChoose({ ...answer, ...(hintsShown > 0 ? { hintUsed: true } : {}) });
-  const hints = feedback ? null : (
+  const hints = assisted ? (
     <HintLadder
-      hints={item.hints}
-      shown={hintsShown}
+      key={`${item.id}:${feedback ? 'answered' : 'open'}`}
+      hints={feedback ? undefined : item.hints}
+      translation={translation}
+      lookup={lookup}
+      shown={feedback ? answeredHints : hintsShown}
       disabled={busy}
-      onReveal={() => setHintsShown((current) => current + 1)}
+      onReveal={() => (feedback ? setAnsweredHints(1) : setHintsShown((current) => current + 1))}
     />
-  );
+  ) : null;
 
   useEffect(() => {
     setHintsShown(0);
+    setAnsweredHints(0);
     setText('');
     setPicked([]);
   }, [item.id]);
@@ -75,6 +97,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         errorCode={props.errorCode}
         phraseSaved={props.phraseSaved}
         hints={hints}
+        lookup={lookup}
         onChoose={onChoose}
         onSkip={props.onSkip}
         onAdvance={onAdvance}
@@ -95,6 +118,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         error={props.error}
         phraseSaved={props.phraseSaved}
         hints={hints}
+        lookup={lookup}
         onChoose={(optionId) => onChoose({ optionId })}
         onAdvance={onAdvance}
         onSavePhrase={() => props.onSavePhrase(feedback?.correctAnswer ?? '')}
@@ -115,6 +139,11 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
     );
   }
 
+  function lookUp(token: string) {
+    const form = tokenizeText(token).find((part) => part.isWord)?.text;
+    if (lookup && form) openWord({ ...lookup, form, withheld: false });
+  }
+
   function submit() {
     if (!canSubmit) return;
     onChoose({ text: answerText });
@@ -126,13 +155,13 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
       <Text style={styles.skill}>
         {t('session.exercise.title')} - {item.cefrLevel}
       </Text>
-      <PromptText prompt={item.prompt} />
+      <PromptText prompt={item.prompt} lookup={lookup} />
 
       {item.audioText ? (
         <Button
           label={t('item.listen')}
           variant="secondary"
-          onPress={() => speakText(item.audioText ?? '', item.targetLang)}
+          onPress={() => speakText(item.audioText ?? '', item.targetLang, { recorded: true })}
         />
       ) : null}
 
@@ -151,6 +180,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
                   word={wordBank[index] ?? ''}
                   selected
                   onPress={() => toggleToken(index)}
+                  onLongPress={() => lookUp(wordBank[index] ?? '')}
                 />
               ))
             )}
@@ -158,7 +188,12 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
           <View style={styles.wrap}>
             {wordBank.map((word, index) =>
               picked.includes(index) ? null : (
-                <WordToken key={index} word={word} onPress={() => toggleToken(index)} />
+                <WordToken
+                  key={index}
+                  word={word}
+                  onPress={() => toggleToken(index)}
+                  onLongPress={() => lookUp(word)}
+                />
               ),
             )}
           </View>
@@ -193,7 +228,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
               {t('session.exercise.answer', { answer: feedback.correctAnswer })}
             </Text>
           ) : null}
-          <Text style={styles.body}>{feedback.explanation}</Text>
+          <LookupText text={feedback.explanation} style={styles.body} lookup={lookup} />
           <Button
             label={props.phraseSaved ? t('session.savedPhrase') : t('session.savePhrase')}
             variant="secondary"
@@ -214,10 +249,12 @@ function WordToken({
   word,
   selected = false,
   onPress,
+  onLongPress,
 }: {
   readonly word: string;
   readonly selected?: boolean;
   onPress(): void;
+  onLongPress(): void;
 }) {
   return (
     <Pressable
@@ -225,6 +262,7 @@ function WordToken({
       accessibilityLabel={word}
       accessibilityState={{ selected }}
       onPress={onPress}
+      onLongPress={onLongPress}
       style={[styles.token, selected ? styles.tokenSelected : null]}
     >
       <Text style={styles.tokenText}>{word}</Text>

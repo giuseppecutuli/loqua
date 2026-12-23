@@ -50,7 +50,8 @@ packages/core             pure, deterministic domain, tested with Vitest
 packages/db/postgres      canonical Drizzle schema, migrations, repositories
 packages/ai               provider gateway, prompts, Zod schemas, cache, cost log
 packages/ui               Tamagui wrappers, design tokens, i18n catalogs
-packages/content          item bank, media catalog, CEFR descriptors, rule-bank, scenarios
+packages/content          item bank, media catalog, CEFR descriptors, rule-bank, scenarios,
+                          learner glossary and item translations
 supabase/migrations       Postgres migrations + RLS policies
 services/api              Hono API: AI gateway, export/delete, admin jobs (JWT-gated)
 services/api/src/services feature services: placement, session, notifications, events; no Hono
@@ -114,9 +115,9 @@ Rules: every call goes through this gateway, executed in `services/api` and invo
 the client with a Supabase JWT; no provider `fetch` or provider key in app code; invalid output
 never reaches the DB; `meta` is stored in `prompt_calls` server-side. Feature routes own
 their prompts; `/v1/ai/call` is not a general proxy: it allows only `correction.evaluate`,
-forces the `fast` tier, caps input at 20 KB, and still requires AI consent. TTS is
-browser-first; `POST /v1/tts` provides a provider-agnostic phrase audio cache when a
-synthesizer is configured, otherwise the client uses browser speech.
+forces the `fast` tier, caps input at 20 KB, and still requires AI consent. Listening
+exercises play stored recordings from `POST /v1/tts`; other text uses the device voice of the
+target language (ADR-027).
 
 ### 3.2 Repositories
 

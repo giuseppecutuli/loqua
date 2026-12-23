@@ -141,6 +141,7 @@ export default function SessionScreen() {
         selected={session.selected}
         feedback={session.feedback}
         production={session.production}
+        assisted={examLevel === null}
         busy={session.busy}
         error={session.error}
         errorCode={session.errorCode}

@@ -1,18 +1,44 @@
 import { splitPassage } from '@loqua/core';
 import { colors, radii, spacing, typography } from '@loqua/ui';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
+
+import { TappableText, type TappableTextProps } from '../features/glossary/TappableText';
+
+/** How words are looked up in an exercise; absent where help is not allowed (level check, exam). */
+export type WordLookup = Pick<TappableTextProps, 'targetLang' | 'level' | 'withheld'>;
+
+export interface PromptTextProps {
+  readonly prompt: string;
+  readonly lookup?: WordLookup;
+}
+
+export function LookupText({
+  text,
+  style,
+  lookup,
+}: {
+  readonly text: string;
+  readonly style?: StyleProp<TextStyle>;
+  readonly lookup?: WordLookup;
+}) {
+  return lookup ? (
+    <TappableText text={text} style={style} {...lookup} />
+  ) : (
+    <Text style={style}>{text}</Text>
+  );
+}
 
 /** The task of an exercise: a reading passage gets body text in its own box, the question stands out. */
-export function PromptText({ prompt }: { readonly prompt: string }) {
+export function PromptText({ prompt, lookup }: PromptTextProps) {
   const { passage, question } = splitPassage(prompt);
   return (
     <>
       {passage ? (
         <View style={styles.passage}>
-          <Text style={styles.body}>{passage}</Text>
+          <LookupText text={passage} style={styles.body} lookup={lookup} />
         </View>
       ) : null}
-      <Text style={styles.question}>{question}</Text>
+      <LookupText text={question} style={styles.question} lookup={lookup} />
     </>
   );
 }

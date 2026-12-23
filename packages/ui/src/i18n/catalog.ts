@@ -105,7 +105,8 @@ export const it = {
   'talk.report.phrases': 'Frasi utili',
   'talk.report.empty': 'Nessun errore da correggere: bene.',
   'talk.report.natural': 'Più naturale',
-  'talk.report.naturalHint': 'Come lo direbbe un madrelingua: più breve e diretto. Ascoltalo e ripetilo.',
+  'talk.report.naturalHint':
+    'Come lo direbbe un madrelingua: più breve e diretto. Ascoltalo e ripetilo.',
   'talk.report.youSaid': 'Hai detto',
   'talk.report.save': 'Salva tra le tue parole',
   'talk.report.saved': 'Salvata tra le tue parole',
@@ -254,13 +255,23 @@ export const it = {
   'session.hint.opening': 'Inizia così: {text}',
   'session.hint.openingWords': 'Inizia così: {text} ({count} parole in tutto)',
   'session.hint.choices': 'È una di queste: {text}',
+  'session.hint.translate': 'Mostra la traduzione',
+  'glossary.close': 'Chiudi',
+  'glossary.translate': 'Mostra la traduzione',
+  'glossary.save': 'Salva parola',
+  'glossary.saved': 'Parola salvata',
+  'glossary.saveError': 'Non siamo riusciti a salvarla. Riprova.',
+  'glossary.withheld':
+    'È proprio la parola dell’esercizio: scopri il significato dopo la risposta.',
+  'glossary.missing': 'Non è nel dizionario: potrebbe essere un nome proprio. Puoi ascoltarla.',
   'session.exercise.gapPlaceholder': 'Scrivi cosa manca',
   'practice.media.all': 'Tutti',
   'practice.media.movies': 'Film',
   'practice.media.seriesList': 'Serie TV',
   'practice.media.books': 'Libri',
   'practice.media.section': 'Film, serie e libri',
-  'practice.media.tasteHint': 'Scelti per il tuo livello. Dicci cosa ti piace per consigli più tuoi.',
+  'practice.media.tasteHint':
+    'Scelti per il tuo livello. Dicci cosa ti piace per consigli più tuoi.',
   'practice.media.taste.add': 'Personalizza i consigli',
   'talk.leave': 'Torna alle situazioni',
   'talk.phrases': 'Frasi da provare',
@@ -326,7 +337,8 @@ export const it = {
   'progress.skills': 'Competenze',
   'progress.events': 'Attività recenti',
   'progress.week.title': 'Questa settimana',
-  'progress.week.summary': '{days, plural, one {# giorno attivo} other {# giorni attivi}} · {attempts} risposte · {rate}% corrette',
+  'progress.week.summary':
+    '{days, plural, one {# giorno attivo} other {# giorni attivi}} · {attempts} risposte · {rate}% corrette',
   'progress.week.xp': '{xp} XP',
   'progress.week.errors': '{errors, plural, one {# errore} other {# errori}}',
   'progress.week.heatmap': 'Ultimi 28 giorni',
@@ -350,7 +362,8 @@ export const it = {
   'session.backToday': 'Torna a Oggi',
   'session.summary.title': 'Sessione completata!',
   'session.summary.score': '{correct} su {total} giuste',
-  'session.summary.perfect': 'Perfetto, nessun errore! La prossima sessione alzerà un po’ il livello.',
+  'session.summary.perfect':
+    'Perfetto, nessun errore! La prossima sessione alzerà un po’ il livello.',
   'session.summary.great': 'Ottimo lavoro! Ancora un ripasso e questi concetti saranno tuoi.',
   'session.summary.keepGoing':
     'Gli errori sono il modo più veloce per imparare: li ripasserai presto, finché non diventano facili.',
@@ -377,9 +390,11 @@ export const it = {
   'session.production.skip': 'Salta questo esercizio',
   'session.production.error.tooShort': 'Un po’ troppo breve: aggiungi qualche parola.',
   'session.production.error.tooLong': 'Troppo lungo: prova a dirlo in meno parole.',
-  'session.production.error.budget': 'Hai raggiunto il limite AI di oggi. Puoi saltare questo esercizio.',
+  'session.production.error.budget':
+    'Hai raggiunto il limite AI di oggi. Puoi saltare questo esercizio.',
   'session.production.error.noSpeech': 'Non ho sentito nulla. Riprova o salta.',
-  'session.production.error.consent': 'Per questo esercizio servono i consensi AI e microfono (in Impostazioni). Puoi saltarlo.',
+  'session.production.error.consent':
+    'Per questo esercizio servono i consensi AI e microfono (in Impostazioni). Puoi saltarlo.',
   'session.production.error.generic': 'Non sono riuscito a valutare la risposta. Riprova o salta.',
   'session.savedPhrase': 'Frase salvata',
   'session.empty': 'Nessun esercizio disponibile per ora.',
@@ -406,7 +421,8 @@ export const it = {
     'Si supera con il 60% di risposte giuste. È un allenamento, non un certificato. Le domande saltate contano come sbagliate.',
   'item.listen': 'Ascolta',
   'item.stop': 'Ferma audio',
-  'practice.immersion': 'Scopri cosa guardare o leggere, ripassa le tue parole e mettiti alla prova.',
+  'practice.immersion':
+    'Scopri cosa guardare o leggere, ripassa le tue parole e mettiti alla prova.',
   'practice.media.subtitle': 'Film, serie e libri al tuo livello.',
   'practice.media.taste.title': 'I tuoi gusti',
   'practice.media.taste.edit': 'Modifica gusti',
@@ -452,8 +468,7 @@ export const it = {
   'practice.media.progress.finish': 'Segna come completato',
   'practice.media.progress.abandon': 'Abbandona',
   'practice.media.reflection.title': 'Riflessione',
-  'practice.media.reflection.hint':
-    'Scrivi o racconta cosa hai capito, senza guardare indietro.',
+  'practice.media.reflection.hint': 'Scrivi o racconta cosa hai capito, senza guardare indietro.',
   'practice.media.reflection.placeholder': 'Scrivi la tua riflessione...',
   'practice.media.reflection.words': '{count, plural, one {# parola} other {# parole}}',
   'practice.media.reflection.submit': 'Invia riflessione',
