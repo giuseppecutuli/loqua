@@ -101,6 +101,7 @@ pnpm android         # Android via Expo Go
 pnpm android:doctor  # Android SDK/adb/emulator/JDK/AVD preflight
 pnpm android:reverse # map emulator localhost ports to the host
 pnpm android:build   # Android development build (expo run:android)
+pnpm android:apk     # standalone APK in dist/ for phones (--emulator, --store)
 pnpm android:dev     # Metro for the installed dev build
 pnpm web             # Web build/dev
 pnpm api:dev         # Hono API (JWT/JWKS, export/delete, DeepSeek gateway)

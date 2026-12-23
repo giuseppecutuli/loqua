@@ -11,6 +11,7 @@
     "dev": "pnpm --filter @loqua/app dev",
     "android": "pnpm --filter @loqua/app android",
     "android:build": "pnpm --filter @loqua/app android:build",
+    "android:apk": "node tools/android/apk.mjs",
     "android:dev": "pnpm --filter @loqua/app android:dev",
     "android:doctor": "node tools/android/doctor.mjs",
     "android:reverse": "node tools/android/reverse.mjs",
