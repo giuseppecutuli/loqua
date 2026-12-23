@@ -37,6 +37,9 @@ export function createGamificationRoutes(deps: GamificationRoutesDeps): Hono<App
       mode: snapshot.profile.streakMode,
       activeDays: [
         ...new Set(attempts.map((attempt) => dayKey(new Date(attempt.createdAt), timeZone))),
+        ...xpEvents
+          .filter((event) => event.sourceType === 'word')
+          .map((event) => dayKey(new Date(event.createdAt), timeZone)),
         ...(conversationTurns > 0 ? [today] : []),
       ],
       repairDays: xpEvents

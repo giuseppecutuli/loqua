@@ -1,0 +1,2 @@
+ALTER TABLE "srs_cards" DROP CONSTRAINT "srs_cards_source_type_check";--> statement-breakpoint
+ALTER TABLE "srs_cards" ADD CONSTRAINT "srs_cards_source_type_check" CHECK ("srs_cards"."source_type" in ('item','saved_phrase','media_phrase','word'));

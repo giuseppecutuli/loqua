@@ -13,6 +13,7 @@ import { TamaguiProvider } from 'tamagui';
 
 import { completeAuthRedirect } from '../src/lib/auth-link';
 import { trackEvent } from '../src/features/events/api';
+import { GlossaryProvider } from '../src/features/glossary/GlossaryProvider';
 import { markNotificationSent } from '../src/features/notifications/api';
 import { ensureNotificationHandler } from '../src/lib/notifications';
 import { ProfileProvider } from '../src/providers/ProfileProvider';
@@ -60,13 +61,15 @@ export default function RootLayout() {
     <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
       <SafeAreaProvider>
         <ProfileProvider>
-          <StatusBar style="dark" />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.background },
-            }}
-          />
+          <GlossaryProvider>
+            <StatusBar style="dark" />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.background },
+              }}
+            />
+          </GlossaryProvider>
         </ProfileProvider>
       </SafeAreaProvider>
     </TamaguiProvider>

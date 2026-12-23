@@ -1,5 +1,6 @@
 import type { CurriculumPlan, GamificationSnapshot } from '@loqua/core';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 
 import { useCurriculumPlan } from '../curriculum/useCurriculumPlan';
 import { trackEvent } from '../events/api';
@@ -20,11 +21,20 @@ export function useToday(): TodayController {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
-    void fetchGamification()
-      .then(setGamification)
-      .catch(() => setGamification(null));
-  }, []);
+  // Points earned in a session or with the words must show when the learner comes back here.
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      void fetchGamification()
+        .then((next) => {
+          if (active) setGamification(next);
+        })
+        .catch(() => undefined);
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
 
   const today = new Date().toISOString().slice(0, 10);
   const planDay = plan?.days.find((day) => day.date === today) ?? plan?.days[0] ?? null;

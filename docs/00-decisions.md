@@ -718,6 +718,7 @@ limited to web and Android. Store, test, and ops docs no longer mention iOS/desk
 learner segment.
 
 ---
+
 ## ADR-026 - Serverless deploy: the Hono API runs as a Supabase Edge Function
 
 **Context.** The learner wants no dedicated server to run. Supabase already hosts Auth, Postgres
@@ -792,14 +793,16 @@ speaker, which undermines listening practice.
 - Audio is content, not learner data: stored once per `sha256(lang, provider:model:voice, text)`
   in `tts_audio` (Postgres, RLS on, no client grants) and shared by every learner.
 - Bank listening sentences are pre-generated offline (`pnpm tts:warm --apply`, resumable,
-  `--max-chars` cap); dynamic text (conversation turns, saved phrases) is generated on first play.
+  `--max-credits` cap), with the half-price Flash model except for sentences with digits. Dynamic
+  text (suggested answers, reports, saved phrases, tutor turns) is read
+  by the device voice of the target language, with no API call.
 - Live synthesis goes through the AI budget guard and is logged in `ai_calls` (`tts.synthesize`).
-- The client always falls back to the device voice (offline, signed out, budget, provider error,
-  >6 s wait).
+- Each source falls back to the other: recordings to the device voice (offline, signed out, budget,
+  provider error, >6 s wait), dynamic text to the API when the device has no voice for the language.
+  Text is never read with the voice of another language.
 
 **Consequences.** Supersedes the browser-first TTS line of ADR-010. A one-off cost of ~52k
 characters for the current bank; changing model or voice invalidates the cache by design.
-
 
 ---
 
@@ -819,3 +822,60 @@ cap. Cost logs use cached tokens and the time of the call; budget checks assume 
 level, `assessment.evaluate` without thinking matched thinking on 22 synthetic answers (40/63 over three runs against
 14/21 exact, all within one level) at about a quarter of the cost and in 2 s instead of 7-25 s. Only the
 offline `item.review` still uses `reason`.
+
+---
+
+## ADR-029 - Word meanings and task translations ship with the app
+
+**Context.** Learners get stuck on a word or a whole sentence during an exercise. Free dictionary
+APIs are unreliable, and their definitions are written for native speakers. A live AI call for
+every tap would be slow and paid.
+
+**Decision.**
+
+- `packages/content/glossary/<target>-<native>.json` holds our own learner's dictionary:
+  translation, simple definition and example for each sense, plus irregular forms. Regular endings
+  are resolved in `packages/core/src/glossary.ts`.
+- `packages/content/translations/<target>-<native>.json` holds one translation per bank item. Both
+  files are bundled with the app and loaded on first use: no network, no cost.
+- Any word in an exercise, its feedback, a tutor turn or a report opens a small card on tap, with no
+  visual marking. In answer options and word tiles a tap keeps answering and a long press opens it.
+- A1-A2 texts show the translation first; from B1 the simple definition comes first.
+- Vocabulary gaps withhold the meaning of the options, and usage items that of the word tested,
+  until the answer is in. The level check and exams offer neither meanings nor translations.
+- The translation is the last step of the hint ladder, so it counts as a hint. Looking up a word
+  does not.
+
+**Consequences.** New bank items need a translation and new words an entry:
+`packages/content/test/glossary.test.ts` fails otherwise. Items generated for one learner have no
+translation, and words missing from the dictionary can only be listened to. A second native language
+needs its own pair of files and a line in `apps/app/src/features/glossary/data.ts`.
+
+---
+
+## ADR-030 - Essential words are practised every day
+
+**Context.** The item bank trains grammar and skills well, but words were only met by chance. A
+learner needs roughly the 3,000 most used words to follow everyday English.
+
+**Decision.**
+
+- `packages/content/words/<target>.json` holds the path: 3,000 verbs, nouns, adjectives and adverbs
+  of our dictionary, most used first, plus the other dictionary words, practised only when saved.
+  Grammar words, slang and sensitive words are left out of the path.
+- The order comes from the OpenSubtitles 2018 frequency list by Hermit Dave
+  (github.com/hermitdave/FrequencyWords, content under CC BY-SA 4.0). Only the order is used: every
+  translation, definition and example is ours.
+- `GET /v1/words` returns today's words: those due (at most 30), then 3-12 new ones depending on the
+  daily minutes. Words the learner saved come first; the path starts further on for higher levels
+  and returns to the easier words at the end. `POST /v1/words/reviews` grades the first answer of
+  each word and schedules it with FSRS (`srs_cards.source_type = 'word'`, one card per word).
+- A new word answered well comes back the next day; "I know it" sends it about two months ahead.
+- The app builds the exercises from the dictionary, with no AI and no cost
+  (`packages/core/src/words.ts`): meaning, gap, listening and typed recall, harder as the word
+  settles. Wrong words come back in the same practice until they are right. Only the first answer
+  of the day is graded, so they return the next day.
+- Lessons and word practice keep separate reviews: `listDueSrsCards` leaves word cards out.
+
+**Consequences.** Words count for points and for the streak. The server must have migration 0029
+before the app shows any word. A new target language needs its own list and dictionary.

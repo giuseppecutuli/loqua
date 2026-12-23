@@ -565,7 +565,7 @@ CREATE TABLE srs_cards (
   user_id         TEXT NOT NULL REFERENCES users(id),
   profile_id      TEXT NOT NULL REFERENCES learner_profiles(id),
   card_type       TEXT NOT NULL CHECK (card_type IN ('recognition','production')),
-  source_type     TEXT NOT NULL CHECK (source_type IN ('item','saved_phrase','media_phrase')),
+  source_type     TEXT NOT NULL CHECK (source_type IN ('item','saved_phrase','media_phrase','word')),
   source_id       TEXT NOT NULL,             -- polymorphic; validated by source_type
   fsrs_json       TEXT NOT NULL CHECK (json_valid(fsrs_json)),
   due_at          TEXT NOT NULL,

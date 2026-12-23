@@ -1,5 +1,7 @@
 export const ELEVENLABS_BASE_URL = 'https://api.elevenlabs.io';
 export const ELEVENLABS_DEFAULT_MODEL = 'eleven_multilingual_v2';
+/** Half the credits per character; used for any text without a stored recording. */
+export const ELEVENLABS_DEFAULT_LIVE_MODEL = 'eleven_flash_v2_5';
 const OUTPUT_FORMAT = 'mp3_44100_64';
 
 /**

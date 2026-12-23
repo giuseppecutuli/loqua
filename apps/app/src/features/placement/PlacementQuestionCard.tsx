@@ -11,11 +11,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
-import { PromptText } from '../../components/PromptText';
+import { LookupText, PromptText, type WordLookup } from '../../components/PromptText';
 import { ProgressBar } from '../../components/ProgressBar';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText, stopSpeaking } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { TappableText } from '../glossary/TappableText';
 
 export interface PlacementQuestionCardProps {
   readonly item: PlacementItem;
@@ -29,6 +30,8 @@ export interface PlacementQuestionCardProps {
   /** Level check only: lets the learner skip a guess. */
   readonly allowUnknown?: boolean;
   readonly hints?: ReactNode;
+  /** Lessons only: tapping a word shows its meaning. */
+  readonly lookup?: WordLookup;
   onChoose(optionId: string): void;
   onAdvance(): void;
   onSavePhrase?(): void;
@@ -45,6 +48,7 @@ export function PlacementQuestionCard({
   phraseSaved = false,
   allowUnknown = false,
   hints,
+  lookup,
   onChoose,
   onAdvance,
   onSavePhrase,
@@ -67,7 +71,10 @@ export function PlacementQuestionCard({
       return;
     }
     setSpeaking(true);
-    speakText(item.audioText, item.targetLang, () => setSpeaking(false));
+    speakText(item.audioText, item.targetLang, {
+      recorded: true,
+      onDone: () => setSpeaking(false),
+    });
   }
 
   return (
@@ -92,7 +99,7 @@ export function PlacementQuestionCard({
       <Text style={styles.skill}>
         {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
       </Text>
-      <PromptText prompt={item.prompt} />
+      <PromptText prompt={item.prompt} lookup={lookup} />
 
       {item.audioText ? (
         <Button
@@ -124,7 +131,16 @@ export function PlacementQuestionCard({
                 isWrong ? styles.optionWrong : null,
               ]}
             >
-              <Text style={styles.optionText}>{option.text}</Text>
+              {lookup ? (
+                <TappableText
+                  text={option.text}
+                  style={styles.optionText}
+                  {...lookup}
+                  onPress={feedback ? undefined : () => !busy && onChoose(option.id)}
+                />
+              ) : (
+                <Text style={styles.optionText}>{option.text}</Text>
+              )}
               {isCorrect || isWrong ? (
                 <Ionicons
                   name={isCorrect ? 'checkmark-circle' : 'close-circle'}
@@ -163,7 +179,7 @@ export function PlacementQuestionCard({
                   : 'placement.feedback.wrong',
             )}
           </Text>
-          <Text style={styles.body}>{feedback.explanation}</Text>
+          <LookupText text={feedback.explanation} style={styles.body} lookup={lookup} />
           {onSavePhrase ? (
             <Button
               label={phraseSaved ? t('session.savedPhrase') : t('session.savePhrase')}

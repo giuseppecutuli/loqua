@@ -13,9 +13,11 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { LookupText, type WordLookup } from '../../components/PromptText';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { TappableText } from '../glossary/TappableText';
 import { ConversationVoiceButton } from '../conversation/ConversationVoiceButton';
 import type { SessionAnswer } from './api';
 import { ExerciseHeader } from './ExerciseHeader';
@@ -34,6 +36,7 @@ export interface ProductionExerciseCardProps {
   readonly errorCode: string | null;
   readonly phraseSaved: boolean;
   readonly hints?: ReactNode;
+  readonly lookup?: WordLookup;
   onChoose(answer: SessionAnswer): void;
   onSkip(): void;
   onAdvance(): void;
@@ -77,7 +80,7 @@ export function ProductionExerciseCard(props: ProductionExerciseCardProps) {
       <Text style={styles.skill}>
         {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
       </Text>
-      <Text style={styles.question}>{item.prompt}</Text>
+      <LookupText text={item.prompt} style={styles.question} lookup={props.lookup} />
 
       {feedback && production ? (
         <ProductionResult
@@ -171,7 +174,9 @@ function ProductionResult({
           {t('session.production.score', { score: Math.round(production.score * 100) })}
         </Text>
       </Text>
-      {production.comment ? <Text style={styles.body}>{production.comment}</Text> : null}
+      {production.comment ? (
+        <TappableText text={production.comment} targetLang={language} style={styles.body} />
+      ) : null}
       {production.transcript ? (
         <Text style={styles.meta}>
           {t('talk.report.youSaid')}: {production.transcript}
@@ -231,7 +236,11 @@ function PhraseRow({ title, text, language, saved, muted = false, onSave }: Phra
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
       <View style={styles.phrase}>
-        <Text style={[styles.phraseText, muted ? styles.phraseMuted : null]}>{text}</Text>
+        <TappableText
+          text={text}
+          targetLang={language}
+          style={[styles.phraseText, muted ? styles.phraseMuted : null]}
+        />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('item.listen')}

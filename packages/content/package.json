@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./glossary/*": "./glossary/*",
+    "./translations/*": "./translations/*",
+    "./words/*": "./words/*"
   },
   "types": "./src/index.ts",
   "scripts": {

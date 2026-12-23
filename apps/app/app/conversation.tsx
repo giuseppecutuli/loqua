@@ -10,6 +10,7 @@ import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
 import { ConversationReportCard } from '../src/features/conversation/ConversationReportCard';
 import { ConversationVoiceButton } from '../src/features/conversation/ConversationVoiceButton';
+import { TappableText } from '../src/features/glossary/TappableText';
 import { useConversation } from '../src/features/conversation/useConversation';
 import { speakText } from '../src/lib/speech';
 import { isStreamingAudioSupported } from '../src/lib/streaming-audio';
@@ -20,6 +21,7 @@ export default function ConversationScreen() {
   const params = useLocalSearchParams<{ id?: string }>();
   const id = typeof params.id === 'string' ? params.id : null;
   const conversation = useConversation(id);
+  const level = conversation.conversation?.level;
   const [text, setText] = useState('');
   const [voicePanel, setVoicePanel] = useState(false);
   const voiceReady = aiAllowed && voiceAllowed;
@@ -171,7 +173,16 @@ export default function ConversationScreen() {
           style={[styles.bubble, turn.role === 'user' ? styles.userBubble : styles.tutorBubble]}
         >
           <Text style={styles.role}>{turn.role === 'user' ? t('talk.you') : t('talk.tutor')}</Text>
-          <Text style={styles.body}>{turn.content}</Text>
+          {turn.role === 'tutor' ? (
+            <TappableText
+              text={turn.content}
+              targetLang={profile?.targetLang ?? 'en'}
+              level={level}
+              style={styles.body}
+            />
+          ) : (
+            <Text style={styles.body}>{turn.content}</Text>
+          )}
           {turn.role === 'tutor' ? (
             <Button
               label={t('talk.listen')}
@@ -185,7 +196,12 @@ export default function ConversationScreen() {
       {conversation.hint ? (
         <Card>
           <Text style={styles.meta}>{t('talk.hint')}</Text>
-          <Text style={styles.body}>{conversation.hint}</Text>
+          <TappableText
+            text={conversation.hint}
+            targetLang={profile?.targetLang ?? 'en'}
+            level={level}
+            style={styles.body}
+          />
         </Card>
       ) : null}
 

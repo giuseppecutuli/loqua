@@ -5097,7 +5097,9 @@
     "clue": "Start with the negative place phrase, then put the modal verb before 'you'."
   },
   "gen.gram_inversion_negative.adffce37": {
-    "clue": "The negative phrase goes first, then the helping verb comes before 'I'."
+    "clue": "The negative phrase goes first, then the helping verb comes before 'I'.",
+    "prompt": "Put the words in order: a friend promising to come to your party.",
+    "issues": ["context did not fit the answer"]
   },
   "gen.gram_inversion_negative.b5d1ec3a": {
     "issues": ["second_answer"],
@@ -5119,7 +5121,9 @@
     "clue": "After 'Rarely' at the beginning, the verb and subject change places."
   },
   "gen.gram_inversion_negative.e16399b8": {
-    "clue": "Put 'is' before the subject after 'Rarely'."
+    "clue": "Put 'is' before the subject after 'Rarely'.",
+    "prompt": "Rewrite the sentence so that it begins with 'Rarely'. Keep the same meaning: The city centre is not often so quiet on Sunday mornings.",
+    "issues": ["prompt and answer meant the opposite"]
   },
   "gen.gram_inversion_negative.e6a50585": {
     "clue": "You need a word that pairs with 'nor' later in the sentence.",
@@ -6803,5 +6807,28 @@
   "gen.vocab_register_nuance.d9afd866": {
     "retire": true,
     "issues": ["duplicate"]
+  },
+  "gen.vocab_daily_character.933b0058": {
+    "prompt": "My flatmate is so ___ that he throws away food that is still perfectly good.",
+    "explanation": "A wasteful person throws away things that could still be used. The other adjectives don't fit the context.",
+    "issues": ["context contradicted the answer"]
+  },
+  "gen.vocab_daily_health.001fd276": {
+    "prompt": "My colleague has a bad cold, so she is ___ today. Someone else is doing her work.",
+    "issues": ["off sick and working from home exclude each other"]
+  },
+  "gen.gram_word_order_adverb.018afe13": {
+    "prompt": "Put the words in order: talking about your sister's cooking.",
+    "issues": ["context did not fit the answer"]
+  },
+  "gen.gram_verb_agree.92a804e9": {
+    "prompt": "Rewrite the sentence using the verb agree: \"My manager is not agree with my idea.\"",
+    "correct": "My manager does not agree with my idea.",
+    "typed": ["My manager doesn't agree with my idea."],
+    "issues": ["odd meaning"]
+  },
+  "gen.gram_verb_be_have_age_states.65fbc884": {
+    "prompt": "Put the words in order: talking about the weather in the city.",
+    "issues": ["context did not fit the answer"]
   }
 }

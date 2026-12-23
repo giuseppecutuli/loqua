@@ -4,6 +4,7 @@ import { colors, layout, radii, spacing, typography } from '@loqua/ui';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { TappableText } from '../glossary/TappableText';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 import { savePhrase } from '../phrases/api';
@@ -57,7 +58,7 @@ export function ConversationReportCard({ report, conversationId }: ConversationR
                   {t('talk.report.youSaid')}: {entry.original}
                 </Text>
                 <View style={styles.naturalRow}>
-                  <Text style={styles.natural}>{entry.natural}</Text>
+                  <TappableText text={entry.natural} targetLang={language} style={styles.natural} />
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={t('practice.phrases.listen', { text: entry.natural })}

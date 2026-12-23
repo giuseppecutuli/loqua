@@ -516,6 +516,8 @@ Wrong session answers create append-only `error_events`. The third occurrence of
 concept within 14 days appends a deterministic same-skill drill to the current session. The
 current foundation bank has one item per concept, so the drill is skill-level until the bank
 expands; it never repeats an item already in the session. Hints lower the SRS rating as above.
+Essential words have their own daily practice, apart from lessons (ADR-030).
+The last hint is the translation of the task; tapping a word for its meaning is not a hint (ADR-029).
 
 ## 7. L1 -> L2 transfer taxonomy (initial profile: IT -> EN)
 

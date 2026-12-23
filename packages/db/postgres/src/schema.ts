@@ -893,7 +893,7 @@ export const srsCards = pgTable(
     check('srs_cards_card_type_check', sql`${table.cardType} in ('recognition','production')`),
     check(
       'srs_cards_source_type_check',
-      sql`${table.sourceType} in ('item','saved_phrase','media_phrase')`,
+      sql`${table.sourceType} in ('item','saved_phrase','media_phrase','word')`,
     ),
     check('srs_cards_state_check', sql`${table.state} in ('new','learning','review','relearning')`),
     check('srs_cards_stability_check', sql`${table.stability} >= 0`),

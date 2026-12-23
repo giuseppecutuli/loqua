@@ -27,6 +27,7 @@ import { createGamificationRoutes } from './routes/gamification.js';
 import { createInsightsRoutes } from './routes/insights.js';
 import { createSavedPhraseRoutes } from './routes/saved-phrases.js';
 import { createSessionRoutes } from './routes/session.js';
+import { createWordRoutes } from './routes/words.js';
 import { createTtsRoutes } from './routes/tts.js';
 
 export interface AppDeps {
@@ -137,6 +138,16 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   );
 
   app.route('/v1/phrases', createSavedPhraseRoutes({ account: deps.account, now }));
+
+  app.route(
+    '/v1/words',
+    createWordRoutes({
+      account: deps.account,
+      assessments: deps.assessments,
+      sessions: deps.sessions,
+      now,
+    }),
+  );
 
   app.route('/v1/feedback', createFeedbackRoutes({ account: deps.account, now }));
   app.route(

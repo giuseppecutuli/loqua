@@ -1,3 +1,4 @@
+import { baseLanguage, pickDeviceVoice, type DeviceVoice } from '@loqua/core';
 import { CryptoDigestAlgorithm, digestStringAsync } from 'expo-crypto';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -8,8 +9,11 @@ import { request, stringField } from './http';
 
 /** Past this wait the learner hears the device voice instead of waiting on the network. */
 const NEURAL_TIMEOUT_MS = 6000;
+/** Some browsers never answer when no voice is installed. */
+const VOICE_LIST_TIMEOUT_MS = 1500;
 
 const sourceCache = new Map<string, string>();
+let knownVoices: readonly Speech.Voice[] = [];
 let activePlayer: AudioPlayer | null = null;
 let activeDone: (() => void) | null = null;
 let playToken = 0;
@@ -26,13 +30,25 @@ function once(callback?: () => void): () => void {
   return done;
 }
 
-function deviceLocale(language: string): string {
-  return language === 'en' ? 'en-US' : language;
+/** Installed voices; an empty answer is not kept, since browsers load the list late. */
+async function deviceVoices(): Promise<readonly Speech.Voice[]> {
+  if (knownVoices.length > 0) return knownVoices;
+  const timeout = new Promise<readonly Speech.Voice[]>((resolve) => {
+    setTimeout(() => resolve([]), VOICE_LIST_TIMEOUT_MS);
+  });
+  knownVoices = await Promise.race([Speech.getAvailableVoicesAsync(), timeout]).catch(() => []);
+  return knownVoices;
 }
 
-function speakWithDevice(text: string, language: string, onDone: () => void): void {
+function speakWithDevice(
+  text: string,
+  language: string,
+  voice: DeviceVoice | null,
+  onDone: () => void,
+): void {
   Speech.speak(text, {
-    language: deviceLocale(language),
+    language: Platform.OS === 'android' ? baseLanguage(language) : (voice?.language ?? language),
+    ...(voice ? { voice: voice.identifier } : {}),
     rate: 0.9,
     onDone,
     onStopped: onDone,
@@ -90,11 +106,22 @@ function playSource(uri: string, done: () => void): void {
   player.play();
 }
 
+export interface SpeakOptions {
+  /** Bank audio with a stored native recording; any other text is read by the device, for free. */
+  readonly recorded?: boolean;
+  onDone?(): void;
+}
+
 /**
- * Speaks target-language text with a native neural voice when the API can provide one, and
- * falls back to the device voice when offline, signed out, over budget, or on any error.
+ * Speaks target-language text. Listening exercises play their stored recording; everything else
+ * uses the device voice of that language. Each falls back to the other, and text is never read
+ * with the voice of a different language.
  */
-export function speakText(text: string, language: string, onDone?: () => void): void {
+export function speakText(
+  text: string,
+  language: string,
+  { recorded = false, onDone }: SpeakOptions = {},
+): void {
   stopSpeaking();
   const token = playToken;
   const done = once(onDone);
@@ -104,21 +131,37 @@ export function speakText(text: string, language: string, onDone?: () => void): 
     done();
     return;
   }
-  void fetchNeuralSource(trimmed, language)
-    .catch(() => null)
-    .then((uri) => {
-      if (token !== playToken) return;
-      if (!uri) {
-        speakWithDevice(trimmed, language, done);
-        return;
-      }
-      try {
-        playSource(uri, done);
-      } catch {
-        releasePlayer();
-        speakWithDevice(trimmed, language, done);
-      }
-    });
+
+  async function playRecording(): Promise<boolean> {
+    const uri = await fetchNeuralSource(trimmed, language).catch(() => null);
+    if (token !== playToken) return true;
+    if (!uri) return false;
+    try {
+      playSource(uri, done);
+      return true;
+    } catch {
+      releasePlayer();
+      return false;
+    }
+  }
+
+  async function playOnDevice(): Promise<boolean> {
+    const voices = await deviceVoices();
+    if (token !== playToken) return true;
+    const voice = pickDeviceVoice(voices, language);
+    if (!voice && voices.length > 0) return false;
+    speakWithDevice(trimmed, language, voice, done);
+    return true;
+  }
+
+  async function play(): Promise<void> {
+    const [first, second] = recorded
+      ? [playRecording, playOnDevice]
+      : [playOnDevice, playRecording];
+    if (!(await first()) && !(await second())) done();
+  }
+
+  void play().catch(done);
 }
 
 export function stopSpeaking(): void {

@@ -15,7 +15,7 @@ export type SessionTurnRole = 'user' | 'tutor' | 'system';
 
 export type SrsCardType = 'recognition' | 'production';
 
-export type SrsSourceType = 'item' | 'saved_phrase' | 'media_phrase';
+export type SrsSourceType = 'item' | 'saved_phrase' | 'media_phrase' | 'word';
 
 export type SrsState = 'new' | 'learning' | 'review' | 'relearning';
 
@@ -208,12 +208,15 @@ export interface SessionStore {
     sourceId: string,
     cardType: SrsCardType,
   ): Promise<SrsCardRecord | null>;
+  /** Cards due in lessons: vocabulary cards have their own practice. */
   listDueSrsCards(
     userId: string,
     profileId: string,
     now: string | Date,
     limit: number,
   ): Promise<readonly SrsCardRecord[]>;
+  /** Every vocabulary card of the learner; words are practised apart from lessons. */
+  listWordCards(userId: string, profileId: string): Promise<readonly SrsCardRecord[]>;
   upsertSrsCard(record: SrsCardRecord): Promise<SrsCardRecord>;
   recordSrsReview(record: SrsReviewRecord): Promise<void>;
 }
@@ -312,6 +315,7 @@ function parseSrsSourceType(value: string): SrsSourceType | null {
     case 'item':
     case 'saved_phrase':
     case 'media_phrase':
+    case 'word':
       return value;
     default:
       return null;
@@ -1146,9 +1150,25 @@ export class PostgresSessionStore implements SessionStore {
         `SELECT * FROM public.srs_cards
          WHERE user_id = $1 AND profile_id = $2
            AND deleted_at IS NULL AND suspended = false AND due_at <= $3
+           AND source_type <> 'word'
          ORDER BY due_at
          LIMIT $4`,
         [userId, profileId, at, limit],
+      );
+      return result.rows.flatMap((row) => {
+        const card = mapSrsCard(row);
+        return card ? [card] : [];
+      });
+    });
+  }
+
+  async listWordCards(userId: string, profileId: string): Promise<readonly SrsCardRecord[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<SrsCardRow>(
+        `SELECT * FROM public.srs_cards
+         WHERE user_id = $1 AND profile_id = $2
+           AND source_type = 'word' AND deleted_at IS NULL`,
+        [userId, profileId],
       );
       return result.rows.flatMap((row) => {
         const card = mapSrsCard(row);
