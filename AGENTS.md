@@ -81,6 +81,7 @@ pnpm android
 pnpm android:doctor       # SDK/adb/emulator/JDK/AVD preflight
 pnpm android:reverse      # map emulator localhost ports to the host
 pnpm android:build        # prebuild + local.properties (cmake.dir) + expo run:android
+pnpm android:apk          # standalone APK in dist/ (arm64; --emulator adds x86_64, --store all ABIs + R8)
 pnpm android:dev          # Metro for the installed dev build
 pnpm web
 pnpm test            # Vitest, watch locally

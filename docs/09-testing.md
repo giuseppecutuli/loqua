@@ -210,6 +210,9 @@ See `.opencode/skills/android-emulator/SKILL.md` for the full workflow.
 - Quick loop: `pnpm android` (Expo Go). Full native loop: install
   `build-tools;37.0.0`, `ndk;27.1.12297006`, `cmake;3.30.5`, then `pnpm android:build`
   and later `pnpm android:dev`.
+- Standalone APK: `pnpm android:apk` (arm64, no R8 or store lint). It keeps the compiled C++ and runs
+  prebuild only when the native configuration or a dependency changes. On a 2-core, 8 GB PC the first
+  build took 34 minutes and the next one, after a screen change, 3.5 minutes.
 - `.env.local` should keep `EXPO_PUBLIC_API_URL=http://localhost:8787` and
   `EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321`; `adb reverse` maps them to the host.
 - Test onboarding, email magic-link sign-in (`loqua://`, Mailpit at 54324), session,
