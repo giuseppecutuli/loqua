@@ -234,7 +234,9 @@ Below 95%, block the prompt release.
 - **Gateway cache.** `cacheable` prompts (correction, production, media explanation) are kept in
   process for one hour, scoped per learner. Conversation and the double assessment rating never are.
 - **No call for nothing.** The conversation report skips repeated answers and those under 3 words.
-- **`ELEVENLABS_LIVE_MODEL`** (optional) voices text without stored audio with a cheaper model.
+- **`ELEVENLABS_LIVE_MODEL`** (default `eleven_flash_v2_5`, half the credits) voices text without
+  stored audio. `pnpm tts:warm` uses it too, shortest sentences first and within `--max-credits`;
+  sentences with digits keep the main model, which reads numbers reliably.
 
 Offline estimate (characters / 4, off-peak, prefix served from cache, assumed output of 250 tokens
 for ratings and 60 for a reply): correction $0.00034 -> $0.00016, production $0.00036 -> $0.00017,

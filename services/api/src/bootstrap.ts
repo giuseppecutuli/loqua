@@ -9,6 +9,7 @@ import {
   type AiProvider,
   type ProviderRequest,
   type ProviderResponse,
+  ELEVENLABS_DEFAULT_LIVE_MODEL,
 } from '@loqua/ai';
 import {
   PostgresAccountStore,
@@ -142,14 +143,13 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
         voices: ttsVoices,
       })
     : undefined;
-  const liveTts =
-    env.ELEVENLABS_API_KEY && env.ELEVENLABS_LIVE_MODEL
-      ? new ElevenLabsSynthesizer({
-          apiKey: env.ELEVENLABS_API_KEY,
-          model: env.ELEVENLABS_LIVE_MODEL,
-          voices: ttsVoices,
-        })
-      : undefined;
+  const liveTts = env.ELEVENLABS_API_KEY
+    ? new ElevenLabsSynthesizer({
+        apiKey: env.ELEVENLABS_API_KEY,
+        model: env.ELEVENLABS_LIVE_MODEL || ELEVENLABS_DEFAULT_LIVE_MODEL,
+        voices: ttsVoices,
+      })
+    : undefined;
 
   const configuredOrigins = (env.CORS_ORIGIN ?? 'http://localhost:8081,http://127.0.0.1:8081')
     .split(',')
