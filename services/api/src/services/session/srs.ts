@@ -1,6 +1,6 @@
 import { srsCardSchema, type SrsCard } from '@loqua/core';
 
-import type { SrsCardRecord } from '../../repos/session.js';
+import type { SrsCardRecord, SrsSourceType } from '../../repos/session.js';
 
 export function toCoreCard(record: SrsCardRecord): SrsCard | null {
   const parsed = srsCardSchema.safeParse(record.fsrs);
@@ -11,18 +11,19 @@ export function toSrsCardRecord(
   card: SrsCard,
   userId: string,
   profileId: string,
-  itemId: string,
+  sourceId: string,
   cardType: 'recognition' | 'production',
   now: string,
   createdAt: string,
+  sourceType: SrsSourceType = 'item',
 ): SrsCardRecord {
   return {
     id: card.id,
     userId,
     profileId,
     cardType,
-    sourceType: 'item',
-    sourceId: itemId,
+    sourceType,
+    sourceId,
     fsrs: { ...card },
     dueAt: card.dueAt,
     state: card.state,

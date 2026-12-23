@@ -59,10 +59,11 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps): Hono<App
     ]);
 
     const today = dayKey(now, timeZone);
-    const attemptDays = attempts.map((attempt) =>
-      dayKey(new Date(attempt.createdAt), timeZone),
-    );
-    const activeDays = [...new Set(attemptDays)];
+    const attemptDays = attempts.map((attempt) => dayKey(new Date(attempt.createdAt), timeZone));
+    const wordDays = xpEvents
+      .filter((event) => event.sourceType === 'word')
+      .map((event) => dayKey(new Date(event.createdAt), timeZone));
+    const activeDays = [...new Set([...attemptDays, ...wordDays])];
     if (conversationTurns > 0 && !activeDays.includes(today)) activeDays.push(today);
     const attemptsToday = attempts
       .filter((attempt) => dayKey(new Date(attempt.createdAt), timeZone) === today)
@@ -89,7 +90,9 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps): Hono<App
     });
 
     const lastActive = activeDays.sort().at(-1) ?? null;
-    const permission = notificationPermissionSchema.catch('unknown').parse(c.req.query('permission'));
+    const permission = notificationPermissionSchema
+      .catch('unknown')
+      .parse(c.req.query('permission'));
     const prefs = readPrefs(snapshot.settings?.notificationPrefs);
     const mediaTaste = await deps.media.getTasteProfile(snapshot.profile.id);
 

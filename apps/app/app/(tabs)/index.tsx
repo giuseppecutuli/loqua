@@ -11,6 +11,7 @@ import { ProgressBar } from '../../src/components/ProgressBar';
 import { Screen } from '../../src/components/Screen';
 import { NotificationBanner } from '../../src/features/notifications/NotificationBanner';
 import { useToday } from '../../src/features/today/useToday';
+import { WordsCard } from '../../src/features/words/WordsCard';
 import { GOAL_LABELS, QUEST_LABELS } from '../../src/lib/labels';
 import { useProfile } from '../../src/providers/ProfileProvider';
 
@@ -101,6 +102,8 @@ export default function TodayScreen() {
           />
         </View>
       ) : null}
+
+      <WordsCard />
 
       <NotificationBanner />
 

@@ -83,16 +83,7 @@ export async function requireProfile(
   return { profile: snapshot.profile, consents: snapshot.consents };
 }
 
-export async function resolveLevel(
-  deps: MediaServiceDeps,
-  userId: string,
-  profile: LearnerProfile,
-): Promise<CefrLevel> {
-  if (isCefrLevel(profile.proficiencyEstimate)) return profile.proficiencyEstimate;
-  const progress = await deps.assessments.getProgress(userId, profile.id);
-  const latest = progress.latest?.overallLevel;
-  return isCefrLevel(latest) ? latest : 'A1';
-}
+export { resolveLevel } from '../learner-level.js';
 
 export function toTaste(record: TasteProfileRecord): TasteProfile {
   const parsed = tasteProfileSchema.safeParse({
@@ -218,9 +209,7 @@ function toCandidate(
   const genres = title.genres.length > 0 ? title.genres : (catalog?.genres ?? []);
   const themes = title.themes.length > 0 ? title.themes : (catalog?.themes ?? []);
   const contentWarnings =
-    title.contentWarnings.length > 0
-      ? title.contentWarnings
-      : (catalog?.contentWarnings ?? []);
+    title.contentWarnings.length > 0 ? title.contentWarnings : (catalog?.contentWarnings ?? []);
 
   const candidate: MediaCandidate = {
     id: title.id,
@@ -344,7 +333,8 @@ export async function loadHistory(
   ];
 
   const historyRecords = records.filter(
-    (record) => record.status !== 'shown' || localDay(new Date(record.createdAt), timezone) !== today,
+    (record) =>
+      record.status !== 'shown' || localDay(new Date(record.createdAt), timezone) !== today,
   );
   const lastRecommendedIds = [...new Set(historyRecords.map((record) => record.mediaId))];
 

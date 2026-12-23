@@ -46,7 +46,7 @@ packages/core       pure domain logic + Vitest tests (includes recommendation ra
 packages/db/postgres canonical Drizzle schema, migrations, repositories
 packages/ai         gateway, prompt registry, schemas, cost/token logging
 packages/ui         Tamagui wrappers + design tokens + i18n catalogs
-packages/content    item bank, media catalog, CEFR descriptors, rule-bank
+packages/content    item bank, media catalog, CEFR descriptors, rule-bank, glossary, translations, essential words
 supabase/migrations Postgres migrations + RLS policies
 services/api        Hono API: user data, placement, AI gateway, export/delete (JWT-gated);
                     runs as the Supabase Edge Function `api` in production (ADR-026)

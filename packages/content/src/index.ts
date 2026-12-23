@@ -13,3 +13,4 @@ export * from './bank/index.js';
 export * from './placement-speaking.js';
 export * from './scenario-topics.js';
 export * from './scenario-generation.js';
+export * from './words.js';

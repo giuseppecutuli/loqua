@@ -22,6 +22,8 @@ export * from './progress-views.js';
 export * from './retention.js';
 export * from './retry.js';
 export * from './speech.js';
+export * from './words.js';
+export * from './word-queue.js';
 export * from './profile.js';
 export * from './result.js';
 export * from './saved-phrases.js';
