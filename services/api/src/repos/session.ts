@@ -22,6 +22,7 @@ export type {
   SessionStore,
   SrsCardRecord,
   SrsReviewRecord,
+  SrsSourceType,
   SessionTurnRecord,
   XpEventRecord,
   AttemptRecord,
@@ -133,15 +134,16 @@ export class InMemorySessionRepository implements SessionStore {
   }
 
   async listXpEvents(userId: string, since: string): Promise<readonly XpEventRecord[]> {
-    return this.xpEvents.filter(
-      (event) => event.userId === userId && event.createdAt >= since,
-    );
+    return this.xpEvents.filter((event) => event.userId === userId && event.createdAt >= since);
   }
 
   async listErrorEventsSince(userId: string, since: string): Promise<readonly ErrorEventRecord[]> {
     return this.errorEvents.filter(
       (event): event is ErrorEventRecord =>
-        event !== null && event !== undefined && event.userId === userId && event.createdAt >= since,
+        event !== null &&
+        event !== undefined &&
+        event.userId === userId &&
+        event.createdAt >= since,
     );
   }
 
@@ -227,8 +229,7 @@ export class InMemorySessionRepository implements SessionStore {
         .map((session) => session.id),
     );
     return this.turns.filter(
-      (turn) =>
-        turn.role === 'user' && sessionIds.has(turn.sessionId) && turn.createdAt >= since,
+      (turn) => turn.role === 'user' && sessionIds.has(turn.sessionId) && turn.createdAt >= since,
     ).length;
   }
 
@@ -276,10 +277,21 @@ export class InMemorySessionRepository implements SessionStore {
           card.profileId === profileId &&
           !card.suspended &&
           card.deletedAt === null &&
+          card.sourceType !== 'word' &&
           card.dueAt <= timestamp,
       )
       .sort((a, b) => a.dueAt.localeCompare(b.dueAt))
       .slice(0, limit);
+  }
+
+  async listWordCards(userId: string, profileId: string): Promise<readonly SrsCardRecord[]> {
+    return [...this.cards.values()].filter(
+      (card) =>
+        card.userId === userId &&
+        card.profileId === profileId &&
+        card.sourceType === 'word' &&
+        card.deletedAt === null,
+    );
   }
 
   async upsertSrsCard(record: SrsCardRecord): Promise<SrsCardRecord> {
@@ -295,9 +307,7 @@ export class InMemorySessionRepository implements SessionStore {
         card.sourceId === record.sourceId &&
         card.cardType === record.cardType,
     );
-    const saved = existing
-      ? { ...record, id: existing.id, createdAt: existing.createdAt }
-      : record;
+    const saved = existing ? { ...record, id: existing.id, createdAt: existing.createdAt } : record;
     this.cards.set(saved.id, saved);
     return saved;
   }
