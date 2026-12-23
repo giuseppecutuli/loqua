@@ -63,6 +63,8 @@ describe('conversation scenarios', () => {
       expect(scenario.openingLine.trim().length).toBeGreaterThan(0);
       expect(scenario.setting.trim().length).toBeGreaterThan(0);
       expect(scenario.goal.trim().length).toBeGreaterThan(0);
+      // Goal and setting are shown to the learner, so they speak to them.
+      expect(`${scenario.goal} ${scenario.setting}`).not.toMatch(/\bthe learner\b/i);
       expect(scenario.learnerRole.trim().length).toBeGreaterThan(0);
       expect(scenario.tutorRole.trim().length).toBeGreaterThan(0);
       expect(scenario.safetyNotes.length).toBeGreaterThan(0);

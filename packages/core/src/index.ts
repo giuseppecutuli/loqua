@@ -20,6 +20,7 @@ export * from './placement-decisions.js';
 export * from './progress.js';
 export * from './progress-views.js';
 export * from './retention.js';
+export * from './retry.js';
 export * from './profile.js';
 export * from './result.js';
 export * from './saved-phrases.js';

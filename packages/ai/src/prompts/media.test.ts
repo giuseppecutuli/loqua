@@ -107,7 +107,7 @@ const reflectInput = {
 };
 
 const reflectOutput = {
-  countsAsProduction: true as const,
+  countsAsProduction: true,
   estimatedLevel: 'B1' as const,
   dimensions: {
     taskAchievement: 4,
@@ -151,7 +151,7 @@ describe('media prompts registration', () => {
   });
 
   it('registers media.reflect@1 and parses a valid input', () => {
-    const prompt = getPrompt('media.reflect', 1);
+    const prompt = getPrompt('media.reflect', 2);
     const parsed = prompt.parseInput(reflectInput) as typeof reflectInput;
     expect(parsed.media.title).toBe('A Quiet Trip');
     expect(prompt.renderUser(reflectInput)).toContain('B1');
@@ -202,7 +202,7 @@ describe('media prompt schemas', () => {
   it('accepts valid reflection output and rejects invalid variants', () => {
     expect(mediaReflectionSchema.safeParse(reflectOutput).success).toBe(true);
     expect(
-      mediaReflectionSchema.safeParse({ ...reflectOutput, countsAsProduction: false }).success,
+      mediaReflectionSchema.safeParse({ ...reflectOutput, countsAsProduction: 'yes' }).success,
     ).toBe(false);
     expect(
       mediaReflectionSchema.safeParse({ ...reflectOutput, estimatedLevel: 'Z9' }).success,
@@ -223,7 +223,7 @@ describe('media prompt system prompts', () => {
   const specs = [
     getPrompt('media.explain', 1),
     getPrompt('media.guide', 1),
-    getPrompt('media.reflect', 1),
+    getPrompt('media.reflect', 2),
   ];
 
   it.each(specs.map((spec) => [spec.id, spec] as const))(

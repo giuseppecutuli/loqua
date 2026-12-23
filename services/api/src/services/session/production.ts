@@ -14,6 +14,7 @@ import {
 } from '@loqua/core';
 
 import { aiErrorStatus } from '../../http/ai-error.js';
+import { dropOverlaps } from '../feedback/overlaps.js';
 import { acceptRephrasing } from '../feedback/rephrasing.js';
 
 export type Transcriber = (
@@ -163,10 +164,11 @@ export async function gradeProduction(
   }
 
   // Server-side rule validation: only exact spans with a known rule are shown or counted.
-  const corrections = output.corrections
-    .filter((correction) => text.includes(correction.span) && titles.has(correction.ruleId))
-    .sort((left, right) => SEVERITY_ORDER[left.severity] - SEVERITY_ORDER[right.severity])
-    .slice(0, 5);
+  const corrections = dropOverlaps(
+    output.corrections
+      .filter((correction) => text.includes(correction.span) && titles.has(correction.ruleId))
+      .sort((left, right) => SEVERITY_ORDER[left.severity] - SEVERITY_ORDER[right.severity]),
+  ).slice(0, 5);
   const { score, correct } = scoreProduction({ taskAchieved: output.taskAchieved, corrections });
   const comment =
     isUnsafeConversationText(output.comment) || isPromptInjection(output.comment)

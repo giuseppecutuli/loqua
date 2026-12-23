@@ -19,6 +19,7 @@ import {
   resolveLevel,
   type MediaServiceDeps,
 } from './context.js';
+import { dropOverlaps } from '../feedback/overlaps.js';
 
 export interface ReflectionInput {
   readonly text: string;
@@ -65,8 +66,8 @@ export async function reflectOnMedia(
         .slice(0, 200);
       const response = await deps.ai.call({
         promptId: 'media.reflect',
-        promptVersion: 1,
-        tier: 'reason',
+        promptVersion: 2,
+        tier: 'fast',
         input: mediaReflectInputSchema.parse({
           targetLang: profile.targetLang,
           nativeLang: profile.nativeLang,
@@ -80,7 +81,17 @@ export async function reflectOnMedia(
         schema: mediaReflectionSchema,
         userId,
       });
-      reflection = toJsonObject(response.data);
+      reflection = toJsonObject({
+        ...response.data,
+        errors: dropOverlaps(
+          response.data.errors.filter(
+            (error) =>
+              input.text.includes(error.span) &&
+              error.ruleId !== null &&
+              ruleIds.includes(error.ruleId),
+          ),
+        ),
+      });
       countsAsProduction = response.data.countsAsProduction;
     } catch {
       const fallback = fallbackReflection(input.text, input.durationSec);

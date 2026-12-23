@@ -426,7 +426,8 @@ export const it = {
   'practice.media.recs': 'Consigliati per te',
   'practice.media.empty': 'Nessun titolo adatto per ora. Prova a cambiare i gusti.',
   'practice.media.loading': 'Carichiamo i consigli...',
-  'practice.media.error': 'Non riusciamo a caricare l\u2019immersione.',
+  'practice.media.error':
+    'Non riusciamo a caricare film, serie e libri. Controlla la connessione e riprova.',
   'practice.media.start': 'Inizia',
   'practice.media.reject': 'Scarta',
   'practice.media.tooHard': 'Troppo difficile',
@@ -462,6 +463,7 @@ export const it = {
   'practice.media.reflection.phrasePlaceholder': 'Scrivi una frase',
   'practice.media.reflection.production': 'Conteggiata come produzione',
   'practice.media.reflection.notProduction': 'Ancora non conta come produzione',
+  'practice.media.reflection.nextFocus': 'La prossima volta',
   'practice.media.reflection.xp': '+{xp} XP',
   'practice.media.plan.title': 'Il tuo piano',
   'practice.media.plan.weekly':

@@ -49,7 +49,7 @@ export type ScenarioDraft = z.infer<typeof scenarioDraftSchema>;
 
 export const scenarioGeneratePrompt: PromptSpec<ScenarioGenerateInput, ScenarioGenerateOutput> = {
   id: 'scenario.generate',
-  version: 1,
+  version: 2,
   modelTier: 'fast',
   temperature: 0.8,
   maxOutputTokens: 8_000,
@@ -67,7 +67,7 @@ export const scenarioGeneratePrompt: PromptSpec<ScenarioGenerateInput, ScenarioG
     'Language level: the learner must be able to handle the situation at the requested CEFR level. A1-A2: concrete, short, predictable exchanges. B1: some explanation and opinion. B2: negotiation, problem solving, nuance. C1: persuasion, diplomacy, abstract or sensitive topics handled with tact.',
     'All fields are written in the target language, simple enough for the level, natural and contemporary.',
     'title: 2-6 words, specific (e.g. "Returning a Faulty Kettle", not "At the Shop"). Title Case.',
-    'setting: one sentence on where and when. goal: one sentence on what the learner must achieve.',
+    'setting: one sentence on where and when. goal: one sentence on what the learner must achieve, starting with an imperative verb. Both are shown to the learner: address them as "you" and never write "the learner".',
     'learnerRole / tutorRole: short role names (e.g. "Customer" / "Shop assistant").',
     'register: one of the requested registers, matching who is talking to whom.',
     'targetPhrases: 3-6 phrases the learner could say to reach the goal, natural for the level; full sentences or chunks the learner can reuse.',

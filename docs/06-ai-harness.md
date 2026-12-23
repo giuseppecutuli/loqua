@@ -80,17 +80,17 @@ The registry is versioned in git. The DB stores only metadata and outcomes for a
 | ID                         | Tier     | Use                                         | Frequency                  | Doc                                    |
 | -------------------------- | -------- | ------------------------------------------- | -------------------------- | -------------------------------------- |
 | `assessment.item.generate` | fast     | Assessment item generation (batch)          | offline                    | `docs/prompts/assessment.md`           |
-| `assessment.evaluate`      | reason   | Writing/speaking evaluation                 | onboarding                 | `docs/prompts/assessment.md`           |
+| `assessment.evaluate`      | fast     | Writing/speaking evaluation                 | onboarding                 | `docs/prompts/assessment.md`           |
 | `exercise.generate`        | fast     | Item bank generation (batch)                | offline                    | `docs/prompts/exercise-generation.md`  |
 | `content.generate`         | fast     | On-demand personalized items / remediation  | when no fit                | `docs/prompts/adaptive-content.md`     |
 | `curriculum.plan`          | reason   | Two-week plan                               | rare                       | `docs/prompts/curriculum-plan.md`      |
 | `curriculum.repair`        | balanced | Plan patch                                  | on trigger                 | `docs/prompts/curriculum-plan.md`      |
 | `conversation.turn`        | fast     | Tutor turn                                  | real-time                  | `docs/prompts/conversation-tutor.md`   |
 | `conversation.opener`      | fast     | Scenario opening                            | per session                | `docs/prompts/conversation-tutor.md`   |
-| `correction.evaluate`      | reason   | Post-hoc correction                         | per session                | `docs/prompts/correction.md`           |
+| `correction.evaluate`      | fast     | Post-hoc correction                         | per session                | `docs/prompts/correction.md`           |
 | `media.explain`            | fast     | Spoiler-free recommendation reason          | per batch, cached          | `docs/prompts/media-recommendation.md` |
 | `media.guide`              | balanced | Watch/read guide and phrase suggestions     | per accepted title, cached | `docs/prompts/media-recommendation.md` |
-| `media.reflect`            | reason   | 60s/80-word reflection evaluation           | per media session          | `docs/prompts/media-recommendation.md` |
+| `media.reflect`            | fast     | 60s/80-word reflection evaluation           | per media session          | `docs/prompts/media-recommendation.md` |
 | `safety.moderate`          | fast     | Output safety classification                | sampled                    | planned                                |
 | `cefr.estimate`            | reason   | Level estimation from evidence              | assessment                 | planned, needs doc                     |
 | `content.explain`          | fast     | Rule explanation                            | on demand                  | planned, needs doc                     |
@@ -228,6 +228,8 @@ Below 95%, block the prompt release.
   `allowed_rule_ids`), and `conversation.turn` only appends to the previous turn's prompt.
   `packages/ai/src/prompt-prefix.test.ts` fails if a change breaks this order.
 - **Thinking off** on `fast`/`balanced`: the provider enables it by default and bills it as output.
+- **Say every limit in the prompt.** A list or text over a limit the model was never told about means a
+  rejected answer and a second paid call. `atMost` and `optionalText` trim instead of rejecting.
 - **`maxOutputTokens`** is required on every prompt and sent as `max_tokens`.
 - **Gateway cache.** `cacheable` prompts (correction, production, media explanation) are kept in
   process for one hour, scoped per learner. Conversation and the double assessment rating never are.

@@ -21,7 +21,7 @@ export const mediaReflectInputSchema = z.object({
 });
 
 export const mediaReflectionSchema = z.object({
-  countsAsProduction: z.literal(true),
+  countsAsProduction: z.boolean(),
   estimatedLevel: cefrLevelSchema,
   dimensions: z.object({
     taskAchievement: z.number().min(0).max(5),
@@ -54,10 +54,10 @@ export type MediaReflection = z.infer<typeof mediaReflectionSchema>;
 
 export const mediaReflectPrompt: PromptSpec<MediaReflectInput, MediaReflection> = {
   id: 'media.reflect',
-  version: 1,
-  modelTier: 'reason',
+  version: 2,
+  modelTier: 'fast',
   temperature: 0,
-  maxOutputTokens: 1_500,
+  maxOutputTokens: 2_000,
   inputSchema: mediaReflectInputSchema,
   outputSchema: mediaReflectionSchema,
   systemPrompt: [
@@ -68,7 +68,7 @@ export const mediaReflectPrompt: PromptSpec<MediaReflectInput, MediaReflection> 
     'Use only the provided rule ids. Every error span must be an exact substring of the response text.',
     'Do not evaluate accent, pronunciation quality, or memory.',
     'For writing-like reflections, fluency may be null; for spoken reflections it is 0-5.',
-    'A 60-second spoken or 80-word written reflection counts as production only if it meets the production criteria.',
+    'countsAsProduction is true when the response is about the title and has at least three connected sentences in the target language, even with mistakes; it is false when it is off-topic or a list of unrelated words.',
     'Keep the evaluation spoiler-free; never reveal or ask for plot details beyond the learner text.',
     'Do not suggest piracy, unofficial streaming, or downloading.',
     'Write feedback in the requested explanation language, using simple wording.',

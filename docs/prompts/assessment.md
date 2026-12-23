@@ -117,18 +117,19 @@ Manual test: 30 items reviewed by a human; every item with an ambiguous answer i
 
 ## B. `assessment.evaluate`
 
-> Implemented as `packages/ai/src/prompts/assessment.evaluate.ts` v2 with a recorded fixture;
+> Implemented as `packages/ai/src/prompts/assessment.evaluate.ts` v3 with a recorded fixture;
 > placement uses two passes at temperature 0 and takes the lower level.
 
-- **Version:** 2 (`allowed_rule_ids` comes first in the user prompt, for the provider cache)
+- **Version:** 3 (v3: no thinking, a level guide, stated limits, and the evidence before the level;
+  v2: `allowed_rule_ids` comes first in the user prompt, for the provider cache)
 - **Level scope:** A1-C1
-- **Tier:** reason
+- **Tier:** fast
 - **Temperature:** 0.0
-- **Max output:** 1500 tokens
-- **Cacheable:** yes (deterministic input)
+- **Max output:** 2000 tokens
+- **Cacheable:** no (two independent passes)
 - **Input schema:** `AssessmentEvaluateInput`
 - **Output schema:** `AssessmentEvaluation`
-- **Golden set:** `assessment.evaluate.v1`
+- **Golden set:** `packages/ai/fixtures/assessment.evaluate.golden.json` (22 synthetic answers, `pnpm eval`)
 
 ### Goal
 
@@ -182,6 +183,8 @@ type AssessmentEvaluation = {
 
 ### Rules and guardrails
 
+- The JSON lists errors, then scores, then the level: naming the level first made the rating worse.
+- Lists longer than the limit are trimmed, not rejected.
 - Never invent a `ruleId`: use only those in the input, otherwise `null`.
 - `span` must be an exact substring of `responseText`.
 - At most 5 errors; prioritize those that block comprehension.

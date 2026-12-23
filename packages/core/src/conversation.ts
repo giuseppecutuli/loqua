@@ -81,7 +81,7 @@ export const conversationReportSchema = z.object({
     .array(
       z.object({
         original: z.string().min(1).max(4000),
-        natural: z.string().min(1).max(300),
+        natural: z.string().min(1).max(1500),
       }),
     )
     .max(3)

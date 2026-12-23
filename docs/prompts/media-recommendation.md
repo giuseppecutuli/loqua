@@ -1,7 +1,7 @@
 # media.explain / media.guide / media.reflect
 
-- **Version:** 1
-- **Tiers:** `media.explain` fast, `media.guide` balanced, `media.reflect` reason
+- **Version:** 1 (`media.reflect`: 2, no thinking and `countsAsProduction` may be false)
+- **Tiers:** `media.explain` fast, `media.guide` balanced, `media.reflect` fast
 - **Temperatures:** 0.3 / 0.3 / 0.0
 - **Max output:** 500 / 1200 / 900 tokens
 - **Cacheable:** yes for explain/guide (per media + level), no for reflect
@@ -151,7 +151,7 @@ type MediaReflectInput = {
 
 ```ts
 type MediaReflection = {
-  countsAsProduction: true;
+  countsAsProduction: boolean;   // false when off-topic
   estimatedLevel: CefrLevel;
   dimensions: {
     taskAchievement: number;
@@ -222,7 +222,7 @@ availability. Manual spot-check of 10% of reasons/guides.
 |---|---|---:|
 | `media.explain` | fast | ~$0.0005, cached |
 | `media.guide` | balanced | ~$0.002, cached |
-| `media.reflect` | reason | ~$0.003 |
+| `media.reflect` | fast | ~$0.0005 |
 
 Target: < $0.01 per active user per day.
 

@@ -424,7 +424,8 @@ export const en: Catalog = {
   'practice.media.recs': 'Recommended for you',
   'practice.media.empty': 'No suitable titles right now. Try changing your taste.',
   'practice.media.loading': 'Loading recommendations...',
-  'practice.media.error': 'We could not load immersion.',
+  'practice.media.error':
+    'We could not load films, series and books. Check your connection and try again.',
   'practice.media.start': 'Start',
   'practice.media.reject': 'Dismiss',
   'practice.media.tooHard': 'Too hard',
@@ -460,6 +461,7 @@ export const en: Catalog = {
   'practice.media.reflection.phrasePlaceholder': 'Write a phrase',
   'practice.media.reflection.production': 'Counted as production',
   'practice.media.reflection.notProduction': 'Not yet counted as production',
+  'practice.media.reflection.nextFocus': 'Next time',
   'practice.media.reflection.xp': '+{xp} XP',
   'practice.media.plan.title': 'Your plan',
   'practice.media.plan.weekly':

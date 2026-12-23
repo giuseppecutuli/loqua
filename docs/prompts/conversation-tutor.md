@@ -1,6 +1,6 @@
 # conversation.turn / conversation.opener
 
-- **Version:** 2 (append-only history, for the provider cache)
+- **Version:** 3 (v3: "you" in the scenario setting and goal is the learner; v2: append-only history, for the provider cache)
 - **Tier:** fast
 - **Temperature:** 0.7
 - **Max output:** 220 tokens
