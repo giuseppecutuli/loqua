@@ -5,7 +5,7 @@ conversationally, with Android as the final client.
 It builds the path around the learner's real gaps (grammar, vocabulary, everyday
 comprehension) instead of forcing everyone through the same linear course.
 
-> **Status:** app 0.4.0. M1-M5.5 are complete, M6 (web hardening) is in progress, then comes M7,
+> **Status:** app 0.4.1. M1-M5.5 are complete, M6 (web hardening) is in progress, then comes M7,
 > the Android release; standalone APKs can already be built. Open M6 gates: a decision on crash
 > reporting (Sentry), load tests, a backup and restore drill, and a sampled live eval. iOS and desktop
 > are out of scope (ADR-025). The app is online-first: no offline queue (ADR-023). See
@@ -97,6 +97,7 @@ supabase/
   functions/api/  # the API bundled as an Edge Function
 infra/            # Docker Compose: API, Caddy; optional monitoring profile
 tools/
+  brand/          # logo, icons and splash screen
   android/        # doctor, build and standalone APK
   content/        # coverage, review and promotion of exercises
   db/             # reset, RLS, migration and backup checks

@@ -10,9 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { chromium } from '@playwright/test';
-
 import { pnpmCommand } from '../env/pnpm.mjs';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORTS = { api: 18787, auth: 18788, web: 18789 };
@@ -55,19 +54,6 @@ async function startServer(output) {
     child.on('exit', (code) => reject(new Error(`test server stopped (${code})`)));
   });
   return child;
-}
-
-/** Playwright's own browser, or the one installed on the computer. */
-async function launch() {
-  const failures = [];
-  for (const options of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) {
-    try {
-      return await chromium.launch(options);
-    } catch (error) {
-      failures.push(error.message.split('\n')[0]);
-    }
-  }
-  throw new Error(`no browser: ${failures.join(' | ')}`);
 }
 
 async function call(method, route, body) {
@@ -148,7 +134,7 @@ let browser = null;
 try {
   buildWeb(output);
   server = await startServer(output);
-  browser = await launch();
+  browser = await launchBrowser();
   const page = await browser.newPage({
     locale: 'it-IT',
     colorScheme: 'light',
