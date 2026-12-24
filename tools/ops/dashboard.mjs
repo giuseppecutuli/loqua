@@ -57,6 +57,14 @@ try {
      WHERE name = 'notification_sent' AND occurred_at >= now() - interval '7 days'`,
   );
 
+  // Comments stay in the database: they may contain personal data.
+  const reports = await client.query(
+    `SELECT target_type, target_id, kind, count(*)::int AS n
+     FROM public.user_feedback
+     WHERE status = 'open'
+     GROUP BY target_type, target_id, kind ORDER BY n DESC, max(created_at) DESC LIMIT 20`,
+  );
+
   const latencySamples = latency.rows
     .map((row) => row.latency_ms)
     .filter((value) => Number.isFinite(value) && value >= 0)
@@ -82,6 +90,10 @@ try {
   console.log(`avg_cost_usd: ${Number(conversations.rows[0]?.avg_cost_usd ?? 0).toFixed(4)}`);
   console.log(`latency samples: ${latencySamples.length}`);
   console.log(`latency p95: ${p95 === null ? 'n/a' : `${p95}ms`}`);
+  console.log('--- open problem reports ---');
+  for (const row of reports.rows) {
+    console.log(`${row.kind} ${row.target_type} ${row.target_id ?? '-'}: ${row.n}`);
+  }
   console.log('--- notifications ---');
   console.log(`sent: ${notifications.rows[0]?.sent ?? 0}`);
 } catch (error) {

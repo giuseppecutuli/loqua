@@ -51,7 +51,7 @@ Adaptive assessment -> learner model -> generated and validated curriculum -> da
 | Content           | 3,618 authored exercises and 250 media titles + deterministic selection + adaptive generation (not a fixed course)                      |
 | Data path         | Hono for all user data and AI; the client uses Supabase only for Auth                                                                   |
 | Safety / privacy  | Untrusted AI input, moderation, consent gates (analytics included), retention, request limits                                           |
-| Gamification      | Production streak, reuse-based XP, quests, badges. No hearts/energy                                                                     |
+| Gamification      | Streak with a grace day, XP, daily quests, badges. No hearts/energy                                                                     |
 
 ## Documentation
 

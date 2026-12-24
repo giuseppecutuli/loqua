@@ -1,11 +1,11 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { colors, layout, radii, spacing, typography } from '@loqua/ui';
+import { colors, radii, spacing, typography } from '@loqua/ui';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState, type ComponentProps } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
+import { IconButton } from '../src/components/IconButton';
 import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
 import { ConversationReportCard } from '../src/features/conversation/ConversationReportCard';
@@ -147,7 +147,7 @@ export default function ConversationScreen() {
               <IconButton
                 icon="send"
                 label={t('talk.send')}
-                primary
+                variant="primary"
                 onPress={() => void send()}
                 disabled={conversation.busy || text.trim().length === 0}
               />
@@ -231,37 +231,6 @@ export default function ConversationScreen() {
   );
 }
 
-function IconButton({
-  icon,
-  label,
-  onPress,
-  disabled = false,
-  primary = false,
-}: {
-  readonly icon: ComponentProps<typeof Ionicons>['name'];
-  readonly label: string;
-  onPress(): void;
-  readonly disabled?: boolean;
-  readonly primary?: boolean;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={[
-        styles.iconButton,
-        primary ? styles.iconPrimary : styles.iconSecondary,
-        disabled ? styles.iconDisabled : null,
-      ]}
-    >
-      <Ionicons name={icon} size={22} color={primary ? colors.primaryContrast : colors.primary} />
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   inputRow: {
     flexDirection: 'row',
@@ -278,24 +247,6 @@ const styles = StyleSheet.create({
   },
   flex: {
     flex: 1,
-  },
-  iconButton: {
-    width: layout.minTouchTarget,
-    height: layout.minTouchTarget,
-    borderRadius: radii.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  iconPrimary: {
-    backgroundColor: colors.primary,
-  },
-  iconSecondary: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  iconDisabled: {
-    opacity: 0.45,
   },
   composer: {
     gap: spacing.sm,

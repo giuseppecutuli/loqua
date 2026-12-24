@@ -86,7 +86,6 @@ The registry is versioned in git. The DB stores only metadata and outcomes for a
 | `curriculum.plan`          | reason   | Two-week plan                               | rare                       | `docs/prompts/curriculum-plan.md`      |
 | `curriculum.repair`        | balanced | Plan patch                                  | on trigger                 | `docs/prompts/curriculum-plan.md`      |
 | `conversation.turn`        | fast     | Tutor turn                                  | real-time                  | `docs/prompts/conversation-tutor.md`   |
-| `conversation.opener`      | fast     | Scenario opening                            | per session                | `docs/prompts/conversation-tutor.md`   |
 | `correction.evaluate`      | fast     | Post-hoc correction                         | per session                | `docs/prompts/correction.md`           |
 | `media.explain`            | fast     | Spoiler-free recommendation reason          | per batch, cached          | `docs/prompts/media-recommendation.md` |
 | `media.guide`              | balanced | Watch/read guide and phrase suggestions     | per accepted title, cached | `docs/prompts/media-recommendation.md` |

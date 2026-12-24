@@ -56,6 +56,7 @@ export async function listRecommendations(
   const level = await resolveLevel(deps, userId, profile);
   const { weakConcepts, recentErrorTypes } = await loadWeakConcepts(deps, userId);
   const { history } = await loadHistory(deps, profile.id, profile.timezone);
+  const known = await deps.media.listMediaProgress(profile.id);
   const candidates = (await loadCandidates(deps, profile.targetLang, taste.region, now)).filter(
     (candidate) => !kind || candidate.kind === kind,
   );
@@ -68,7 +69,13 @@ export async function listRecommendations(
     recentErrorTypes,
     region: taste.region,
     weeklyMinutes: taste.weeklyMinutes,
-    history,
+    // A title already started, finished or dropped is not a suggestion any more.
+    history: {
+      ...history,
+      excludedIds: [
+        ...new Set([...history.excludedIds, ...known.map((record) => record.mediaId)]),
+      ],
+    },
     limit,
     seed: seedFor(profile.id, now, profile.timezone),
   };

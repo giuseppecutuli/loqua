@@ -1,16 +1,18 @@
-import type { MediaKind } from '@loqua/core';
 import {
   mediaCandidateSchema,
+  mediaKindSchema,
   tasteProfileSchema,
   type MediaCandidate,
+  type MediaKind,
   type TasteProfile,
 } from '@loqua/core';
 
 import { booleanField, field, numberField, request, stringField, stringList } from '../../lib/http';
 import type {
   MediaFeedbackInput,
+  MediaDetailView,
   MediaGuideView,
-  MediaPlanView,
+  MediaProgressEntry,
   MediaProgressStatus,
   MediaProgressView,
   MediaReason,
@@ -124,17 +126,6 @@ function parseMediaGuide(value: unknown): MediaGuideView {
     comprehensionPrompts: stringList(field(value, 'comprehensionPrompts')),
     reflectionTask,
     spoilerFree: booleanField(value, 'spoilerFree') ?? true,
-  };
-}
-
-function parseMediaPlan(value: unknown): MediaPlanView {
-  const weeklyMinutes = numberField(value, 'weeklyMinutes');
-  if (weeklyMinutes === null) throw new Error('invalid_media_plan');
-  const focusValue = field(value, 'focus');
-  return {
-    weeklyMinutes,
-    focus: focusValue === null || focusValue === undefined ? null : parseMediaCandidate(focusValue),
-    nextStep: stringField(value, 'nextStep') ?? '',
   };
 }
 
@@ -256,19 +247,31 @@ export async function saveMediaProgress(
   return parsed;
 }
 
-export async function fetchMediaProgress(): Promise<readonly MediaProgressView[]> {
+export async function fetchMediaProgress(): Promise<readonly MediaProgressEntry[]> {
   const body: unknown = await (await request('/v1/media/progress')).json();
   const value = field(body, 'progress');
   if (!Array.isArray(value)) throw new Error('invalid_media_progress');
-  return value.flatMap((entry) => {
-    const parsed = parseMediaProgress(entry);
-    return parsed === null ? [] : [parsed];
+  const entries = value.flatMap((entry): MediaProgressEntry[] => {
+    const progress = parseMediaProgress(entry);
+    const title = stringField(entry, 'title');
+    const kind = mediaKindSchema.safeParse(field(entry, 'kind'));
+    // Without a name there is nothing to show or tap.
+    if (progress === null || title === null || !kind.success) return [];
+    return [{ ...progress, title, kind: kind.data }];
   });
+  return [...entries].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
 }
 
-export async function fetchMediaPlan(): Promise<MediaPlanView> {
-  const body: unknown = await (await request('/v1/media/plan')).json();
-  return parseMediaPlan(body);
+/** Reading a title has no side effects: it does not start it and does not call the AI. */
+export async function fetchMediaDetail(mediaId: string): Promise<MediaDetailView> {
+  const body: unknown = await (await request(`/v1/media/${encodeURIComponent(mediaId)}`)).json();
+  const guide = field(body, 'guide');
+  return {
+    media: parseMediaCandidate(field(body, 'media')),
+    reason: parseMediaReason(field(body, 'reason')),
+    progress: parseMediaProgress(field(body, 'progress')),
+    guide: guide === null || guide === undefined ? null : parseMediaGuide(guide),
+  };
 }
 
 export async function submitMediaReflection(

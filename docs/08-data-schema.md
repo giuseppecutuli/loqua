@@ -4,6 +4,13 @@
 
 `users.id = auth.uid()`: the primary key is the Supabase Auth user id (anonymous or email).
 
+**Documented but not created.** The canonical migrations have no `activity_days`, `audio_cache`,
+`badges`, `content_requests`, `curriculum_plans`, `eval_runs`, `generation_jobs`, `item_reviews`,
+`plan_days`, `prompt_calls`, `prompt_versions`, `quests`, `rule_bank`, `scenarios`, `streak_state` or
+`user_badges`. Streak, quests and badges are derived from `attempts`, `sessions` and `xp_events`;
+rules and scenarios ship in `packages/content`. AI calls are in `ai_calls` and `ai_usage_daily`,
+recordings in `tts_audio`.
+
 ## 1. Conventions
 
 - IDs: `uuid`, UUID v7 generated client-side.
@@ -860,7 +867,22 @@ CREATE TABLE ai_usage_daily (
 );
 ```
 
-## 10. Backup\n\n`sql\nCREATE TABLE backup_meta (\n  id              TEXT PRIMARY KEY,\n  user_id         TEXT NOT NULL REFERENCES users(id),\n  format_version  INTEGER NOT NULL,\n  schema_version  TEXT NOT NULL,\n  app_version     TEXT NOT NULL,\n  checksum        TEXT NOT NULL,\n  location        TEXT,\n  created_at      TEXT NOT NULL\n);\n`\n\n## 11. Indexes
+## 10. Backup
+
+```sql
+CREATE TABLE backup_meta (
+  id              TEXT PRIMARY KEY,
+  user_id         TEXT NOT NULL REFERENCES users(id),
+  format_version  INTEGER NOT NULL,
+  schema_version  TEXT NOT NULL,
+  app_version     TEXT NOT NULL,
+  checksum        TEXT NOT NULL,
+  location        TEXT,
+  created_at      TEXT NOT NULL
+);
+```
+
+## 11. Indexes
 
 ```sql
 CREATE INDEX idx_profiles_user           ON learner_profiles(user_id);
@@ -921,7 +943,7 @@ CREATE INDEX idx_feedback_target         ON user_feedback(target_type, target_id
 15. Recommendations shown to a learner must have availability in the learner's region and be
     age-appropriate; `reason_text` must be spoiler-free.
 16. `user_taste_profile` has exactly one row per `learner_profiles.id`.
-17. `user_feedback` is upserted per `(user_id, target_type, target_id)`.
+17. `user_feedback` is append-only for the learner: each report is a new row.
 18. `ai_processing` and `voice` consent must be granted before the first AI/voice call.
 19. Exports carry `backup_meta.format_version` and a checksum; imports reject unknown
     versions. The server export includes the profile, consents, devices, settings and the

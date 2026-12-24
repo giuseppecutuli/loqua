@@ -1,5 +1,4 @@
 import { colors, typography } from '@loqua/ui';
-import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
@@ -11,13 +10,11 @@ import { StateCard } from '../src/components/StateCard';
 import { MeetWordCard } from '../src/features/words/MeetWordCard';
 import { useWordPractice } from '../src/features/words/useWordPractice';
 import { WordExerciseCard } from '../src/features/words/WordExerciseCard';
+import { leaveTo } from '../src/lib/navigation';
 import { stopSpeaking } from '../src/lib/speech';
 import { useProfile } from '../src/providers/ProfileProvider';
 
-function leave() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/');
-}
+const leave = () => leaveTo('/');
 
 export default function WordsScreen() {
   const { t, profile } = useProfile();

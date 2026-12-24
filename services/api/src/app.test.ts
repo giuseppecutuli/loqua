@@ -26,11 +26,10 @@ import type { StreamingTokenIssuer } from './services/conversation/streaming.js'
 import { InMemoryAccountRepository } from './repos/account.js';
 import { InMemoryAssessmentRepository } from './repos/assessment.js';
 import { InMemoryProductEventStore } from './repos/events.js';
-import {
+import type {
   InMemoryMediaStore,
-  type MediaAvailabilityRecord,
-  type MediaTitleRecord,
 } from './repos/media.js';
+import { seededMediaStore } from './test-support/media.js';
 import { InMemoryNotificationStore } from './repos/notifications.js';
 import { InMemorySessionRepository } from './repos/session.js';
 import type { TtsSynthesizer } from './services/tts.js';
@@ -229,57 +228,6 @@ class ScriptedProvider implements AiProvider {
 
 const now = new Date('2026-11-01T10:00:00.000Z');
 
-function seededMediaStore(): InMemoryMediaStore {
-  const store = new InMemoryMediaStore();
-  const timestamp = now.toISOString();
-  const titles: MediaTitleRecord[] = MEDIA_CATALOG.map((entry) => ({
-    id: entry.id,
-    kind: entry.kind,
-    targetLang: entry.targetLang,
-    title: entry.title,
-    originalTitle: entry.originalTitle ?? null,
-    releaseYear: entry.releaseYear,
-    synopsisNative: entry.synopsis,
-    difficultyBand: entry.difficultyBand,
-    difficultyScore: entry.difficultyScore,
-    coverage: { ...entry.coverage },
-    editorialQuality: entry.editorialQuality,
-    languageVariety: entry.languageVariety ?? null,
-    subtitleAvailability: [...entry.subtitleAvailability],
-    speechRateWpm: null,
-    durationMinutes: entry.durationMinutes ?? null,
-    episodeCount: entry.episodeCount ?? null,
-    episodeMinutes: entry.episodeMinutes ?? null,
-    pageCount: entry.pageCount ?? null,
-    ageRating: entry.ageRating ?? null,
-    contentWarnings: [...entry.contentWarnings],
-    genres: [...entry.genres],
-    themes: [...entry.themes],
-    externalIds: {},
-    coverRef: null,
-    licenseNote: entry.licenseNote,
-    reviewStatus: 'approved',
-    createdAt: timestamp,
-    updatedAt: timestamp,
-  }));
-  store.seedTitles(titles);
-
-  const availability: MediaAvailabilityRecord[] = MEDIA_CATALOG.flatMap((entry) =>
-    entry.availability.map((row) => ({
-      id: `${entry.id}:${row.region}:${row.provider}`,
-      mediaId: entry.id,
-      region: row.region,
-      provider: row.provider,
-      accessType: row.accessType,
-      providerUrl: null,
-      priceNote: row.priceNote ?? null,
-      lastCheckedAt: timestamp,
-    })),
-  );
-  store.seedAvailability(availability);
-  return store;
-}
-
 function createTestApp(
   options: {
     readonly items?: readonly AssessmentItem[];
@@ -306,7 +254,7 @@ function createTestApp(
     options.shared?.assessments ??
     new InMemoryAssessmentRepository(options.items ?? [], () => now);
   const sessions = options.shared?.sessions ?? new InMemorySessionRepository();
-  const media = options.media ?? seededMediaStore();
+  const media = options.media ?? seededMediaStore(now);
   const registration = registerDevice([], {
     id: 'device-1',
     userId: 'user-1',
@@ -1241,7 +1189,7 @@ describe('Hono API', () => {
       account,
       assessments,
       sessions,
-      media: seededMediaStore(),
+      media: seededMediaStore(now),
       notifications: new InMemoryNotificationStore(),
       events: new InMemoryProductEventStore(),
       now: () => now,
@@ -2163,6 +2111,62 @@ describe('media API', () => {
     expect(body.recommendations.every((entry) => entry.media.kind === 'book')).toBe(true);
   });
 
+  it('shows a title without starting it, then keeps it out of the suggestions once started', async () => {
+    const { app } = createTestApp({ withProfile: true });
+    const detail = z.object({
+      media: z.object({ id: z.string() }),
+      progress: z.object({ status: z.string() }).nullable(),
+      guide: z.object({ mediaId: z.string() }).nullable(),
+    });
+    const list = async () =>
+      recommendationBodySchema.parse(
+        await (
+          await app.request('/v1/media/recommendations?limit=5', { headers: authHeaders })
+        ).json(),
+      ).recommendations;
+    const id = (await list())[0]?.media.id;
+    if (!id) throw new Error('no recommendation');
+    const open = async () =>
+      detail.parse(await (await app.request(`/v1/media/${id}`, { headers: authHeaders })).json());
+
+    expect(await open()).toEqual({ media: { id }, progress: null, guide: null });
+    await app.request(`/v1/media/${id}/guide`, { method: 'POST', headers: authHeaders });
+    expect(await open()).toEqual({
+      media: { id },
+      progress: { status: expect.stringMatching(/watching|reading/) },
+      guide: { mediaId: id },
+    });
+    expect((await list()).map((entry) => entry.media.id)).not.toContain(id);
+
+    const progress = await app.request('/v1/media/progress', { headers: authHeaders });
+    const entry = MEDIA_CATALOG.find((candidate) => candidate.id === id);
+    expect(await progress.json()).toMatchObject({
+      progress: [{ mediaId: id, title: entry?.title, kind: entry?.kind }],
+    });
+    const missing = await app.request('/v1/media/unknown-title', { headers: authHeaders });
+    expect(missing.status).toBe(404);
+  });
+
+  it('lets a title be rejected before tastes are saved', async () => {
+    const { app } = createTestApp({ withProfile: true });
+    const list = async () =>
+      recommendationBodySchema.parse(
+        await (
+          await app.request('/v1/media/recommendations?limit=5', { headers: authHeaders })
+        ).json(),
+      );
+    const id = (await list()).recommendations[0]?.media.id;
+    const rejected = await app.request(`/v1/media/${id}/feedback`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'content-type': 'application/json' },
+      body: JSON.stringify({ kind: 'rejected', difficulty: 'too_hard' }),
+    });
+    expect(rejected.status).toBe(200);
+    const after = await list();
+    expect(after.recommendations.map((entry) => entry.media.id)).not.toContain(id);
+    expect(after.taste?.region).toBe('IT');
+  });
+
   it('returns region-legal deterministic recommendations and removes rejected titles', async () => {
     const { app } = createTestApp({ withProfile: true });
     expect((await saveMediaTaste(app)).status).toBe(200);
@@ -2302,6 +2306,7 @@ describe('media API', () => {
       { path: '/v1/media/recommendations' },
       { path: '/v1/media/progress' },
       { path: '/v1/media/plan' },
+      { path: '/v1/media/movie-finding-nemo' },
       { path: '/v1/media/movie-finding-nemo/explain', init: { method: 'POST' } },
       { path: '/v1/media/movie-finding-nemo/guide', init: { method: 'POST' } },
       {

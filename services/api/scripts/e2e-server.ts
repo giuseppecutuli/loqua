@@ -16,9 +16,9 @@ import { createApp } from '../src/app.js';
 import { InMemoryAccountRepository } from '../src/repos/account.js';
 import { InMemoryAssessmentRepository } from '../src/repos/assessment.js';
 import { InMemoryProductEventStore } from '../src/repos/events.js';
-import { InMemoryMediaStore } from '../src/repos/media.js';
 import { InMemoryNotificationStore } from '../src/repos/notifications.js';
 import { InMemorySessionRepository } from '../src/repos/session.js';
+import { seededMediaStore } from '../src/test-support/media.js';
 
 const HOST = '127.0.0.1';
 const SIGN_IN_DELAY_MS = 1_000;
@@ -88,7 +88,7 @@ const app = createApp({
     })),
   ),
   sessions: new InMemorySessionRepository(),
-  media: new InMemoryMediaStore(),
+  media: seededMediaStore(now),
   notifications: new InMemoryNotificationStore(),
   events: new InMemoryProductEventStore(),
   corsOrigins: [`http://localhost:${webPort}`],

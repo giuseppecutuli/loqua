@@ -66,8 +66,10 @@ is finite".
 
 ### 2.5 E2E
 
-- **Playwright (web)**: onboarding -> short assessment -> session -> export.
-- **Maestro (Android)**: launch, session, microphone permission denied.
+- **Playwright (web)**, `pnpm test:e2e:web`, in CI with an in-memory API: today's lesson, problem
+  report, goal points, practice on mistakes and phrases, progress, dark theme.
+  Still to write: onboarding -> short assessment -> export, and email sign-in.
+- **Maestro (Android)**, not written yet: launch, session, microphone permission denied.
 - E2E with mocked AI (fixtures), plus a manual test against a real provider.
 
 ### 2.6 Language and locale

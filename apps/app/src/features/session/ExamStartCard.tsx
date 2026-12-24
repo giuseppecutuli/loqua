@@ -16,7 +16,6 @@ export function ExamStartCard() {
   const [level, setLevel] = useState<ExamLevel>(DEFAULT_LEVEL);
   return (
     <Card>
-      <Text style={styles.title}>{t('exam.title')}</Text>
       <Text style={styles.body}>{t('exam.intro')}</Text>
       <View style={styles.levels}>
         {EXAM_LEVELS.map((entry) => (
@@ -39,12 +38,6 @@ export function ExamStartCard() {
 }
 
 const styles = StyleSheet.create({
-  title: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-  },
   body: {
     color: colors.textMuted,
     fontSize: typography.body.fontSize,

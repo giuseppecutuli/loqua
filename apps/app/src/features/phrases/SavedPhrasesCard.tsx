@@ -1,11 +1,11 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { colors, layout, spacing, typography } from '@loqua/ui';
+import { colors, spacing, typography } from '@loqua/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { IconButton } from '../../components/IconButton';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 import { usePhrases } from './usePhrases';
@@ -21,13 +21,13 @@ export function SavedPhrasesCard() {
 
   return (
     <Card>
-      <Text style={styles.title}>{t('practice.phrases.title')}</Text>
       {phrases.loading ? (
         <Text style={styles.muted}>{t('practice.phrases.loading')}</Text>
       ) : phrases.error ? (
-        <Pressable accessibilityRole="button" onPress={phrases.reload}>
+        <>
           <Text style={styles.muted}>{t('practice.phrases.error')}</Text>
-        </Pressable>
+          <Button label={t('common.retry')} variant="secondary" onPress={phrases.reload} />
+        </>
       ) : phrases.phrases.length === 0 ? (
         <Text style={styles.muted}>{t('practice.phrases.empty')}</Text>
       ) : (
@@ -44,23 +44,17 @@ export function SavedPhrasesCard() {
           ) : null}
           {visible.map((phrase) => (
             <View key={phrase.id} style={styles.row}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('practice.phrases.listen', { text: phrase.text })}
+              <IconButton
+                icon="volume-high"
+                label={t('practice.phrases.listen', { text: phrase.text })}
                 onPress={() => speakText(phrase.text, language)}
-                style={styles.icon}
-              >
-                <Ionicons name="volume-high" size={22} color={colors.primary} />
-              </Pressable>
+              />
               <Text style={styles.text}>{phrase.text}</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('practice.phrases.remove', { text: phrase.text })}
+              <IconButton
+                icon="close"
+                label={t('practice.phrases.remove', { text: phrase.text })}
                 onPress={() => void phrases.remove(phrase.id).catch(() => undefined)}
-                style={styles.icon}
-              >
-                <Ionicons name="close" size={20} color={colors.textMuted} />
-              </Pressable>
+              />
             </View>
           ))}
           {phrases.phrases.length > VISIBLE_PHRASES ? (
@@ -82,13 +76,6 @@ export function SavedPhrasesCard() {
 }
 
 const styles = StyleSheet.create({
-  title: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-    marginBottom: spacing.xs,
-  },
   muted: {
     color: colors.textMuted,
     fontSize: typography.caption.fontSize,
@@ -102,12 +89,6 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
     marginTop: spacing.sm,
     paddingTop: spacing.sm,
-  },
-  icon: {
-    minWidth: layout.minTouchTarget,
-    minHeight: layout.minTouchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   text: {
     flex: 1,

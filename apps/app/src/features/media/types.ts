@@ -3,6 +3,7 @@ import type {
   MediaExplanation,
   MediaFeedback,
   MediaGuide,
+  MediaKind,
   TasteProfile,
 } from '@loqua/core';
 
@@ -50,10 +51,21 @@ export interface MediaProgressView {
   readonly updatedAt: string;
 }
 
-export interface MediaPlanView {
-  readonly weeklyMinutes: number;
-  readonly focus: MediaCandidate | null;
-  readonly nextStep: string;
+export interface MediaProgressEntry extends MediaProgressView {
+  readonly title: string;
+  readonly kind: MediaKind;
+}
+
+export function isInProgress(progress: MediaProgressView): boolean {
+  return progress.status === 'watching' || progress.status === 'reading';
+}
+
+export interface MediaDetailView {
+  readonly media: MediaCandidate;
+  readonly reason: MediaReason;
+  readonly progress: MediaProgressView | null;
+  /** Null until the title is started. */
+  readonly guide: MediaGuideView | null;
 }
 
 export interface MediaReflectionSummary {

@@ -192,14 +192,15 @@ recomputed from the synced inputs.
 
 ## 8. UX summary
 
-- Entry point: Practice -> "Immersione" segmented tab (no sixth bottom tab).
+- Entry point: Practice -> "Film, serie e libri" (`/library`), one page per title (`/title`);
+  no sixth bottom tab. Details in `docs/07-ux.md` section 2.7.
 - Onboarding: taste step after assessment.
 - Card: poster/cover, title, kind, level badge, duration, "perché", availability, actions
   (Salva, Inizia, Non mi interessa, Troppo difficile).
 - Detail: spoiler-free synopsis, guide, phrases, progress, feedback.
 - Progress: "In corso", "Finiti", "Abbandonati"; weekly minutes.
 - Empty/error: no catalog, no availability in region, no titles at level.
-- Offline: cached recommendations and guides; availability may be stale.
+- Without a connection: a clear message and a retry; nothing is cached on the device.
 
 ## 9. Safety and legal
 
@@ -303,7 +304,9 @@ Tables: `media_titles`, `media_title_tags`, `media_availability`, `media_guides`
 - Prompts: `packages/ai/src/prompts/media.explain.ts`, `media.guide.ts`,
   `media.reflect.ts`; deterministic fallbacks are used without AI consent or on failure.
 - API: `/v1/media/taste`, `/recommendations`, `/:id/explain`, `/:id/guide`,
-  `/:id/feedback`, `/:id/progress`, `/:id/reflection`, `/progress`, `/plan`.
-- UI: Immersione inside Pratica (taste form, recommendations, guide, progress, reflection).
+  `/:id`, `/:id/feedback`, `/:id/progress`, `/:id/reflection`, `/progress`, `/plan`.
+- UI: `/library`, `/title`, `/taste` (reflection inside the title page).
+- `GET /v1/media/:id` returns title, reason, progress and the guide if one exists; it has no side
+  effects. Feedback works without a saved taste profile: it creates one from the defaults.
 - Eval: `pnpm eval:media` (10 taste profiles x 5 regions, legal availability, level fit,
   diversity, no piracy/spoilers).

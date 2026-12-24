@@ -364,6 +364,8 @@ first-class. Safety logs are metadata-only.
 
 ## ADR-016 — Server-backed accounts from day one: self-hosted Postgres + Hono
 
+**Status:** the account model stands; the VPS deployment is replaced by ADR-026.
+
 **Context.** The learner may use Android and Web. Local-only state would lose progress after
 reinstall. The app is online-first (ADR-023). The owner prefers self-hosted, direct control
 over SaaS.
@@ -556,6 +558,8 @@ deterministic path or an optional fallback model.
 
 ## ADR-021 — Self-hosted Docker baseline
 
+**Status:** local development only; production follows ADR-026.
+
 **Context.** The product needs Postgres, Auth, API, TLS, and observability without SaaS
 lock-in or recurring platform fees during development.
 
@@ -652,7 +656,7 @@ measured cohort that cannot use the online loop.
 
 ---
 
-## ADR-024 � Hono is the only data API; Supabase stays Auth + Postgres + Studio
+## ADR-024 — Hono is the only data API; Supabase stays Auth + Postgres + Studio
 
 **Context.** After removing PowerSync, the client still used two data paths: Supabase PostgREST
 (`supabase.from(...)`) for profile/consents/devices and Hono for AI/export/delete. Two contracts,
@@ -750,12 +754,12 @@ Batch voice transcription still polls AssemblyAI inside the request and is the f
 | UI                    | Expo + RNW + Tamagui + own tokens                                                | one codebase, push, audio, real web              |
 | Client state          | React context + Supabase repositories                                            | server-backed, no local write queue              |
 | DB                    | Postgres (Supabase) source of truth                                              | online-first; no SQLite mirror                   |
-| Backend               | Self-hosted Supabase (Auth/Postgres/Storage/RLS) + Hono API                      | direct control, no SaaS                          |
+| Backend               | Supabase Cloud (Auth/Postgres/RLS) + Hono API as an Edge Function                | no server to run (ADR-026)                       |
 | Domain                | Pure TypeScript + Vitest                                                         | deterministic, no network                        |
 | AI                    | Own gateway + Zod in Hono API, JWT-gated; DeepSeek primary                       | cheapest credible text tier, provider-agnostic   |
 | STT                   | AssemblyAI -> Web Speech                                                         | credits + low cost + free fallback               |
 | TTS                   | ElevenLabs neural voice, cached in Postgres -> device SpeechSynthesis            | native accent; paid once per sentence (ADR-027)  |
-| Infra                 | Docker Compose: Supabase CLI, Hono, Caddy; optional Uptime Kuma                  | self-hosted only                                 |
+| Infra                 | Docker Compose for local development only                                        | same API code in both places                     |
 | SRS                   | ts-fsrs v6 (FSRS-7)                                                              | standard, maintained; Node 26 LTS                |
 | Sync                  | None; online-first                                                               | PowerSync/offline queue removed by ADR-023       |
 | Adaptive scope        | CEFR A1-C1 with test-out and remediation                                         | no redundant content                             |

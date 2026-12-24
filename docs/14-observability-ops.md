@@ -218,7 +218,7 @@ Alerts go to email/chat; each has an owner and a runbook link.
 - **API failure**: check Hono logs, provider status, and server health; the client retries.
 - **Unexpected 5xx spike**: inspect recent migrations, DB health, and Hono logs; roll back if needed.
 - **RLS denial spike**: verify JWT/role, check policies, block release until explained.
-- **VPS/Docker**: check disk, memory, container restarts, Caddy TLS, Postgres connections.
+- **Edge Function**: check its logs, wall-clock and CPU limits (ADR-026), Postgres connections.
 - **Supabase upgrade**: pin versions, backup, staging test, then production; rollback image tag.
 - **SMTP failure**: check provider status/SPF/DKIM; magic links fail closed with a message.
 - **Content generation failure**: serve foundation/cache, queue the request, check provider/prompt
@@ -236,7 +236,7 @@ Alerts go to email/chat; each has an owner and a runbook link.
 - [ ] Migration tested from empty and previous version.
 - [ ] RLS two-user isolation and email sign-in restore tested.
 - [ ] Backup/restore tested.
-- [ ] VPS hardening, Caddy TLS, SMTP magic links, Docker image pins verified.
+- [ ] Edge Function health, its secrets, and SMTP magic links verified.
 - [ ] Privacy/consent/retention checks passed.
 - [ ] Rollback plan documented.
 - [ ] Changelog and support note ready.

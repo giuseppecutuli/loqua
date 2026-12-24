@@ -14,19 +14,19 @@ into work. Mechanics are means to sustain the loop, not the product.
 
 ## 2. Mechanics
 
+What the app does today. Ideas not built yet are in section 12.
+
 | Mechanic | Rule | Purpose |
 |---|---|---|
-| Production streak | Day valid if ≥ 3 min spoken or ≥ 80 words written or ≥ 10 productive responses | Habit |
-| Grace day | 1 grace day every 7 days, applied automatically | Reduce churn |
-| Repair | Within 48h, a 5-minute conversation restores the streak | Active recovery |
-| XP | Rewards for review, exercises, production, reuse in a new context | Visible progress |
+| Streak | A day counts with one exercise answered, one word or saved phrase recalled, or one conversation turn | Habit |
+| Grace day | 1 missed day every 7 is forgiven, automatically | Reduce churn |
+| Repair | A 5-minute conversation the day after a missed one restores it, once every 30 days | Active recovery |
+| XP | Correct answers, completed quests, finished titles and reflections | Visible progress |
 | Per-skill levels | 10 levels per domain, based on mastery | Competence, not grinding |
 | Daily quests | 3 small objectives, renewed daily | Direction |
-| Weekly mission | 1 scenario to complete in 7 days | Purpose |
-| Immersion quest | Watch/read a recommended title and save 3 phrases | Input + transfer |
-| Badges / Awards | Verifiable milestones (first conversation, 50 errors fixed, etc.) | Recognition |
-| Variable rewards | Extra content, surprise scenario, deeper feedback | Novelty |
-| Activity calendar | Monthly view of productive days | Awareness |
+| Weekly mission | 5 active days from Monday to Sunday | Consistency |
+| Badges | 5 verifiable milestones | Recognition |
+| Activity calendar | The last 28 days | Awareness |
 
 ### What is NOT there
 
@@ -40,97 +40,76 @@ into work. Mechanics are means to sustain the loop, not the product.
 
 ### 3.1 Definition of a valid day
 
-A day is valid if it meets **at least one**:
+A day is valid with at least one exercise answered (right or wrong), one word or saved phrase
+recalled, or one conversation the learner took part in. The first plan asked for 3 minutes spoken
+or 80 words written: a higher bar that made short days feel useless. Production is rewarded by the
+talking quest instead.
 
-- 3 minutes of spoken production (STT active, not silence);
-- 80 words written in production;
-- 10 productive responses (not recognition).
+The streak is account-level, not device-level, and uses the time zone of the learner profile.
 
-Recognition and review alone keep the rhythm but not the streak: they maintain memory, they
-do not "score the point".
+### 3.2 Modes
 
-The streak is account-level, not device-level: a valid day on Android or Web counts once.
-Local notifications are scheduled per device from the account preferences.
+- **Daily** and **flexible**: every day counts, with the grace day.
+- **Weekend off**: Saturdays and Sundays without study are ignored.
 
-### 3.2 Sustainable modes
-
-The learner chooses during onboarding:
-
-- **Daily**: 7/7 target.
-- **Flexible**: 5/7 target (recommended default for working adults).
-- **Weekend off**: 5/7 with Saturday and Sunday optional.
-
-Flexible mode is not a "broken" streak: the counter measures valid days in the week.
-It avoids the all-or-nothing effect.
+The profile stores the mode; onboarding sets `flexible` and there is no screen to change it yet.
+Today flexible behaves like daily.
 
 ### 3.3 Grace and repair
 
-- Grace: 1 day every 7, automatic, does not consume XP.
-- Repair: if the streak breaks, a 5-minute conversation within 48h restores it.
-- No more than 1 repair per month can be accumulated.
+- Grace: a missed day is forgiven when the previous missed day is at least 7 days older. It is not
+  counted, but it does not end the streak. Two missed days in a row end it.
+- The best streak follows the same rule, so it never goes down.
+- Repair: when yesterday was missed and the day before was not, a conversation of at least 5
+  minutes makes yesterday count. At most once every 30 days.
 - The app presents repair as an opportunity, not a debt.
 
 ## 4. XP
 
-### 4.1 Base values
+### 4.1 Values
 
 | Action | XP |
 |---|---|
-| Correct due review | 5 |
-| Correct exercise | 8 |
-| Correct exercise on first attempt | +2 |
-| Written production (≥ 30 words) | 20 |
-| Meaningful conversation turn | 6 |
-| Session completed | 15 |
-| Reuse of old vocabulary in a new context | 12 |
-| Media reflection (60 s spoken / 80 words written) | 25 |
+| Correct exercise | 10 to about 20, by difficulty |
+| Correct exercise with a hint | 60% of the above |
+| Word or saved phrase recalled | 5 |
 | Media finished | 40 |
-| Phrase saved | 3 |
-| Quest completed | 25 |
-| Weekly mission | 100 |
+| Media reflection | 25 |
+| Quest: study today | 10 |
+| Quest: 8 correct answers | 20 |
+| Quest: have a conversation | 20 |
+| Weekly mission | 60 |
 
-### 4.2 Anti-grinding rules
+### 4.2 Rules
 
-- The same item repeated within 7 days is worth 0 XP (it still counts for SRS).
-- Recognition answers are worth less than production.
-- Watching/reading alone gives input XP (10) but never extends the production streak.
-  The post-media reflection does.
-- There is a daily soft cap of 300 XP: beyond it, XP does not count for quests and levels,
-  but activity is still recorded.
-- The "new context" bonus is awarded only if the vocabulary has not appeared in the last 3 days.
+- An exercise gives XP only the first time it is answered correctly; a word or phrase once a day.
+- A wrong answer gives nothing and takes nothing.
+- Speed is never rewarded.
+- Quest and mission XP is granted when progress is read (`GET /v1/gamification`), for today and
+  for yesterday, so closing the app right after the last answer does not lose it. The unique key
+  on `xp_events` prevents a second grant.
+- There is no daily cap: XP cannot be repeated on the same item, so there is nothing to grind.
 
 ### 4.3 Per-skill levels
 
-`level = floor(mastery * 10)`, with localized names from the UI catalog (Italian in phase 1:
-Base, Solido, Sicuro, ...).
-The level is per skill, not global: it avoids the illusion "I am level 12" while speaking
-is stuck.
+`level = floor(mastery * 10)`, from 1 to 10. The level is per skill: it avoids the illusion "I am
+level 12" while speaking is stuck. A separate overall level comes from total XP.
 
 ## 5. Quests
 
-Deterministic generation from the core, with 3 daily slots:
+| Quest | Completed when |
+|---|---|
+| Study today | The day is valid for the streak |
+| Correct answers | 8 correct exercises |
+| Have a conversation | One conversation turn today |
 
-| Slot | Type | Example |
-|---|---|---|
-| 1 | Review | "Review 15 due cards" |
-| 2 | Production | "Write 60 words about what you did yesterday" |
-| 3 | Error focus | "Use 3 time prepositions correctly" |
-
-Weekly mission: one scenario (e.g. "Complete a simulated standup with 8 turns") or one
-immersion quest ("Watch/read a recommended title and save 3 phrases").
+Weekly mission: 5 active days between Monday and Sunday.
 Quests do not expire punitively: if not completed, they simply renew.
 
-## 6. Badges and awards
+## 6. Badges
 
-Categories:
-
-- **First steps**: complete onboarding, first assessment, first conversation.
-- **Consistency**: 7, 30, 100 valid days (flexible mode counted correctly).
-- **Competence**: consolidate 10 concepts, finish a unit.
-- **Courage**: 10 minutes of conversation, first formal roleplay.
-- **Comeback**: return after 7 days off and complete a session.
-
-Badges have machine-verifiable criteria in `badges.criteria_json`. No badge for "opened the app".
+First day of study, 3 days in a row, 7 days in a row, 500 XP, first conversation. They are derived
+from the activity history, with no table of their own.
 
 ## 7. Notifications
 
@@ -151,7 +130,7 @@ Copy is rendered through the locale catalog keyed by `ui_locale`; the Italian st
 phase-1 examples.
 
 - Maximum 2 notifications per day, never the same one twice.
-- Quiet hours 22:00-07:00, configurable.
+- Quiet hours 22:00-07:00. The API accepts other hours; Settings only shows them.
 - Local timezone from the learner profile; scheduling respects DST. A timezone change re-plans
   future notifications.
 - Ask for notification permission once, with context; if denied, show in-app banners and never
@@ -172,11 +151,11 @@ phase-1 examples.
 
 ## 8. Visible progress
 
-- **Skill radar**: 5 axes, updated from real data.
+- **Skill radar**: 7 skills, updated from real data.
 - **CEFR trend**: line with a confidence band, not a bare number.
 - **Error heatmap**: most frequent rules with examples and trend.
-- **Calendar**: valid days, grace days, repair.
-- **"What I learned"**: 3 concrete sentences at the end of the week.
+- **Calendar**: active days in the last 28.
+- **Week summary**: this week against the one before, with a goal.
 
 Rule: every progress screen must answer "what do I do now?".
 
@@ -201,12 +180,13 @@ Rule: every progress screen must answer "what do I do now?".
 
 ## 11. Implementation
 
-Pure functions in `packages/core/src/gamification` and `packages/core/src/notifications`:
+Pure functions in `packages/core/src/gamification.ts` and `packages/core/src/notifications.ts`:
 
 ```ts
 export function computeStreak(input: StreakInput): StreakState;
 export function xpForAttempt(input: XpAttemptInput): number;
 export function buildGamificationSnapshot(input: GamificationInput): GamificationSnapshot;
+export function questRewards(snapshot: GamificationSnapshot, today: string): readonly QuestReward[];
 export function planNotifications(input: NotificationPlanningInput): NotificationPlan;
 ```
 
@@ -217,7 +197,13 @@ falls back to in-app banners when permission is denied or unsupported. The serve
 planned rows in `scheduled_notifications` and the client reports sends through
 `POST /v1/notifications/sent`.
 
-## 12. Experimentation (after M5)
+## 12. Ideas and experiments
+
+Not built: quests chosen from due reviews and recurring errors, an immersion quest, surprise
+rewards, XP for reusing old vocabulary, more badges (30 and 100 days, 10 concepts consolidated,
+comeback), localized names for skill levels, choosing the streak mode.
+
+Experiments:
 
 - Flexible vs daily streak: impact on valid days and churn.
 - Evening vs morning notification: action rate.

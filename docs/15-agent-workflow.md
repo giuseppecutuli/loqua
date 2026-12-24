@@ -17,7 +17,7 @@ its principles, not its gimmick or telemetry.
 | Context/memory compression | **Adopt, limited** | `docs/16-agent-context.md`; never compress specs blindly. |
 | `/megacave`, 文言文, "me think" | **Reject** | Clarity and safety beat token theater. |
 | Auto model routing | **Reject for dev** | Our app has its own tiers; coding agent routing is out of scope. |
-| Proxy / telemetry / cloud | **Reject** | Self-hosted, no third-party telemetry. |
+| Proxy / telemetry / cloud | **Reject** | No third-party telemetry. |
 | Browse compression | **Optional** | Useful for research; not part of the build loop. |
 
 Rules adopted:
@@ -93,7 +93,7 @@ Project skills live in `.opencode/skills/<name>/SKILL.md`.
 |---|---|
 | `token-efficient-dev` | any coding task; keep output/reads lean |
 | `autonomous-verify` | implement/fix/test; run the verification loop |
-| `supabase-sync` | auth, RLS, PowerSync, conflicts, devices |
+| `supabase-sync` | auth, RLS, migrations, devices           |
 | `adaptive-content` | content planner, generation, private items, TTL |
 | `prompt-eval` | prompt changes, golden sets, eval runs |
 | `media-recs` | recommendations, taste profile, availability |
@@ -119,7 +119,7 @@ Agents may, without asking:
 
 Agents must ask before:
 
-- deploying to the VPS, changing DNS/TLS, rotating secrets;
+- deploying the API or the web app, changing DNS/TLS, rotating secrets;
 - running live AI eval that spends money beyond the configured cap;
 - deleting user data, running migrations on production, restoring backups;
 - changing auth/RLS policies in a way that widens access;

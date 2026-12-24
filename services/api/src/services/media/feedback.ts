@@ -1,4 +1,5 @@
 import {
+  defaultTasteProfile,
   generateUuidV7,
   updateTaste,
   type MediaFeedback,
@@ -20,6 +21,8 @@ import {
   type MediaServiceDeps,
 } from './context.js';
 
+const DEFAULT_REGION = 'IT';
+
 export type FeedbackInput = MediaFeedback & {
   readonly recommendationId?: string;
 };
@@ -38,14 +41,13 @@ export async function recordFeedback(
 ): Promise<FeedbackResult> {
   const { profile } = await requireProfile(deps, userId);
   const tasteRecord = await deps.media.getTasteProfile(profile.id);
-  if (!tasteRecord) {
-    throw new MediaError(409, 'taste_required', 'Save a taste profile first');
-  }
+  // Discarding a title is already a statement of taste: it must work before any form is filled in.
+  const tastes = tasteRecord ? toTaste(tasteRecord) : defaultTasteProfile(DEFAULT_REGION);
 
   const title = await findApprovedTitle(deps, profile.targetLang, mediaId);
-  const rows = await deps.media.listAvailability([mediaId], tasteRecord.region);
+  const rows = await deps.media.listAvailability([mediaId], tastes.region);
   const now = deps.now();
-  const candidate = buildCandidate(title, rows, tasteRecord.region, now);
+  const candidate = buildCandidate(title, rows, tastes.region, now);
   if (!candidate) {
     throw new MediaError(500, 'media_candidate_unavailable', 'Media candidate unavailable');
   }
@@ -73,12 +75,12 @@ export async function recordFeedback(
     await deps.media.upsertRecommendationFeedback(feedback);
   }
 
-  const updatedTaste = updateTaste(toTaste(tasteRecord), input, candidate);
+  const updatedTaste = updateTaste(tastes, input, candidate);
   const taste: TasteProfileRecord = {
     profileId: profile.id,
     ...updatedTaste,
     maxAgeRating: updatedTaste.maxAgeRating ?? null,
-    createdAt: tasteRecord.createdAt,
+    createdAt: tasteRecord?.createdAt ?? now.toISOString(),
     updatedAt: now.toISOString(),
   };
   await deps.media.upsertTasteProfile(taste);

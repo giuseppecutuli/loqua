@@ -27,17 +27,17 @@ order is designed to get a usable loop as early as possible and to reduce techni
 
 **Exit criteria.**
 
-- [ ] Decisions in `docs/00-decisions.md` are accepted.
-- [ ] The P0 backlog is ordered and has no circular dependencies.
-- [ ] A draft DB schema can be applied to an empty DB.
-- [ ] A cost plan exists with a < €20/month scenario.
-- [ ] `tools/verify` runs fast/core/full and reports SKIP honestly.
+- [x] Decisions in `docs/00-decisions.md` are accepted.
+- [x] The P0 backlog is ordered and has no circular dependencies.
+- [x] A draft DB schema can be applied to an empty DB.
+- [x] A cost plan exists with a < €20/month scenario.
+- [x] `tools/verify` runs fast/core/full and reports SKIP honestly.
 
 **Risk.** Over-planning. Timebox: if a document does not change a decision, shorten it.
 
 ---
 
-## M1 � Backend, auth, and onboarding (4 weeks) - DONE
+## M1 — Backend, auth, and onboarding (4 weeks) - DONE
 
 **Goal.** An installable app on Android and Web, with one account, server-backed state,
 onboarding, and backup. Online-first by ADR-023.
@@ -48,8 +48,8 @@ onboarding, and backup. Online-first by ADR-023.
   `supabase/{functions,migrations,seed}`, `tools/*`.
 - Node 26 LTS pinned in `.nvmrc`/`engines`; Expo SDK 58 + expo-router + TypeScript strict.
 - Root scripts including `verify` -> `tools/verify/verify.mjs`; CI uses `--level=core --strict`.
-- Self-hosted Supabase stack: Postgres schema, Auth, RLS, Storage.
-- VPS bootstrap: Docker Compose, Caddy/TLS, SMTP for magic links, backups, Uptime Kuma.
+- Supabase: Postgres schema, Auth, RLS, Storage.
+- Local Docker stack; production moved to Supabase Cloud (ADR-026).
 - Hono API (Node 26) with AI gateway stub, export/delete, JWT verification.
 - Canonical Drizzle schema + migrations.
 - Supabase Auth: anonymous first run, email magic link upgrade; `devices` and revoke.
@@ -63,16 +63,16 @@ onboarding, and backup. Online-first by ADR-023.
 
 **Exit criteria.**
 
-- [ ] `pnpm android` and `pnpm web` run the app on a real device and in the browser.
-- [ ] Email sign-in restores the server profile after a fresh session; writes require connectivity.
-- [ ] RLS test: user B cannot read or write user A's rows.
-- [ ] Anonymous session upgrades to email without losing data; devices can be revoked.
-- [ ] Onboarding persists to Postgres and survives a restart.
-- [ ] Export carries `format_version` and a checksum; unknown versions are rejected.
-- [ ] Web works as a standard static SPA (no COOP/COEP requirement).
-- [ ] VPS runbook: TLS, SMTP magic link, backup/restore, firewall, logs.
-- [ ] Hono API rejects invalid JWT and logs AI cost server-side.
-- [ ] CI is green on a test PR.
+- [x] `pnpm android` and `pnpm web` run the app on an emulator and in the browser (real device: M7).
+- [ ] Email sign-in restores the server profile after a fresh session (automated test: M6).
+- [x] RLS test: user B cannot read or write user A's rows.
+- [ ] Anonymous session upgrades to email without losing data (automated test: M6).
+- [x] Devices can be revoked.
+- [x] Onboarding persists to Postgres and survives a restart.
+- [x] Export carries `format_version` and a checksum; unknown versions are rejected.
+- [x] Web works as a standard static SPA (no COOP/COEP requirement).
+- [x] Hono API rejects invalid JWT and logs AI cost server-side.
+- [x] CI is green on a test PR.
 
 **Included spikes (1-day timebox each).**
 
@@ -80,7 +80,6 @@ onboarding, and backup. Online-first by ADR-023.
 - SPIKE-2: Supabase local + RLS + anonymous-to-email upgrade.
 - SPIKE-5: TTS `SpeechSynthesis` on Android WebView/browser.
 - SPIKE-6: Hono API + Supabase JWT + SSE streaming.
-- SPIKE-7: self-hosted Supabase memory fit on CX32/8 GB.
 
 ---
 
@@ -225,7 +224,7 @@ streaming (SSE) lands.
 
 **Scope.**
 
-- Production streak with grace day and repair through conversation.
+- Streak with grace day and repair through conversation.
 - Anti-grinding XP; levels per skill.
 - 3 daily quests + weekly mission.
 - Badges/awards (real milestones).
@@ -311,9 +310,9 @@ recovery paths, and a deployable static web build.
 - Today now shows the current curriculum day (focus skill, block, minutes) from
   `GET /v1/curriculum`; stale copy and corrupted Italian separators were fixed.
 
-**Still external / manual.** Playwright web E2E against a real backend, Sentry (needs a
-telemetry decision and account), load tests, VPS backup/restore drill, and the live sampled
-eval. These are release gates, not code placeholders.
+**Still to do.** Privacy policy and terms (onboarding already asks to accept them), publishing the
+web app, production backups with a restore test, alerts on errors and cost (Sentry needs a
+telemetry decision), load tests, and the sampled live eval.
 
 **Scope.**
 
@@ -327,7 +326,7 @@ eval. These are release gates, not code placeholders.
 - Sentry, SLO dashboards, cost/quality alerts, runbooks (`docs/14-observability-ops.md`).
 - i18n key parity, pseudo-locale build (`en-XA`), and locale-aware formatting tests.
 - Accessibility and performance pass.
-- Static web hosting (Cloudflare Pages or Netlify) and the Caddy deployment.
+- Static web hosting (Cloudflare Pages or Netlify).
 
 **Exit criteria.**
 
@@ -335,15 +334,18 @@ eval. These are release gates, not code placeholders.
 - [x] No sync conflict log is needed; server state is authoritative.
 - [ ] Email sign-in restores the server profile after a fresh session.
 - [x] Device revoke invalidates the session.
-- [ ] E2E green on web (onboarding, sign-in, session, export).
+- [x] E2E on web for the daily loop, in CI (`pnpm test:e2e:web`).
+- [ ] E2E on web for onboarding, sign-in and export.
 - [ ] `pnpm eval` green and weekly cost within budget.
 - [x] `pnpm eval:recorded` is green in CI; live eval remains sampled and capped.
 - [x] Retention jobs and consent gates verified; encryption is delegated to the managed
       Postgres volume (see `docs/13-safety-privacy.md`).
 - [x] Backup/restore tested locally with a throwaway database (`pnpm db:backup-drill`) and a
-      previous-version migration upgrade (`pnpm db:migration-test`). A VPS restore/rollback
-      drill remains external.
-- [ ] VPS runbook (Caddy, backups, upgrades, SMTP) tested on a clean server.
+      previous-version migration upgrade (`pnpm db:migration-test`). A restore of the
+      production database is still to be tested.
+- [x] API deployed as an Edge Function (ADR-026).
+- [ ] Production backups scheduled and a restore tested; SMTP for magic links verified.
+- [ ] Privacy policy and terms written, reviewed and linked in the app.
 - [ ] SLO dashboards and alerts are live; Sentry reports crash-free sessions.
 - [ ] Web is deployed and smoke-tested from a clean browser session.
 
