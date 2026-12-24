@@ -10,6 +10,7 @@ export * from './revisions.js';
 export * from './generation.js';
 export * from './media-catalog.js';
 export * from './bank/index.js';
+export * from './rule-concepts.js';
 export * from './placement-speaking.js';
 export * from './scenario-topics.js';
 export * from './scenario-generation.js';

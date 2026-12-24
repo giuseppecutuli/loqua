@@ -1,4 +1,4 @@
-import type { CefrLevel, SkillDomain } from '@loqua/core';
+import { cefrRank, type CefrLevel, type SkillDomain } from '@loqua/core';
 
 export interface Concept {
   readonly id: string;
@@ -527,6 +527,26 @@ export function getConceptsForLevel(level: CefrLevel): readonly Concept[] {
 
 export function getPrerequisites(conceptId: string): readonly ConceptEdge[] {
   return CONCEPT_EDGES.filter((edge) => edge.to === conceptId);
+}
+
+/**
+ * Concepts to keep for later: a strong prerequisite is not being learnt yet. What belongs to the
+ * levels below the learner's is taken for granted, or a B2 learner would have to prove A1 first.
+ */
+export function lockedConceptIds(
+  level: CefrLevel,
+  masteryByConcept: Readonly<Record<string, number>>,
+): readonly string[] {
+  const missing = (edge: ConceptEdge): boolean => {
+    const from = CONCEPTS_BY_ID.get(edge.from);
+    return (
+      edge.weight >= CONCEPT_PREREQUISITE_WEIGHT &&
+      from !== undefined &&
+      cefrRank(from.level) >= cefrRank(level) &&
+      (masteryByConcept[edge.from] ?? 0) < CONCEPT_MASTERY_THRESHOLD
+    );
+  };
+  return [...new Set(CONCEPT_EDGES.filter(missing).map((edge) => edge.to))];
 }
 
 export function isConceptUnlocked(

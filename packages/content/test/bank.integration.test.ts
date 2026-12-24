@@ -4,10 +4,10 @@ import { ALL_CONCEPTS, FOUNDATION_ITEMS, FOUNDATION_BANKS } from '../src/bank/in
 import { validateFoundationItems } from '../src/item-bank.js';
 
 describe('foundation bank integration', () => {
-  it('contains 3618 uniquely identified items across twenty-nine packs', () => {
-    expect(FOUNDATION_BANKS).toHaveLength(35);
-    expect(FOUNDATION_ITEMS).toHaveLength(3618);
-    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(3618);
+  it('contains 3684 uniquely identified items across thirty-six packs', () => {
+    expect(FOUNDATION_BANKS).toHaveLength(36);
+    expect(FOUNDATION_ITEMS).toHaveLength(3684);
+    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(3684);
   });
 
   it('validates every item against the concept graph', () => {
@@ -28,9 +28,9 @@ describe('foundation bank integration', () => {
       expect(assessment.filter((item) => item.cefrLevel === level)).toHaveLength(count);
     }
     const practice = FOUNDATION_ITEMS.filter((item) => !item.tags.includes('assessment'));
-    expect(practice).toHaveLength(3052);
+    expect(practice).toHaveLength(3118);
     const covered = new Set(practice.map((item) => item.conceptId));
-    expect(covered.size).toBe(183);
+    expect(covered.size).toBe(189);
     for (const conceptId of covered) {
       expect(practice.filter((item) => item.conceptId === conceptId).length).toBeGreaterThanOrEqual(
         4,
@@ -47,7 +47,7 @@ describe('foundation bank integration', () => {
     );
     expect(missing).toHaveLength(0);
     const listening = FOUNDATION_ITEMS.filter((item) => item.skill === 'listening');
-    expect(listening).toHaveLength(582);
+    expect(listening).toHaveLength(602);
     expect(
       listening.every((item) => typeof item.audioText === 'string' && item.audioText.length > 0),
     ).toBe(true);
