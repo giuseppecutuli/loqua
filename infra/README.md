@@ -1,5 +1,8 @@
 # Self-hosted infrastructure
 
+> Local development only. Production runs on Supabase Cloud with the API as an Edge Function
+> (ADR-026); the VPS section below is an alternative that is not in use.
+
 Everything runs in Docker. There are two layers:
 
 1. **Supabase** via the Supabase CLI (`pnpm supabase:start`): Postgres, Auth/GoTrue,

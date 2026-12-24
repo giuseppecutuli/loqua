@@ -24,7 +24,7 @@ resetting your level.
 - Rusty school grammar, poor everyday vocabulary, struggles with idioms and spontaneous
   conversation.
 - Has 15-30 minutes per day, does not want a heavy course, wants to see concrete progress.
-- Uses Android and Web; values self-hosted tools and cost control.
+- Uses Android and Web; values control over data and cost.
 
 **Secondary persona (phase 2).** Other Italian professionals with the same profile.
 
@@ -142,8 +142,8 @@ Every exercise has: `type`, `skill`, `concept`, `cefr`, `answer_key`, `difficult
 
 | ID    | Requirement                                                   | Prio |
 | ----- | ------------------------------------------------------------- | ---- |
-| FR-30 | Production streak (spoken/written), with grace day and repair | P0   |
-| FR-31 | XP for reuse and production, not grinding                     | P0   |
+| FR-30 | Study streak, with grace day and repair                      | P0   |
+| FR-31 | XP for correct answers and quests, not grinding               | P0   |
 | FR-32 | 3 daily quests + 1 weekly mission                             | P0   |
 | FR-33 | Badges/awards for real milestones                             | P1   |
 | FR-34 | Event-based notifications, max 2/day, quiet hours             | P0   |
@@ -195,7 +195,6 @@ Every exercise has: `type`, `skill`, `concept`, `cefr`, `answer_key`, `difficult
 | FR-70 | Anonymous session on first run; optional email magic link to upgrade          | P0   |
 | FR-71 | Server-backed account: Android and Web read the same stored profile and state  | P0   |
 | FR-72 | Device list with last seen and revoke                                         | P0   |
-| FR-73 | Device list, last seen, and revoke                                            | P0   |
 | FR-74 | Server-side export and delete, propagated to all devices                      | P0   |
 | FR-75 | RLS: a user cannot read or write another user's rows                          | P0   |
 | FR-76 | Level events (placement, test-out, promotion, remediation) visible in history | P1   |
@@ -291,7 +290,7 @@ Every exercise has: `type`, `skill`, `concept`, `cefr`, `answer_key`, `difficult
 ## 8. Constraints
 
 - AI budget < €20/month; backend infrastructure is a separate budget (~10-15 €/month).
-- Solo developer: self-hosted Supabase + Hono on one VPS.
+- Solo developer: Supabase Cloud, with the Hono API as an Edge Function (ADR-026).
 - Privacy: sensitive voice data, EU hosting where applicable.
 - No copied content.
 - Media recommendations are metadata + legal availability only.
@@ -312,7 +311,7 @@ Every exercise has: `type`, `skill`, `concept`, `cefr`, `answer_key`, `difficult
 | Unreliable CEFR evaluation                     | Medium       | intervals, recalibration, calibrated items                                                     |
 | Over-reliance on AI                            | Medium       | scaffold fading, AI-free tasks                                                                 |
 | Server state drift after refresh               | Medium       | Postgres authoritative; refetch after writes and auth changes                                  |
-| Backend ops or cost surprise                   | Medium       | self-hosted with runbooks and budgets                                                           |
+| Backend ops or cost surprise                   | Medium       | managed backend, runbooks and AI budgets                                                        |
 | RLS misconfiguration / cross-user leak         | High         | two-user tests, policy review, no service key client                                           |
 | Server errors or stale cache                   | Medium       | explicit errors, retry, server refetch                                                         |
 | A1-C1 content volume delays launch             | High         | phased content waves; keep engine and UI A1-C1; delay only the C1 wave if quality is not ready |

@@ -439,7 +439,7 @@ Rules:
 - Validate with schema, rule-bank, dedupe, level, safety, copyright; reject on failure.
 - Private by default (`owner_user_id`), TTL 30-90 days, promotion to global only after review.
 - Per-session/day caps; deterministic fallback on cap or timeout.
-- Offline: queue requests, keep the session usable with cached items.
+- Without a connection the app says so and offers to retry; nothing is queued.
 
 ### 5.8 Mock exam
 
@@ -765,4 +765,4 @@ All functions: pure, no I/O, `now` injected, typed results.
 - C1: passages/items validated for level, register, and no protected text.
 - Content: foundation/cache first; generation only on a defined trigger; no known concepts.
 - Generation: private items, TTL, dedupe, validation gates, cap, deterministic fallback.
-- Offline: no generation; session uses cache/foundation and queues requests.
+- Without a connection: no session, a clear message and a retry.

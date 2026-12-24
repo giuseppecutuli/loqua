@@ -363,7 +363,8 @@ CORS_ORIGIN=http://localhost:8081
 `.env.local` overrides `.env` for the local Docker stack. DeepSeek is the default text
 provider; no AI key is required for deterministic exercises.
 
-The client receives only the public Supabase URL/publishable key and the API URL. Hono keeps\nprovider keys, the database URL, and the service-role key server-side.
+The client receives only the public Supabase URL/publishable key and the API URL. Hono keeps
+provider keys, the database URL, and the service-role key server-side.
 
 ## 10. Performance budget
 
@@ -378,13 +379,15 @@ The client receives only the public Supabase URL/publishable key and the API URL
 
 ## 11. Deployment
 
-- **Backend**: self-hosted Supabase on a VPS (Docker Compose): Postgres, Auth, Storage, RLS;
-  migrations applied with the Supabase CLI. EU region. Local development uses the same
-  Docker stack via `pnpm supabase:start`.
-- **API**: Hono (Node 26) in `services/api`, behind Caddy, JWT/JWKS verification, AI gateway,
-  export/delete, admin jobs. `services/api/Dockerfile` builds the container image.
-- **Infra**: `infra/docker-compose.yml` runs the Hono API and Caddy (TLS + static web).\n Uptime Kuma is an optional monitoring profile. See `infra/README.md`.
+- **Backend**: Supabase Cloud, EU region: Postgres, Auth, RLS. Migrations are applied with the
+  Supabase CLI. Local development uses the Docker stack of `pnpm supabase:start`.
+- **API**: the Hono app runs as the Supabase Edge Function `api` (ADR-026), bundled by
+  `pnpm edge:build`: JWT verification, AI gateway, export/delete. The Node server and
+  `services/api/Dockerfile` stay for local development.
+- **Infra**: `infra/docker-compose.yml` runs the API and Caddy locally, with an optional Uptime
+  Kuma profile. See `infra/README.md`.
 - **Web**: static build `expo export -p web` on Cloudflare Pages (or Netlify) (no COOP/COEP requirement).
+  Not published yet.
 - **Android**: EAS Build (APK/AAB) + EAS Submit, after the web release.
-- **Out of scope**: iOS, desktop (ADR-025), and managed hosting. Self-hosted only; no
+- **Out of scope**: iOS, desktop (ADR-025), with no
   TestFlight, Tauri, macOS, or Windows installer work.

@@ -13,8 +13,8 @@ Authoritative details live in `docs/` and `AGENTS.md`.
   export/delete, consent gate), DeepSeek gateway + recorded eval, i18n catalogs, Expo
   shell with onboarding and 5 tabs.
 - Online-first (ADR-023): no PowerSync, no SQLite mirror, no offline write queue.
-- Self-hosted Docker: Supabase CLI stack, Hono API image, Caddy; Uptime Kuma is an
-  optional monitoring profile. Local `.env.local` overrides `.env`.
+- Production: Supabase Cloud, with the API as the Edge Function `api` (ADR-026). Docker (Supabase
+  CLI stack, API image, Caddy) is for local development. Local `.env.local` overrides `.env`.
 - M2 landed: pure placement engine (Elo, stop rule, CEFR intervals), assessment tables + RLS,
   Hono placement routes, and an Expo placement/result flow. The blueprint covers 5 objective
   skills including listening; writing is evaluated live by `assessment.evaluate` and speaking
@@ -24,8 +24,7 @@ Authoritative details live in `docs/` and `AGENTS.md`.
 - Progress tab reads `GET /v1/progress`: overall level, per-skill theta/confidence/mastery,
   recent level events and placement priorities. No offline cache.
 - M2 content foundation: 76-concept knowledge graph, 28 can-dos, 33 rule-bank entries, and
-  822 authored foundation items (840 approved items with the original placement bank; 640
-  practice + 200 assessment, 103 listening). `pnpm content:coverage:strict` and
+  the item bank (3,618 items by the end of 2026, 310 of them speaking or writing). `pnpm content:coverage:strict` and
   `pnpm content:review` are gates.
 - M3 foundation: sessions/session_items/attempts/error_events/saved_phrases/srs_cards/srs_reviews,
   FSRS-7 wrapper, deterministic 40/30/30 session planner, attempt updates, and a Today -> session
@@ -42,7 +41,7 @@ Authoritative details live in `docs/` and `AGENTS.md`.
   `tools/content/packs.mjs`; session state is server-backed and resumes after sign-in.
   Promotion of a generated item to the global bank requires explicit review;
   `pnpm content:promote` lists and approves/rejects pending items after the automated gate.
-- M4 progress: 10 scenarios, text turns, utterance-level voice turns (record -> AssemblyAI -> tutor),
+- M4 progress: about 3,000 scenarios, text turns, utterance-level voice turns (record -> AssemblyAI -> tutor),
   browser Web Speech fallback, TTS playback, and a post-hoc report with rule-validated
   corrections, focus points and useful phrases. Conversation errors create `micro` drills and
   production SRS cards when a matching bank item exists. A 40-turn/day quota is enforced;
@@ -58,7 +57,8 @@ Authoritative details live in `docs/` and `AGENTS.md`.
   `correction.evaluate` with a 20 KB input cap; content generation follows the profile
   `targetLang`.
 - M5 complete: append-only `xp_events` with anti-grind (first correct attempt per item), level
-  from XP, derived streak with grace/weekend-off, daily quests, weekly mission, badges, and
+  from XP, derived streak with one forgiven day every 7 (or weekends off), daily quests and weekly mission
+  that grant XP when progress is read (`settleQuestRewards`), badges, and
   `GET /v1/gamification`; Today shows streak/XP/quests. `GET /v1/insights` adds a 7-day summary,
   28-day activity heatmap and recurring-error heatmap. Progress adds a skill radar, CEFR trend
   with confidence band and calendar. Notifications: pure timezone/DST-aware scheduler
@@ -76,7 +76,7 @@ Authoritative details live in `docs/` and `AGENTS.md`.
 - M5.5 complete: 250-title media catalog (movies/series/books, A1-C1, legal regional
   availability), taste onboarding/reset, deterministic `rankMedia`, `media.explain`,
   `media.guide`, `media.reflect`, feedback -> taste updates, media progress/weekly plan,
-  reflection -> saved phrases + SRS + XP, and an Immersione UI inside Pratica. Eval set:
+  reflection -> saved phrases + SRS + XP, and its own pages reached from Pratica (`/library`, `/title`, `/taste`). Eval set:
   10 taste profiles x 5 regions in `packages/content/test/media-eval.test.ts`.
 - M6 hardening in progress: device-scoped auth rejects revoked devices (`x-device-id`);
   `POST /v1/account/import` validates version/checksum/ownership; account routes moved to
@@ -85,12 +85,10 @@ Authoritative details live in `docs/` and `AGENTS.md`.
   pseudo-locale `en-XA` and shared-component accessibility labels landed; Today shows the
   current curriculum day. Email sign-in (`/login` + magic link) restores the server profile;
   Settings can link email, switch account, or sign out. Remaining release gates are
-  external/manual: Sentry (needs a telemetry decision), load tests, VPS
-  backup/restore drill, and sampled live eval.
+  listed in `docs/02-roadmap.md` (M6).
 - Next: finish the remaining M6 release gates, then M7 Android release. iOS and desktop are
   out of scope (ADR-025). Remaining runtime checks: live AssemblyAI
-  stream/4G p95, device notification smoke, and VPS backup/restore drill. The current bank has
-  no production items, so production blocks fall back to foundation items.
+  stream/4G p95 and device notification smoke. Per-story status is in `docs/10-backlog.md`.
 - Node 26 LTS (Volta pins pnpm to Node 26). pnpm 12. TypeScript 6. Turborepo.
 
 ## Product in one paragraph
@@ -113,16 +111,16 @@ spoiler-free, with taste feedback.
 | AI       | `packages/ai`              | gateway, prompts, Zod, cost                |
 | API      | `services/api`             | Hono: all user data, AI, export/delete     |
 | Content  | `packages/content`         | item bank, media catalog, rule-bank        |
-| Infra    | `supabase/`, Docker, Caddy | self-hosted VPS, EU                        |
+| Infra    | `supabase/`, Docker, Caddy | Supabase Cloud, EU; Docker only locally    |
 
 ## Key decisions
 
-- ADR-016: self-hosted Supabase + Hono, email magic-link accounts. ADR-023 removes
+- ADR-016: Supabase + Hono, email magic-link accounts. ADR-023 removes
   PowerSync/offline.
 - ADR-017: A1-C1, test-out, promotion, remediation without demotion.
 - ADR-018: adaptive content, foundation-first, generation only on trigger.
 - ADR-020: DeepSeek-first cheap text routing; Gemini/OpenAI optional.
-- ADR-021: self-hosted Docker baseline only.
+- ADR-026: production is serverless; ADR-021 (Docker) is for local development.
 - Language is data (`target_lang`, `native_lang`, `ui_locale`, `explanation_mode`).
 - RLS on every user table; `users.id = auth.uid()`.
 - Media: metadata only, legal availability, no piracy, no spoilers.
@@ -131,7 +129,7 @@ spoiler-free, with taste feedback.
 
 The private-beta coverage target is 2,400 practice + 600 assessment, 300 listening, 150
 speaking and 100 writing tasks. Use `docs/18-content-blueprint.md` for themes, scenarios,
-combination recipes and the metadata schema. The current bank is 800 approved items; use `pnpm content:coverage:target`
+combination recipes and the metadata schema. For the current bank, use `pnpm content:coverage:target`
 to see the gap. The baseline gate in `verify` remains the release guard until beta content lands.
 
 See `docs/17-learning-experience.md` for the coverage model, level-by-level UX and content

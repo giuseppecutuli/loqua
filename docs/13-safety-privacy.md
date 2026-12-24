@@ -95,7 +95,8 @@ audio references are cleared after 48 h, conversation turns are deleted after 90
 media recommendations expire after 14 days, and private generated items are retired after
 their TTL. The cutoffs are pure functions in `packages/core/src/retention.ts` and are unit
 tested. Run the job daily and alert on a non-zero exit. Encryption at rest is provided by the
-managed Postgres volume (self-hosted: encrypted VPS disk) and encrypted backups; see ADR-014.
+managed Postgres volume; see ADR-014. In production retention runs hourly in the database
+(`public.run_retention()`, ADR-026).
 
 ## 5. Consent and GDPR
 
@@ -110,7 +111,8 @@ managed Postgres volume (self-hosted: encrypted VPS disk) and encrypted backups;
 - Data subject rights: access, export, rectification, erasure, restriction, objection.
 - RLS on every user table; `users.id = auth.uid()`; service-role key server-only.
 - DPIA: perform before public launch; voice + profiling + AI make it advisable.
-- Privacy policy and terms are release blockers (M6/M7).
+- Privacy policy and terms are release blockers (M6/M7). Onboarding already asks to accept them,
+  but the texts are not written yet.
 
 ## 6. EU AI Act (assessment)
 
@@ -133,8 +135,8 @@ managed Postgres volume (self-hosted: encrypted VPS disk) and encrypted backups;
 - Personalization uses typed interests/context, never free-text PII.
 - Caches are scoped by user/spec; private generated content never leaks across users.
 - Devices are registered and revocable; revoke invalidates the session.
-- VPS hardening: SSH keys only, firewall (22/80/443), automatic security updates, Docker
-  images pinned, Caddy TLS, least-privilege DB roles.
+- Production has no server of ours to harden (ADR-026): keep the Supabase account protected, the
+  function secrets out of the repository, and the database roles least-privilege.
 - Backups encrypted; restore tested; SMTP provider (Brevo/Resend) with SPF/DKIM.
 
 ## 8. Abuse and cost protection

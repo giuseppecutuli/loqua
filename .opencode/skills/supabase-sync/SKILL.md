@@ -7,7 +7,7 @@ description: Use when working on Supabase Auth, RLS, devices, or migrations. Tri
 
 ## Architecture
 
-- Postgres (self-hosted Supabase) is the source of truth.
+- Postgres (Supabase) is the source of truth.
 - The client is online-first: no local SQLite, no write queue, no PowerSync (ADR-023).
 - Hono API verifies Supabase JWT/JWKS; provider keys only server-side.
 - `users.id = auth.uid()`; RLS on every user table.
