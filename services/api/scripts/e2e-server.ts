@@ -21,6 +21,7 @@ import { InMemoryNotificationStore } from '../src/repos/notifications.js';
 import { InMemorySessionRepository } from '../src/repos/session.js';
 
 const HOST = '127.0.0.1';
+const SIGN_IN_DELAY_MS = 1_000;
 const [webRoot, apiPort, authPort, webPort] = process.argv.slice(2);
 if (!webRoot || !apiPort || !authPort || !webPort) {
   throw new Error('usage: e2e-server.ts <web folder> <api port> <auth port> <web port>');
@@ -111,7 +112,7 @@ const api: RequestListener = async (request, response) => {
 };
 
 const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
-const auth: RequestListener = (request, response) => {
+const auth: RequestListener = async (request, response) => {
   const headers = {
     'access-control-allow-origin': '*',
     'access-control-allow-headers': '*',
@@ -123,6 +124,8 @@ const auth: RequestListener = (request, response) => {
     response.end();
     return;
   }
+  // Slow on purpose: a screen opened from a link must wait for the sign-in.
+  await new Promise((resolve) => setTimeout(resolve, SIGN_IN_DELAY_MS));
   const expiresAt = Math.floor(Date.now() / 1000) + 3600;
   const user = {
     id: userId,

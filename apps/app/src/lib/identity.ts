@@ -25,7 +25,22 @@ function toIdentity(user: {
   };
 }
 
+let settleFirstSignIn: () => void = () => undefined;
+
+/** Settles once the app has tried to sign in, whatever the outcome. */
+export const firstSignIn = new Promise<void>((resolve) => {
+  settleFirstSignIn = resolve;
+});
+
 export async function loadOrCreateIdentity(): Promise<Identity> {
+  try {
+    return await signIn();
+  } finally {
+    settleFirstSignIn();
+  }
+}
+
+async function signIn(): Promise<Identity> {
   if (!supabase) throw new Error('Supabase is not configured');
 
   const session = await supabase.auth.getSession();
