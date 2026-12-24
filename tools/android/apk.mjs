@@ -5,7 +5,15 @@
 //   --store      every ABI, R8 and lint: slow, for a store candidate
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,12 +56,21 @@ function publicEnv() {
 }
 
 // Prebuild wipes android/ and with it minutes of compiled C++, so it runs only when the native
-// configuration really changes. A new version number is written in place.
+// configuration or an image of the logo really changes. A new version number is written in place.
 const { version, android: androidConfig, ...config } = readJson('app.json').expo;
 const { versionCode, ...androidRest } = androidConfig;
 const { dependencies } = readJson('package.json');
+const assets = path.join(app, 'assets');
+const images = readdirSync(assets)
+  .sort()
+  .map((file) => [
+    file,
+    createHash('sha256')
+      .update(readFileSync(path.join(assets, file)))
+      .digest('hex'),
+  ]);
 const fingerprint = createHash('sha256')
-  .update(JSON.stringify({ config, androidRest, dependencies }))
+  .update(JSON.stringify({ config, androidRest, dependencies, images }))
   .digest('hex');
 const stamp = path.join(android, '.loqua-prebuild');
 const gradleFile = path.join(android, 'app', 'build.gradle');
@@ -88,7 +105,10 @@ const env = {
 
 if (needsPrebuild()) {
   const expo = path.join(app, 'node_modules', 'expo', 'bin', 'cli');
-  run(process.execPath, [expo, 'prebuild', '--platform', 'android', '--no-install'], { cwd: app, env });
+  run(process.execPath, [expo, 'prebuild', '--platform', 'android', '--no-install'], {
+    cwd: app,
+    env,
+  });
   writeFileSync(stamp, fingerprint);
 }
 writeVersion();
@@ -128,4 +148,6 @@ const target = path.join(root, 'dist', `loqua-${version}${emulator ? '-emulator'
 mkdirSync(path.dirname(target), { recursive: true });
 copyFileSync(path.join(android, 'app/build/outputs/apk/release/app-release.apk'), target);
 const size = (statSync(target).size / 1e6).toFixed(0);
-console.log(`${path.relative(root, target)} (${size} MB, ${abis}) in ${Math.round((Date.now() - startedAt) / 1000)} s`);
+console.log(
+  `${path.relative(root, target)} (${size} MB, ${abis}) in ${Math.round((Date.now() - startedAt) / 1000)} s`,
+);

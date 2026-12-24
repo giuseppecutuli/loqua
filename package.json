@@ -72,6 +72,7 @@
     "eval": "node tools/eval/run.mjs",
     "eval:recorded": "node tools/eval/run.mjs --recorded",
     "eval:media": "vitest run packages/content/test/media-eval.test.ts --reporter=dot",
+    "brand:generate": "node tools/brand/generate.mjs",
     "test:e2e:web": "node tools/e2e/web.mjs",
     "build:web": "pnpm --filter @loqua/app build:web",
     "verify": "node tools/verify/verify.mjs --level=fast",

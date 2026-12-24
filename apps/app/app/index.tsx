@@ -4,8 +4,12 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
+import { Logo } from '../src/components/Logo';
 import { Screen } from '../src/components/Screen';
 import { useProfile } from '../src/providers/ProfileProvider';
+
+/** As large as on the splash screen, which this one follows. */
+const LOADING_LOGO_SIZE = 200;
 
 export default function Index() {
   const { hydrated, authError, profile, retry, t } = useProfile();
@@ -13,7 +17,8 @@ export default function Index() {
   if (!hydrated) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator color={colors.primary} />
+        <Logo size={LOADING_LOGO_SIZE} />
+        <ActivityIndicator color={colors.primary} style={styles.spinner} />
       </View>
     );
   }
@@ -46,6 +51,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.background,
+  },
+  // Out of the flow, so that the logo stays where the splash screen had it.
+  spinner: {
+    position: 'absolute',
+    bottom: spacing.xxxl,
   },
   error: {
     color: colors.text,
