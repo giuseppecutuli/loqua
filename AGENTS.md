@@ -52,6 +52,7 @@ services/api        Hono API: user data, placement, AI gateway, export/delete (J
                     runs as the Supabase Edge Function `api` in production (ADR-026)
 infra               Docker Compose: API, Caddy; optional Uptime Kuma profile
 tools/eval          prompt evaluation harness
+tools/e2e           interface tests on the exported web app
 tools/verify        autonomous verification harness (compact output)
 tools/seed          content import/generation
 tools/db            reset, RLS, smoke tools
@@ -86,6 +87,7 @@ pnpm android:dev          # Metro for the installed dev build
 pnpm web
 pnpm test            # Vitest, watch locally
 pnpm test:ci         # Vitest run + coverage
+pnpm test:e2e:web    # interface tests in a browser, in-memory API (no Docker, keys or network)
 pnpm typecheck
 pnpm lint
 pnpm format

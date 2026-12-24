@@ -85,7 +85,7 @@ Authoritative details live in `docs/` and `AGENTS.md`.
   pseudo-locale `en-XA` and shared-component accessibility labels landed; Today shows the
   current curriculum day. Email sign-in (`/login` + magic link) restores the server profile;
   Settings can link email, switch account, or sign out. Remaining release gates are
-  external/manual: Playwright web E2E, Sentry (needs a telemetry decision), load tests, VPS
+  external/manual: Sentry (needs a telemetry decision), load tests, VPS
   backup/restore drill, and sampled live eval.
 - Next: finish the remaining M6 release gates, then M7 Android release. iOS and desktop are
   out of scope (ADR-025). Remaining runtime checks: live AssemblyAI
