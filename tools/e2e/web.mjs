@@ -135,8 +135,7 @@ async function run(page) {
     await page.getByTestId('badges').waitFor();
   });
   await step('the dark theme follows the system', async () => {
-    const background = () =>
-      page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const light = await background();
     await page.emulateMedia({ colorScheme: 'dark' });
     assert.notEqual(await background(), light);
@@ -157,8 +156,24 @@ try {
   });
   page.setDefaultTimeout(20_000);
   const crashes = [];
+  const problems = [];
   page.on('pageerror', (error) => crashes.push(error.message));
-  await run(page);
+  page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+  page.on('requestfailed', (request) =>
+    problems.push(`${request.method()} ${request.url()} ${request.failure()?.errorText}`),
+  );
+  page.on(
+    'response',
+    (response) =>
+      response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`),
+  );
+  try {
+    await run(page);
+  } catch (error) {
+    const visible = await page.locator('body').innerText();
+    console.error(`page ${page.url()}\n${visible}\n${[...crashes, ...problems].join('\n')}`);
+    throw error;
+  }
   assert.deepEqual(crashes, [], 'the page reported errors');
 } finally {
   await browser?.close();
