@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Interface tests on the exported web app, with no Docker, keys or network: today's lesson, the
- * practice on mistakes and on saved phrases, progress and the dark theme.
+ * problem report, films and situations, the practice on mistakes and on saved phrases, progress and the dark theme.
  */
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
@@ -96,7 +96,65 @@ async function run(page) {
     await page.getByTestId('today-start').click();
     await text('Domanda 1 di 12').waitFor();
   });
+  await step('a problem in an exercise can be reported', async () => {
+    const { session } = await call('POST', '/sessions');
+    const { item } = session.current;
+    assert.ok(item.options.length > 0, 'the first exercise has no options');
+    await page.getByText(item.options[0].text, { exact: true }).first().click();
+    await page.getByTestId('report-open').click();
+    await page.getByTestId('report-wrong').click();
+    await page.getByTestId('report-send').click();
+    await page.getByTestId('report-sent').waitFor();
+    const { feedback } = await call('GET', '/feedback');
+    assert.deepEqual(
+      feedback.map(({ targetType, targetId, kind }) => ({ targetType, targetId, kind })),
+      [{ targetType: 'exercise', targetId: item.id, kind: 'wrong' }],
+    );
+  });
   await studyToday();
+  await step('completed goals give their points', async () => {
+    const { gamification } = await call('GET', '/gamification');
+    const earned = gamification.quests.filter((quest) => quest.completed);
+    assert.ok(earned.length > 0, 'no goal completed');
+    assert.ok(gamification.xpToday >= earned.reduce((sum, quest) => sum + quest.xp, 0));
+  });
+  await step('a film can be found, started, finished and told back', async () => {
+    await page.goto(`${webUrl}/practice`);
+    await page.getByTestId('practice-library').click();
+    await page.getByTestId('library-movie').click();
+    await page.locator('[data-testid^="title-movie"]').first().click();
+    await page.getByTestId('title-new').waitFor();
+    assert.deepEqual((await call('GET', '/media/progress')).progress, [], 'opening started it');
+    await page.getByTestId('title-start').click();
+    await page.getByTestId('title-guide').waitFor();
+    await page.goto(`${webUrl}/practice`);
+    await page.getByTestId('practice-continue').click();
+    await page.getByTestId('title-finish').click();
+    await page.getByTestId('title-finished').waitFor();
+    await page.getByTestId('reflection-send').waitFor();
+    const { progress } = await call('GET', '/media/progress');
+    assert.deepEqual(
+      progress.map((entry) => entry.status),
+      ['finished'],
+    );
+  });
+  await step('a title that does not fit leaves the suggestions', async () => {
+    await page.goto(`${webUrl}/library`);
+    const first = page.locator('[data-testid^="title-"]').first();
+    const id = await first.getAttribute('data-testid');
+    await first.click();
+    await page.getByTestId('title-reject').click();
+    await page.getByTestId('title-reject-too_hard').click();
+    await page.getByTestId('library-taste').waitFor();
+    await page.getByTestId(id).waitFor({ state: 'detached' });
+  });
+  await step('situations can be browsed by topic', async () => {
+    await page.goto(`${webUrl}/talk`);
+    await page.getByTestId('topic-travel').click();
+    await page.getByTestId('scenarios-level-B1').waitFor();
+    await page.getByTestId('scenario-open').filter({ visible: true }).first().click();
+    await page.getByTestId('scenario-start').waitFor();
+  });
   await step('mistakes can be practised from Practice', async () => {
     await page.goto(`${webUrl}/practice`);
     await page.getByTestId('errors-start').click();
@@ -105,6 +163,7 @@ async function run(page) {
   await step('a saved phrase can be completed', async () => {
     await call('POST', '/phrases', { text: 'Take your time', source: 'manual' });
     await page.goto(`${webUrl}/practice`);
+    await page.getByTestId('practice-phrases').click();
     await page.getByTestId('phrases-start').click();
     const sentence = await text(/___/).innerText();
     const words = sentence.split(' ');

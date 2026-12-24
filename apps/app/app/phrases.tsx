@@ -1,5 +1,4 @@
 import { colors, typography } from '@loqua/ui';
-import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
@@ -10,13 +9,11 @@ import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
 import { PhraseExerciseCard } from '../src/features/phrases/PhraseExerciseCard';
 import { usePhrasePractice } from '../src/features/phrases/usePhrasePractice';
+import { leaveTo } from '../src/lib/navigation';
 import { stopSpeaking } from '../src/lib/speech';
 import { useProfile } from '../src/providers/ProfileProvider';
 
-function leave() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/practice');
-}
+const leave = () => leaveTo('/practice');
 
 export default function PhrasesScreen() {
   const { t } = useProfile();
@@ -42,11 +39,7 @@ export default function PhrasesScreen() {
         />
       ) : null}
       {practice.status === 'empty' ? (
-        <StateCard
-          message={t('phrases.empty')}
-          actionLabel={t('phrases.back')}
-          onAction={leave}
-        />
+        <StateCard message={t('phrases.empty')} actionLabel={t('phrases.back')} onAction={leave} />
       ) : null}
       {practice.status === 'done' ? (
         <Card testID="phrases-done">

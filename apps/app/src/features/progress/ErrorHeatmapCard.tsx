@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useProfile } from '../../providers/ProfileProvider';
-import { openErrorPractice } from '../session/ErrorPracticeCard';
+import { openErrorPractice } from '../session/navigation';
 
 export interface ErrorHeatmapCardProps {
   readonly errors: readonly ErrorHeatmapEntry[];

@@ -7,6 +7,7 @@ import { StyleSheet, Text } from 'react-native';
 import { Card } from '../src/components/Card';
 import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
+import { ReportProblem } from '../src/features/feedback/ReportProblem';
 import { ExamReportCard } from '../src/features/session/ExamReportCard';
 import { SessionExerciseCard } from '../src/features/session/SessionExerciseCard';
 import { SessionSummaryCard } from '../src/features/session/SessionSummaryCard';
@@ -166,6 +167,9 @@ export default function SessionScreen() {
         onSavePhrase={(text) => void session.saveCurrentPhrase(text, current.itemId)}
         onAdvance={session.advance}
       />
+      {session.feedback ? (
+        <ReportProblem key={current.id} targetType="exercise" targetId={current.itemId} />
+      ) : null}
     </Screen>
   );
 }

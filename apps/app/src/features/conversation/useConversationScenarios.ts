@@ -28,8 +28,10 @@ const EMPTY: ConversationScenarioList = {
   levels: [],
 };
 
-export function useConversationScenarios(): ConversationScenariosController {
-  const [filter, setFilterState] = useState<ScenarioFilter>({});
+export function useConversationScenarios(
+  initialFilter: ScenarioFilter = {},
+): ConversationScenariosController {
+  const [filter, setFilterState] = useState<ScenarioFilter>(initialFilter);
   const [list, setList] = useState<ConversationScenarioList>(EMPTY);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);

@@ -7,12 +7,12 @@ import {
 } from '@loqua/core';
 import type { TranslationKey } from '@loqua/ui';
 import { colors, radii, spacing, typography } from '@loqua/ui';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { IconButton } from '../../components/IconButton';
 import { LookupText, type WordLookup } from '../../components/PromptText';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText } from '../../lib/speech';
@@ -241,28 +241,17 @@ function PhraseRow({ title, text, language, saved, muted = false, onSave }: Phra
           targetLang={language}
           style={[styles.phraseText, muted ? styles.phraseMuted : null]}
         />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('item.listen')}
+        <IconButton
+          icon="volume-high"
+          label={t('item.listen')}
           onPress={() => speakText(text, language)}
-          style={styles.icon}
-        >
-          <Ionicons name="volume-high" size={20} color={colors.primary} />
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t(saved ? 'talk.report.saved' : 'talk.report.save')}
-          accessibilityState={{ disabled: saved }}
+        />
+        <IconButton
+          icon={saved ? 'bookmark' : 'bookmark-outline'}
+          label={t(saved ? 'talk.report.saved' : 'talk.report.save')}
           disabled={saved}
           onPress={onSave}
-          style={styles.icon}
-        >
-          <Ionicons
-            name={saved ? 'bookmark' : 'bookmark-outline'}
-            size={20}
-            color={colors.primary}
-          />
-        </Pressable>
+        />
       </View>
     </View>
   );
@@ -343,7 +332,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   phraseMuted: { color: colors.text, fontWeight: '400' },
-  icon: { padding: spacing.xs },
   correct: { color: colors.success, fontWeight: '700', fontSize: typography.body.fontSize },
   almost: { color: colors.warning, fontWeight: '700', fontSize: typography.body.fontSize },
   wrong: { color: colors.danger, fontWeight: '700', fontSize: typography.body.fontSize },

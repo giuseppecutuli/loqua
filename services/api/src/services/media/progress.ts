@@ -1,4 +1,5 @@
-import { generateUuidV7 } from '@loqua/core';
+import { getMediaTitle } from '@loqua/content';
+import { generateUuidV7, type MediaKind } from '@loqua/core';
 
 import type {
   MediaProgressRecord,
@@ -14,6 +15,11 @@ export type ProgressStatus = Extract<
   MediaProgressStatus,
   'watching' | 'reading' | 'finished' | 'abandoned'
 >;
+
+export interface MediaProgressEntry extends MediaProgressRecord {
+  readonly title: string;
+  readonly kind: MediaKind;
+}
 
 export interface ProgressInput {
   readonly status: ProgressStatus;
@@ -72,7 +78,13 @@ export async function saveProgress(
 export async function listProgress(
   deps: MediaServiceDeps,
   userId: string,
-): Promise<{ progress: readonly MediaProgressRecord[] }> {
+): Promise<{ progress: readonly MediaProgressEntry[] }> {
   const { profile } = await requireProfile(deps, userId);
-  return { progress: await deps.media.listMediaProgress(profile.id) };
+  const records = await deps.media.listMediaProgress(profile.id);
+  return {
+    progress: records.flatMap((record) => {
+      const entry = getMediaTitle(record.mediaId);
+      return entry ? [{ ...record, title: entry.title, kind: entry.kind }] : [];
+    }),
+  };
 }

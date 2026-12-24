@@ -618,7 +618,7 @@ export function fallbackGuide(
       'What would you like to understand better next time?',
     ],
     reflectionTask:
-      'Speak for 60 seconds or write at least 80 words about what you understood and which phrases you want to reuse.',
+      'Write at least 80 words about what you understood and which phrases you want to reuse.',
   };
 }
 

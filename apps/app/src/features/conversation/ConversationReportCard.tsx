@@ -1,12 +1,13 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ConversationReport } from '@loqua/core';
-import { colors, layout, radii, spacing, typography } from '@loqua/ui';
+import { colors, radii, spacing, typography } from '@loqua/ui';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { TappableText } from '../glossary/TappableText';
+import { IconButton } from '../../components/IconButton';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { ReportProblem } from '../feedback/ReportProblem';
 import { savePhrase } from '../phrases/api';
 
 export interface ConversationReportCardProps {
@@ -41,6 +42,10 @@ export function ConversationReportCard({ report, conversationId }: ConversationR
             <View key={`${correction.span}-${index}`} style={styles.row}>
               <Text style={styles.mistake}>{correction.span}</Text>
               <Text style={styles.body}>{correction.explanation}</Text>
+              <ReportProblem
+                targetType="correction"
+                targetId={[conversationId, correction.ruleId].filter(Boolean).join(':')}
+              />
             </View>
           ))}
         </View>
@@ -59,28 +64,17 @@ export function ConversationReportCard({ report, conversationId }: ConversationR
                 </Text>
                 <View style={styles.naturalRow}>
                   <TappableText text={entry.natural} targetLang={language} style={styles.natural} />
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t('practice.phrases.listen', { text: entry.natural })}
+                  <IconButton
+                    icon="volume-high"
+                    label={t('practice.phrases.listen', { text: entry.natural })}
                     onPress={() => speakText(entry.natural, language)}
-                    style={styles.icon}
-                  >
-                    <Ionicons name="volume-high" size={22} color={colors.primary} />
-                  </Pressable>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t(isSaved ? 'talk.report.saved' : 'talk.report.save')}
-                    accessibilityState={{ disabled: isSaved }}
+                  />
+                  <IconButton
+                    icon={isSaved ? 'bookmark' : 'bookmark-outline'}
+                    label={t(isSaved ? 'talk.report.saved' : 'talk.report.save')}
                     disabled={isSaved}
                     onPress={() => void save(entry.natural)}
-                    style={styles.icon}
-                  >
-                    <Ionicons
-                      name={isSaved ? 'bookmark' : 'bookmark-outline'}
-                      size={22}
-                      color={isSaved ? colors.success : colors.primary}
-                    />
-                  </Pressable>
+                  />
                 </View>
               </View>
             );
@@ -153,11 +147,5 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: typography.caption.fontSize,
     lineHeight: typography.caption.lineHeight,
-  },
-  icon: {
-    minWidth: layout.minTouchTarget,
-    minHeight: layout.minTouchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

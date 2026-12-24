@@ -116,8 +116,6 @@ export function TasteForm({ initial, onSave, onReset, busy }: TasteFormProps) {
 
   return (
     <Card>
-      <Text style={styles.title}>{t('practice.media.taste.title')}</Text>
-
       <Text style={styles.label}>{t('practice.media.taste.formats')}</Text>
       <View style={styles.chips}>
         {MEDIA_KINDS.map((kind) => (
@@ -250,12 +248,6 @@ export function TasteForm({ initial, onSave, onReset, busy }: TasteFormProps) {
 }
 
 const styles = StyleSheet.create({
-  title: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-  },
   label: {
     color: colors.textMuted,
     fontSize: typography.caption.fontSize,

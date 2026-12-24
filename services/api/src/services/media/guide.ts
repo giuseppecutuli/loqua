@@ -62,14 +62,15 @@ export async function startGuide(
   const timestamp = now.toISOString();
   const existing = await deps.media.getMediaProgress(profile.id, mediaId);
   const status: MediaProgressStatus = candidate.kind === 'book' ? 'reading' : 'watching';
+  const resumed = existing?.status === status;
   const progress: MediaProgressRecord = {
     id: existing?.id ?? generateUuidV7(),
     userId,
     profileId: profile.id,
     mediaId,
     status,
-    progressPct: 0,
-    startedAt: timestamp,
+    progressPct: resumed ? existing.progressPct : 0,
+    startedAt: resumed ? existing.startedAt : timestamp,
     finishedAt: null,
     createdAt: existing?.createdAt ?? timestamp,
     updatedAt: timestamp,

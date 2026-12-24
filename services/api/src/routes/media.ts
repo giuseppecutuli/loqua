@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
 import { errorResponse } from '../http.js';
+import { getMediaDetail } from '../services/media/detail.js';
 import { explainMedia } from '../services/media/explain.js';
 import { recordFeedback } from '../services/media/feedback.js';
 import { startGuide } from '../services/media/guide.js';
@@ -79,6 +80,11 @@ export function createMediaRoutes(deps: MediaRoutesDeps): Hono<AppEnv> {
   app.get('/plan', async (c) => {
     const user = c.get('user');
     return handle(c, () => getMediaPlan(deps, user.id));
+  });
+
+  app.get('/:id', async (c) => {
+    const user = c.get('user');
+    return handle(c, () => getMediaDetail(deps, user.id, c.req.param('id')));
   });
 
   app.post('/:id/explain', async (c) => {

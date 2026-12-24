@@ -1,7 +1,7 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { colors, layout, typography } from '@loqua/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors, typography } from '@loqua/ui';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { IconButton } from '../../components/IconButton';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 
@@ -19,14 +19,11 @@ export function WordHeading({
       <Text style={styles.word} accessibilityRole="header">
         {word}
       </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('item.listen')}
+      <IconButton
+        icon="volume-high"
+        label={t('item.listen')}
         onPress={() => speakText(word, targetLang)}
-        style={styles.icon}
-      >
-        <Ionicons name="volume-high" size={24} color={colors.primary} />
-      </Pressable>
+      />
     </View>
   );
 }
@@ -39,11 +36,5 @@ const styles = StyleSheet.create({
     fontSize: typography.title.fontSize,
     lineHeight: typography.title.lineHeight,
     fontWeight: typography.title.fontWeight,
-  },
-  icon: {
-    minWidth: layout.minTouchTarget,
-    minHeight: layout.minTouchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

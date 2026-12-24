@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import { startConversation } from './api';
+import { startConversation, type ScenarioFilter } from './api';
 import {
   useConversationScenarios,
   type ConversationScenariosController,
@@ -12,8 +12,8 @@ export interface TalkController extends ConversationScenariosController {
   start(scenarioId: string): Promise<string | null>;
 }
 
-export function useTalk(): TalkController {
-  const scenarios = useConversationScenarios();
+export function useTalk(initialFilter?: ScenarioFilter): TalkController {
+  const scenarios = useConversationScenarios(initialFilter);
   const [starting, setStarting] = useState<string | null>(null);
   const [startError, setStartError] = useState(false);
 

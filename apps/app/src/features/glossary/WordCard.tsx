@@ -1,10 +1,10 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import type { CefrLevel } from '@loqua/core';
-import { colors, layout, radii, spacing, typography } from '@loqua/ui';
+import { colors, radii, spacing, typography } from '@loqua/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
+import { IconButton } from '../../components/IconButton';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 import { savePhrase } from '../phrases/api';
@@ -57,22 +57,12 @@ export function WordCard({ request, result, onClose }: WordCardProps) {
             <Text style={styles.word} accessibilityRole="header">
               {word}
             </Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('item.listen')}
+            <IconButton
+              icon="volume-high"
+              label={t('item.listen')}
               onPress={() => speakText(word, request.targetLang)}
-              style={styles.icon}
-            >
-              <Ionicons name="volume-high" size={22} color={colors.primary} />
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('glossary.close')}
-              onPress={onClose}
-              style={styles.icon}
-            >
-              <Ionicons name="close" size={22} color={colors.textMuted} />
-            </Pressable>
+            />
+            <IconButton icon="close" label={t('glossary.close')} onPress={onClose} />
           </View>
 
           {result.status === 'withheld' ? (
@@ -141,12 +131,6 @@ const styles = StyleSheet.create({
     fontSize: typography.title.fontSize,
     lineHeight: typography.title.lineHeight,
     fontWeight: typography.title.fontWeight,
-  },
-  icon: {
-    minWidth: layout.minTouchTarget,
-    minHeight: layout.minTouchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   senses: { flexGrow: 0 },
   sensesContent: { gap: spacing.md },
