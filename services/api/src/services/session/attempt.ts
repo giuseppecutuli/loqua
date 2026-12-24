@@ -2,21 +2,23 @@ import {
   ERROR_WINDOW_DAYS,
   applyAttempt,
   createConceptState,
-  createSrsCard,
   generateUuidV7,
   countWords,
-  isTypedAnswerCorrect,
   isProductionMode,
   masteryFromTheta,
-  ratingForAttempt,
-  reviewSrsCard,
   selectDrillItem,
   shouldTriggerErrorDrill,
   xpForAttempt,
   type SessionAttemptResponse,
   type SessionView,
-  type SrsRating,
 } from '@loqua/core';
+import {
+  createSrsCard,
+  isTypedAnswerCorrect,
+  ratingForAttempt,
+  reviewSrsCard,
+  type SrsRating,
+} from '@loqua/core/srs';
 import type { ConceptStateRecord } from '@loqua/db-postgres';
 
 import type {
@@ -26,7 +28,7 @@ import type {
   SrsReviewRecord,
   XpEventRecord,
 } from '../../repos/session.js';
-import { loadItems, type SessionDeps } from './planning.js';
+import { canServeItem, loadItems, type SessionDeps } from './planning.js';
 import { gradeProduction, type ProductionGrade } from './production.js';
 import { toCoreCard, toSrsCardRecord } from './srs.js';
 import { currentView } from './view.js';
@@ -73,7 +75,7 @@ export async function recordSessionAttempt(
     };
   }
 
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   if (!snapshot.profile) {
     return {
       ok: false,
@@ -93,7 +95,11 @@ export async function recordSessionAttempt(
       message: 'This is not a pending session item',
     };
   }
-  const itemsById = await loadItems(deps, userId, session.targetLang);
+  const itemsById = await loadItems(
+    deps,
+    userId,
+    items.filter((entry) => entry.status === 'pending'),
+  );
   const item = itemsById.get(sessionItem.itemId);
   if (!item) {
     return {
@@ -294,8 +300,12 @@ export async function recordSessionAttempt(
 
   if (!correct && session.kind !== 'assessment' && shouldTriggerErrorDrill(previousErrors)) {
     const used = new Set(updatedItems.map((entry) => entry.itemId));
+    const bank = await deps.assessments.listItemSummaries(userId, session.targetLang);
+    const servable = bank.filter((candidate) =>
+      canServeItem(candidate, snapshot.consents, deps.ai !== undefined),
+    );
     const drill = selectDrillItem(
-      [...itemsById.values()].map((candidate) => ({
+      servable.map((candidate) => ({
         itemId: candidate.id,
         skill: candidate.skill,
         conceptId: candidate.conceptId,
@@ -305,7 +315,9 @@ export async function recordSessionAttempt(
       item.skill,
       item.conceptId,
     );
-    if (drill) {
+    const drillItems = drill ? await loadItems(deps, userId, [drill]) : null;
+    if (drill && drillItems?.has(drill.itemId)) {
+      for (const [id, loaded] of drillItems) itemsById.set(id, loaded);
       const inserted = await deps.sessions.addSessionItems(userId, session.id, [
         {
           id: generateUuidV7(),
@@ -394,6 +406,10 @@ export async function skipSessionItem(
     ? { ...session, status: 'completed', endedAt: timestamp, updatedAt: timestamp }
     : { ...session, status: 'in_progress', updatedAt: timestamp };
   await deps.sessions.updateSession(updatedSession);
-  const itemsById = await loadItems(deps, userId, session.targetLang);
+  const itemsById = await loadItems(
+    deps,
+    userId,
+    updatedItems.filter((entry) => entry.status === 'pending'),
+  );
   return { ok: true, session: currentView(updatedSession, updatedItems, itemsById) };
 }

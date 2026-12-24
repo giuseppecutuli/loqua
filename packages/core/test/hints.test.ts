@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { answerHints, hintSteps, isTypedAnswerCorrect } from '../src/index.js';
+import { answerHints, hintSteps } from '../src/index.js';
+import { isTypedAnswerCorrect } from '../src/srs.js';
 
 const base = {
   type: 'cloze' as const,

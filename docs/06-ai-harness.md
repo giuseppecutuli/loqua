@@ -130,6 +130,9 @@ Indicative prices (USD, DeepSeek checked 2026-12-21, the rest November 2026; ver
 | OpenAI tts-1                 | 15/1M characters |          — |
 | ElevenLabs multilingual v2   | ~180/1M characters (plan credits) | — |
 
+Speech-to-text is booked like every other call (`services/api/src/services/stt.ts`): recordings by
+their length, live streams as 30 seconds per token, because that audio never reaches our server.
+
 Routing is configurable in `settings.model_prefs_json`, but tiers stay abstract: the learner
 chooses "economy / balanced", not the exact model. `packages/ai/src/cost.ts` holds the single
 price table used by the budget guard; update it when a provider changes prices.

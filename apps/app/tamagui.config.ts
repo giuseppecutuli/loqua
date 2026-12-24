@@ -1,5 +1,5 @@
 import { defaultConfig } from '@tamagui/config/v6';
-import { createTamagui } from 'tamagui';
+import { createTamagui } from '@tamagui/core';
 
 export const tamaguiConfig = createTamagui({
   ...defaultConfig,
@@ -14,7 +14,7 @@ export default tamaguiConfig;
 
 export type Conf = typeof tamaguiConfig;
 
-declare module 'tamagui' {
+declare module '@tamagui/core' {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface TamaguiCustomConfig extends Conf {}
 }

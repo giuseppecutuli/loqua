@@ -4,13 +4,8 @@ import {
   type MediaReflection,
 } from '@loqua/ai';
 import { RULES, getMediaTitle } from '@loqua/content';
-import {
-  canProcessAi,
-  createSavedPhrase,
-  createSrsCard,
-  fallbackReflection,
-  generateUuidV7,
-} from '@loqua/core';
+import { canProcessAi, createSavedPhrase, fallbackReflection, generateUuidV7 } from '@loqua/core';
+import { createSrsCard } from '@loqua/core/srs';
 
 import {
   findApprovedTitle,

@@ -1,4 +1,4 @@
-import { srsCardSchema, type SrsCard } from '@loqua/core';
+import { srsCardSchema, type SrsCard } from '@loqua/core/srs';
 
 import type { SrsCardRecord, SrsSourceType } from '../../repos/session.js';
 

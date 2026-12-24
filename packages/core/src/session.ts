@@ -1,6 +1,17 @@
 import type { SkillDomain } from './skills.js';
 
 export const SESSION_DEFAULT_SIZE = 12;
+const SESSION_MIN_SIZE = 6;
+const SESSION_MAX_SIZE = 16;
+/** Reading the question, answering and going through the feedback takes well over a minute. */
+const SESSION_ITEMS_PER_MINUTE = 0.6;
+
+/** Questions in a lesson for the minutes a day the learner chose. */
+export function sessionSizeFor(dailyMinutes: number): number {
+  const size = Math.round(dailyMinutes * SESSION_ITEMS_PER_MINUTE);
+  return Math.min(SESSION_MAX_SIZE, Math.max(SESSION_MIN_SIZE, size));
+}
+
 export const SESSION_REVIEW_RATIO = 0.4;
 export const SESSION_INPUT_RATIO = 0.3;
 export const SESSION_PRODUCTION_RATIO = 0.3;
@@ -50,6 +61,15 @@ export interface SessionLearnerModel {
   readonly rotationSeed: string;
 }
 
+/** What the plan announces for today. */
+export interface SessionFocus {
+  readonly skill: SkillDomain;
+  readonly conceptIds: readonly string[];
+}
+
+/** New questions on today's skill fill up to this share; the rest keeps the lesson varied. */
+export const SESSION_FOCUS_RATIO = 0.5;
+
 export interface DailySessionInput {
   readonly candidates: readonly SessionCandidate[];
   readonly knownConceptIds: readonly string[];
@@ -57,6 +77,7 @@ export interface DailySessionInput {
   readonly size?: number;
   readonly weakSkillIds?: readonly string[];
   readonly learner?: SessionLearnerModel;
+  readonly focus?: SessionFocus;
 }
 
 // New items aim slightly above the learner (i+1); concepts studied but still below this mastery
@@ -292,11 +313,30 @@ export function buildDailySession(input: DailySessionInput): DailySession {
     });
   };
 
+  const { focus } = input;
+  if (focus) {
+    const matching = [...ordered.input, ...ordered.production].filter(
+      (candidate) => candidate.skill === focus.skill && candidate.tier <= 1,
+    );
+    const planned = new Set(focus.conceptIds);
+    const inPlan = matching.filter((candidate) => planned.has(candidate.conceptId));
+    const others = matching.filter((candidate) => !planned.has(candidate.conceptId));
+    const limit = Math.ceil(size * SESSION_FOCUS_RATIO);
+    for (const candidate of [...inPlan, ...others]) {
+      if (selected.length >= limit) break;
+      if (canSelect(candidate)) select(candidate, false);
+    }
+  }
+  const focusCount = selected.length;
+  const reviewCount = Math.min(quotas.review, ordered.review.length);
+
   for (const kind of SESSION_BLOCK_KINDS) {
-    const quota = quotas[kind];
-    let taken = 0;
+    // Reviews always keep their places; the focus takes those of the new questions.
+    const quota =
+      kind === 'review' ? quotas.review : Math.min(quotas[kind], size - focusCount - reviewCount);
+    let taken = selected.filter((item) => item.block === kind).length;
     for (const candidate of ordered[kind]) {
-      if (taken >= quota) break;
+      if (taken >= quota || selected.length >= size) break;
       if (candidate.tier > 1) continue;
       if (!canSelect(candidate)) continue;
       select(candidate, false);
@@ -313,6 +353,11 @@ export function buildDailySession(input: DailySessionInput): DailySession {
       }
     }
   }
+
+  // Reviews open the lesson, also when the focus was chosen first.
+  selected.sort(
+    (first, second) => Number(second.block === 'review') - Number(first.block === 'review'),
+  );
 
   const blocks: SessionBlock[] = SESSION_BLOCK_KINDS.map((kind) => {
     const items = selected.filter((item) => item.block === kind);

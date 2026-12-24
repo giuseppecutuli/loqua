@@ -47,10 +47,13 @@ const RATIONALE_LABELS: Record<SessionRationaleCode, TranslationKey> = {
 
 export default function SessionScreen() {
   const { t } = useProfile();
-  const params = useLocalSearchParams<{ exam?: string }>();
+  const params = useLocalSearchParams<{ exam?: string; practice?: string }>();
   const examLevel = isExamLevel(params.exam) ? params.exam : null;
-  const title = examLevel ? t('exam.screenTitle', { level: examLevel }) : t('session.title');
-  const session = useSession(examLevel);
+  const errorPractice = params.practice === 'errors';
+  const title = examLevel
+    ? t('exam.screenTitle', { level: examLevel })
+    : t(errorPractice ? 'errorPractice.title' : 'session.title');
+  const session = useSession(examLevel, errorPractice);
   const completedSessionId = useRef<string | null>(null);
 
   useEffect(() => {
@@ -69,6 +72,18 @@ export default function SessionScreen() {
     return (
       <Screen title={title}>
         <StateCard variant="loading" message={t('session.loading')} />
+      </Screen>
+    );
+  }
+
+  if (session.errorCode === 'no_errors' || session.errorCode === 'no_items') {
+    return (
+      <Screen title={title}>
+        <StateCard
+          message={t('errorPractice.empty')}
+          actionLabel={t('phrases.back')}
+          onAction={() => router.replace('/(tabs)/practice')}
+        />
       </Screen>
     );
   }

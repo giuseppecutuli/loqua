@@ -11,6 +11,7 @@ import { savePhrase } from '../phrases/api';
 import { ApiError } from '../../lib/http';
 import {
   skipSessionItem,
+  startErrorPractice,
   startExam,
   startSession,
   submitSessionAttempt,
@@ -51,8 +52,14 @@ export interface SessionController {
   reload(): void;
 }
 
-/** With `examLevel` it runs a mock exam: every answer moves straight on, without feedback. */
-export function useSession(examLevel: ExamLevel | null = null): SessionController {
+/**
+ * With `examLevel` it runs a mock exam: every answer moves straight on, without feedback.
+ * With `errorPractice` the questions are about the learner's recent errors.
+ */
+export function useSession(
+  examLevel: ExamLevel | null = null,
+  errorPractice = false,
+): SessionController {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [session, setSession] = useState<SessionView | null>(null);
@@ -77,13 +84,20 @@ export function useSession(examLevel: ExamLevel | null = null): SessionControlle
     setPhraseSaved(false);
     setResults(EMPTY_RESULTS);
     try {
-      setSession(await (examLevel ? startExam(examLevel) : startSession()));
-    } catch {
+      setSession(
+        await (examLevel
+          ? startExam(examLevel)
+          : errorPractice
+            ? startErrorPractice()
+            : startSession()),
+      );
+    } catch (caught) {
       setError(true);
+      setErrorCode(caught instanceof ApiError ? caught.code : null);
     } finally {
       setLoading(false);
     }
-  }, [examLevel]);
+  }, [errorPractice, examLevel]);
 
   useEffect(() => {
     void load();

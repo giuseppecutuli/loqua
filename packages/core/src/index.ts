@@ -24,6 +24,7 @@ export * from './retry.js';
 export * from './speech.js';
 export * from './words.js';
 export * from './word-queue.js';
+export * from './phrase-practice.js';
 export * from './profile.js';
 export * from './result.js';
 export * from './saved-phrases.js';
@@ -41,6 +42,7 @@ export * from './exam.js';
 export * from './passage.js';
 export * from './scenario-recommendation.js';
 export * from './skills.js';
-export * from './srs.js';
+// './srs.js' has its own entry, '@loqua/core/srs': only the server schedules cards, and the FSRS
+// library would weigh on every start of the app.
 export * from './writing.js';
 export * from './speaking.js';

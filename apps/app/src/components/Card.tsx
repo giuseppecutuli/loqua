@@ -1,6 +1,6 @@
 import { colors, radii, spacing } from '@loqua/ui';
 import type { ReactNode } from 'react';
-import { YStack } from 'tamagui';
+import { View } from '@tamagui/core';
 
 export interface CardProps {
   readonly children: ReactNode;
@@ -9,7 +9,7 @@ export interface CardProps {
 
 export function Card({ children, testID }: CardProps) {
   return (
-    <YStack
+    <View
       testID={testID}
       style={{
         backgroundColor: colors.surface,
@@ -21,7 +21,7 @@ export function Card({ children, testID }: CardProps) {
       }}
     >
       {children}
-    </YStack>
+    </View>
   );
 }
 

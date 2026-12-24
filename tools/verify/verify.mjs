@@ -12,15 +12,18 @@
  * - one command an agent can run without guessing;
  * - compact output (summary + failure excerpt), token-efficient;
  * - no network by default; live AI eval only with --live;
- * - missing scripts are SKIP unless --strict or required by the level.
+ * - missing scripts are SKIP unless --strict or required by the level;
+ * - a step that cannot start, or a run where nothing passed, is a failure.
  */
 
 import { spawn } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { pnpmCommand } from '../env/pnpm.mjs';
+
 const ROOT = process.cwd();
-const PNPM = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm';
+const PNPM = pnpmCommand();
 
 const STEPS = {
   typecheck: {
@@ -208,7 +211,10 @@ if (args.report) {
 }
 if (args.json) console.log(JSON.stringify(report, null, 2));
 
-process.exit(failed.length > 0 ? 1 : 0);
+if (passed.length === 0 && failed.length === 0) {
+  console.error('verify: nothing was checked');
+}
+process.exit(failed.length > 0 || passed.length === 0 ? 1 : 0);
 
 function parseArgs(argv) {
   const out = { only: [] };
@@ -234,7 +240,7 @@ function parseArgs(argv) {
 function runStep(key, step, required) {
   return new Promise((resolve) => {
     const started = Date.now();
-    const child = spawn(PNPM, step.args, {
+    const child = spawn(PNPM.command, [...PNPM.prefix, ...step.args], {
       cwd: ROOT,
       shell: false,
       env: {
@@ -261,7 +267,7 @@ function runStep(key, step, required) {
       resolve({
         key,
         label: step.label,
-        status: required ? 'fail' : 'skip',
+        status: 'fail',
         reason: `spawn error: ${err.message}`,
         ms: Date.now() - started,
         exitCode: null,

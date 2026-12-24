@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 import pg from 'pg';
 
+import { pnpmCommand } from '../env/pnpm.mjs';
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const containerName = 'loqua-postgres';
@@ -116,10 +118,10 @@ try {
 
   console.log(`supabase reset: ${status} container, ${files.length} migrations applied`);
 
-  const pnpm = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm';
+  const pnpm = pnpmCommand();
   const seeded = spawnSync(
-    pnpm,
-    ['--filter', '@loqua/api', 'exec', 'tsx', 'scripts/seed-content.ts'],
+    pnpm.command,
+    [...pnpm.prefix, '--filter', '@loqua/api', 'exec', 'tsx', 'scripts/seed-content.ts'],
     {
       cwd: root,
       env: { ...process.env, DATABASE_URL: databaseUrl },

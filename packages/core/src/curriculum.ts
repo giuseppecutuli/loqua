@@ -84,7 +84,10 @@ export function buildCurriculumPlan(input: BuildCurriculumInput): CurriculumPlan
     );
 
   const planDays: CurriculumDay[] = [];
-  for (let index = 0; index < days; index += 1) {
+  // The plan is rebuilt at every request: counting from a fixed date keeps the skills rotating.
+  const firstDay = Math.floor(input.now.getTime() / 86_400_000);
+  for (let offset = 0; offset < days; offset += 1) {
+    const index = firstDay + offset;
     const focusSkill = focus[index % focus.length] ?? 'grammar';
     const block = BLOCKS[index % BLOCKS.length] ?? 'input';
     const forSkill = eligible.filter((concept) => concept.domain === focusSkill);
@@ -106,7 +109,7 @@ export function buildCurriculumPlan(input: BuildCurriculumInput): CurriculumPlan
       .slice(0, 2)
       .map((canDo) => canDo.id);
     planDays.push({
-      date: dateOnly(addDays(input.now, index)),
+      date: dateOnly(addDays(input.now, offset)),
       focusSkill,
       block,
       minutes: input.dailyMinutes,

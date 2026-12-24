@@ -3,6 +3,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pnpmCommand } from '../env/pnpm.mjs';
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 for (const file of ['.env.local', '.env']) {
@@ -12,7 +14,7 @@ for (const file of ['.env.local', '.env']) {
     // Optional env files.
   }
 }
-const pnpm = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm';
+const pnpm = pnpmCommand();
 const apiUrl = process.env.EXPO_PUBLIC_API_URL ?? 'http://127.0.0.1:8787';
 
 async function apiIsUp() {
@@ -27,7 +29,7 @@ async function apiIsUp() {
 let api = null;
 
 if (!(await apiIsUp())) {
-  api = spawn(pnpm, ['--filter', '@loqua/api', 'start'], {
+  api = spawn(pnpm.command, [...pnpm.prefix, '--filter', '@loqua/api', 'start'], {
     cwd: root,
     env: { ...process.env, SMOKE_API: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -62,7 +64,7 @@ function stopApi() {
 
 let exitCode = 1;
 try {
-  const smoke = spawnSync(pnpm, ['--filter', '@loqua/app', 'smoke:supabase'], {
+  const smoke = spawnSync(pnpm.command, [...pnpm.prefix, '--filter', '@loqua/app', 'smoke:supabase'], {
     cwd: root,
     env: { ...process.env, SMOKE_API: '1' },
     stdio: 'inherit',

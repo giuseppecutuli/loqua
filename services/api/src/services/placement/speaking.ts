@@ -10,6 +10,7 @@ import {
 
 import { aiErrorStatus } from '../../http/ai-error.js';
 import type { PlacementRecord } from '../../repos/assessment.js';
+import { SttBudgetError } from '../stt.js';
 import { completePlacement } from './completion.js';
 import type { PlacementRoutesDeps } from './deps.js';
 import { evaluateSubmission } from './evaluation.js';
@@ -40,7 +41,7 @@ export async function submitSpeaking(
     return failure(503, 'stt_unavailable', 'Speech-to-text is not configured');
   }
 
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   if (!snapshot.profile) {
     return failure(409, 'profile_required', 'Complete onboarding first');
   }
@@ -58,8 +59,11 @@ export async function submitSpeaking(
 
   let transcription: { text: string; durationSec: number; languageCode: string | null };
   try {
-    transcription = await deps.transcribe(audio, record.targetLang);
-  } catch {
+    transcription = await deps.transcribe(audio, record.targetLang, userId);
+  } catch (error) {
+    if (error instanceof SttBudgetError) {
+      return failure(402, 'budget_exceeded', 'Daily AI budget reached');
+    }
     return failure(502, 'transcription_failed', 'Could not transcribe audio');
   }
   if (transcription.text.trim().length === 0) {
@@ -155,7 +159,7 @@ export async function skipSpeaking(
   if (record.status !== 'in_progress' || record.raw.stage !== 'speaking') {
     return failure(409, 'speaking_not_expected', 'Speaking is not expected now');
   }
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   if (!snapshot.profile) {
     return failure(409, 'profile_required', 'Complete onboarding first');
   }

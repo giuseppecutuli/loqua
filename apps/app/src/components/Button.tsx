@@ -1,5 +1,5 @@
 import { colors, layout, radii, spacing, typography } from '@loqua/ui';
-import { Button as TamaguiButton, Text } from 'tamagui';
+import { Pressable, Text } from 'react-native';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
@@ -25,33 +25,45 @@ const TEXT_COLOR: Record<Variant, string> = {
   danger: colors.primaryContrast,
 };
 
-export function Button({ label, variant = 'primary', disabled, onPress, testID }: ButtonProps) {
+export function Button({
+  label,
+  variant = 'primary',
+  disabled = false,
+  onPress,
+  testID,
+}: ButtonProps) {
   return (
-    <TamaguiButton
+    <Pressable
       testID={testID}
-      role="button"
-      aria-label={label}
-      aria-disabled={disabled === true}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      backgroundColor={BACKGROUND[variant]}
-      borderColor={variant === 'secondary' ? colors.border : BACKGROUND[variant]}
-      borderWidth={1}
-      borderRadius={radii.pill}
-      height="auto"
-      minHeight={layout.minTouchTarget}
-      paddingHorizontal={spacing.lg}
-      paddingVertical={spacing.xs}
-      opacity={disabled ? 0.5 : 1}
+      style={({ pressed }) => ({
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: BACKGROUND[variant],
+        borderColor: variant === 'secondary' ? colors.border : BACKGROUND[variant],
+        borderWidth: 1,
+        borderRadius: radii.pill,
+        minHeight: layout.minTouchTarget,
+        paddingHorizontal: spacing.lg,
+        paddingVertical: spacing.xs,
+        opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
+      })}
     >
       <Text
-        color={TEXT_COLOR[variant]}
-        fontSize={typography.button.fontSize}
-        lineHeight={`${typography.button.lineHeight}px`}
-        fontWeight={typography.button.fontWeight}
+        style={{
+          color: TEXT_COLOR[variant],
+          fontSize: typography.button.fontSize,
+          lineHeight: typography.button.lineHeight,
+          fontWeight: typography.button.fontWeight,
+          textAlign: 'center',
+        }}
       >
         {label}
       </Text>
-    </TamaguiButton>
+    </Pressable>
   );
 }

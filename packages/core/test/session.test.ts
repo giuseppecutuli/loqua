@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { SESSION_DEFAULT_SIZE, buildDailySession, type SessionCandidate } from '../src/session.js';
+import {
+  SESSION_DEFAULT_SIZE,
+  buildDailySession,
+  sessionSizeFor,
+  type SessionCandidate,
+} from '../src/session.js';
+
 import type { SkillDomain } from '../src/skills.js';
 
 const now = new Date('2026-11-02T10:00:00.000Z');
@@ -283,6 +289,56 @@ describe('adaptive selection with a learner model', () => {
     });
     expect(session.items.map((item) => item.itemId).sort()).toEqual(['item-500', 'item-501']);
     expect(session.counts.fallback).toBe(2);
+  });
+
+  it('follows the focus of the day for half of the lesson and stays varied', () => {
+    const skills = ['grammar', 'vocabulary', 'reading', 'writing'] as const;
+    const candidates = Array.from({ length: 80 }, (_, index) =>
+      makeCandidate(700 + index, { skill: skills[index % 4] ?? 'grammar' }),
+    );
+    const planned = candidates.find((candidate) => candidate.skill === 'reading');
+    const session = buildDailySession({
+      candidates,
+      knownConceptIds: [],
+      now,
+      size: 12,
+      learner: learner(),
+      focus: { skill: 'reading', conceptIds: planned ? [planned.conceptId] : [] },
+    });
+    expect(session.items).toHaveLength(12);
+    const reading = session.items.filter((item) => item.skill === 'reading');
+    expect(reading.length).toBeGreaterThanOrEqual(6);
+    expect(reading.length).toBeLessThan(12);
+    expect(session.items.some((item) => item.block === 'production')).toBe(true);
+    expect(session.items.map((item) => item.conceptId)).toContain(planned?.conceptId);
+  });
+
+  it('keeps the places of due reviews, at the start, when there is a focus', () => {
+    const reviews = Array.from({ length: 10 }, (_, index) =>
+      makeCandidate(800 + index, {
+        sourceType: 'review',
+        dueAt: '2026-01-01T00:00:00.000Z',
+        skill: 'vocabulary',
+      }),
+    );
+    const fresh = Array.from({ length: 30 }, (_, index) =>
+      makeCandidate(850 + index, { skill: 'grammar' }),
+    );
+    const session = buildDailySession({
+      candidates: [...reviews, ...fresh],
+      knownConceptIds: [],
+      now,
+      size: 12,
+      learner: learner(),
+      focus: { skill: 'grammar', conceptIds: [] },
+    });
+    expect(session.counts.review).toBeGreaterThanOrEqual(session.counts.requested.review);
+    expect(session.items[0]?.block).toBe('review');
+    expect(session.items).toHaveLength(12);
+  });
+
+  it('sizes the lesson on the minutes chosen', () => {
+    expect([5, 10, 20, 60].map(sessionSizeFor)).toEqual([6, 6, 12, 16]);
   });
 
   it('uses the skill theta of each item', () => {

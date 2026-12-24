@@ -293,6 +293,8 @@ function createTestApp(
     readonly streaming?: boolean;
     readonly tts?: TtsSynthesizer;
     readonly omitVoiceConsent?: boolean;
+    readonly analyticsConsent?: boolean;
+    readonly rateLimit?: { readonly requests: number; readonly windowMs: number };
   } = {},
 ) {
   const verifier: JwtVerifier = async (token) => {
@@ -371,6 +373,19 @@ function createTestApp(
         revokedAt: null,
         createdAt: now.toISOString(),
       },
+      ...(options.analyticsConsent
+        ? [
+            {
+              id: 'consent-analytics',
+              userId: 'user-1',
+              kind: 'analytics' as const,
+              version: '1',
+              grantedAt: now.toISOString(),
+              revokedAt: null,
+              createdAt: now.toISOString(),
+            },
+          ]
+        : []),
     ] satisfies ConsentRecord[]).filter(
       (consent) => !(options.omitVoiceConsent === true && consent.kind === 'voice'),
     ),
@@ -405,6 +420,7 @@ function createTestApp(
       languageCode: 'en',
     }),
     ...streamingOptions,
+    ...(options.rateLimit ? { rateLimit: options.rateLimit } : {}),
     now: () => now,
     corsOrigins: ['http://localhost:8081'],
   });
@@ -1877,8 +1893,124 @@ describe('placement assessment API', () => {
     expect(sameDay).toHaveLength(0);
   });
 
-  it('accepts only sanitized product events', async () => {
+  it('stores no product event without the analytics consent', async () => {
     const { app, events } = createTestApp({ withProfile: true });
+    const response = await app.request('/v1/events', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({
+        events: [{ name: 'app_open', occurredAt: '2026-11-01T09:00:00.000Z' }],
+      }),
+    });
+    expect(await response.json()).toEqual({ accepted: 0, rejected: 1 });
+    expect(events.events).toHaveLength(0);
+  });
+
+  it('limits how often a learner can call the API', async () => {
+    const { app } = createTestApp({ rateLimit: { requests: 1, windowMs: 60_000 } });
+    expect((await app.request('/v1/profile', { headers: authHeaders })).status).toBe(200);
+    const refused = await app.request('/v1/profile', { headers: authHeaders });
+    expect(refused.status).toBe(429);
+    expect((await app.request('/health')).status).toBe(200);
+  });
+
+  it('builds the lesson on the skill the plan announces for today', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const planned = z
+      .object({ plan: z.object({ days: z.array(z.object({ focusSkill: z.string() })) }) })
+      .parse(await (await app.request('/v1/curriculum', { headers: authHeaders })).json());
+    const created = z
+      .object({
+        session: z.object({ current: z.object({ item: z.object({ skill: z.string() }) }) }),
+      })
+      .parse(
+        await (
+          await app.request('/v1/sessions', { method: 'POST', headers: authHeaders })
+        ).json(),
+      );
+    expect(created.session.current.item.skill).toBe(planned.plan.days[0]?.focusSkill);
+  });
+
+  it('practises recent errors in a session of their own and resumes it', async () => {
+    const items = placementItems();
+    const { app, sessions } = createTestApp({ items, withProfile: true });
+    const start = () =>
+      app.request('/v1/sessions/errors', { method: 'POST', headers: authHeaders });
+    expect((await start()).status).toBe(404);
+
+    const wrong = items[0];
+    if (!wrong) throw new Error('missing item');
+    await sessions.addErrorEvent({
+      id: 'error-1',
+      userId: 'user-1',
+      sessionId: null,
+      source: 'exercise',
+      span: 'x',
+      errorType: wrong.conceptId,
+      ruleId: null,
+      severity: 'medium',
+      confidence: 1,
+      shownToUser: true,
+      status: 'open',
+      resolvedAt: null,
+      createdAt: now.toISOString(),
+    });
+    const schema = z.object({
+      session: z.object({
+        id: z.string(),
+        current: z.object({ item: z.object({ conceptId: z.string() }) }),
+      }),
+    });
+    const created = schema.parse(await (await start()).json());
+    expect(created.session.current.item.conceptId).toBe(wrong.conceptId);
+    const resumed = schema.parse(await (await start()).json());
+    expect(resumed.session.id).toBe(created.session.id);
+  });
+
+  it('practises saved phrases, counts them once a day and keeps them out of lessons', async () => {
+    const { app, sessions } = createTestApp({ withProfile: true });
+    const text = 'Could you give me a hand?';
+    await app.request('/v1/phrases', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ text, source: 'manual' }),
+    });
+    const practice = async () =>
+      z
+        .object({ exercises: z.array(z.object({ id: z.string(), sentence: z.string() })) })
+        .parse(
+          await (await app.request('/v1/phrases/practice', { headers: authHeaders })).json(),
+        ).exercises;
+    const [exercise] = await practice();
+    if (!exercise) throw new Error('missing exercise');
+    const [before = '', after = ''] = exercise.sentence.split('___');
+    const missing = text.slice(before.length, text.length - after.length);
+    const review = (answer: string) =>
+      app.request(`/v1/phrases/${exercise.id}/reviews`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ answer }),
+      });
+    expect(await (await review(missing)).json()).toMatchObject({
+      review: { correct: true, answer: missing },
+    });
+    expect(await (await review(missing)).json()).toMatchObject({ review: { correct: true } });
+    expect(await practice()).toEqual([]);
+    expect(sessions.xpEvents.filter((event) => event.sourceType === 'saved_phrase')).toHaveLength(
+      1,
+    );
+    expect(
+      await sessions.listDueSrsCards('user-1', 'profile-1', '2030-01-01T00:00:00.000Z', 10),
+    ).toEqual([]);
+    expect((await app.request('/v1/phrases/none/reviews', {
+      method: 'POST',
+      headers: authHeaders,
+      body: '{}',
+    })).status).toBe(404);
+  });
+
+  it('accepts only sanitized product events', async () => {
+    const { app, events } = createTestApp({ withProfile: true, analyticsConsent: true });
     const response = await app.request('/v1/events', {
       method: 'POST',
       headers: authHeaders,

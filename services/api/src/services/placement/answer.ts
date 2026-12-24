@@ -2,7 +2,6 @@ import {
   isPlacementComplete,
   PLACEMENT_UNKNOWN_OPTION_ID,
   recordPlacementAnswer,
-  selectNextPlacementItem,
   type AssessmentItem,
   type PlacementAnswer,
 } from '@loqua/core';
@@ -11,6 +10,7 @@ import { toPublicItem } from '../../items.js';
 import type { PlacementRecord } from '../../repos/assessment.js';
 import { beginWriting, completePlacement } from './completion.js';
 import type { PlacementRoutesDeps } from './deps.js';
+import { nextPlacementItem } from './next-item.js';
 import { failure, success, type PlacementOutcome } from './result.js';
 import { progress } from './view.js';
 
@@ -55,12 +55,11 @@ export async function answerPlacement(
 
   let next: AssessmentItem | null = null;
   if (!isPlacementComplete(outcome.state)) {
-    const candidates = await deps.assessments.listApprovedItems(userId, record.targetLang);
-    next = selectNextPlacementItem(outcome.state, candidates);
+    next = await nextPlacementItem(deps, userId, record.targetLang, outcome.state);
   }
 
   if (isPlacementComplete(outcome.state)) {
-    const snapshot = await deps.account.getSnapshot(userId);
+    const snapshot = await deps.account.getLearner(userId);
     if (!snapshot.profile) {
       return failure(409, 'profile_required', 'Complete onboarding first');
     }

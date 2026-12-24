@@ -13,6 +13,7 @@ import { MediaPlanCard } from '../../src/features/media/MediaPlanCard';
 import { MediaProgressList } from '../../src/features/media/MediaProgressList';
 import { TasteForm } from '../../src/features/media/TasteForm';
 import { useMedia } from '../../src/features/media/useMedia';
+import { ErrorPracticeCard } from '../../src/features/session/ErrorPracticeCard';
 import { ExamStartCard } from '../../src/features/session/ExamStartCard';
 import { SavedPhrasesCard } from '../../src/features/phrases/SavedPhrasesCard';
 import { useProfile } from '../../src/providers/ProfileProvider';
@@ -33,9 +34,18 @@ export default function PracticeScreen() {
   const title = t('practice.title');
   const subtitle = t('practice.immersion');
 
+  const exercises = (
+    <>
+      <ErrorPracticeCard />
+      <SavedPhrasesCard />
+      <ExamStartCard />
+    </>
+  );
+
   if (media.loading) {
     return (
       <Screen title={title} subtitle={subtitle}>
+        {exercises}
         <StateCard variant="loading" message={t('practice.media.loading')} />
       </Screen>
     );
@@ -44,8 +54,7 @@ export default function PracticeScreen() {
   if (media.error) {
     return (
       <Screen title={title} subtitle={subtitle}>
-        <ExamStartCard />
-        <SavedPhrasesCard />
+        {exercises}
         <StateCard
           variant="error"
           message={t('practice.media.error')}
@@ -58,6 +67,7 @@ export default function PracticeScreen() {
 
   return (
     <Screen title={title} subtitle={subtitle}>
+      {exercises}
       <Text style={styles.sectionTitle}>{t('practice.media.section')}</Text>
       <View style={styles.filters}>
         {KIND_FILTERS.map(({ kind, label }) => (
@@ -116,10 +126,6 @@ export default function PracticeScreen() {
           busy={media.busy}
         />
       ) : null}
-
-      <ExamStartCard />
-
-      <SavedPhrasesCard />
 
       <MediaProgressList
         progress={media.progress}

@@ -879,3 +879,27 @@ learner needs roughly the 3,000 most used words to follow everyday English.
 
 **Consequences.** Words count for points and for the streak. The server must have migration 0029
 before the app shows any word. A new target language needs its own list and dictionary.
+
+## ADR-031 - Practice on one's own errors and phrases, and lighter requests
+
+**Context.** Mistakes and saved phrases were shown but could not be practised on purpose. Every
+request read the learner's whole history, and every answer read the whole item bank.
+
+**Decision.**
+
+- `POST /v1/sessions/errors` starts a `micro` session on the topics missed most in the last 28 days
+  (`buildErrorPractice`): up to 5 topics, 3 questions each, 10 in all. One left halfway is resumed.
+- `GET /v1/phrases/practice` returns up to 10 saved phrases with a word missing, those due first;
+  `POST /v1/phrases/:id/reviews` grades the first answer of the day with FSRS
+  (`srs_cards.source_type = 'saved_phrase'`). Single dictionary words stay in the word practice.
+- `GET /v1/insights` adds `review`: the week before and a goal one active day above the current one,
+  between 3 and 6.
+- `AccountStore.getLearner` reads profile, consents and settings; `getSnapshot` is for export and
+  import only. `listItemSummaries` chooses items without their text, `getItems` loads those served.
+- Requests are limited per learner (240 a minute, in the memory of each API instance) and bodies to
+  10 MB. Product events are stored only with the analytics consent.
+- `@loqua/core/srs` is a separate entry, and the app uses `@tamagui/core` with its own buttons and
+  fields: the first load on the web went from 835 to 621 KB compressed.
+
+**Consequences.** Lessons no longer include saved phrases. The request limit stops one client, not
+a distributed attack; spending stays capped in Postgres.

@@ -1,10 +1,11 @@
 import type { WordExercise, WordExerciseKind } from '@loqua/core';
 import { colors, layout, radii, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { TypedAnswer } from '../../components/TypedAnswer';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 import { SenseView } from '../glossary/SenseView';
@@ -56,6 +57,7 @@ export function WordExerciseCard(props: WordExerciseCardProps) {
 
       {kind === 'recall' ? (
         <TypedAnswer
+          testID="word-input"
           disabled={busy || answer !== null}
           onSubmit={(given) => onSubmit(given, hinted)}
         />
@@ -115,43 +117,6 @@ export function WordExerciseCard(props: WordExerciseCardProps) {
   );
 }
 
-function TypedAnswer({
-  disabled,
-  onSubmit,
-}: {
-  readonly disabled: boolean;
-  onSubmit(given: string): void;
-}) {
-  const { t } = useProfile();
-  const [text, setText] = useState('');
-  const canSubmit = !disabled && text.trim().length > 0;
-  const submit = () => {
-    if (canSubmit) onSubmit(text);
-  };
-  return (
-    <>
-      <TextInput
-        testID="word-input"
-        value={text}
-        onChangeText={setText}
-        editable={!disabled}
-        autoFocus
-        autoCapitalize="none"
-        autoCorrect={false}
-        spellCheck={false}
-        maxLength={60}
-        onSubmitEditing={submit}
-        placeholder={t('words.placeholder')}
-        placeholderTextColor={colors.textMuted}
-        style={styles.input}
-      />
-      {disabled ? null : (
-        <Button label={t('session.exercise.check')} disabled={!canSubmit} onPress={submit} />
-      )}
-    </>
-  );
-}
-
 const body = {
   color: colors.text,
   fontSize: typography.body.fontSize,
@@ -184,13 +149,4 @@ const styles = StyleSheet.create({
   feedback: { gap: spacing.sm },
   correct: { ...body, color: colors.success, fontWeight: '700' },
   wrong: { ...body, color: colors.danger, fontWeight: '700' },
-  input: {
-    ...body,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radii.md,
-    backgroundColor: colors.background,
-    padding: spacing.md,
-    minHeight: layout.minTouchTarget,
-  },
 });

@@ -76,7 +76,7 @@ export async function requireProfile(
   deps: MediaServiceDeps,
   userId: string,
 ): Promise<LoadedProfile> {
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   if (!snapshot.profile) {
     throw new MediaError(409, 'profile_required', 'Complete onboarding first');
   }

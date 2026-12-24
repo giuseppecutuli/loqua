@@ -52,6 +52,7 @@ services/api        Hono API: user data, placement, AI gateway, export/delete (J
                     runs as the Supabase Edge Function `api` in production (ADR-026)
 infra               Docker Compose: API, Caddy; optional Uptime Kuma profile
 tools/eval          prompt evaluation harness
+tools/e2e           interface tests on the exported web app
 tools/verify        autonomous verification harness (compact output)
 tools/seed          content import/generation
 tools/db            reset, RLS, smoke tools
@@ -86,6 +87,7 @@ pnpm android:dev          # Metro for the installed dev build
 pnpm web
 pnpm test            # Vitest, watch locally
 pnpm test:ci         # Vitest run + coverage
+pnpm test:e2e:web    # interface tests in a browser, in-memory API (no Docker, keys or network)
 pnpm typecheck
 pnpm lint
 pnpm format
@@ -124,7 +126,8 @@ If a command does not exist yet (phase 0), do not invent it: add the script to
   before a release; do not bulk-upgrade across peer-incompatible majors.
 - TypeScript is pinned to `6.0.3` because `typescript-eslint` 8.72 refuses to run with
   TS 7.0. Bump both together when typescript-eslint supports TS 7.
-- Our Docker images: `node:26-alpine`, `postgres:18-alpine`, `caddy:2-alpine`,\n `uptime-kuma:2` (optional monitoring profile). Supabase CLI controls its own Postgres major.
+- Our Docker images: `node:26-alpine`, `postgres:18-alpine`, `caddy:2-alpine`,
+  `uptime-kuma:2` (optional monitoring profile). Supabase CLI controls its own Postgres major.
 - Never commit lockfile changes before `verify --level=core` is green.
 
 ## Autonomous verification

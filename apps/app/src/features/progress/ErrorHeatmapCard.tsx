@@ -2,8 +2,10 @@ import type { ErrorHeatmapEntry } from '@loqua/core';
 import { colors, spacing, typography } from '@loqua/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useProfile } from '../../providers/ProfileProvider';
+import { openErrorPractice } from '../session/ErrorPracticeCard';
 
 export interface ErrorHeatmapCardProps {
   readonly errors: readonly ErrorHeatmapEntry[];
@@ -32,6 +34,13 @@ export function ErrorHeatmapCard({ errors }: ErrorHeatmapCardProps) {
           </View>
         ))
       )}
+      {errors.length > 0 ? (
+        <Button
+          label={t('errorPractice.start')}
+          variant="secondary"
+          onPress={openErrorPractice}
+        />
+      ) : null}
     </Card>
   );
 }

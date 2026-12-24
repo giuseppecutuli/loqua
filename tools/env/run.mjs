@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { androidPaths } from '../android/sdk.mjs';
+import { pnpmCommand } from './pnpm.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -66,8 +67,8 @@ if (!command) {
   process.exit(2);
 }
 
-const pnpm = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm';
-const result = spawnSync(pnpm, ['exec', command, ...args], {
+const pnpm = pnpmCommand();
+const result = spawnSync(pnpm.command, [...pnpm.prefix, 'exec', command, ...args], {
   cwd: process.cwd(),
   stdio: 'inherit',
   shell: false,

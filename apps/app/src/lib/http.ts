@@ -1,6 +1,7 @@
 import { withRetry } from '@loqua/core';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { getOrCreateDeviceId } from './identity';
+import { firstSignIn, getOrCreateDeviceId } from './identity';
 import { supabase } from './supabase';
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL;
@@ -25,10 +26,18 @@ export function apiBaseUrl(): string | null {
   return apiUrl ?? null;
 }
 
+// A screen opened from a link asks for its data before the first sign-in is over: it waits for it.
+async function accessToken(client: SupabaseClient): Promise<string | null> {
+  const current = await client.auth.getSession();
+  if (current.data.session) return current.data.session.access_token;
+  await firstSignIn;
+  const next = await client.auth.getSession();
+  return next.data.session?.access_token ?? null;
+}
+
 async function authHeaders(): Promise<Record<string, string> | null> {
   if (!apiUrl || !supabase) return null;
-  const session = await supabase.auth.getSession();
-  const token = session.data.session?.access_token;
+  const token = await accessToken(supabase);
   if (!token) return null;
   const deviceId = await getOrCreateDeviceId().catch(() => null);
   return {

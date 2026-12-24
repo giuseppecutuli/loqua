@@ -106,7 +106,7 @@ export function createContentRoutes(deps: ContentRoutesDeps): Hono<AppEnv> {
       return c.json(errorResponse('invalid_request', 'Invalid generation payload'), 400);
     }
     const input = parsed.data;
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
