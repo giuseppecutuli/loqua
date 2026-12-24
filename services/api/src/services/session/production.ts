@@ -1,5 +1,4 @@
 import { AiGatewayError, productionEvaluateOutputSchema, type AiGateway } from '@loqua/ai';
-import { RULES } from '@loqua/content';
 import {
   canProcessAi,
   canUseVoice,
@@ -14,7 +13,7 @@ import {
 } from '@loqua/core';
 
 import { aiErrorStatus } from '../../http/ai-error.js';
-import { dropOverlaps } from '../feedback/overlaps.js';
+import { acceptCorrections, textRules } from '../feedback/corrections.js';
 import { acceptRephrasing } from '../feedback/rephrasing.js';
 import { SttBudgetError, type Transcriber } from '../stt.js';
 
@@ -132,14 +131,14 @@ export async function gradeProduction(
     );
   }
 
-  const ruleBank = RULES.filter((rule) => rule.id.startsWith(`${item.targetLang}.`));
+  const ruleBank = textRules(item.targetLang);
   const titles = new Map(ruleBank.map((rule) => [rule.id, rule.title]));
   let output;
   try {
     output = (
       await deps.ai.call({
         promptId: 'production.evaluate',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: {
           targetLang: item.targetLang,
@@ -164,10 +163,13 @@ export async function gradeProduction(
   }
 
   // Server-side rule validation: only exact spans with a known rule are shown or counted.
-  const corrections = dropOverlaps(
+  const corrections = acceptCorrections(
+    text,
     output.corrections
-      .filter((correction) => text.includes(correction.span) && titles.has(correction.ruleId))
+      .slice()
       .sort((left, right) => SEVERITY_ORDER[left.severity] - SEVERITY_ORDER[right.severity]),
+    new Set(titles.keys()),
+    { spoken: mode === 'speak' },
   ).slice(0, 5);
   const { score, correct } = scoreProduction({ taskAchieved: output.taskAchieved, corrections });
   const comment =
@@ -199,6 +201,7 @@ export async function gradeProduction(
           ruleTitle: titles.get(correction.ruleId) ?? correction.ruleId,
           explanation: correction.explanation,
           severity: correction.severity,
+          corrected: correction.corrected,
         })),
         natural: acceptRephrasing(text, output.natural),
         comment,

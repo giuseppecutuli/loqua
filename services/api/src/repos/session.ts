@@ -1,5 +1,14 @@
 import { dayKey } from '@loqua/core';
-import type { ActivityHistory, ConceptStateRecord, SkillStateRecord } from '@loqua/db-postgres';
+import type {
+  ActivityHistory,
+  ConceptStateRecord,
+  ConversationOutcomeRecord,
+  PracticeRecord,
+  RecordConversationReportInput,
+  SessionHistoryQuery,
+  SessionHistoryRecord,
+  SkillStateRecord,
+} from '@loqua/db-postgres';
 import type {
   RecordAttemptInput,
   SessionItemRecord,
@@ -17,6 +26,8 @@ import type {
 
 export type {
   ActivityHistory,
+  RecordConversationReportInput,
+  SessionHistoryRecord,
   ErrorEventRecord,
   RecordAttemptInput,
   SessionItemRecord,
@@ -38,6 +49,8 @@ export class InMemorySessionRepository implements SessionStore {
   private readonly skillStates = new Map<string, SkillStateRecord>();
   private readonly conceptStates = new Map<string, ConceptStateRecord>();
   private readonly cards = new Map<string, SrsCardRecord>();
+  private readonly practice: (PracticeRecord & { readonly userId: string })[] = [];
+  private readonly outcomes = new Map<string, ConversationOutcomeRecord>();
   readonly errorEvents: RecordAttemptInput['errorEvent'][] = [];
   readonly reviews: SrsReviewRecord[] = [];
   readonly xpEvents: XpEventRecord[] = [];
@@ -189,6 +202,104 @@ export class InMemorySessionRepository implements SessionStore {
     );
   }
 
+  async listSessionAttempts(userId: string, sessionId: string): Promise<readonly AttemptRecord[]> {
+    return this.attempts.filter(
+      (attempt) => attempt.userId === userId && attempt.sessionId === sessionId,
+    );
+  }
+
+  async listPracticeSince(userId: string, since: string): Promise<readonly PracticeRecord[]> {
+    return this.practice.filter((entry) => entry.userId === userId && entry.createdAt >= since);
+  }
+
+  async listSessionHistory(
+    userId: string,
+    query: SessionHistoryQuery,
+  ): Promise<readonly SessionHistoryRecord[]> {
+    return [...this.sessions.values()]
+      .flatMap((session) => {
+        const { startedAt } = session;
+        const listed =
+          session.userId === userId &&
+          session.profileId === query.profileId &&
+          session.deletedAt === null &&
+          session.turns > 0;
+        if (!listed || !startedAt || (query.before && startedAt >= query.before)) return [];
+        const attempts = this.attempts.filter((attempt) => attempt.sessionId === session.id);
+        return [
+          {
+            id: session.id,
+            kind: session.kind,
+            status: session.status,
+            scenarioId: session.scenarioId ?? null,
+            startedAt,
+            endedAt: session.endedAt,
+            turns: session.turns,
+            answered: attempts.length,
+            correct: attempts.filter((attempt) => attempt.correct).length,
+            confidence: this.outcomes.get(session.id)?.confidence ?? null,
+          },
+        ];
+      })
+      .sort((a, b) => b.startedAt.localeCompare(a.startedAt) || b.id.localeCompare(a.id))
+      .slice(0, query.limit);
+  }
+
+  async getConversationOutcome(
+    userId: string,
+    sessionId: string,
+  ): Promise<ConversationOutcomeRecord | null> {
+    const outcome = this.outcomes.get(sessionId);
+    return outcome?.userId === userId ? outcome : null;
+  }
+
+  async listConversationOutcomesSince(
+    userId: string,
+    since: string,
+  ): Promise<readonly ConversationOutcomeRecord[]> {
+    return [...this.outcomes.values()].filter(
+      (outcome) => outcome.userId === userId && outcome.createdAt >= since,
+    );
+  }
+
+  async recordConversationReport(input: RecordConversationReportInput): Promise<boolean> {
+    const existing = this.outcomes.get(input.sessionId);
+    if (existing?.report) return false;
+    this.outcomes.set(input.sessionId, {
+      sessionId: input.sessionId,
+      userId: input.userId,
+      report: input.report,
+      confidence: existing?.confidence ?? null,
+      createdAt: existing?.createdAt ?? input.at,
+      updatedAt: input.at,
+    });
+    if (input.skillState) {
+      this.skillStates.set(`${input.userId}:${input.skillState.skillId}`, input.skillState);
+    }
+    for (const { lastErrorAt: _lastErrorAt, ...concept } of input.conceptStates) {
+      this.conceptStates.set(`${input.userId}:${concept.conceptId}`, concept);
+    }
+    this.errorEvents.push(...input.errorEvents);
+    return true;
+  }
+
+  async setConversationConfidence(
+    userId: string,
+    sessionId: string,
+    confidence: number,
+    at: string,
+  ): Promise<void> {
+    const existing = this.outcomes.get(sessionId);
+    this.outcomes.set(sessionId, {
+      sessionId,
+      userId,
+      report: existing?.report ?? null,
+      confidence,
+      createdAt: existing?.createdAt ?? at,
+      updatedAt: at,
+    });
+  }
+
   async listAttemptedItemIds(userId: string): Promise<readonly string[]> {
     const own = this.attempts.filter((attempt) => attempt.userId === userId);
     return [...new Set(own.map((attempt) => attempt.itemId))];
@@ -230,6 +341,12 @@ export class InMemorySessionRepository implements SessionStore {
     if (input.conceptState) {
       const { lastErrorAt: _lastErrorAt, ...concept } = input.conceptState;
       this.conceptStates.set(`${concept.userId}:${concept.conceptId}`, concept);
+      this.practice.push({
+        userId: input.attempt.userId,
+        conceptId: concept.conceptId,
+        correct: input.attempt.correct,
+        createdAt: input.attempt.createdAt,
+      });
     }
     if (input.srsCard) {
       this.setSrsCard(input.srsCard);
@@ -271,17 +388,6 @@ export class InMemorySessionRepository implements SessionStore {
     );
     return this.turns.filter(
       (turn) => turn.role === 'user' && sessionIds.has(turn.sessionId) && turn.createdAt >= since,
-    ).length;
-  }
-
-  async countErrorEvents(userId: string, errorType: string, since: string): Promise<number> {
-    return this.errorEvents.filter(
-      (event) =>
-        event !== null &&
-        event !== undefined &&
-        event.userId === userId &&
-        event.errorType === errorType &&
-        event.createdAt >= since,
     ).length;
   }
 

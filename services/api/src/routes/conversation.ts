@@ -1,10 +1,8 @@
 import {
   AiGatewayError,
   conversationTurnOutputSchema,
-  correctionOutputSchema,
   type AiGateway,
 } from '@loqua/ai';
-import { RULES } from '@loqua/content';
 import {
   ALL_CONVERSATION_SCENARIOS,
   SCENARIO_TOPICS,
@@ -18,19 +16,16 @@ import {
   isUnsafeConversationText,
   generateUuidV7,
   buildConversationContext,
-  selectTurnsToCorrect,
   type ConversationReply,
-  type ConversationReport,
   type ConversationView,
   type LearnerProfile,
 } from '@loqua/core';
-import { createSrsCard } from '@loqua/core/srs';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
-import { dropOverlaps } from '../services/feedback/overlaps.js';
-import { acceptRephrasing } from '../services/feedback/rephrasing.js';
+import { loadLearnerContext } from '../services/conversation/learner-context.js';
+import { createConversationReport } from '../services/conversation/report.js';
 import { maybeRecordStreakRepair } from '../services/gamification/streak-repair.js';
 import {
   listScenarios,
@@ -44,8 +39,6 @@ import { aiErrorStatus } from '../http/ai-error.js';
 import type { AccountRepository } from '../repos/account.js';
 import type { AssessmentStore } from '../repos/assessment.js';
 import type {
-  ErrorEventRecord,
-  SessionItemRecord,
   SessionRecord,
   SessionStore,
   SessionTurnRecord,
@@ -71,7 +64,12 @@ const STREAM_TOKEN_TTL_SECONDS = 60;
 const STREAM_MAX_SESSION_SECONDS = 120;
 
 const startSchema = z.object({ scenarioId: z.string().min(1).max(120) });
-const turnSchema = z.object({ text: z.string().min(1).max(2000) });
+const turnSchema = z.object({
+  text: z.string().min(1).max(2000),
+  /** True when the text is a live transcript of what the learner said. */
+  spoken: z.boolean().optional(),
+});
+const confidenceSchema = z.object({ confidence: z.number().int().min(1).max(5) });
 const voiceTurnSchema = z.object({
   audioBase64: z.string().min(1).max(8_000_000),
   durationSec: z.number().positive().max(120),
@@ -118,6 +116,7 @@ async function submitLearnerTurn(
   scenario: ConversationScenario,
   profile: LearnerProfile,
   text: string,
+  spoken: boolean,
   timestamp: string,
 ): Promise<ConversationReply> {
   const startedAt = Date.now();
@@ -131,9 +130,10 @@ async function submitLearnerTurn(
     maxRecentTurns: 40,
     maxChars: 6_000,
   });
+  const learner = await loadLearnerContext(deps, userId, profile, session);
   const result = await deps.ai.call({
     promptId: 'conversation.turn',
-    promptVersion: 3,
+    promptVersion: 4,
     tier: 'fast',
     input: {
       targetLang: scenario.targetLang,
@@ -151,6 +151,7 @@ async function submitLearnerTurn(
         targetPhrases: scenario.targetPhrases,
         openingLine: scenario.openingLine,
       },
+      learner,
       recentTurns: context.recentTurns,
       olderSummary: context.olderSummary,
       learnerMessage: text,
@@ -167,7 +168,7 @@ async function submitLearnerTurn(
     role: 'user',
     content: text,
     audioRef: null,
-    transcriptMeta: null,
+    transcriptMeta: spoken ? { spoken: true } : null,
     createdAt: timestamp,
   });
   const tutorTurn = await deps.sessions.addSessionTurn(userId, {
@@ -179,7 +180,7 @@ async function submitLearnerTurn(
     transcriptMeta: {
       latencyMs: Date.now() - startedAt,
       promptId: 'conversation.turn',
-      promptVersion: 3,
+      promptVersion: 4,
       tokensIn: result.meta.tokensIn,
       tokensOut: result.meta.tokensOut,
       costUsd: result.meta.costUsd,
@@ -218,8 +219,6 @@ async function submitLearnerTurn(
 class ConversationTurnLimitError extends Error {}
 class ConversationModerationError extends Error {}
 
-// A rewrite is only worth showing when it differs from what the learner said and is not much
-// longer: the point is a shorter, more direct way to say the same thing.
 export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
 
@@ -243,7 +242,8 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     return c.json(
       listScenarios(bank, query.data, {
         userId: user.id,
-        learnerLevel: progress?.latest?.overallLevel ?? null,
+        learnerLevel:
+          snapshot.profile?.proficiencyEstimate ?? progress?.latest?.overallLevel ?? null,
         recentIds,
         now,
       }),
@@ -313,8 +313,16 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     }
     const scenario = getConversationScenario(session.scenarioId);
     if (!scenario) return c.json(errorResponse('not_found', 'Scenario not found'), 404);
-    const turns = await deps.sessions.listSessionTurns(user.id, session.id);
-    return c.json({ session: conversationView(session, turns, scenario) });
+    const [turns, outcome] = await Promise.all([
+      deps.sessions.listSessionTurns(user.id, session.id),
+      deps.sessions.getConversationOutcome(user.id, session.id),
+    ]);
+    return c.json({
+      session: {
+        ...conversationView(session, turns, scenario),
+        confidence: outcome?.confidence ?? null,
+      },
+    });
   });
 
   app.post('/:id/stream-token', async (c) => {
@@ -407,6 +415,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
           scenario,
           snapshot.profile,
           parsed.data.text,
+          parsed.data.spoken ?? false,
           deps.now().toISOString(),
         ),
       );
@@ -510,6 +519,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
         scenario,
         snapshot.profile,
         transcription.text.trim(),
+        true,
         deps.now().toISOString(),
       );
       return c.json({ ...reply, transcript: transcription.text.trim() });
@@ -527,6 +537,23 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     }
   });
 
+  app.put('/:id/confidence', async (c) => {
+    const user = c.get('user');
+    const parsed = confidenceSchema.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) {
+      return c.json(errorResponse('invalid_request', 'Confidence goes from 1 to 5'), 400);
+    }
+    const session = await deps.sessions.getConversationSession(user.id, c.req.param('id'));
+    if (!session) return c.json(errorResponse('not_found', 'Conversation not found'), 404);
+    await deps.sessions.setConversationConfidence(
+      user.id,
+      session.id,
+      parsed.data.confidence,
+      deps.now().toISOString(),
+    );
+    return c.json({ confidence: parsed.data.confidence });
+  });
+
   app.post('/:id/report', async (c) => {
     const user = c.get('user');
     const session = await deps.sessions.getConversationSession(user.id, c.req.param('id'));
@@ -542,189 +569,21 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     if (!canProcessAi(snapshot.consents)) {
       return c.json(errorResponse('consent_required', 'AI processing consent is required'), 403);
     }
-    const turns = await deps.sessions.listSessionTurns(user.id, session.id);
-    const learnerTurns = selectTurnsToCorrect(
-      turns.filter((turn) => turn.role === 'user'),
-      3,
-      scenario.targetLang,
-    );
-    const corrections: ConversationReport['corrections'] = [];
-    const rephrasings: ConversationReport['rephrasings'] = [];
-    const ruleBank = RULES.filter((rule) => rule.id.startsWith(`${scenario.targetLang}.`));
-    const allowedRuleIds = new Set(ruleBank.map((rule) => rule.id));
     try {
-      for (const turn of learnerTurns) {
-        const result = await deps.ai.call({
-          promptId: 'correction.evaluate',
-          promptVersion: 5,
-          tier: 'fast',
-          input: {
-            targetLang: scenario.targetLang,
-            nativeLang: snapshot.profile.nativeLang,
-            explanationMode: snapshot.profile.explanationMode,
-            proficiencyFramework: snapshot.profile.proficiencyFramework,
-            cefrLevel: scenario.level,
-            learnerText: turn.content,
-            scenario: scenario.goal,
-            rules: ruleBank.map((rule) => ({ id: rule.id, title: rule.title })),
-          },
-          schema: correctionOutputSchema,
-          userId: user.id,
-        });
-        for (const correction of dropOverlaps(result.data.corrections)) {
-          if (corrections.length >= 5) break;
-          if (!turn.content.includes(correction.span)) continue;
-          if (!allowedRuleIds.has(correction.ruleId)) continue;
-          corrections.push(correction);
-        }
-        const natural = acceptRephrasing(turn.content, result.data.natural);
-        if (natural && rephrasings.length < 3) {
-          rephrasings.push({ original: turn.content, natural });
-        }
-      }
+      const report = await createConversationReport(
+        deps,
+        user.id,
+        session,
+        scenario,
+        snapshot.profile,
+      );
+      return c.json({ report });
     } catch (error) {
       if (error instanceof AiGatewayError) {
         return c.json(errorResponse(error.code, error.message), aiErrorStatus(error.code));
       }
       return c.json(errorResponse('provider_error', 'Report generation failed'), 502);
     }
-
-    const timestamp = deps.now().toISOString();
-    const sinceEpoch = '1970-01-01T00:00:00.000Z';
-    const existingErrors = await deps.sessions.listErrorEventsSince(user.id, sinceEpoch);
-    const seenErrors = new Set(
-      existingErrors
-        .filter((event) => event.sessionId === session.id)
-        .map((event) => `${event.span}|${event.ruleId ?? ''}`),
-    );
-    for (const correction of corrections) {
-      const key = `${correction.span}|${correction.ruleId}`;
-      if (seenErrors.has(key)) continue;
-      seenErrors.add(key);
-      const event: ErrorEventRecord = {
-        id: generateUuidV7(),
-        userId: user.id,
-        sessionId: session.id,
-        source: 'conversation',
-        span: correction.span,
-        errorType: correction.errorType,
-        ruleId: correction.ruleId,
-        severity: correction.severity,
-        confidence: correction.confidence,
-        shownToUser: true,
-        status: 'open',
-        resolvedAt: null,
-        createdAt: timestamp,
-      };
-      await deps.sessions.addErrorEvent(event);
-    }
-
-    const drillByItem = new Map<string, { itemId: string; ruleId: string }>();
-    for (const ruleId of [...new Set(corrections.map((correction) => correction.ruleId))]) {
-      const items = await deps.assessments.findItemsByConcept(
-        user.id,
-        snapshot.profile.targetLang,
-        ruleId,
-        1,
-      );
-      const item = items[0];
-      if (item) drillByItem.set(item.id, { itemId: item.id, ruleId });
-    }
-    if (drillByItem.size > 0) {
-      const active = await deps.sessions.findActiveSession(user.id, snapshot.profile.id);
-      const sessionRecord: SessionRecord =
-        active ?? {
-          id: generateUuidV7(),
-          userId: user.id,
-          profileId: snapshot.profile.id,
-          targetLang: snapshot.profile.targetLang,
-          kind: 'micro',
-          status: 'in_progress',
-          startedAt: timestamp,
-          endedAt: null,
-          turns: 0,
-          tokensIn: 0,
-          tokensOut: 0,
-          costUsd: 0,
-          createdAt: timestamp,
-          updatedAt: timestamp,
-          deletedAt: null,
-        };
-      if (!active) await deps.sessions.createSession(sessionRecord);
-      const existing = active
-        ? await deps.sessions.listSessionItems(user.id, sessionRecord.id)
-        : [];
-      const used = new Set(existing.map((item) => item.itemId));
-      const newItems: SessionItemRecord[] = [];
-      let order = existing.length;
-      for (const { itemId, ruleId } of drillByItem.values()) {
-        if (used.has(itemId)) continue;
-        used.add(itemId);
-        newItems.push({
-          id: generateUuidV7(),
-          sessionId: sessionRecord.id,
-          itemId,
-          block: 'review',
-          sortOrder: order,
-          rationaleCode: 'error_drill',
-          rationale: { sourceType: 'foundation', ruleId },
-          status: 'pending',
-          servedAt: null,
-          answeredAt: null,
-          createdAt: timestamp,
-        });
-        order += 1;
-        const existingCard = await deps.sessions.findSrsCard(
-          user.id,
-          snapshot.profile.id,
-          'item',
-          itemId,
-          'production',
-        );
-        if (!existingCard) {
-          const card = createSrsCard({ cardType: 'production', now: deps.now(), id: generateUuidV7() });
-          await deps.sessions.upsertSrsCard({
-            id: card.id,
-            userId: user.id,
-            profileId: snapshot.profile.id,
-            cardType: 'production',
-            sourceType: 'item',
-            sourceId: itemId,
-            fsrs: { ...card },
-            dueAt: card.dueAt,
-            state: card.state,
-            stability: card.stability,
-            difficulty: card.difficulty,
-            reps: card.reps,
-            lapses: card.lapses,
-            suspended: card.suspended,
-            leech: card.leech,
-            lastReviewAt: card.lastReviewAt,
-            createdAt: timestamp,
-            updatedAt: timestamp,
-            deletedAt: null,
-          });
-        }
-      }
-      if (newItems.length > 0) {
-        await deps.sessions.addSessionItems(user.id, sessionRecord.id, newItems);
-      }
-    }
-
-    const report: ConversationReport = {
-      corrections,
-      focusPoints: [
-        ...new Set(
-          corrections.map(
-            (correction) =>
-              ruleBank.find((rule) => rule.id === correction.ruleId)?.title ?? correction.errorType,
-          ),
-        ),
-      ].slice(0, 3),
-      usefulPhrases: scenario.targetPhrases.slice(0, 8),
-      rephrasings,
-    };
-    return c.json({ report });
   });
 
   return app;

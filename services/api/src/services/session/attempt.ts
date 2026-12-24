@@ -1,9 +1,14 @@
+import { conceptsForTopic, errorTopic } from '@loqua/content';
 import {
+  CEFR_THETA_CENTERS,
   ERROR_WINDOW_DAYS,
   applyAttempt,
+  buildErrorPractice,
   createConceptState,
   generateUuidV7,
   countWords,
+  decayedSe,
+  isCefrLevel,
   isProductionMode,
   masteryFromTheta,
   selectDrillItem,
@@ -29,6 +34,7 @@ import type {
   XpEventRecord,
 } from '../../repos/session.js';
 import { canServeItem, loadItems, type SessionDeps } from './planning.js';
+import { promoteAfterLesson } from './promotion.js';
 import { gradeProduction, type ProductionGrade } from './production.js';
 import { toCoreCard, toSrsCardRecord } from './srs.js';
 import { currentView } from './view.js';
@@ -140,10 +146,11 @@ export async function recordSessionAttempt(
   const timestamp = now.toISOString();
   const skill = await deps.sessions.getSkillState(userId, item.skillId);
   const concept = await deps.sessions.getConceptState(userId, item.conceptId);
+  const estimate = snapshot.profile.proficiencyEstimate;
   const outcome = applyAttempt({
     skill: {
-      theta: skill?.theta ?? 0,
-      se: skill?.se ?? 1,
+      theta: skill?.theta ?? (isCefrLevel(estimate) ? CEFR_THETA_CENTERS[estimate] : 0),
+      se: skill ? decayedSe(skill.se, skill.lastSeenAt, now) : 1,
       nObs: skill?.nObs ?? 0,
     },
     concept: concept
@@ -183,9 +190,16 @@ export async function recordSessionAttempt(
   };
 
   const since = new Date(now.getTime() - ERROR_WINDOW_DAYS * 86_400_000).toISOString();
+  // A mistake in a conversation and one in an exercise on the same rule count together.
+  const topic = errorTopic({
+    ruleId: topCorrection?.ruleId ?? null,
+    errorType: item.conceptId,
+  });
   const previousErrors = correct
     ? 0
-    : await deps.sessions.countErrorEvents(userId, item.conceptId, since);
+    : (await deps.sessions.listErrorEventsSince(userId, since)).filter(
+        (event) => errorTopic(event) === topic,
+      ).length;
   const errorEvent: ErrorEventRecord | null = correct
     ? null
     : {
@@ -231,13 +245,12 @@ export async function recordSessionAttempt(
     p90LatencyMs: 4_000,
   });
   const cardType = answerMode === 'mcq' ? 'recognition' : 'production';
-  const existingCard = await deps.sessions.findSrsCard(
-    userId,
-    session.profileId,
-    'item',
-    item.id,
-    cardType,
-  );
+  const findCard = (type: 'recognition' | 'production') =>
+    deps.sessions.findSrsCard(userId, session.profileId, 'item', item.id, type);
+  const [existingCard, strayCard] = await Promise.all([
+    findCard(cardType),
+    findCard(cardType === 'recognition' ? 'production' : 'recognition'),
+  ]);
   const baseCard =
     (existingCard ? toCoreCard(existingCard) : null) ??
     createSrsCard({ cardType, now, id: generateUuidV7() });
@@ -294,6 +307,12 @@ export async function recordSessionAttempt(
     xpEvent,
   });
 
+  // Older conversation reports scheduled some questions under the other type: answering never
+  // moved those cards, which stayed due every day.
+  if (strayCard && !strayCard.suspended) {
+    await deps.sessions.upsertSrsCard({ ...strayCard, suspended: true, updatedAt: timestamp });
+  }
+
   let updatedItems: readonly SessionItemRecord[] = items.map((entry) =>
     entry.id === sessionItem.id ? { ...entry, status: 'answered' as const } : entry,
   );
@@ -304,7 +323,15 @@ export async function recordSessionAttempt(
     const servable = bank.filter((candidate) =>
       canServeItem(candidate, snapshot.consents, deps.ai !== undefined),
     );
-    const drill = selectDrillItem(
+    const [related] = buildErrorPractice({
+      topics: [{ conceptIds: [...conceptsForTopic(topic), item.conceptId] }],
+      candidates: servable.filter(
+        (candidate) => !used.has(candidate.id) && !isProductionMode(candidate.answerMode),
+      ),
+      seenItemIds: new Set(await deps.sessions.listAttemptedItemIds(userId)),
+      skillThetas: { [item.skillId]: outcome.skill.theta },
+    });
+    const drill = related ? { itemId: related.id } : selectDrillItem(
       servable.map((candidate) => ({
         itemId: candidate.id,
         skill: candidate.skill,
@@ -326,7 +353,7 @@ export async function recordSessionAttempt(
           block: 'review',
           sortOrder: updatedItems.length,
           rationaleCode: 'error_drill',
-          rationale: { sourceType: 'foundation', triggerConceptId: item.conceptId },
+          rationale: { sourceType: 'foundation', triggerConceptId: item.conceptId, topic },
           status: 'pending',
           servedAt: null,
           answeredAt: null,
@@ -347,6 +374,10 @@ export async function recordSessionAttempt(
       }
     : { ...session, status: 'in_progress', updatedAt: timestamp, turns: session.turns + 1 };
   await deps.sessions.updateSession(updatedSession);
+  const promotedTo =
+    finished && session.kind === 'lesson'
+      ? await promoteAfterLesson(deps, snapshot.profile, items)
+      : null;
 
   return {
     ok: true,
@@ -360,6 +391,7 @@ export async function recordSessionAttempt(
         explanation: item.explanation,
       },
       ...(production ? { production: production.feedback } : {}),
+      ...(promotedTo ? { promotedTo } : {}),
     },
   };
 }

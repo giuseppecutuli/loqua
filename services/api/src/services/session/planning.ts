@@ -1,18 +1,26 @@
+import { lockedConceptIds, skillIdFor } from '@loqua/content';
 import {
-  ERROR_PRACTICE_DAYS,
+  CEFR_THETA_CENTERS,
+  SKILL_CHECK_SE,
   buildDailySession,
   buildErrorPractice,
   buildExam,
+  cefrFromTheta,
   generateUuidV7,
   canProcessAi,
   canUseVoice,
+  decayedSe,
+  isConceptKnown,
   isProductionMode,
+  playbackFor,
   sessionSizeFor,
   type AssessmentItem,
+  type CefrLevel,
   type ConsentRecord,
   type ExamLevel,
   type ItemSummary,
   type LearnerProfile,
+  type Playback,
   type SessionBlockKind,
   type SessionConceptEvidence,
   type SessionLearnerModel,
@@ -22,11 +30,13 @@ import { dailyBacklogCap } from '@loqua/core/srs';
 
 import type { AccountRepository } from '../../repos/account.js';
 import type { AssessmentStore } from '../../repos/assessment.js';
-import type { ConceptStateRecord } from '@loqua/db-postgres';
+import type { ConceptStateRecord, SkillStateRecord } from '@loqua/db-postgres';
 
 import type { SessionItemRecord, SessionRecord, SessionStore } from '../../repos/session.js';
 import { loadCurriculumPlan } from '../curriculum.js';
+import { loadErrorTopics, practiceTopics } from '../errors.js';
 import type { ProductionDeps } from './production.js';
+import { reachedLevel } from './promotion.js';
 
 export interface SessionDeps extends ProductionDeps {
   readonly account: AccountRepository;
@@ -53,28 +63,41 @@ export function canServeItem(
   return true;
 }
 
-async function loadSkillThetas(
+async function loadSkillStates(
   deps: SessionDeps,
   userId: string,
   bank: readonly ItemSummary[],
-): Promise<Record<string, number>> {
+): Promise<readonly SkillStateRecord[]> {
   const skillIds = [...new Set(bank.map((item) => item.skillId))];
   const states = await Promise.all(
     skillIds.map((skillId) => deps.sessions.getSkillState(userId, skillId)),
   );
-  return Object.fromEntries(states.flatMap((state) => (state ? [[state.skillId, state.theta]] : [])));
+  return states.flatMap((state) => (state ? [state] : []));
+}
+
+function thetasOf(states: readonly SkillStateRecord[]): Record<string, number> {
+  return Object.fromEntries(states.map((state) => [state.skillId, state.theta]));
+}
+
+/** Measured skills whose level time or few answers made uncertain, the most uncertain first. */
+function skillsToCheck(states: readonly SkillStateRecord[], now: Date): readonly string[] {
+  return states
+    .filter((state) => state.nObs > 0)
+    .map((state) => ({ id: state.skillId, se: decayedSe(state.se, state.lastSeenAt, now) }))
+    .filter((state) => state.se > SKILL_CHECK_SE)
+    .sort((left, right) => right.se - left.se || left.id.localeCompare(right.id))
+    .map((state) => state.id);
 }
 
 async function buildLearnerModel(
   deps: SessionDeps,
   userId: string,
-  bank: readonly ItemSummary[],
+  skillStates: readonly SkillStateRecord[],
   conceptStates: readonly ConceptStateRecord[],
+  level: CefrLevel | null,
 ): Promise<SessionLearnerModel> {
-  const [skillThetas, seenItemIds] = await Promise.all([
-    loadSkillThetas(deps, userId, bank),
-    deps.sessions.listAttemptedItemIds(userId),
-  ]);
+  const seenItemIds = await deps.sessions.listAttemptedItemIds(userId);
+  const skillThetas = thetasOf(skillStates);
   const thetas = Object.values(skillThetas);
   const conceptMastery: Record<string, SessionConceptEvidence> = {};
   for (const state of conceptStates) {
@@ -82,9 +105,13 @@ async function buildLearnerModel(
   }
   return {
     skillThetas,
-    // Skills never measured start from the learner's average level (B1 centre when unknown).
+    // Skills never measured start from the learner's average ability, else from the level.
     defaultTheta:
-      thetas.length > 0 ? thetas.reduce((sum, theta) => sum + theta, 0) / thetas.length : 0,
+      thetas.length > 0
+        ? thetas.reduce((sum, theta) => sum + theta, 0) / thetas.length
+        : level
+          ? CEFR_THETA_CENTERS[level]
+          : 0,
     conceptMastery,
     seenItemIds,
     rotationSeed: `${userId}:${deps.now().toISOString().slice(0, 10)}`,
@@ -118,10 +145,26 @@ export async function ensureSession(
   userId: string,
   profile: LearnerProfile,
   consents: readonly ConsentRecord[] = [],
+  chosenMinutes?: number,
 ): Promise<LoadedSession | null> {
   const { id: profileId, targetLang, dailyMinutes } = profile;
   const active = await deps.sessions.findActiveSession(userId, profileId);
-  if (active) return resumeSession(deps, userId, active);
+  if (active) {
+    // A lesson nobody has touched yet follows the length chosen now.
+    const untouched = active.kind === 'lesson' && active.turns === 0;
+    const items = untouched ? await deps.sessions.listSessionItems(userId, active.id) : [];
+    const resized =
+      chosenMinutes !== undefined &&
+      untouched &&
+      items.every((item) => item.status === 'pending') &&
+      items.length !== sessionSizeFor(chosenMinutes);
+    if (!resized) return resumeSession(deps, userId, active);
+    await deps.sessions.updateSession({
+      ...active,
+      status: 'abandoned',
+      updatedAt: deps.now().toISOString(),
+    });
+  }
 
   const bank = await deps.assessments.listItemSummaries(userId, targetLang);
   const summaries = new Map(bank.map((item) => [item.id, item]));
@@ -145,7 +188,7 @@ export async function ensureSession(
   }
   const backlogged = dueCards.length >= dueLimit;
   for (const item of bank) {
-    if (backlogged || !servable(item)) continue;
+    if (!servable(item)) continue;
     candidates.push({
       itemId: item.id,
       skillId: item.skillId,
@@ -156,21 +199,41 @@ export async function ensureSession(
     });
   }
 
-  const [conceptStates, curriculum] = await Promise.all([
+  const [conceptStates, curriculum, skillStates, nextLevel] = await Promise.all([
     deps.sessions.listConceptStates(userId),
     loadCurriculumPlan(deps, userId, profile),
+    loadSkillStates(deps, userId, bank),
+    reachedLevel(deps, profile),
   ]);
   const today = curriculum.days[0];
   const knownConceptIds = conceptStates
-    .filter((state) => state.mastery >= 0.85)
+    .filter(isConceptKnown)
     .map((state) => state.conceptId);
-  const learner = await buildLearnerModel(deps, userId, bank, conceptStates);
+  const learner = await buildLearnerModel(
+    deps,
+    userId,
+    skillStates,
+    conceptStates,
+    profile.proficiencyEstimate,
+  );
+  const listening = skillStates.find(
+    (state) => state.skillId === skillIdFor(targetLang, 'listening'),
+  );
+  const listeningLevel = listening
+    ? cefrFromTheta(listening.theta)
+    : (profile.proficiencyEstimate ?? curriculum.targetLevel);
   const plan = buildDailySession({
     candidates,
     knownConceptIds,
     now: deps.now(),
-    size: sessionSizeFor(dailyMinutes),
+    size: sessionSizeFor(chosenMinutes ?? dailyMinutes),
     learner,
+    checkSkillIds: skillsToCheck(skillStates, deps.now()),
+    lockedConceptIds: lockedConceptIds(
+      curriculum.targetLevel,
+      Object.fromEntries(conceptStates.map((state) => [state.conceptId, state.mastery])),
+    ),
+    reviewsFirst: backlogged,
     ...(today ? { focus: { skill: today.focusSkill, conceptIds: today.conceptIds } } : {}),
   });
   if (plan.items.length === 0) return null;
@@ -183,6 +246,10 @@ export async function ensureSession(
       block: item.block,
       rationale: item.rationale,
       sourceType: item.sourceType,
+      ...(nextLevel ? { reachedLevel: nextLevel } : {}),
+      ...(item.skill === 'listening'
+        ? { playback: playbackFor(targetLang, listeningLevel, item.itemId) }
+        : {}),
     })),
   );
 }
@@ -202,20 +269,21 @@ export async function startErrorPractice(
   if (active?.kind === 'micro') {
     return { ok: true, loaded: await resumeSession(deps, userId, active) };
   }
-  const since = new Date(deps.now().getTime() - ERROR_PRACTICE_DAYS * 86_400_000).toISOString();
-  const errors = await deps.sessions.listErrorEventsSince(userId, since);
-  if (errors.length === 0) return { ok: false, reason: 'no_errors' };
+  const topics = (await loadErrorTopics(deps, userId, profile.timezone)).filter(
+    (topic) => topic.stage !== 'overcome',
+  );
+  if (topics.length === 0) return { ok: false, reason: 'no_errors' };
 
   const bank = await deps.assessments.listItemSummaries(userId, profile.targetLang);
-  const [skillThetas, seenItemIds] = await Promise.all([
-    loadSkillThetas(deps, userId, bank),
+  const [skillStates, seenItemIds] = await Promise.all([
+    loadSkillStates(deps, userId, bank),
     deps.sessions.listAttemptedItemIds(userId),
   ]);
   const chosen = buildErrorPractice({
-    errors,
+    topics: practiceTopics(topics),
     candidates: bank.filter((item) => canServeItem(item, consents, deps.ai !== undefined)),
     seenItemIds: new Set(seenItemIds),
-    skillThetas,
+    skillThetas: thetasOf(skillStates),
   });
   if (chosen.length === 0) return { ok: false, reason: 'no_items' };
   const loaded = await createSession(
@@ -269,6 +337,9 @@ interface PlannedItem {
   readonly block: SessionBlockKind;
   readonly rationale: string;
   readonly sourceType: string;
+  /** The level already within reach when the lesson was planned. */
+  readonly reachedLevel?: CefrLevel;
+  readonly playback?: Playback;
 }
 
 async function createSession(
@@ -303,7 +374,11 @@ async function createSession(
     block: item.block,
     sortOrder: index,
     rationaleCode: item.rationale,
-    rationale: { sourceType: item.sourceType },
+    rationale: {
+      sourceType: item.sourceType,
+      ...(item.reachedLevel ? { reachedLevel: item.reachedLevel } : {}),
+      ...(item.playback ? { playback: item.playback } : {}),
+    },
     status: 'pending',
     servedAt: null,
     answeredAt: null,

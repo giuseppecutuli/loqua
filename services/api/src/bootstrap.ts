@@ -129,11 +129,11 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
     budget: usage,
   });
 
-  // ELEVENLABS_VOICE_<LANG> (e.g. ELEVENLABS_VOICE_EN) overrides the native voice per language.
+  // ELEVENLABS_VOICE_<LANG>[_<REGION>] overrides a voice: ELEVENLABS_VOICE_EN, ELEVENLABS_VOICE_EN_GB.
   const ttsVoices = Object.fromEntries(
     Object.entries(env).flatMap(([name, value]) => {
-      const match = /^ELEVENLABS_VOICE_([A-Z]{2,3})$/.exec(name);
-      return match?.[1] && value ? [[match[1].toLowerCase(), value]] : [];
+      const match = /^ELEVENLABS_VOICE_([A-Z]{2,3}(?:_[A-Z]{2})?)$/.exec(name);
+      return match?.[1] && value ? [[match[1].toLowerCase().replace('_', '-'), value]] : [];
     }),
   );
   const tts = env.ELEVENLABS_API_KEY

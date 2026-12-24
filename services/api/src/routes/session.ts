@@ -12,9 +12,18 @@ import {
   startExam,
   type SessionDeps,
 } from '../services/session/planning.js';
+import { loadSessionHistory, loadSessionReview } from '../services/session/history.js';
 import { currentView } from '../services/session/view.js';
 
 export type SessionRoutesDeps = SessionDeps;
+
+/** Without minutes the lesson follows the daily goal; older apps send no body at all. */
+const startSchema = z.object({ minutes: z.number().int().min(5).max(60).optional() });
+
+const historySchema = z.object({
+  before: z.iso.datetime({ offset: false }).optional(),
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+});
 
 const examSchema = z.object({ level: z.enum(EXAM_LEVELS) });
 
@@ -40,6 +49,10 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
 
   app.post('/', async (c) => {
     const user = c.get('user');
+    const parsed = startSchema.safeParse(await c.req.json().catch(() => ({})));
+    if (!parsed.success) {
+      return c.json(errorResponse('invalid_request', 'Invalid lesson length'), 400);
+    }
     const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
@@ -49,6 +62,7 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
       user.id,
       snapshot.profile,
       snapshot.consents,
+      parsed.data.minutes,
     );
     if (!loaded) {
       return c.json(errorResponse('content_unavailable', 'No approved session items'), 503);
@@ -107,6 +121,28 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
     const items = await deps.sessions.listSessionItems(user.id, active.id);
     const itemsById = await loadItems(deps, user.id, items);
     return c.json({ session: currentView(active, items, itemsById) });
+  });
+
+  app.get('/history', async (c) => {
+    const user = c.get('user');
+    const parsed = historySchema.safeParse(c.req.query());
+    if (!parsed.success) {
+      return c.json(errorResponse('invalid_request', 'Invalid history page'), 400);
+    }
+    const { profile } = await deps.account.getLearner(user.id);
+    if (!profile) {
+      return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
+    }
+    const { before, limit } = parsed.data;
+    return c.json({
+      history: await loadSessionHistory(deps, user.id, profile.id, before ?? null, limit),
+    });
+  });
+
+  app.get('/:id/review', async (c) => {
+    const review = await loadSessionReview(deps, c.get('user').id, c.req.param('id'));
+    if (!review) return c.json(errorResponse('not_found', 'Session not found'), 404);
+    return c.json({ review });
   });
 
   app.post('/:id/attempts', async (c) => {

@@ -3,6 +3,7 @@ import {
   buildSkillRadar,
   cefrFromTheta,
   cefrRangeLabel,
+  decayedSe,
   skillLevelFromMastery,
   type ProgressSummary,
   type SkillProgress,
@@ -17,6 +18,7 @@ import type { AssessmentStore } from '../repos/assessment.js';
 export interface ProgressRoutesDeps {
   readonly account: AccountRepository;
   readonly assessments: AssessmentStore;
+  readonly now: () => Date;
 }
 
 function round(value: number, digits = 4): number {
@@ -39,7 +41,15 @@ export function createProgressRoutes(deps: ProgressRoutesDeps): Hono<AppEnv> {
     }
 
     const snapshotProgress = await deps.assessments.getProgress(user.id, snapshot.profile.id);
-    const skills: SkillProgress[] = snapshotProgress.skills.map((skill) => ({
+    const now = deps.now();
+    const estimates = snapshotProgress.skills.map((skill) => ({
+      ...skill,
+      se: decayedSe(skill.se, skill.lastSeenAt, now),
+    }));
+    const { latest } = snapshotProgress;
+    // Lessons can move the level after the last placement, whose range then no longer applies.
+    const overallLevel = snapshot.profile.proficiencyEstimate ?? latest?.overallLevel ?? null;
+    const skills: SkillProgress[] = estimates.map((skill) => ({
       skill: skill.skill,
       level: cefrFromTheta(skill.theta),
       range: cefrRangeLabel(skill.theta - skill.se, skill.theta + skill.se),
@@ -53,10 +63,10 @@ export function createProgressRoutes(deps: ProgressRoutesDeps): Hono<AppEnv> {
     }));
 
     const progress: ProgressSummary = {
-      overallLevel: snapshotProgress.latest?.overallLevel ?? null,
-      overallRange: snapshotProgress.latest?.overallRange ?? null,
-      confidence: round(snapshotProgress.latest?.confidence ?? 0),
-      latestAssessmentAt: snapshotProgress.latest?.completedAt ?? null,
+      overallLevel,
+      overallRange: latest?.overallLevel === overallLevel ? (latest?.overallRange ?? null) : null,
+      confidence: round(latest?.confidence ?? 0),
+      latestAssessmentAt: latest?.completedAt ?? null,
       skills,
       skillRadar: buildSkillRadar(
         skills.map((skill) => ({
@@ -68,7 +78,7 @@ export function createProgressRoutes(deps: ProgressRoutesDeps): Hono<AppEnv> {
       ),
       cefrTrend: buildCefrTrend(snapshotProgress.history),
       events: [...snapshotProgress.events],
-      priorities: [...(snapshotProgress.latest?.priorities ?? [])],
+      priorities: [...(latest?.priorities ?? [])],
     };
 
     return c.json({ progress });
