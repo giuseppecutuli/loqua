@@ -1,12 +1,14 @@
-import { sanitizeProductEvent, type ProductEvent } from '@loqua/core';
+import { hasActiveConsent, sanitizeProductEvent, type ProductEvent } from '@loqua/core';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { AppEnv } from '../auth.js';
 import { errorResponse } from '../http.js';
+import type { AccountRepository } from '../repos/account.js';
 import type { ProductEventStore } from '../repos/events.js';
 
 export interface EventRoutesDeps {
+  readonly account: AccountRepository;
   readonly events: ProductEventStore;
   readonly now: () => Date;
 }
@@ -24,6 +26,11 @@ export function createEventRoutes(deps: EventRoutesDeps): Hono<AppEnv> {
     const parsed = batchSchema.safeParse(body);
     if (!parsed.success) {
       return c.json(errorResponse('invalid_request', 'Invalid events batch'), 400);
+    }
+
+    const { consents } = await deps.account.getLearner(user.id);
+    if (!hasActiveConsent(consents, 'analytics')) {
+      return c.json({ accepted: 0, rejected: parsed.data.events.length });
     }
 
     const accepted: ProductEvent[] = [];

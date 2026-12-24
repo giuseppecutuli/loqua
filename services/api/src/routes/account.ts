@@ -58,7 +58,7 @@ export function createAccountRoutes(deps: AccountRoutesDeps): Hono<AppEnv> {
 
   app.get('/profile', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     return c.json({ profile: snapshot.profile });
   });
 
@@ -70,7 +70,7 @@ export function createAccountRoutes(deps: AccountRoutesDeps): Hono<AppEnv> {
       return c.json(errorResponse('invalid_request', 'Invalid profile payload'), 400);
     }
 
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     const built = buildProfile({
       existing: snapshot.profile,
       patch: parsed.data,
@@ -97,7 +97,7 @@ export function createAccountRoutes(deps: AccountRoutesDeps): Hono<AppEnv> {
 
   app.get('/consents', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     return c.json({ consents: snapshot.consents });
   });
 
@@ -109,7 +109,7 @@ export function createAccountRoutes(deps: AccountRoutesDeps): Hono<AppEnv> {
       return c.json(errorResponse('invalid_request', 'Invalid consents payload'), 400);
     }
 
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     const existing = new Map(
       snapshot.consents.map((consent) => [`${consent.kind}@${consent.version}`, consent]),
     );
@@ -251,7 +251,7 @@ export function createAccountRoutes(deps: AccountRoutesDeps): Hono<AppEnv> {
     }
 
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!canProcessAi(snapshot.consents)) {
       return c.json(errorResponse('consent_required', 'AI processing consent is required'), 403);
     }

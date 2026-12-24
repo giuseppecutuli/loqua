@@ -168,6 +168,16 @@ export interface RecordAttemptInput {
   readonly srsReview?: SrsReviewRecord | null;
 }
 
+/** Everything the learner ever did, summed up; days are in the learner's time zone. */
+export interface ActivityHistory {
+  readonly totalXp: number;
+  /** Days with an exercise, a word or a conversation, oldest first. */
+  readonly activeDays: readonly string[];
+  readonly conversationDays: readonly string[];
+  /** Missed days recovered through a conversation. */
+  readonly repairDays: readonly string[];
+}
+
 export interface SessionStore {
   createSession(record: SessionRecord): Promise<void>;
   // The open practice session (lesson or micro); conversations and mock exams never are.
@@ -191,8 +201,11 @@ export interface SessionStore {
   skipSessionItem(userId: string, sessionItemId: string, at: string): Promise<void>;
   addErrorEvent(event: ErrorEventRecord): Promise<void>;
   listXpEvents(userId: string, since: string): Promise<readonly XpEventRecord[]>;
+  getActivityHistory(userId: string, timeZone: string): Promise<ActivityHistory>;
   addXpEvent(event: XpEventRecord): Promise<void>;
   listAttemptsSince(userId: string, since: string): Promise<readonly AttemptRecord[]>;
+  /** Ids of every item the learner ever answered. */
+  listAttemptedItemIds(userId: string): Promise<readonly string[]>;
   listErrorEventsSince(userId: string, since: string): Promise<readonly ErrorEventRecord[]>;
   getSkillState(userId: string, skillId: string): Promise<SkillStateRecord | null>;
   getConceptState(userId: string, conceptId: string): Promise<ConceptStateRecord | null>;
@@ -208,15 +221,19 @@ export interface SessionStore {
     sourceId: string,
     cardType: SrsCardType,
   ): Promise<SrsCardRecord | null>;
-  /** Cards due in lessons: vocabulary cards have their own practice. */
+  /** Cards due in lessons: words and saved phrases have their own practice. */
   listDueSrsCards(
     userId: string,
     profileId: string,
     now: string | Date,
     limit: number,
   ): Promise<readonly SrsCardRecord[]>;
-  /** Every vocabulary card of the learner; words are practised apart from lessons. */
-  listWordCards(userId: string, profileId: string): Promise<readonly SrsCardRecord[]>;
+  /** Every card of one kind; words and phrases are practised apart from lessons. */
+  listCards(
+    userId: string,
+    profileId: string,
+    sourceType: SrsSourceType,
+  ): Promise<readonly SrsCardRecord[]>;
   upsertSrsCard(record: SrsCardRecord): Promise<SrsCardRecord>;
   recordSrsReview(record: SrsReviewRecord): Promise<void>;
 }
@@ -997,6 +1014,51 @@ export class PostgresSessionStore implements SessionStore {
     });
   }
 
+  async getActivityHistory(userId: string, timeZone: string): Promise<ActivityHistory> {
+    return this.withUser(userId, async (client) => {
+      // Turns are deleted after 90 days; the session row keeps the day of older conversations.
+      const result = await client.query<{
+        total_xp: string;
+        exercise_days: string[];
+        conversation_days: string[];
+        repair_days: string[];
+      }>(
+        `SELECT
+           (SELECT COALESCE(sum(amount), 0) FROM public.xp_events WHERE user_id = $1) AS total_xp,
+           ARRAY(
+             SELECT to_char(created_at AT TIME ZONE $2, 'YYYY-MM-DD')
+             FROM public.attempts WHERE user_id = $1
+             UNION
+             SELECT to_char(created_at AT TIME ZONE $2, 'YYYY-MM-DD')
+             FROM public.xp_events WHERE user_id = $1 AND source_type IN ('word', 'saved_phrase')
+           ) AS exercise_days,
+           ARRAY(
+             SELECT to_char(started_at AT TIME ZONE $2, 'YYYY-MM-DD')
+             FROM public.sessions
+             WHERE user_id = $1 AND kind = 'conversation' AND turns > 0 AND started_at IS NOT NULL
+             UNION
+             SELECT to_char(t.created_at AT TIME ZONE $2, 'YYYY-MM-DD')
+             FROM public.session_turns t
+             JOIN public.sessions s ON s.id = t.session_id
+             WHERE s.user_id = $1 AND s.kind = 'conversation' AND t.role = 'user'
+           ) AS conversation_days,
+           ARRAY(
+             SELECT source_id FROM public.xp_events
+             WHERE user_id = $1 AND reason = 'streak_repair'
+           ) AS repair_days`,
+        [userId, timeZone],
+      );
+      const row = result.rows[0];
+      const conversationDays = [...(row?.conversation_days ?? [])].sort();
+      return {
+        totalXp: Number(row?.total_xp ?? 0),
+        activeDays: [...new Set([...(row?.exercise_days ?? []), ...conversationDays])].sort(),
+        conversationDays,
+        repairDays: row?.repair_days ?? [],
+      };
+    });
+  }
+
   async listAttemptsSince(userId: string, since: string): Promise<readonly AttemptRecord[]> {
     return this.withUser(userId, async (client) => {
       const result = await client.query(
@@ -1016,6 +1078,16 @@ export class PostgresSessionStore implements SessionStore {
         response: row.response_json,
         createdAt: requiredIso(row.created_at),
       }));
+    });
+  }
+
+  async listAttemptedItemIds(userId: string): Promise<readonly string[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<{ item_id: string }>(
+        'SELECT DISTINCT item_id FROM public.attempts WHERE user_id = $1 AND item_id IS NOT NULL',
+        [userId],
+      );
+      return result.rows.map((row) => row.item_id);
     });
   }
 
@@ -1150,7 +1222,7 @@ export class PostgresSessionStore implements SessionStore {
         `SELECT * FROM public.srs_cards
          WHERE user_id = $1 AND profile_id = $2
            AND deleted_at IS NULL AND suspended = false AND due_at <= $3
-           AND source_type <> 'word'
+           AND source_type NOT IN ('word', 'saved_phrase')
          ORDER BY due_at
          LIMIT $4`,
         [userId, profileId, at, limit],
@@ -1162,13 +1234,17 @@ export class PostgresSessionStore implements SessionStore {
     });
   }
 
-  async listWordCards(userId: string, profileId: string): Promise<readonly SrsCardRecord[]> {
+  async listCards(
+    userId: string,
+    profileId: string,
+    sourceType: SrsSourceType,
+  ): Promise<readonly SrsCardRecord[]> {
     return this.withUser(userId, async (client) => {
       const result = await client.query<SrsCardRow>(
         `SELECT * FROM public.srs_cards
          WHERE user_id = $1 AND profile_id = $2
-           AND source_type = 'word' AND deleted_at IS NULL`,
-        [userId, profileId],
+           AND source_type = $3 AND deleted_at IS NULL`,
+        [userId, profileId, sourceType],
       );
       return result.rows.flatMap((row) => {
         const card = mapSrsCard(row);

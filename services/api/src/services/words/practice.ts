@@ -1,16 +1,13 @@
 import { isPractisableWord, wordPath } from '@loqua/content';
 import {
-  createSrsCard,
   dayKey,
   generateUuidV7,
   isWordAnswerCorrect,
   planWords,
-  ratingForAttempt,
-  reviewSrsCard,
   type LearnerProfile,
-  type SrsRating,
   type WordPlan,
 } from '@loqua/core';
+import { createSrsCard, ratingForAttempt, reviewSrsCard, type SrsRating } from '@loqua/core/srs';
 
 import type { AccountRepository } from '../../repos/account.js';
 import type { AssessmentStore } from '../../repos/assessment.js';
@@ -61,7 +58,7 @@ export async function loadWordPlan(
 ): Promise<WordPlan> {
   const now = deps.now();
   const [cards, phrases, level] = await Promise.all([
-    deps.sessions.listWordCards(userId, profile.id),
+    deps.sessions.listCards(userId, profile.id, 'word'),
     deps.account.listSavedPhrases(userId, profile.id),
     resolveLevel(deps, userId, profile),
   ]);

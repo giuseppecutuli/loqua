@@ -109,9 +109,35 @@ export const assessmentItemSchema = assessmentItemBaseSchema.refine(
 
 export type AssessmentItem = z.infer<typeof assessmentItemSchema>;
 
+/** What it takes to choose an item, without its text: the whole bank is ranked, few are served. */
+export type ItemSummary = Pick<
+  AssessmentItem,
+  | 'id'
+  | 'targetLang'
+  | 'type'
+  | 'skill'
+  | 'skillId'
+  | 'cefrLevel'
+  | 'conceptId'
+  | 'difficultyB'
+  | 'answerMode'
+>;
+
+export const itemSummarySchema = assessmentItemBaseSchema.pick({
+  id: true,
+  targetLang: true,
+  type: true,
+  skill: true,
+  skillId: true,
+  cefrLevel: true,
+  conceptId: true,
+  difficultyB: true,
+  answerMode: true,
+});
+
 export const PLACEMENT_ITEM_TYPES = ['cloze', 'listening_mcq', 'reading_mcq', 'error_spotting'] as const;
 
-export function isPlacementItem(item: AssessmentItem): boolean {
+export function isPlacementItem(item: Pick<ItemSummary, 'type' | 'answerMode'>): boolean {
   return (
     PLACEMENT_ITEM_TYPES.includes(item.type as (typeof PLACEMENT_ITEM_TYPES)[number]) &&
     (item.answerMode === undefined || item.answerMode === 'mcq')
@@ -418,10 +444,10 @@ function repeatedConcept(state: PlacementState): string | null {
   return first && second && first === second ? first : null;
 }
 
-export function selectNextPlacementItem(
+export function selectNextPlacementItem<Item extends ItemSummary>(
   state: PlacementState,
-  items: readonly AssessmentItem[],
-): AssessmentItem | null {
+  items: readonly Item[],
+): Item | null {
   const served = new Set(state.responses.map((response) => response.itemId));
   const available = items.filter(
     (item) =>

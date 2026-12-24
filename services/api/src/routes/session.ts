@@ -8,6 +8,7 @@ import { recordSessionAttempt, skipSessionItem } from '../services/session/attem
 import {
   ensureSession,
   loadItems,
+  startErrorPractice,
   startExam,
   type SessionDeps,
 } from '../services/session/planning.js';
@@ -39,16 +40,14 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
 
   app.post('/', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
     const loaded = await ensureSession(
       deps,
       user.id,
-      snapshot.profile.id,
-      snapshot.profile.targetLang,
-      snapshot.profile.dailyMinutes,
+      snapshot.profile,
       snapshot.consents,
     );
     if (!loaded) {
@@ -63,7 +62,7 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
     if (!parsed.success) {
       return c.json(errorResponse('invalid_request', 'Invalid exam level'), 400);
     }
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -81,9 +80,23 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
     return c.json({ session: currentView(loaded.session, loaded.items, loaded.itemsById) }, 201);
   });
 
+  app.post('/errors', async (c) => {
+    const user = c.get('user');
+    const { profile, consents } = await deps.account.getLearner(user.id);
+    if (!profile) {
+      return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
+    }
+    const result = await startErrorPractice(deps, user.id, profile, consents);
+    if (!result.ok) {
+      return c.json(errorResponse(result.reason, 'No recent errors to practise'), 404);
+    }
+    const { session, items, itemsById } = result.loaded;
+    return c.json({ session: currentView(session, items, itemsById) }, 201);
+  });
+
   app.get('/current', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -92,7 +105,7 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
       return c.json({ session: null });
     }
     const items = await deps.sessions.listSessionItems(user.id, active.id);
-    const itemsById = await loadItems(deps, user.id, active.targetLang);
+    const itemsById = await loadItems(deps, user.id, items);
     return c.json({ session: currentView(active, items, itemsById) });
   });
 

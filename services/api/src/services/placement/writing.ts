@@ -38,7 +38,7 @@ export async function submitWriting(
     return failure(400, validation.error, 'Writing response length is outside the task range');
   }
 
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   if (!snapshot.profile) {
     return failure(409, 'profile_required', 'Complete onboarding first');
   }
@@ -109,7 +109,7 @@ export async function skipWriting(
   if (record.status !== 'in_progress' || record.raw.stage !== 'writing') {
     return failure(409, 'writing_not_expected', 'Writing is not expected now');
   }
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   if (!snapshot.profile) {
     return failure(409, 'profile_required', 'Complete onboarding first');
   }

@@ -1,4 +1,4 @@
-import { isAnswerAccepted } from '@loqua/core';
+import { isAnswerAccepted } from '@loqua/core/srs';
 import { describe, expect, it } from 'vitest';
 
 import { PRODUCTION_MODES_BANK } from '../src/bank/production-modes.js';

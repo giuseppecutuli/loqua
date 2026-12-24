@@ -29,7 +29,7 @@ export function createFeedbackRoutes(deps: FeedbackRoutesDeps): Hono<AppEnv> {
 
   app.get('/', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -45,7 +45,7 @@ export function createFeedbackRoutes(deps: FeedbackRoutesDeps): Hono<AppEnv> {
     if (!parsed.success) {
       return c.json(errorResponse('invalid_request', 'Invalid feedback payload'), 400);
     }
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }

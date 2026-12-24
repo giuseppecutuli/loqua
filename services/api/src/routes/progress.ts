@@ -33,7 +33,7 @@ export function createProgressRoutes(deps: ProgressRoutesDeps): Hono<AppEnv> {
 
   app.get('/', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }

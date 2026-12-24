@@ -14,7 +14,6 @@ import {
 import {
   canProcessAi,
   canUseVoice,
-  createSrsCard,
   isPromptInjection,
   isUnsafeConversationText,
   generateUuidV7,
@@ -25,6 +24,7 @@ import {
   type ConversationView,
   type LearnerProfile,
 } from '@loqua/core';
+import { createSrsCard } from '@loqua/core/srs';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
@@ -38,6 +38,7 @@ import {
   SCENARIO_PAGE_MAX,
 } from '../services/conversation/scenarios.js';
 import type { StreamingTokenIssuer } from '../services/conversation/streaming.js';
+import { meterStream, SttBudgetError, type SttUsage, type Transcriber } from '../services/stt.js';
 import { errorResponse } from '../http.js';
 import { aiErrorStatus } from '../http/ai-error.js';
 import type { AccountRepository } from '../repos/account.js';
@@ -55,10 +56,8 @@ export interface ConversationRoutesDeps {
   readonly account: AccountRepository;
   readonly assessments: AssessmentStore;
   readonly sessions: SessionStore;
-  readonly transcribe?: (
-    audio: Uint8Array,
-    languageCode?: string,
-  ) => Promise<{ text: string; durationSec: number; languageCode: string | null }>;
+  readonly transcribe?: Transcriber;
+  readonly sttUsage?: SttUsage;
   /** Direct client streaming to the STT provider with a short-lived token (no server relay). */
   readonly streaming?: StreamingTokenIssuer;
   readonly now: () => Date;
@@ -226,7 +225,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
 
   app.get('/scenarios', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     const targetLang = snapshot.profile?.targetLang ?? 'en';
     const progress = snapshot.profile
       ? await deps.assessments.getProgress(user.id, snapshot.profile.id)
@@ -262,7 +261,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     if (!scenario) {
       return c.json(errorResponse('not_found', 'Scenario not found'), 404);
     }
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -327,7 +326,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     if (session.status !== 'in_progress') {
       return c.json(errorResponse('session_finished', 'Conversation is already finished'), 409);
     }
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -337,16 +336,22 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     if (!canUseVoice(snapshot.consents)) {
       return c.json(errorResponse('voice_consent_required', 'Voice consent is required'), 403);
     }
-    if (!deps.streaming) {
+    const { streaming } = deps;
+    if (!streaming) {
       return c.json(errorResponse('streaming_unavailable', 'Streaming is not configured'), 503);
     }
     try {
-      const token = await deps.streaming.issueToken({
-        expiresInSeconds: STREAM_TOKEN_TTL_SECONDS,
-        maxSessionSeconds: STREAM_MAX_SESSION_SECONDS,
-      });
+      const token = await meterStream(
+        () =>
+          streaming.issueToken({
+            expiresInSeconds: STREAM_TOKEN_TTL_SECONDS,
+            maxSessionSeconds: STREAM_MAX_SESSION_SECONDS,
+          }),
+        user.id,
+        deps.sttUsage,
+      );
       return c.json({
-        url: deps.streaming.url({
+        url: streaming.url({
           token,
           sampleRate: STREAM_SAMPLE_RATE,
           languageCode: snapshot.profile.targetLang,
@@ -354,7 +359,10 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
         sampleRate: STREAM_SAMPLE_RATE,
         expiresAt: new Date(deps.now().getTime() + STREAM_TOKEN_TTL_SECONDS * 1000).toISOString(),
       });
-    } catch {
+    } catch (error) {
+      if (error instanceof SttBudgetError) {
+        return c.json(errorResponse('budget_exceeded', 'Daily AI budget reached'), 402);
+      }
       return c.json(errorResponse('streaming_unavailable', 'Streaming token failed'), 502);
     }
   });
@@ -375,7 +383,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     }
     const scenario = getConversationScenario(session.scenarioId);
     if (!scenario) return c.json(errorResponse('not_found', 'Scenario not found'), 404);
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -453,7 +461,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     }
     const scenario = getConversationScenario(session.scenarioId);
     if (!scenario) return c.json(errorResponse('not_found', 'Scenario not found'), 404);
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -477,8 +485,11 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     }
     let transcription;
     try {
-      transcription = await deps.transcribe(audio, scenario.targetLang);
-    } catch {
+      transcription = await deps.transcribe(audio, scenario.targetLang, user.id);
+    } catch (error) {
+      if (error instanceof SttBudgetError) {
+        return c.json(errorResponse('budget_exceeded', 'Daily AI budget reached'), 402);
+      }
       return c.json(errorResponse('transcription_failed', 'Could not transcribe audio'), 502);
     }
     if (transcription.text.trim().length === 0) {
@@ -524,7 +535,7 @@ export function createConversationRoutes(deps: ConversationRoutesDeps): Hono<App
     }
     const scenario = getConversationScenario(session.scenarioId);
     if (!scenario) return c.json(errorResponse('not_found', 'Scenario not found'), 404);
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }

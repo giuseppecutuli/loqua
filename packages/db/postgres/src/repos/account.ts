@@ -21,6 +21,9 @@ export interface AccountSnapshot {
   readonly data: Record<string, unknown>;
 }
 
+/** What nearly every request needs, without the learner's whole history. */
+export type LearnerAccount = Pick<AccountSnapshot, 'profile' | 'consents' | 'settings'>;
+
 export interface DeleteRequest {
   readonly scheduledHardDeleteAt: string;
 }
@@ -32,6 +35,8 @@ export interface SettingsUpdate {
 }
 
 export interface AccountStore {
+  getLearner(userId: string): Promise<LearnerAccount>;
+  /** Everything stored about the learner: only for exports and imports. */
   getSnapshot(userId: string): Promise<AccountSnapshot>;
   upsertProfile(profile: LearnerProfile): Promise<void>;
   upsertConsents(consents: readonly ConsentRecord[]): Promise<void>;
@@ -316,6 +321,34 @@ export class PostgresAccountStore implements AccountStore {
     } finally {
       client.release();
     }
+  }
+
+  async getLearner(userId: string): Promise<LearnerAccount> {
+    return this.withUser(userId, async (client) => {
+      const users = await client.query<UserRow>('SELECT * FROM public.users WHERE id = $1', [
+        userId,
+      ]);
+      const profiles = await client.query<ProfileRow>(
+        'SELECT * FROM public.learner_profiles WHERE user_id = $1 AND deleted_at IS NULL ORDER BY created_at LIMIT 1',
+        [userId],
+      );
+      const consents = await client.query<ConsentRow>(
+        'SELECT * FROM public.consents WHERE user_id = $1 ORDER BY kind',
+        [userId],
+      );
+      const settings = await client.query<SettingsRow>(
+        'SELECT * FROM public.settings WHERE user_id = $1 AND deleted_at IS NULL',
+        [userId],
+      );
+      return {
+        profile: mapProfile(profiles.rows[0], users.rows[0]?.ui_locale ?? 'it'),
+        consents: consents.rows.flatMap((row) => {
+          const consent = mapConsent(row);
+          return consent ? [consent] : [];
+        }),
+        settings: mapSettings(settings.rows[0]),
+      };
+    });
   }
 
   async getSnapshot(userId: string): Promise<AccountSnapshot> {

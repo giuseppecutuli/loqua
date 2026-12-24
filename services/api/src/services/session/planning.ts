@@ -1,25 +1,31 @@
 import {
+  ERROR_PRACTICE_DAYS,
   buildDailySession,
+  buildErrorPractice,
   buildExam,
-  dailyBacklogCap,
   generateUuidV7,
   canProcessAi,
   canUseVoice,
   isProductionMode,
+  sessionSizeFor,
   type AssessmentItem,
   type ConsentRecord,
   type ExamLevel,
+  type ItemSummary,
+  type LearnerProfile,
   type SessionBlockKind,
   type SessionConceptEvidence,
   type SessionLearnerModel,
   type SessionCandidate,
 } from '@loqua/core';
+import { dailyBacklogCap } from '@loqua/core/srs';
 
 import type { AccountRepository } from '../../repos/account.js';
 import type { AssessmentStore } from '../../repos/assessment.js';
 import type { ConceptStateRecord } from '@loqua/db-postgres';
 
 import type { SessionItemRecord, SessionRecord, SessionStore } from '../../repos/session.js';
+import { loadCurriculumPlan } from '../curriculum.js';
 import type { ProductionDeps } from './production.js';
 
 export interface SessionDeps extends ProductionDeps {
@@ -38,7 +44,7 @@ export interface LoadedSession {
 // Speaking and writing answers are scored by AI: serve them only when the learner allowed AI
 // processing (and the microphone for speaking) and the gateway is configured.
 export function canServeItem(
-  item: AssessmentItem,
+  item: Pick<ItemSummary, 'answerMode'>,
   consents: readonly ConsentRecord[],
   aiConfigured: boolean,
 ): boolean {
@@ -47,71 +53,85 @@ export function canServeItem(
   return true;
 }
 
-const EPOCH = '1970-01-01T00:00:00.000Z';
+async function loadSkillThetas(
+  deps: SessionDeps,
+  userId: string,
+  bank: readonly ItemSummary[],
+): Promise<Record<string, number>> {
+  const skillIds = [...new Set(bank.map((item) => item.skillId))];
+  const states = await Promise.all(
+    skillIds.map((skillId) => deps.sessions.getSkillState(userId, skillId)),
+  );
+  return Object.fromEntries(states.flatMap((state) => (state ? [[state.skillId, state.theta]] : [])));
+}
 
 async function buildLearnerModel(
   deps: SessionDeps,
   userId: string,
-  itemsById: ReadonlyMap<string, AssessmentItem>,
+  bank: readonly ItemSummary[],
   conceptStates: readonly ConceptStateRecord[],
 ): Promise<SessionLearnerModel> {
-  const skillThetas: Record<string, number> = {};
-  for (const skillId of new Set([...itemsById.values()].map((item) => item.skillId))) {
-    const state = await deps.sessions.getSkillState(userId, skillId);
-    if (state) skillThetas[skillId] = state.theta;
-  }
+  const [skillThetas, seenItemIds] = await Promise.all([
+    loadSkillThetas(deps, userId, bank),
+    deps.sessions.listAttemptedItemIds(userId),
+  ]);
   const thetas = Object.values(skillThetas);
   const conceptMastery: Record<string, SessionConceptEvidence> = {};
   for (const state of conceptStates) {
     conceptMastery[state.conceptId] = { mastery: state.mastery, evidence: state.evidenceCount };
   }
-  const attempts = await deps.sessions.listAttemptsSince(userId, EPOCH);
   return {
     skillThetas,
     // Skills never measured start from the learner's average level (B1 centre when unknown).
     defaultTheta:
       thetas.length > 0 ? thetas.reduce((sum, theta) => sum + theta, 0) / thetas.length : 0,
     conceptMastery,
-    seenItemIds: [...new Set(attempts.map((attempt) => attempt.itemId))],
+    seenItemIds,
     rotationSeed: `${userId}:${deps.now().toISOString().slice(0, 10)}`,
   };
 }
 
-function sessionSize(dailyMinutes: number): number {
-  return Math.min(16, Math.max(6, Math.round(dailyMinutes / 5)));
-}
-
+/** The texts of the items of one session. */
 export async function loadItems(
   deps: SessionDeps,
   userId: string,
-  targetLang: string,
+  sessionItems: readonly { readonly itemId: string }[],
 ): Promise<Map<string, AssessmentItem>> {
-  const items = await deps.assessments.listApprovedItems(userId, targetLang);
+  const items = await deps.assessments.getItems(
+    userId,
+    sessionItems.map((item) => item.itemId),
+  );
   return new Map(items.map((item) => [item.id, item]));
+}
+
+async function resumeSession(
+  deps: SessionDeps,
+  userId: string,
+  session: SessionRecord,
+): Promise<LoadedSession> {
+  const items = await deps.sessions.listSessionItems(userId, session.id);
+  return { session, items, itemsById: await loadItems(deps, userId, items) };
 }
 
 export async function ensureSession(
   deps: SessionDeps,
   userId: string,
-  profileId: string,
-  targetLang: string,
-  dailyMinutes: number,
+  profile: LearnerProfile,
   consents: readonly ConsentRecord[] = [],
 ): Promise<LoadedSession | null> {
+  const { id: profileId, targetLang, dailyMinutes } = profile;
   const active = await deps.sessions.findActiveSession(userId, profileId);
-  if (active) {
-    const items = await deps.sessions.listSessionItems(userId, active.id);
-    return { session: active, items, itemsById: await loadItems(deps, userId, targetLang) };
-  }
+  if (active) return resumeSession(deps, userId, active);
 
-  const itemsById = await loadItems(deps, userId, targetLang);
-  const servable = (item: AssessmentItem): boolean =>
+  const bank = await deps.assessments.listItemSummaries(userId, targetLang);
+  const summaries = new Map(bank.map((item) => [item.id, item]));
+  const servable = (item: ItemSummary): boolean =>
     canServeItem(item, consents, deps.ai !== undefined);
   const dueLimit = dailyBacklogCap(dailyMinutes);
   const dueCards = await deps.sessions.listDueSrsCards(userId, profileId, deps.now(), dueLimit);
   const candidates: SessionCandidate[] = [];
   for (const card of dueCards) {
-    const item = itemsById.get(card.sourceId);
+    const item = summaries.get(card.sourceId);
     if (!item || !servable(item)) continue;
     candidates.push({
       itemId: item.id,
@@ -124,7 +144,7 @@ export async function ensureSession(
     });
   }
   const backlogged = dueCards.length >= dueLimit;
-  for (const item of itemsById.values()) {
+  for (const item of bank) {
     if (backlogged || !servable(item)) continue;
     candidates.push({
       itemId: item.id,
@@ -136,17 +156,22 @@ export async function ensureSession(
     });
   }
 
-  const conceptStates = await deps.sessions.listConceptStates(userId);
+  const [conceptStates, curriculum] = await Promise.all([
+    deps.sessions.listConceptStates(userId),
+    loadCurriculumPlan(deps, userId, profile),
+  ]);
+  const today = curriculum.days[0];
   const knownConceptIds = conceptStates
     .filter((state) => state.mastery >= 0.85)
     .map((state) => state.conceptId);
-  const learner = await buildLearnerModel(deps, userId, itemsById, conceptStates);
+  const learner = await buildLearnerModel(deps, userId, bank, conceptStates);
   const plan = buildDailySession({
     candidates,
     knownConceptIds,
     now: deps.now(),
-    size: sessionSize(dailyMinutes),
+    size: sessionSizeFor(dailyMinutes),
     learner,
+    ...(today ? { focus: { skill: today.focusSkill, conceptIds: today.conceptIds } } : {}),
   });
   if (plan.items.length === 0) return null;
 
@@ -159,8 +184,51 @@ export async function ensureSession(
       rationale: item.rationale,
       sourceType: item.sourceType,
     })),
-    itemsById,
   );
+}
+
+export type ErrorPracticeResult =
+  | { readonly ok: true; readonly loaded: LoadedSession }
+  | { readonly ok: false; readonly reason: 'no_errors' | 'no_items' };
+
+/** A short session on the learner's recurring errors; one left halfway is resumed. */
+export async function startErrorPractice(
+  deps: SessionDeps,
+  userId: string,
+  profile: LearnerProfile,
+  consents: readonly ConsentRecord[],
+): Promise<ErrorPracticeResult> {
+  const active = await deps.sessions.findActiveSession(userId, profile.id);
+  if (active?.kind === 'micro') {
+    return { ok: true, loaded: await resumeSession(deps, userId, active) };
+  }
+  const since = new Date(deps.now().getTime() - ERROR_PRACTICE_DAYS * 86_400_000).toISOString();
+  const errors = await deps.sessions.listErrorEventsSince(userId, since);
+  if (errors.length === 0) return { ok: false, reason: 'no_errors' };
+
+  const bank = await deps.assessments.listItemSummaries(userId, profile.targetLang);
+  const [skillThetas, seenItemIds] = await Promise.all([
+    loadSkillThetas(deps, userId, bank),
+    deps.sessions.listAttemptedItemIds(userId),
+  ]);
+  const chosen = buildErrorPractice({
+    errors,
+    candidates: bank.filter((item) => canServeItem(item, consents, deps.ai !== undefined)),
+    seenItemIds: new Set(seenItemIds),
+    skillThetas,
+  });
+  if (chosen.length === 0) return { ok: false, reason: 'no_items' };
+  const loaded = await createSession(
+    deps,
+    { userId, profileId: profile.id, targetLang: profile.targetLang, kind: 'micro' },
+    chosen.map((item) => ({
+      itemId: item.id,
+      block: 'review',
+      rationale: 'error_drill',
+      sourceType: 'foundation',
+    })),
+  );
+  return loaded ? { ok: true, loaded } : { ok: false, reason: 'no_items' };
 }
 
 /** Every request starts a new exam: an interrupted one is not resumed, as with a paper exam. */
@@ -172,14 +240,15 @@ export async function startExam(
   level: ExamLevel,
   consents: readonly ConsentRecord[],
 ): Promise<LoadedSession | null> {
-  const itemsById = await loadItems(deps, userId, targetLang);
-  const attempts = await deps.sessions.listAttemptsSince(userId, EPOCH);
+  // Questions on the same passage are kept together, so the exam needs the texts of the bank.
+  const [bank, seenItemIds] = await Promise.all([
+    deps.assessments.listApprovedItems(userId, targetLang),
+    deps.sessions.listAttemptedItemIds(userId),
+  ]);
   const exam = buildExam({
-    items: [...itemsById.values()].filter((item) =>
-      canServeItem(item, consents, deps.ai !== undefined),
-    ),
+    items: bank.filter((item) => canServeItem(item, consents, deps.ai !== undefined)),
     level,
-    seenItemIds: attempts.map((attempt) => attempt.itemId),
+    seenItemIds,
     seed: `${userId}:${deps.now().toISOString()}`,
   });
   if (exam.length === 0) return null;
@@ -192,7 +261,6 @@ export async function startExam(
       rationale: 'exam',
       sourceType: 'foundation',
     })),
-    itemsById,
   );
 }
 
@@ -206,9 +274,12 @@ interface PlannedItem {
 async function createSession(
   deps: SessionDeps,
   owner: Pick<SessionRecord, 'userId' | 'profileId' | 'targetLang' | 'kind'>,
-  planned: readonly PlannedItem[],
-  itemsById: Map<string, AssessmentItem>,
-): Promise<LoadedSession> {
+  chosen: readonly PlannedItem[],
+): Promise<LoadedSession | null> {
+  const itemsById = await loadItems(deps, owner.userId, chosen);
+  // An item whose stored text is not valid must not block the session.
+  const planned = chosen.filter((item) => itemsById.has(item.itemId));
+  if (planned.length === 0) return null;
   const timestamp = deps.now().toISOString();
   const session: SessionRecord = {
     id: generateUuidV7(),

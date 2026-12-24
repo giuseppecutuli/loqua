@@ -2,6 +2,7 @@ import {
   assessmentItemSchema,
   cefrLevelSchema,
   isAnswerMode,
+  itemSummarySchema,
   placementResultSchema,
   placementStageSchema,
   placementStateSchema,
@@ -12,6 +13,7 @@ import {
   type AnswerMode,
   type AssessmentItem,
   type CefrLevel,
+  type ItemSummary,
   type PlacementResult,
   type PlacementState,
   type SkillDomain,
@@ -156,7 +158,12 @@ export interface GeneratedItemInput {
 }
 
 export interface AssessmentStore {
+  /** The whole bank with its texts, about 2 MB: only for whole-bank work such as an exam. */
   listApprovedItems(userId: string, targetLang: string): Promise<readonly AssessmentItem[]>;
+  /** The whole bank without texts, to choose what to serve. */
+  listItemSummaries(userId: string, targetLang: string): Promise<readonly ItemSummary[]>;
+  /** The items a learner may see among these ids, in no particular order. */
+  getItems(userId: string, ids: readonly string[]): Promise<readonly AssessmentItem[]>;
   findItemsByConcept(
     userId: string,
     targetLang: string,
@@ -206,6 +213,43 @@ interface ItemRow extends QueryResultRow {
   domain: string;
   concept_id: string;
 }
+
+interface ItemSummaryRow extends QueryResultRow {
+  id: string;
+  target_lang: string;
+  type: string;
+  skill_id: string;
+  cefr_level: string;
+  difficulty_b: number;
+  answer_mode: string | null;
+  domain: string;
+  concept_id: string;
+}
+
+const ITEM_COLUMNS = `i.id, i.target_lang, i.type, i.skill_id, i.cefr_level, i.difficulty_b,
+                i.prompt_json, i.answer_key_json, i.explanation_target,
+                s.domain, ic.concept_id`;
+
+const VISIBLE_ITEMS_FROM = `FROM public.items i
+         JOIN public.skills s ON s.id = i.skill_id
+         JOIN LATERAL (
+           SELECT concept_id FROM public.item_concepts
+           WHERE item_id = i.id
+           ORDER BY weight DESC, concept_id
+           LIMIT 1
+         ) ic ON true`;
+
+/** Approved items, plus the learner's own generated ones; $1 is the user id. */
+const VISIBLE_ITEMS_WHERE = `(
+             (i.review_status = 'approved' AND i.retired_at IS NULL)
+             OR (
+               i.owner_user_id = $1
+               AND i.review_status = 'pending'
+               AND i.auto_validated = true
+               AND i.expires_at > now()
+               AND i.retired_at IS NULL
+             )
+           )`;
 
 interface ProgressSkillRow extends QueryResultRow {
   domain: string;
@@ -566,33 +610,57 @@ export class PostgresAssessmentStore implements AssessmentStore {
     }
   }
 
+  async listItemSummaries(userId: string, targetLang: string): Promise<readonly ItemSummary[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<ItemSummaryRow>(
+        `SELECT i.id, i.target_lang, i.type, i.skill_id, i.cefr_level, i.difficulty_b,
+                i.prompt_json->>'answerMode' AS answer_mode, s.domain, ic.concept_id
+         ${VISIBLE_ITEMS_FROM}
+         WHERE i.target_lang = $2 AND ${VISIBLE_ITEMS_WHERE}
+         ORDER BY i.id`,
+        [userId, targetLang],
+      );
+      return result.rows.flatMap((row) => {
+        const parsed = itemSummarySchema.safeParse({
+          id: row.id,
+          targetLang: row.target_lang,
+          type: row.type,
+          skill: row.domain,
+          skillId: row.skill_id,
+          cefrLevel: row.cefr_level,
+          conceptId: row.concept_id,
+          difficultyB: row.difficulty_b,
+          ...(row.answer_mode ? { answerMode: row.answer_mode } : {}),
+        });
+        return parsed.success ? [parsed.data] : [];
+      });
+    });
+  }
+
+  async getItems(userId: string, ids: readonly string[]): Promise<readonly AssessmentItem[]> {
+    if (ids.length === 0) return [];
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<ItemRow>(
+        `SELECT ${ITEM_COLUMNS}
+         ${VISIBLE_ITEMS_FROM}
+         WHERE i.id = ANY($2::text[]) AND ${VISIBLE_ITEMS_WHERE}`,
+        [userId, ids],
+      );
+      return result.rows.flatMap((row) => {
+        const item = mapItem(row);
+        return item ? [item] : [];
+      });
+    });
+  }
+
   async listApprovedItems(userId: string, targetLang: string): Promise<readonly AssessmentItem[]> {
     return this.withUser(userId, async (client) => {
       const result = await client.query<ItemRow>(
-        `SELECT i.id, i.target_lang, i.type, i.skill_id, i.cefr_level, i.difficulty_b,
-                i.prompt_json, i.answer_key_json, i.explanation_target,
-                s.domain, ic.concept_id
-         FROM public.items i
-         JOIN public.skills s ON s.id = i.skill_id
-         JOIN LATERAL (
-           SELECT concept_id FROM public.item_concepts
-           WHERE item_id = i.id
-           ORDER BY weight DESC, concept_id
-           LIMIT 1
-         ) ic ON true
-         WHERE i.target_lang = $1
-           AND (
-             (i.review_status = 'approved' AND i.retired_at IS NULL)
-             OR (
-               i.owner_user_id = $2
-               AND i.review_status = 'pending'
-               AND i.auto_validated = true
-               AND i.expires_at > now()
-               AND i.retired_at IS NULL
-             )
-           )
+        `SELECT ${ITEM_COLUMNS}
+         ${VISIBLE_ITEMS_FROM}
+         WHERE i.target_lang = $2 AND ${VISIBLE_ITEMS_WHERE}
          ORDER BY i.id`,
-        [targetLang, userId],
+        [userId, targetLang],
       );
       return result.rows.flatMap((row) => {
         const item = mapItem(row);

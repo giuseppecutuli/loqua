@@ -25,7 +25,10 @@ const PRICING_PER_MILLION: Readonly<Record<string, ModelPrice>> = {
   'gemini-2.5-flash': { input: 0.3, output: 2.5 },
   'gemini-2.5-pro': { input: 1.25, output: 10 },
   'gpt-5-mini': { input: 0.25, output: 2 },
-  'assemblyai-universal': { input: 0, output: 0 },
+  // Speech-to-text is billed by the second: tokensIn carries the seconds of audio.
+  // List prices, 2026-12: $0.21 an hour for recordings, $0.15 an hour for live streams.
+  'assemblyai-universal': { input: 0.21 / 3600 * 1_000_000, output: 0 },
+  'assemblyai-streaming': { input: 0.15 / 3600 * 1_000_000, output: 0 },
   'browser-speech': { input: 0, output: 0 },
   // TTS is billed per character: tokensIn carries the character count.
   eleven_multilingual_v2: { input: 180, output: 0 },

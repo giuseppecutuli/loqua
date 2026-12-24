@@ -1,4 +1,4 @@
-import type { AssessmentItem, SkillDomain } from '@loqua/core';
+import type { AssessmentItem, ItemSummary, SkillDomain } from '@loqua/core';
 import type {
   AssessmentScoreRecord,
   AssessmentStore,
@@ -51,6 +51,21 @@ export class InMemoryAssessmentRepository implements AssessmentStore {
       )
       .map((entry) => entry.item);
     return [...this.items.filter((item) => item.targetLang === targetLang), ...generated];
+  }
+
+  async listItemSummaries(userId: string, targetLang: string): Promise<readonly ItemSummary[]> {
+    return this.listApprovedItems(userId, targetLang);
+  }
+
+  async getItems(userId: string, ids: readonly string[]): Promise<readonly AssessmentItem[]> {
+    const wanted = new Set(ids);
+    const now = this.clock().toISOString();
+    return [
+      ...this.items,
+      ...this.generated
+        .filter((entry) => entry.ownerUserId === userId && entry.expiresAt > now)
+        .map((entry) => entry.item),
+    ].filter((item) => wanted.has(item.id));
   }
 
   async findItemsByConcept(

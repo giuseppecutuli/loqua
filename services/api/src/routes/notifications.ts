@@ -1,7 +1,5 @@
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
-  buildGamificationSnapshot,
-  dayKey,
   notificationKindSchema,
   notificationPermissionSchema,
   notificationPreferencesSchema,
@@ -17,6 +15,7 @@ import type { AccountRepository } from '../repos/account.js';
 import type { MediaStore } from '../repos/media.js';
 import type { NotificationStore } from '../repos/notifications.js';
 import type { SessionStore } from '../repos/session.js';
+import { loadLearnerActivity } from '../services/gamification/snapshot.js';
 
 export interface NotificationRoutesDeps {
   readonly account: AccountRepository;
@@ -42,54 +41,20 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps): Hono<App
 
   app.get('/', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
     const now = deps.now();
     const timeZone = snapshot.profile.timezone;
     const since = new Date(now.getTime() - 90 * 86_400_000).toISOString();
-    const sinceToday = new Date(now.getTime() - 86_400_000).toISOString();
-    const [attempts, xpEvents, conversationTurns, dueCards, sentNotifications] = await Promise.all([
-      deps.sessions.listAttemptsSince(user.id, since),
-      deps.sessions.listXpEvents(user.id, since),
-      deps.sessions.countConversationTurnsSince(user.id, sinceToday),
+    const [activity, dueCards, sentNotifications] = await Promise.all([
+      loadLearnerActivity(deps, user.id, snapshot.profile),
       deps.sessions.listDueSrsCards(user.id, snapshot.profile.id, now, 100),
       deps.notifications.listSentNotifications(user.id, since),
     ]);
-
-    const today = dayKey(now, timeZone);
-    const attemptDays = attempts.map((attempt) => dayKey(new Date(attempt.createdAt), timeZone));
-    const wordDays = xpEvents
-      .filter((event) => event.sourceType === 'word')
-      .map((event) => dayKey(new Date(event.createdAt), timeZone));
-    const activeDays = [...new Set([...attemptDays, ...wordDays])];
-    if (conversationTurns > 0 && !activeDays.includes(today)) activeDays.push(today);
-    const attemptsToday = attempts
-      .filter((attempt) => dayKey(new Date(attempt.createdAt), timeZone) === today)
-      .map((attempt) => ({
-        correct: attempt.correct,
-        hintUsed: attempt.hintUsed,
-        latencyMs: attempt.latencyMs,
-      }));
-
-    const gamification = buildGamificationSnapshot({
-      now,
-      timeZone,
-      mode: snapshot.profile.streakMode,
-      activeDays,
-      repairDays: xpEvents
-        .filter((event) => event.reason === 'streak_repair')
-        .map((event) => event.sourceId),
-      xpEvents: xpEvents.map((event) => ({
-        amount: event.amount,
-        createdAt: event.createdAt,
-      })),
-      attemptsToday,
-      conversationsToday: conversationTurns,
-    });
-
-    const lastActive = activeDays.sort().at(-1) ?? null;
+    const { gamification, history, attemptsToday, talkedToday, today } = activity;
+    const lastActive = history.activeDays.at(-1) ?? null;
     const permission = notificationPermissionSchema
       .catch('unknown')
       .parse(c.req.query('permission'));
@@ -101,10 +66,9 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps): Hono<App
       timeZone,
       prefs,
       permission,
-      planStarted: attemptsToday.length > 0 || conversationTurns > 0,
+      planStarted: attemptsToday.length > 0 || talkedToday,
       dueReviewCount: dueCards.length,
-      hasProductionToday:
-        conversationTurns > 0 || attemptsToday.length > 0 || gamification.streak.activeToday,
+      hasProductionToday: gamification.streak.activeToday,
       currentStreak: gamification.streak.current,
       weeklyMissionIncomplete: !gamification.weeklyMission.completed,
       mediaPickAvailable: mediaTaste !== null,
@@ -136,7 +100,7 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps): Hono<App
 
   app.put('/preferences', async (c) => {
     const user = c.get('user');
-    const snapshot = await deps.account.getSnapshot(user.id);
+    const snapshot = await deps.account.getLearner(user.id);
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }

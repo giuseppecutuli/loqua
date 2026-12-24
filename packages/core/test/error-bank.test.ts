@@ -3,9 +3,51 @@ import { describe, expect, it } from 'vitest';
 import {
   ERROR_DRILL_THRESHOLD,
   ERROR_WINDOW_DAYS,
+  buildErrorPractice,
   selectDrillItem,
   shouldTriggerErrorDrill,
 } from '../src/error-bank.js';
+
+describe('error practice', () => {
+  const item = (id: string, conceptId: string, difficultyB = 0) => ({
+    id,
+    skillId: 'skill',
+    conceptId,
+    difficultyB,
+  });
+
+  it('alternates the most frequent topics, new and level-fit questions first', () => {
+    const practice = buildErrorPractice({
+      errors: [
+        { ruleId: null, errorType: 'articles' },
+        { ruleId: 'tense', errorType: 'grammar' },
+        { ruleId: 'tense', errorType: 'grammar' },
+        { ruleId: 'without-questions', errorType: 'x' },
+      ],
+      candidates: [
+        item('t-seen', 'tense'),
+        item('t-hard', 'tense', 2),
+        item('t-fit', 'tense', 0.1),
+        item('a-1', 'articles'),
+        item('other', 'plurals'),
+      ],
+      seenItemIds: new Set(['t-seen']),
+      skillThetas: { skill: 0 },
+    });
+    expect(practice.map((entry) => entry.id)).toEqual(['t-fit', 'a-1', 't-hard', 't-seen']);
+  });
+
+  it('is empty without errors', () => {
+    expect(
+      buildErrorPractice({
+        errors: [],
+        candidates: [item('a', 'b')],
+        seenItemIds: new Set(),
+        skillThetas: {},
+      }),
+    ).toEqual([]);
+  });
+});
 
 describe('error drills', () => {
   it('triggers on the third occurrence in the window', () => {

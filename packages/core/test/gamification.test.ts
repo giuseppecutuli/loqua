@@ -69,11 +69,59 @@ describe('gamification', () => {
       activeDays: ['2026-11-02'],
       xpEvents: [{ amount: 20, createdAt: '2026-11-02T09:00:00.000Z' }],
       attemptsToday: [{ correct: true, hintUsed: false, latencyMs: 1000 }],
-      conversationsToday: 1,
+      totalXp: 20,
+      conversationDays: ['2026-11-02'],
     });
     expect(dayKey(new Date('2026-11-02T10:00:00.000Z'))).toBe('2026-11-02');
     expect(snapshot.xpToday).toBe(20);
     expect(snapshot.quests).toHaveLength(3);
     expect(snapshot.badges.some((badge) => badge.earned)).toBe(true);
+  });
+
+  const daysBack = (from: string, count: number): string[] =>
+    Array.from({ length: count }, (_, index) => {
+      const date = new Date(`${from}T00:00:00.000Z`);
+      date.setUTCDate(date.getUTCDate() - index);
+      return date.toISOString().slice(0, 10);
+    });
+  const snapshotFor = (activeDays: readonly string[], now = '2026-12-24T10:00:00.000Z') =>
+    buildGamificationSnapshot({
+      now: new Date(now),
+      timeZone: 'UTC',
+      mode: 'daily',
+      activeDays,
+      totalXp: 20_000,
+      xpEvents: [],
+      attemptsToday: [],
+      conversationDays: [],
+    });
+
+  it('records the best streak over consecutive days and unlocks its badges', () => {
+    const snapshot = snapshotFor(daysBack('2026-12-24', 200));
+    expect(snapshot.streak).toMatchObject({ current: 200, best: 200 });
+    const earned = snapshot.badges.filter((badge) => badge.earned).map((badge) => badge.id);
+    expect(earned).toEqual(expect.arrayContaining(['streak-3', 'streak-7']));
+  });
+
+  it('keeps the best streak after it is broken', () => {
+    const snapshot = snapshotFor(['2026-12-24', ...daysBack('2026-11-10', 8)]);
+    expect(snapshot.streak.best).toBe(8);
+    expect(snapshot.streak.current).toBe(1);
+  });
+
+  it('derives the level from all the XP, not from recent events', () => {
+    expect(snapshotFor([]).level).toBe(levelFromXp(20_000));
+  });
+
+  it('counts only the current week, from Monday, for the weekly mission', () => {
+    // 2026-12-24 is a Thursday: Monday is the 21st.
+    expect(snapshotFor(daysBack('2026-12-20', 30)).weeklyMission.progress).toBe(0);
+    expect(snapshotFor(daysBack('2026-12-24', 30)).weeklyMission).toMatchObject({
+      progress: 4,
+      completed: false,
+    });
+    expect(
+      snapshotFor(daysBack('2026-12-27', 7), '2026-12-27T10:00:00.000Z').weeklyMission.completed,
+    ).toBe(true);
   });
 });

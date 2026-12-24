@@ -18,7 +18,7 @@ export function createWordRoutes(deps: WordServiceDeps): Hono<AppEnv> {
 
   app.get('/', async (c) => {
     const user = c.get('user');
-    const { profile } = await deps.account.getSnapshot(user.id);
+    const { profile } = await deps.account.getLearner(user.id);
     if (!profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
@@ -31,7 +31,7 @@ export function createWordRoutes(deps: WordServiceDeps): Hono<AppEnv> {
     if (!parsed.success) {
       return c.json(errorResponse('invalid_request', 'Invalid word review'), 400);
     }
-    const { profile } = await deps.account.getSnapshot(user.id);
+    const { profile } = await deps.account.getLearner(user.id);
     if (!profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }

@@ -10,6 +10,7 @@ import type {
   AccountSnapshot,
   AccountStore,
   DeleteRequest,
+  LearnerAccount,
   SettingsUpdate,
 } from '@loqua/db-postgres';
 
@@ -33,6 +34,11 @@ export class InMemoryAccountRepository implements AccountRepository {
 
   seed(userId: string, snapshot: AccountSnapshot): void {
     this.snapshots.set(userId, snapshot);
+  }
+
+  async getLearner(userId: string): Promise<LearnerAccount> {
+    const { profile, consents, settings } = await this.getSnapshot(userId);
+    return { profile, consents, settings };
   }
 
   async getSnapshot(userId: string): Promise<AccountSnapshot> {

@@ -471,6 +471,29 @@ try {
     createdAt: now,
   });
 
+  const learner = await store.getLearner(userId);
+  assert(learner.profile?.id === profileId, 'light learner read lost the profile');
+  assert(learner.consents.length === 1, 'light learner read lost the consents');
+  assert(learner.settings !== null, 'light learner read lost the settings');
+
+  const summaries = await assessmentStore.listItemSummaries(userId, 'en');
+  const bank = await assessmentStore.listApprovedItems(userId, 'en');
+  assert(summaries.length >= bank.length, 'item summaries do not cover the bank');
+  const wanted = bank.slice(0, 3).map((item) => item.id);
+  const loaded = await assessmentStore.getItems(userId, wanted);
+  assert(loaded.length === wanted.length, 'items by id mismatch');
+  assert(
+    (await sessionStore.listAttemptedItemIds(userId)).length >= 1,
+    'attempted item ids missing',
+  );
+  const history = await sessionStore.getActivityHistory(userId, 'Europe/Rome');
+  assert(history.totalXp > 0, 'activity history lost the points');
+  assert(history.activeDays.length >= 1, 'activity history lost the active days');
+  assert(
+    (await sessionStore.listCards(userId, profileId, 'item')).length >= 1,
+    'cards by kind missing',
+  );
+
   const fullExport = await store.getSnapshot(userId);
   const sessionsExport = exportRows(fullExport.data, 'sessions');
   const sessionItemsExport = exportRows(fullExport.data, 'sessionItems');

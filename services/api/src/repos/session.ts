@@ -1,4 +1,5 @@
-import type { ConceptStateRecord, SkillStateRecord } from '@loqua/db-postgres';
+import { dayKey } from '@loqua/core';
+import type { ActivityHistory, ConceptStateRecord, SkillStateRecord } from '@loqua/db-postgres';
 import type {
   RecordAttemptInput,
   SessionItemRecord,
@@ -15,6 +16,7 @@ import type {
 } from '@loqua/db-postgres';
 
 export type {
+  ActivityHistory,
   ErrorEventRecord,
   RecordAttemptInput,
   SessionItemRecord,
@@ -137,6 +139,40 @@ export class InMemorySessionRepository implements SessionStore {
     return this.xpEvents.filter((event) => event.userId === userId && event.createdAt >= since);
   }
 
+  async getActivityHistory(userId: string, timeZone: string): Promise<ActivityHistory> {
+    const day = (at: string): string => dayKey(new Date(at), timeZone);
+    const events = this.xpEvents.filter((event) => event.userId === userId);
+    const conversations = [...this.sessions.values()].filter(
+      (session) => session.userId === userId && session.kind === 'conversation',
+    );
+    const ids = new Set(conversations.map((session) => session.id));
+    const unique = (days: readonly string[]): string[] => [...new Set(days)].sort();
+    const conversationDays = unique([
+      ...conversations.flatMap((session) =>
+        session.turns > 0 && session.startedAt ? [day(session.startedAt)] : [],
+      ),
+      ...this.turns
+        .filter((turn) => turn.role === 'user' && ids.has(turn.sessionId))
+        .map((turn) => day(turn.createdAt)),
+    ]);
+    return {
+      totalXp: events.reduce((sum, event) => sum + event.amount, 0),
+      activeDays: unique([
+        ...this.attempts
+          .filter((attempt) => attempt.userId === userId)
+          .map((attempt) => day(attempt.createdAt)),
+        ...events
+          .filter((event) => event.sourceType === 'word' || event.sourceType === 'saved_phrase')
+          .map((event) => day(event.createdAt)),
+        ...conversationDays,
+      ]),
+      conversationDays,
+      repairDays: events
+        .filter((event) => event.reason === 'streak_repair')
+        .map((event) => event.sourceId),
+    };
+  }
+
   async listErrorEventsSince(userId: string, since: string): Promise<readonly ErrorEventRecord[]> {
     return this.errorEvents.filter(
       (event): event is ErrorEventRecord =>
@@ -151,6 +187,11 @@ export class InMemorySessionRepository implements SessionStore {
     return this.attempts.filter(
       (attempt) => attempt.userId === userId && attempt.createdAt >= since,
     );
+  }
+
+  async listAttemptedItemIds(userId: string): Promise<readonly string[]> {
+    const own = this.attempts.filter((attempt) => attempt.userId === userId);
+    return [...new Set(own.map((attempt) => attempt.itemId))];
   }
 
   async addErrorEvent(event: ErrorEventRecord): Promise<void> {
@@ -278,18 +319,23 @@ export class InMemorySessionRepository implements SessionStore {
           !card.suspended &&
           card.deletedAt === null &&
           card.sourceType !== 'word' &&
+          card.sourceType !== 'saved_phrase' &&
           card.dueAt <= timestamp,
       )
       .sort((a, b) => a.dueAt.localeCompare(b.dueAt))
       .slice(0, limit);
   }
 
-  async listWordCards(userId: string, profileId: string): Promise<readonly SrsCardRecord[]> {
+  async listCards(
+    userId: string,
+    profileId: string,
+    sourceType: SrsSourceType,
+  ): Promise<readonly SrsCardRecord[]> {
     return [...this.cards.values()].filter(
       (card) =>
         card.userId === userId &&
         card.profileId === profileId &&
-        card.sourceType === 'word' &&
+        card.sourceType === sourceType &&
         card.deletedAt === null,
     );
   }

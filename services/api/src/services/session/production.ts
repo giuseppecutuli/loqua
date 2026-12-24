@@ -16,11 +16,7 @@ import {
 import { aiErrorStatus } from '../../http/ai-error.js';
 import { dropOverlaps } from '../feedback/overlaps.js';
 import { acceptRephrasing } from '../feedback/rephrasing.js';
-
-export type Transcriber = (
-  audio: Uint8Array,
-  languageCode?: string,
-) => Promise<{ text: string; durationSec: number; languageCode: string | null }>;
+import { SttBudgetError, type Transcriber } from '../stt.js';
 
 export interface ProductionDeps {
   readonly ai?: AiGateway;
@@ -71,6 +67,7 @@ function fail(
 
 async function responseText(
   deps: ProductionDeps,
+  userId: string,
   mode: ProductionAnswerMode,
   answer: ProductionAnswer,
   targetLang: string,
@@ -89,8 +86,11 @@ async function responseText(
     }
     let text: string;
     try {
-      text = (await deps.transcribe(audio, targetLang)).text.trim();
-    } catch {
+      text = (await deps.transcribe(audio, targetLang, userId)).text.trim();
+    } catch (error) {
+      if (error instanceof SttBudgetError) {
+        return fail(402, 'budget_exceeded', 'Daily AI budget reached');
+      }
       return fail(502, 'transcription_failed', 'Could not transcribe audio');
     }
     if (text.length === 0) return fail(422, 'empty_transcript', 'No speech detected');
@@ -115,7 +115,7 @@ export async function gradeProduction(
   }
   if (!deps.ai) return fail(503, 'ai_unavailable', 'AI scoring is not configured');
 
-  const response = await responseText(deps, mode, answer, item.targetLang, consents);
+  const response = await responseText(deps, userId, mode, answer, item.targetLang, consents);
   if (!response.ok) return response;
   const { text, transcript } = response;
   if (isPromptInjection(text) || isUnsafeConversationText(text)) {

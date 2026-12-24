@@ -32,6 +32,8 @@ export const gamificationSnapshotSchema = z.object({
   badges: z.array(gamificationBadgeSchema),
 });
 
+const WEEKLY_MISSION_DAYS = 5;
+
 export type GamificationQuest = z.infer<typeof gamificationQuestSchema>;
 export type GamificationBadge = z.infer<typeof gamificationBadgeSchema>;
 export type GamificationSnapshot = z.infer<typeof gamificationSnapshotSchema>;
@@ -68,6 +70,13 @@ export function dayKey(date: Date, timeZone = 'UTC'): string {
 function previousDay(key: string): string {
   const date = new Date(`${key}T00:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Monday of the week the day belongs to. */
+function weekStart(key: string): string {
+  const date = new Date(`${key}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
   return date.toISOString().slice(0, 10);
 }
 
@@ -114,29 +123,34 @@ export function computeStreak(input: {
   for (let index = 0; index < days.length; index += 1) {
     const day = days[index];
     if (!day) continue;
-    if (index === 0 || day === previousDay(days[index - 1] ?? day)) {
+    if (index === 0 || days[index - 1] === previousDay(day)) {
       run += 1;
     } else {
       run = 1;
     }
     best = Math.max(best, run);
   }
-  return { current, best, graceDays: grace, activeToday };
+  // The current streak can bridge a grace day or a weekend that the plain run above does not.
+  return { current, best: Math.max(best, current), graceDays: grace, activeToday };
 }
 
 export interface GamificationInput {
   readonly now: Date;
   readonly timeZone: string;
   readonly mode: StreakMode;
+  /** Every active day ever, in the learner's time zone: a shorter window would shrink the streak. */
   readonly activeDays: readonly string[];
   readonly repairDays?: readonly string[];
+  /** XP earned since the beginning; the level never goes down. */
+  readonly totalXp: number;
+  /** Recent events, at least today's. */
   readonly xpEvents: readonly { readonly amount: number; readonly createdAt: string }[];
   readonly attemptsToday: {
     readonly correct: boolean;
     readonly hintUsed: boolean;
     readonly latencyMs: number;
   }[];
-  readonly conversationsToday: number;
+  readonly conversationDays: readonly string[];
 }
 
 export function buildGamificationSnapshot(input: GamificationInput): GamificationSnapshot {
@@ -144,7 +158,9 @@ export function buildGamificationSnapshot(input: GamificationInput): Gamificatio
   const xpToday = input.xpEvents
     .filter((event) => dayKey(new Date(event.createdAt), input.timeZone) === today)
     .reduce((sum, event) => sum + event.amount, 0);
-  const totalXp = input.xpEvents.reduce((sum, event) => sum + event.amount, 0);
+  const { totalXp } = input;
+  const monday = weekStart(today);
+  const daysThisWeek = new Set(input.activeDays.filter((day) => day >= monday && day <= today)).size;
   const streak = computeStreak({
     activeDays: input.activeDays,
     repairDays: input.repairDays,
@@ -184,9 +200,9 @@ export function buildGamificationSnapshot(input: GamificationInput): Gamificatio
   const weeklyMission: GamificationQuest = {
     id: 'weekly.consistency',
     titleKey: 'gamification.mission.consistency',
-    progress: Math.min(5, input.activeDays.length),
-    target: 5,
-    completed: input.activeDays.length >= 5,
+    progress: Math.min(WEEKLY_MISSION_DAYS, daysThisWeek),
+    target: WEEKLY_MISSION_DAYS,
+    completed: daysThisWeek >= WEEKLY_MISSION_DAYS,
     xp: 60,
   };
   const badges: GamificationBadge[] = [
@@ -194,7 +210,7 @@ export function buildGamificationSnapshot(input: GamificationInput): Gamificatio
     { id: 'streak-3', titleKey: 'gamification.badge.streak3', earned: streak.best >= 3 },
     { id: 'streak-7', titleKey: 'gamification.badge.streak7', earned: streak.best >= 7 },
     { id: 'xp-500', titleKey: 'gamification.badge.xp500', earned: totalXp >= 500 },
-    { id: 'conversation-1', titleKey: 'gamification.badge.conversation1', earned: input.conversationsToday >= 1 },
+    { id: 'conversation-1', titleKey: 'gamification.badge.conversation1', earned: input.conversationDays.length >= 1 },
   ];
   return {
     totalXp,

@@ -123,7 +123,10 @@ Dashboards can start as SQL queries; a BI tool is optional.
 
 ## 5. Crash reporting
 
-- Sentry (or equivalent) on native and web.
+- In place: a failing screen shows `CrashScreen` and sends `error_shown` with the kind of error
+  only, if the learner accepted analytics. API errors go to stderr as one JSON line (route, error
+  name and code, first stack frames), never with the message.
+- Still to decide: Sentry (or equivalent) on native and web.
 - `sendDefaultPii: false`; scrub request bodies and headers.
 - Release tags: app version, build, platform, commit SHA.
 - Source maps uploaded for web/native.

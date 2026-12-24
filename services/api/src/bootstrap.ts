@@ -175,6 +175,7 @@ export function buildApi(env: ApiEnv, options: BuildApiOptions = {}): BuiltApi {
             transcriber.transcribe({ audio, languageCode }),
         }
       : {}),
+    sttUsage: { budget: usage, costSink: { record: (entry) => usage.recordCall(entry) } },
     ...(streaming ? { streaming } : {}),
     ...(tts
       ? {

@@ -1,4 +1,5 @@
-import { isPromptInjection, isUnsafeConversationText, normalizeAnswerText } from '@loqua/core';
+import { isPromptInjection, isUnsafeConversationText } from '@loqua/core';
+import { normalizeAnswerText } from '@loqua/core/srs';
 
 const REPHRASE_EXTRA_WORDS = 3;
 

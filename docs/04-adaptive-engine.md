@@ -310,6 +310,9 @@ Rules:
 - If available time is ≤ 8 minutes, the session becomes a "micro-loop":
   review only + 1 short production.
 - Known concepts (mastery ≥ 0.85) are excluded from "new input"; they appear only as reviews.
+- Length: 0.6 questions per daily minute, between 6 and 16 (`sessionSizeFor`): 20 minutes are 12.
+- Today's skill in the two-week plan fills up to half of the lesson, its concepts first; due
+  reviews keep their places. The plan counts days from a fixed date, so the skill changes daily.
 - Near promotion, add 1-2 "stretch" items from the next band.
 
 ### 5.3 Two-week plan

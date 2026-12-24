@@ -3,12 +3,12 @@ import {
   createPlacementState,
   generateUuidV7,
   isPlacementItem,
-  selectNextPlacementItem,
   type PlacementStart,
 } from '@loqua/core';
 
 import type { PlacementRecord } from '../../repos/assessment.js';
 import type { PlacementRoutesDeps } from './deps.js';
+import { nextPlacementItem } from './next-item.js';
 import { failure, success, type PlacementOutcome } from './result.js';
 import { objectiveSession, speakingSession, writingSession } from './view.js';
 
@@ -16,7 +16,7 @@ export async function startPlacement(
   deps: PlacementRoutesDeps,
   userId: string,
 ): Promise<PlacementOutcome<PlacementStart>> {
-  const snapshot = await deps.account.getSnapshot(userId);
+  const snapshot = await deps.account.getLearner(userId);
   const profile = snapshot.profile;
   if (!profile || !profile.onboardingCompleted) {
     return failure(409, 'profile_required', 'Complete onboarding first');
@@ -37,8 +37,7 @@ export async function startPlacement(
     const currentId = active.raw.currentItemId;
     const item = currentId ? active.raw.items[currentId] : undefined;
     if (!item || !isPlacementItem(item)) {
-      const candidates = await deps.assessments.listApprovedItems(userId, profile.targetLang);
-      const next = selectNextPlacementItem(active.raw.state, candidates);
+      const next = await nextPlacementItem(deps, userId, profile.targetLang, active.raw.state);
       if (!next) {
         return failure(503, 'content_unavailable', 'No approved placement items');
       }
@@ -56,17 +55,12 @@ export async function startPlacement(
     return success(objectiveSession(active, item));
   }
 
-  const candidates = await deps.assessments.listApprovedItems(userId, profile.targetLang);
-  if (candidates.length === 0) {
-    return failure(503, 'content_unavailable', 'No approved placement items');
-  }
-
   const state = createPlacementState({
     targetLang: profile.targetLang,
     selfAssessment: profile.selfAssessment,
     now: deps.now(),
   });
-  const first = selectNextPlacementItem(state, candidates);
+  const first = await nextPlacementItem(deps, userId, profile.targetLang, state);
   if (!first) {
     return failure(503, 'content_unavailable', 'No approved placement items');
   }

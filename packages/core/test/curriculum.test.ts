@@ -35,6 +35,23 @@ describe('curriculum planner', () => {
     expect(plan.days.some((day) => day.canDoIds.length > 0)).toBe(true);
   });
 
+  it('moves the focus on from one day to the next, as the plan had announced', () => {
+    const planOn = (day: string) =>
+      buildCurriculumPlan({
+        targetLevel: 'B1',
+        dailyMinutes: 20,
+        concepts,
+        canDos,
+        weakSkills: ['grammar', 'vocabulary', 'listening'],
+        knownConceptIds: [],
+        now: new Date(`${day}T10:00:00.000Z`),
+      });
+    const today = planOn('2026-11-02');
+    const tomorrow = planOn('2026-11-03');
+    expect(tomorrow.days[0]).toEqual(today.days[1]);
+    expect(tomorrow.days[0]?.focusSkill).not.toBe(today.days[0]?.focusSkill);
+  });
+
   it('is deterministic for the same input', () => {
     const input = {
       targetLevel: 'B1' as const,

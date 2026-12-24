@@ -1,4 +1,4 @@
-import { normalizeAnswerText } from '@loqua/core';
+import { normalizeAnswerText } from '@loqua/core/srs';
 import { describe, expect, it } from 'vitest';
 
 import { COMMON_ERROR_CONCEPTS, COMMON_ERRORS_BANK } from '../src/bank/common-errors.js';

@@ -1,12 +1,16 @@
 import type { AiGateway } from '@loqua/ai';
 import { Hono } from 'hono';
+import { routePath } from 'hono/route';
+import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 
 import { authMiddleware, type AppEnv, type JwtVerifier } from './auth.js';
 import { errorResponse } from './http.js';
+import { DEFAULT_RATE_LIMIT, rateLimit, type RateLimit } from './http/rate-limit.js';
 import { createAccountRoutes } from './routes/account.js';
 import type { StreamingTokenIssuer } from './services/conversation/streaming.js';
 import { InMemoryTtsAudioStore, type TtsAudioStore } from './repos/tts-audio.js';
+import { meterTranscriber, type ProviderTranscriber, type SttUsage } from './services/stt.js';
 import type { TtsSynthesizer, TtsUsage } from './services/tts.js';
 import type { AccountRepository } from './repos/account.js';
 import type { AssessmentStore } from './repos/assessment.js';
@@ -30,6 +34,9 @@ import { createSessionRoutes } from './routes/session.js';
 import { createWordRoutes } from './routes/words.js';
 import { createTtsRoutes } from './routes/tts.js';
 
+/** Above the longest recording accepted, 8 MB in base64. */
+const MAX_BODY_BYTES = 10 * 1024 * 1024;
+
 export interface AppDeps {
   readonly ai: AiGateway;
   readonly auth: JwtVerifier;
@@ -39,10 +46,8 @@ export interface AppDeps {
   readonly media: MediaStore;
   readonly notifications: NotificationStore;
   readonly events: ProductEventStore;
-  readonly transcribe?: (
-    audio: Uint8Array,
-    languageCode?: string,
-  ) => Promise<{ text: string; durationSec: number; languageCode: string | null }>;
+  readonly transcribe?: ProviderTranscriber;
+  readonly sttUsage?: SttUsage;
   readonly tts?: TtsSynthesizer;
   readonly liveTts?: TtsSynthesizer;
   /** Persistent speech cache; defaults to memory (tests, local without a database). */
@@ -51,11 +56,15 @@ export interface AppDeps {
   readonly streaming?: StreamingTokenIssuer;
   readonly now?: () => Date;
   readonly corsOrigins?: readonly string[];
+  readonly rateLimit?: RateLimit;
 }
 
 export function createApp(deps: AppDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
   const now = deps.now ?? (() => new Date());
+  const transcribe = deps.transcribe
+    ? meterTranscriber(deps.transcribe, deps.sttUsage)
+    : undefined;
 
   if (deps.corsOrigins && deps.corsOrigins.length > 0) {
     const allowed = new Set(deps.corsOrigins);
@@ -73,6 +82,14 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
 
   const authenticate = authMiddleware(deps.auth);
   app.use('/v1/*', authenticate);
+  app.use('/v1/*', rateLimit(deps.rateLimit ?? DEFAULT_RATE_LIMIT, now));
+  app.use(
+    '/v1/*',
+    bodyLimit({
+      maxSize: MAX_BODY_BYTES,
+      onError: (c) => c.json(errorResponse('payload_too_large', 'Request body too large'), 413),
+    }),
+  );
   app.use('/v1/*', async (c, next) => {
     const deviceId = c.req.header('x-device-id');
     if (deviceId) {
@@ -92,7 +109,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       ai: deps.ai,
       account: deps.account,
       assessments: deps.assessments,
-      transcribe: deps.transcribe,
+      transcribe,
       now,
     }),
   );
@@ -108,7 +125,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       account: deps.account,
       assessments: deps.assessments,
       sessions: deps.sessions,
-      transcribe: deps.transcribe,
+      transcribe,
+      sttUsage: deps.sttUsage,
       ...(deps.streaming ? { streaming: deps.streaming } : {}),
       now,
     }),
@@ -117,7 +135,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     '/v1/sessions',
     createSessionRoutes({
       ai: deps.ai,
-      transcribe: deps.transcribe,
+      transcribe,
       account: deps.account,
       assessments: deps.assessments,
       sessions: deps.sessions,
@@ -137,7 +155,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     }),
   );
 
-  app.route('/v1/phrases', createSavedPhraseRoutes({ account: deps.account, now }));
+  app.route('/v1/phrases', createSavedPhraseRoutes({ account: deps.account, sessions: deps.sessions, now }));
 
   app.route(
     '/v1/words',
@@ -168,7 +186,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       now,
     }),
   );
-  app.route('/v1/events', createEventRoutes({ events: deps.events, now }));
+  app.route('/v1/events', createEventRoutes({ account: deps.account, events: deps.events, now }));
   app.route(
     '/v1/tts',
     createTtsRoutes({
@@ -202,6 +220,18 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.notFound((c) => c.json(errorResponse('not_found', 'Route not found'), 404));
 
   app.onError((error, c) => {
+    // Never the message: database and provider errors can quote what the learner wrote.
+    const frames = (error.stack ?? '').split('\n').filter((line) => /^\s+at /.test(line));
+    process.stderr.write(
+      `${JSON.stringify({
+        level: 'error',
+        method: c.req.method,
+        route: routePath(c),
+        name: error.name,
+        code: 'code' in error && typeof error.code === 'string' ? error.code : null,
+        at: frames.slice(0, 3).map((line) => line.trim()),
+      })}\n`,
+    );
     if (process.env.API_DEBUG_ERRORS === '1') {
       process.stderr.write(
         `[api] ${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`,
