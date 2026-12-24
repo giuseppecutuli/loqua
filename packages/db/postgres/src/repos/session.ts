@@ -168,6 +168,53 @@ export interface RecordAttemptInput {
   readonly srsReview?: SrsReviewRecord | null;
 }
 
+/** What stays of a conversation: the report and how confident the learner felt. */
+export interface ConversationOutcomeRecord {
+  readonly sessionId: string;
+  readonly userId: string;
+  /** Null before the report is made and once it has expired. */
+  readonly report: Record<string, unknown> | null;
+  readonly confidence: number | null;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export interface RecordConversationReportInput {
+  readonly sessionId: string;
+  readonly userId: string;
+  readonly report: Record<string, unknown>;
+  readonly skillState: SkillStateRecord | null;
+  readonly conceptStates: readonly ConceptStateUpdate[];
+  readonly errorEvents: readonly ErrorEventRecord[];
+  readonly at: string;
+}
+
+export interface PracticeRecord {
+  readonly conceptId: string;
+  readonly correct: boolean;
+  readonly createdAt: string;
+}
+
+export interface SessionHistoryQuery {
+  readonly profileId: string;
+  /** Only sessions started before this instant. */
+  readonly before: string | null;
+  readonly limit: number;
+}
+
+export interface SessionHistoryRecord {
+  readonly id: string;
+  readonly kind: SessionKind;
+  readonly status: SessionStatus;
+  readonly scenarioId: string | null;
+  readonly startedAt: string;
+  readonly endedAt: string | null;
+  readonly turns: number;
+  readonly answered: number;
+  readonly correct: number;
+  readonly confidence: number | null;
+}
+
 /** Everything the learner ever did, summed up; days are in the learner's time zone. */
 export interface ActivityHistory {
   readonly totalXp: number;
@@ -204,13 +251,39 @@ export interface SessionStore {
   getActivityHistory(userId: string, timeZone: string): Promise<ActivityHistory>;
   addXpEvent(event: XpEventRecord): Promise<void>;
   listAttemptsSince(userId: string, since: string): Promise<readonly AttemptRecord[]>;
+  listSessionAttempts(userId: string, sessionId: string): Promise<readonly AttemptRecord[]>;
+  /** Answers with the concept they trained, oldest first. */
+  listPracticeSince(userId: string, since: string): Promise<readonly PracticeRecord[]>;
+  /** Past sessions with something done in them, latest first. */
+  listSessionHistory(
+    userId: string,
+    query: SessionHistoryQuery,
+  ): Promise<readonly SessionHistoryRecord[]>;
+  getConversationOutcome(
+    userId: string,
+    sessionId: string,
+  ): Promise<ConversationOutcomeRecord | null>;
+  listConversationOutcomesSince(
+    userId: string,
+    since: string,
+  ): Promise<readonly ConversationOutcomeRecord[]>;
+  /**
+   * Saves the report with everything learnt from it, all or nothing. False when the conversation
+   * already has one: its evidence must not count twice.
+   */
+  recordConversationReport(input: RecordConversationReportInput): Promise<boolean>;
+  setConversationConfidence(
+    userId: string,
+    sessionId: string,
+    confidence: number,
+    at: string,
+  ): Promise<void>;
   /** Ids of every item the learner ever answered. */
   listAttemptedItemIds(userId: string): Promise<readonly string[]>;
   listErrorEventsSince(userId: string, since: string): Promise<readonly ErrorEventRecord[]>;
   getSkillState(userId: string, skillId: string): Promise<SkillStateRecord | null>;
   getConceptState(userId: string, conceptId: string): Promise<ConceptStateRecord | null>;
   listConceptStates(userId: string): Promise<readonly ConceptStateRecord[]>;
-  countErrorEvents(userId: string, errorType: string, since: string): Promise<number>;
   countConversationTurnsSince(userId: string, since: string): Promise<number>;
   /** Scenario ids of the learner's conversations created since the given instant. */
   listRecentScenarioIds(userId: string, since: string): Promise<readonly string[]>;
@@ -498,6 +571,56 @@ function mapSrsCard(row: SrsCardRow): SrsCardRecord | null {
     createdAt: requiredIso(row.created_at),
     updatedAt: requiredIso(row.updated_at),
     deletedAt: iso(row.deleted_at),
+  };
+}
+
+interface AttemptRow extends QueryResultRow {
+  id: string;
+  user_id: string;
+  item_id: string;
+  session_id: string | null;
+  session_item_id: string | null;
+  correct: boolean;
+  score: number | null;
+  latency_ms: number;
+  hint_used: boolean;
+  response_json: Record<string, unknown>;
+  created_at: Date | string;
+}
+
+function mapAttempt(row: AttemptRow): AttemptRecord {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    itemId: row.item_id,
+    sessionId: row.session_id,
+    sessionItemId: row.session_item_id,
+    correct: row.correct,
+    score: row.score,
+    latencyMs: row.latency_ms,
+    hintUsed: row.hint_used,
+    response: row.response_json,
+    createdAt: requiredIso(row.created_at),
+  };
+}
+
+interface OutcomeRow extends QueryResultRow {
+  session_id: string;
+  user_id: string;
+  report_json: unknown;
+  confidence: number | null;
+  created_at: Date | string;
+  updated_at: Date | string;
+}
+
+function mapOutcome(row: OutcomeRow): ConversationOutcomeRecord {
+  return {
+    sessionId: row.session_id,
+    userId: row.user_id,
+    report: isRecord(row.report_json) ? row.report_json : null,
+    confidence: row.confidence,
+    createdAt: requiredIso(row.created_at),
+    updatedAt: requiredIso(row.updated_at),
   };
 }
 
@@ -1061,23 +1184,157 @@ export class PostgresSessionStore implements SessionStore {
 
   async listAttemptsSince(userId: string, since: string): Promise<readonly AttemptRecord[]> {
     return this.withUser(userId, async (client) => {
-      const result = await client.query(
+      const result = await client.query<AttemptRow>(
         `SELECT * FROM public.attempts WHERE user_id = $1 AND created_at >= $2 ORDER BY created_at`,
         [userId, since],
       );
+      return result.rows.map(mapAttempt);
+    });
+  }
+
+  async listSessionAttempts(userId: string, sessionId: string): Promise<readonly AttemptRecord[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<AttemptRow>(
+        `SELECT * FROM public.attempts WHERE user_id = $1 AND session_id = $2 ORDER BY created_at`,
+        [userId, sessionId],
+      );
+      return result.rows.map(mapAttempt);
+    });
+  }
+
+  async listPracticeSince(userId: string, since: string): Promise<readonly PracticeRecord[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<{
+        concept_id: string;
+        correct: boolean;
+        created_at: Date | string;
+      }>(
+        `SELECT ic.concept_id, a.correct, a.created_at
+         FROM public.attempts a
+         JOIN LATERAL (
+           SELECT concept_id FROM public.item_concepts
+           WHERE item_id = a.item_id
+           ORDER BY weight DESC, concept_id
+           LIMIT 1
+         ) ic ON true
+         WHERE a.user_id = $1 AND a.created_at >= $2
+         ORDER BY a.created_at`,
+        [userId, since],
+      );
       return result.rows.map((row) => ({
-        id: row.id,
-        userId: row.user_id,
-        itemId: row.item_id,
-        sessionId: row.session_id,
-        sessionItemId: row.session_item_id,
+        conceptId: row.concept_id,
         correct: row.correct,
-        score: row.score,
-        latencyMs: row.latency_ms,
-        hintUsed: row.hint_used,
-        response: row.response_json,
         createdAt: requiredIso(row.created_at),
       }));
+    });
+  }
+
+  async listSessionHistory(
+    userId: string,
+    query: SessionHistoryQuery,
+  ): Promise<readonly SessionHistoryRecord[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query(
+        `SELECT s.id, s.kind, s.status, s.scenario_id, s.started_at, s.ended_at, s.turns,
+                count(a.id)::int AS answered,
+                (count(a.id) FILTER (WHERE a.correct))::int AS correct,
+                o.confidence
+         FROM public.sessions s
+         LEFT JOIN public.attempts a ON a.session_id = s.id
+         LEFT JOIN public.conversation_outcomes o ON o.session_id = s.id
+         WHERE s.user_id = $1 AND s.profile_id = $2 AND s.deleted_at IS NULL
+           AND s.started_at IS NOT NULL AND s.turns > 0
+           AND ($3::timestamptz IS NULL OR s.started_at < $3::timestamptz)
+         GROUP BY s.id, o.confidence
+         ORDER BY s.started_at DESC, s.id DESC
+         LIMIT $4`,
+        [userId, query.profileId, query.before, query.limit],
+      );
+      return result.rows.flatMap((row) => {
+        const kind = parseSessionKind(row.kind);
+        const status = parseSessionStatus(row.status);
+        if (!kind || !status) return [];
+        return [
+          {
+            id: row.id,
+            kind,
+            status,
+            scenarioId: row.scenario_id,
+            startedAt: requiredIso(row.started_at),
+            endedAt: iso(row.ended_at),
+            turns: row.turns,
+            answered: row.answered,
+            correct: row.correct,
+            confidence: row.confidence,
+          },
+        ];
+      });
+    });
+  }
+
+  async getConversationOutcome(
+    userId: string,
+    sessionId: string,
+  ): Promise<ConversationOutcomeRecord | null> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<OutcomeRow>(
+        'SELECT * FROM public.conversation_outcomes WHERE user_id = $1 AND session_id = $2',
+        [userId, sessionId],
+      );
+      const row = result.rows[0];
+      return row ? mapOutcome(row) : null;
+    });
+  }
+
+  async listConversationOutcomesSince(
+    userId: string,
+    since: string,
+  ): Promise<readonly ConversationOutcomeRecord[]> {
+    return this.withUser(userId, async (client) => {
+      const result = await client.query<OutcomeRow>(
+        `SELECT * FROM public.conversation_outcomes
+         WHERE user_id = $1 AND created_at >= $2 ORDER BY created_at`,
+        [userId, since],
+      );
+      return result.rows.map(mapOutcome);
+    });
+  }
+
+  async recordConversationReport(input: RecordConversationReportInput): Promise<boolean> {
+    return this.withUser(input.userId, async (client) => {
+      const saved = await client.query(
+        `INSERT INTO public.conversation_outcomes
+           (session_id, user_id, report_json, created_at, updated_at)
+         VALUES ($1, $2, $3::jsonb, $4, $4)
+         ON CONFLICT (session_id) DO UPDATE
+         SET report_json = EXCLUDED.report_json, updated_at = EXCLUDED.updated_at
+         WHERE conversation_outcomes.report_json IS NULL
+         RETURNING session_id`,
+        [input.sessionId, input.userId, JSON.stringify(input.report), input.at],
+      );
+      if (saved.rowCount === 0) return false;
+      if (input.skillState) await upsertSkillState(client, input.skillState);
+      for (const state of input.conceptStates) await upsertConceptState(client, state);
+      for (const event of input.errorEvents) await this.insertErrorEventWith(client, event);
+      return true;
+    });
+  }
+
+  async setConversationConfidence(
+    userId: string,
+    sessionId: string,
+    confidence: number,
+    at: string,
+  ): Promise<void> {
+    await this.withUser(userId, async (client) => {
+      await client.query(
+        `INSERT INTO public.conversation_outcomes
+           (session_id, user_id, confidence, created_at, updated_at)
+         VALUES ($1, $2, $3, $4, $4)
+         ON CONFLICT (session_id) DO UPDATE
+         SET confidence = EXCLUDED.confidence, updated_at = EXCLUDED.updated_at`,
+        [sessionId, userId, confidence, at],
+      );
     });
   }
 
@@ -1174,17 +1431,6 @@ export class PostgresSessionStore implements SessionStore {
          WHERE s.user_id = $1 AND s.kind = 'conversation' AND t.role = 'user'
            AND t.created_at >= $2`,
         [userId, since],
-      );
-      return result.rows[0]?.count ?? 0;
-    });
-  }
-
-  async countErrorEvents(userId: string, errorType: string, since: string): Promise<number> {
-    return this.withUser(userId, async (client) => {
-      const result = await client.query<{ count: number }>(
-        `SELECT count(*)::int AS count FROM public.error_events
-         WHERE user_id = $1 AND error_type = $2 AND created_at >= $3`,
-        [userId, errorType, since],
       );
       return result.rows[0]?.count ?? 0;
     });
