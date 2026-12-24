@@ -4,7 +4,7 @@ import type { AppEnv } from '../auth.js';
 import { errorResponse } from '../http.js';
 import type { AccountRepository } from '../repos/account.js';
 import type { SessionStore } from '../repos/session.js';
-import { loadLearnerActivity } from '../services/gamification/snapshot.js';
+import { settleQuestRewards } from '../services/gamification/snapshot.js';
 
 export interface GamificationRoutesDeps {
   readonly account: AccountRepository;
@@ -21,7 +21,7 @@ export function createGamificationRoutes(deps: GamificationRoutesDeps): Hono<App
     if (!snapshot.profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
-    const { gamification } = await loadLearnerActivity(deps, user.id, snapshot.profile);
+    const { gamification } = await settleQuestRewards(deps, user.id, snapshot.profile);
     return c.json({ gamification });
   });
 

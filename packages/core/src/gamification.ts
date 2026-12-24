@@ -33,6 +33,7 @@ export const gamificationSnapshotSchema = z.object({
 });
 
 const WEEKLY_MISSION_DAYS = 5;
+const GRACE_WINDOW_DAYS = 7;
 
 export type GamificationQuest = z.infer<typeof gamificationQuestSchema>;
 export type GamificationBadge = z.infer<typeof gamificationBadgeSchema>;
@@ -85,53 +86,54 @@ function isWeekend(key: string): boolean {
   return day === 0 || day === 6;
 }
 
+function nextDay(key: string): string {
+  const date = new Date(`${key}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+}
+
+function daysBetween(from: string, to: string): number {
+  return (Date.parse(to) - Date.parse(from)) / 86_400_000;
+}
+
+/**
+ * One missed day every GRACE_WINDOW_DAYS is forgiven: it does not count, but it does not end the
+ * streak. The current and the best streak follow the same rule, so the best one never goes down.
+ */
 export function computeStreak(input: {
   readonly activeDays: readonly string[];
   readonly today: string;
   readonly mode: StreakMode;
-  readonly graceDays?: number;
+  readonly graceDays?: 0 | 1;
   readonly repairDays?: readonly string[];
 }): { current: number; best: number; graceDays: number; activeToday: boolean } {
-  const days = [...new Set([...input.activeDays, ...(input.repairDays ?? [])])].sort();
-  const active = new Set(days);
-  const grace = input.graceDays ?? 1;
+  const active = new Set([...input.activeDays, ...(input.repairDays ?? [])]);
+  const graceDays = input.graceDays ?? 1;
   const activeToday = active.has(input.today);
+  // Today is not missed until it is over.
+  const lastDay = activeToday ? input.today : previousDay(input.today);
 
-  let cursor = activeToday ? input.today : previousDay(input.today);
-  let current = 0;
-  let usedGrace = 0;
-  while (true) {
-    if (input.mode === 'weekend_off' && isWeekend(cursor)) {
-      cursor = previousDay(cursor);
-      continue;
-    }
-    if (active.has(cursor)) {
-      current += 1;
-      cursor = previousDay(cursor);
-      continue;
-    }
-    if (usedGrace < grace) {
-      usedGrace += 1;
-      cursor = previousDay(cursor);
-      continue;
-    }
-    break;
-  }
-
-  let best = 0;
   let run = 0;
-  for (let index = 0; index < days.length; index += 1) {
-    const day = days[index];
-    if (!day) continue;
-    if (index === 0 || days[index - 1] === previousDay(day)) {
+  let best = 0;
+  let lastMissed: string | null = null;
+  let activeSinceMissed = 0;
+  for (let day = [...active].sort()[0] ?? input.today; day <= lastDay; day = nextDay(day)) {
+    if (active.has(day)) {
       run += 1;
-    } else {
-      run = 1;
+      activeSinceMissed += 1;
+      best = Math.max(best, run);
+      continue;
     }
-    best = Math.max(best, run);
+    if (input.mode === 'weekend_off' && isWeekend(day)) continue;
+    const forgiven =
+      graceDays > 0 &&
+      (lastMissed === null || daysBetween(lastMissed, day) >= GRACE_WINDOW_DAYS);
+    // Too close to the previous missed day: only what came after that one still counts.
+    if (!forgiven) run = graceDays > 0 ? activeSinceMissed : 0;
+    lastMissed = day;
+    activeSinceMissed = 0;
   }
-  // The current streak can bridge a grace day or a weekend that the plain run above does not.
-  return { current, best: Math.max(best, current), graceDays: grace, activeToday };
+  return { current: run, best, graceDays, activeToday };
 }
 
 export interface GamificationInput {
@@ -168,9 +170,7 @@ export function buildGamificationSnapshot(input: GamificationInput): Gamificatio
     mode: input.mode,
   });
   const correct = input.attemptsToday.filter((attempt) => attempt.correct).length;
-  const fast = input.attemptsToday.filter(
-    (attempt) => attempt.correct && !attempt.hintUsed && attempt.latencyMs <= 4_000,
-  ).length;
+  const talkedToday = input.conversationDays.includes(today);
   const quests: GamificationQuest[] = [
     {
       id: 'daily.streak',
@@ -189,12 +189,12 @@ export function buildGamificationSnapshot(input: GamificationInput): Gamificatio
       xp: 20,
     },
     {
-      id: 'daily.fast',
-      titleKey: 'gamification.quest.fast',
-      progress: fast,
-      target: 3,
-      completed: fast >= 3,
-      xp: 15,
+      id: 'daily.talk',
+      titleKey: 'gamification.quest.talk',
+      progress: talkedToday ? 1 : 0,
+      target: 1,
+      completed: talkedToday,
+      xp: 20,
     },
   ];
   const weeklyMission: GamificationQuest = {
@@ -221,4 +221,31 @@ export function buildGamificationSnapshot(input: GamificationInput): Gamificatio
     weeklyMission,
     badges,
   };
+}
+
+export interface QuestReward {
+  readonly reason: 'quest' | 'mission';
+  /** Unique per quest and period, so the same reward is never granted twice. */
+  readonly sourceId: string;
+  readonly amount: number;
+}
+
+/** XP due for the quests completed today and for this week's mission. */
+export function questRewards(
+  snapshot: Pick<GamificationSnapshot, 'quests' | 'weeklyMission'>,
+  today: string,
+): readonly QuestReward[] {
+  const daily = snapshot.quests
+    .filter((quest) => quest.completed)
+    .map((quest) => ({
+      reason: 'quest' as const,
+      sourceId: `${quest.id}:${today}`,
+      amount: quest.xp,
+    }));
+  const mission = snapshot.weeklyMission;
+  if (!mission.completed) return daily;
+  return [
+    ...daily,
+    { reason: 'mission', sourceId: `${mission.id}:${weekStart(today)}`, amount: mission.xp },
+  ];
 }

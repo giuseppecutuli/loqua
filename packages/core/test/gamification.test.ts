@@ -5,6 +5,7 @@ import {
   computeStreak,
   dayKey,
   levelFromXp,
+  questRewards,
   skillLevelFromMastery,
   xpForAttempt,
 } from '../src/gamification.js';
@@ -107,6 +108,57 @@ describe('gamification', () => {
     const snapshot = snapshotFor(['2026-12-24', ...daysBack('2026-11-10', 8)]);
     expect(snapshot.streak.best).toBe(8);
     expect(snapshot.streak.current).toBe(1);
+  });
+
+  it('forgives one missed day every seven, along the whole streak', () => {
+    const missing = (...days: string[]) =>
+      daysBack('2026-12-24', 30).filter((day) => !days.includes(day));
+    expect(snapshotFor(missing('2026-12-20', '2026-12-13', '2026-12-06')).streak).toMatchObject({
+      current: 27,
+      best: 27,
+    });
+    // Six days apart: the older gap ends the streak.
+    expect(snapshotFor(missing('2026-12-20', '2026-12-14')).streak.current).toBe(9);
+    expect(snapshotFor(missing('2026-12-20', '2026-12-19')).streak.current).toBe(4);
+  });
+
+  it('never lowers the best streak when a streak with a forgiven day ends', () => {
+    const past = daysBack('2026-11-10', 9).filter((day) => day !== '2026-11-06');
+    expect(snapshotFor(past, '2026-11-10T10:00:00.000Z').streak).toMatchObject({
+      current: 8,
+      best: 8,
+    });
+    expect(snapshotFor(['2026-12-24', ...past]).streak).toMatchObject({ current: 1, best: 8 });
+  });
+
+  it('completes the talking quest with a conversation and never rewards speed', () => {
+    const quests = snapshotFor(['2026-12-24']).quests;
+    expect(quests.map((quest) => quest.id)).toEqual(['daily.streak', 'daily.correct', 'daily.talk']);
+    expect(quests.find((quest) => quest.id === 'daily.talk')?.completed).toBe(false);
+  });
+
+  it('turns completed quests into rewards, once a day or once a week', () => {
+    const now = new Date('2026-12-24T10:00:00.000Z');
+    const snapshot = buildGamificationSnapshot({
+      now,
+      timeZone: 'UTC',
+      mode: 'daily',
+      activeDays: daysBack('2026-12-24', 4),
+      totalXp: 0,
+      xpEvents: [],
+      attemptsToday: [],
+      conversationDays: ['2026-12-24'],
+    });
+    expect(questRewards(snapshot, '2026-12-24')).toEqual([
+      { reason: 'quest', sourceId: 'daily.streak:2026-12-24', amount: 10 },
+      { reason: 'quest', sourceId: 'daily.talk:2026-12-24', amount: 20 },
+    ]);
+    const sunday = snapshotFor(daysBack('2026-12-27', 7), '2026-12-27T10:00:00.000Z');
+    expect(questRewards(sunday, '2026-12-27')).toContainEqual({
+      reason: 'mission',
+      sourceId: 'weekly.consistency:2026-12-21',
+      amount: 60,
+    });
   });
 
   it('derives the level from all the XP, not from recent events', () => {
