@@ -907,3 +907,31 @@ request read the learner's whole history, and every answer read the whole item b
 
 **Consequences.** Lessons no longer include saved phrases. The request limit stops one client, not
 a distributed attack; spending stays capped in Postgres.
+
+## ADR-032 - Mistakes, conversations and level feed one learner profile
+
+**Context.** Mistakes made while talking stayed in the report: they did not change the profile, were
+counted again at every reading, and had no exercises when the rule was missing from the bank. The
+level moved only with a new placement.
+
+**Decision.**
+
+- A mistake belongs to a **topic** (`errorTopic`): a rule and the concepts that practise it
+  (`packages/content/src/rule-concepts.ts`). Every rule for written text has at least 8 exercises.
+- A topic is `open`, then `practising`, then `overcome` after right answers on two different days
+  since the last mistake. It is derived from `error_events` and `attempts`, never stored.
+- The report of a completed conversation is saved once in `conversation_outcomes` and read back
+  afterwards. One conversation is one observation of speaking (or writing, when most turns were
+  typed), needs two checked turns, and right uses in free speech count half.
+- `correction.evaluate` quality is measured on 32 wrong and 40 right sentences: precision at least
+  97%, recall at least 80%, false alarms at most 3%.
+- The level rises by one band when the answers prove it both before and after a lesson
+  (`levelReached`). It never goes down. Old measures grow uncertain and are checked in the lesson.
+- Listening exercises of a lesson are played in the accent and at the speed that fit the learner
+  (`playbackFor`); the learner can change them for that question. The placement and the mock exam
+  keep one voice at normal speed, so that results stay comparable.
+- `GET /v1/sessions/history` and `GET /v1/sessions/:id/review` show past sessions. Written and spoken
+  answers are not kept, so the review says so.
+
+**Consequences.** The report quotes the learner, so its text follows the transcripts: 90 days. New
+accents are synthesized on first use and cost credits; only the default voice is pre-generated.

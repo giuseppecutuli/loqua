@@ -1,6 +1,6 @@
 # production.evaluate
 
-- **Version:** 2 (`rule_bank` comes first in the user prompt, for the provider cache)
+- **Version:** 3 (v3: `corrected` on each correction; v2: `rule_bank` comes first in the user prompt, for the provider cache)
 - **Tier:** fast
 - **Temperature:** 0.1
 - **Cacheable:** yes (deterministic input)
@@ -27,7 +27,7 @@ transcript) and `rules` (the target-language rule bank as `{id, title}[]`).
   "taskAchieved": true,
   "comment": "one encouraging sentence with the main tip",
   "natural": "short natural answer or null",
-  "corrections": [{ "span": "", "errorType": "", "ruleId": "", "severity": "low|medium|high", "confidence": 0.7, "explanation": "" }]
+  "corrections": [{ "span": "", "errorType": "", "ruleId": "", "severity": "low|medium|high", "confidence": 0.7, "explanation": "", "corrected": "" }]
 }
 ```
 

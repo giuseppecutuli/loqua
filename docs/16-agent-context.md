@@ -24,12 +24,13 @@ Authoritative details live in `docs/` and `AGENTS.md`.
 - Progress tab reads `GET /v1/progress`: overall level, per-skill theta/confidence/mastery,
   recent level events and placement priorities. No offline cache.
 - M2 content foundation: 76-concept knowledge graph, 28 can-dos, 33 rule-bank entries, and
-  the item bank (3,618 items by the end of 2026, 310 of them speaking or writing). `pnpm content:coverage:strict` and
+  the item bank (3,684 items by the end of 2026, 310 of them speaking or writing). `pnpm content:coverage:strict` and
   `pnpm content:review` are gates.
 - M3 foundation: sessions/session_items/attempts/error_events/saved_phrases/srs_cards/srs_reviews,
   FSRS-7 wrapper, deterministic 40/30/30 session planner, attempt updates, and a Today -> session
   loop with resume. SRS cards are created/reviewed from session attempts. Wrong answers are
   written to the error bank; the 3rd occurrence in 14 days appends a same-skill drill item.
+  Mistakes, conversations and promotion feed one profile (ADR-032); past sessions in `/history`.
 - M3 progress: SRS answer tolerance, hint/slow rating penalty, daily backlog cap, saved phrases
   (`/v1/phrases`), user feedback (`/v1/feedback`, `user_feedback` + RLS), and a deterministic
   14-day curriculum (`/v1/curriculum`). The session player supports MCQ, text and word-order

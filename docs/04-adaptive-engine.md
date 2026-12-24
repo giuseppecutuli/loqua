@@ -106,7 +106,7 @@ Error estimate:
 se = max(0.15, 1 / sqrt(nObs + 1))
 ```
 
-then adjusted by a decay factor if the last observation is old.
+then `decayedSe` lets it grow with the days since the last observation, up to 1.
 
 ### 3.3 Item calibration
 
@@ -310,7 +310,10 @@ Rules:
 - If available time is ≤ 8 minutes, the session becomes a "micro-loop":
   review only + 1 short production.
 - Known concepts (mastery ≥ 0.85) are excluded from "new input"; they appear only as reviews.
-- Length: 0.6 questions per daily minute, between 6 and 16 (`sessionSizeFor`): 20 minutes are 12.
+- Length: 0.6 questions per minute, between 3 and 16 (`sessionSizeFor`): 20 minutes are 12. The
+  minutes are chosen on Oggi (the daily goal by default); a lesson not started yet follows a new choice.
+- Skills whose `se` is above 0.5 get a `level_check` question: one every 4 questions, at most 2.
+- Concepts whose prerequisites are not known yet are used only to fill a lesson.
 - Today's skill in the two-week plan fills up to half of the lesson, its concepts first; due
   reviews keep their places. The plan counts days from a fixed date, so the skill changes daily.
 - Near promotion, add 1-2 "stretch" items from the next band.
@@ -394,9 +397,10 @@ never serves a "new" item for a known concept.
 
 **Promotion**
 
-- `theta` interval fully above the next cut-score for two consecutive sessions, and
-  mastery ≥ 0.85.
-- On promotion, the lower band is marked consolidated; the planner starts the next band.
+- `levelReached`: at least 3 skills with 5 answers, their mean `theta - se` above the next
+  cut-score, and none below the cut-score of the current band.
+- It must hold both when the lesson is planned and when it ends. One band at a time.
+- On promotion the profile estimate changes and the planner starts the next band.
 - Log `level_events` with `reason = 'promotion'`.
 
 **Remediation (no demotion)**
@@ -518,7 +522,9 @@ update `due_at` instead of creating a new one.
 Wrong session answers create append-only `error_events`. The third occurrence of the same
 concept within 14 days appends a deterministic same-skill drill to the current session. The
 current foundation bank has one item per concept, so the drill is skill-level until the bank
-expands; it never repeats an item already in the session. Hints lower the SRS rating as above.
+expands; it never repeats an item already in the session. A topic is overcome after right answers on
+two different days since its last mistake (`buildErrorTopics`). A completed conversation updates the
+skill, the concepts and the errors once (ADR-032). Hints lower the SRS rating as above.
 Essential words have their own daily practice, apart from lessons (ADR-030).
 The last hint is the translation of the task; tapping a word for its meaning is not a hint (ADR-029).
 

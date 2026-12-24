@@ -141,7 +141,7 @@ Providers:
 - `DEEPSEEK_API_KEY` + `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`).
 - `GEMINI_API_KEY` / `OPENAI_API_KEY` are optional and empty by default.
 - STT remains AssemblyAI. TTS uses ElevenLabs (`ELEVENLABS_API_KEY`, optional
-  `ELEVENLABS_MODEL`, `ELEVENLABS_VOICE_<LANG>`) through `POST /v1/tts`; without a key the
+  `ELEVENLABS_MODEL`, `ELEVENLABS_VOICE_<LANG>`, `ELEVENLABS_VOICE_<LANG>_<REGION>` per accent) through `POST /v1/tts`; without a key the
   client keeps the device voice (ADR-027).
 
 ## 5. Structured output
