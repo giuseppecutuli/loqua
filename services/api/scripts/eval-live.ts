@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Live eval (`pnpm eval`): calls the real provider through the gateway on synthetic answers.
- * It costs about $0.02 and stops at MAX_USD. It needs DEEPSEEK_API_KEY.
+ * It costs about $0.03 and stops at MAX_USD. It needs DEEPSEEK_API_KEY.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -18,6 +18,7 @@ import {
   type AiRequest,
 } from '@loqua/ai';
 import { RULES } from '@loqua/content';
+import { acceptCorrections, textRules } from '../src/services/feedback/corrections.js';
 import { cefrLevelSchema, cefrRank } from '@loqua/core';
 import { z } from 'zod';
 
@@ -44,6 +45,24 @@ const golden = z
   .parse(
     JSON.parse(
       readFileSync(path.join(root, 'packages/ai/fixtures/assessment.evaluate.golden.json'), 'utf8'),
+    ),
+  );
+
+const correctionGolden = z
+  .object({
+    wrong: z.array(
+      z.object({
+        text: z.string(),
+        span: z.string(),
+        corrected: z.string(),
+        ruleIds: z.array(z.string()).min(1),
+      }),
+    ),
+    right: z.array(z.string()),
+  })
+  .parse(
+    JSON.parse(
+      readFileSync(path.join(root, 'packages/ai/fixtures/correction.evaluate.golden.json'), 'utf8'),
     ),
   );
 
@@ -109,7 +128,7 @@ for (const sample of golden.samples.filter((entry) => entry.level === 'B1' || en
     async () => {
       await call({
         promptId: 'production.evaluate',
-        promptVersion: 2,
+        promptVersion: 3,
         tier: 'fast',
         input: { ...shared, mode: 'writing', taskPrompt: sample.task },
         schema: productionEvaluateOutputSchema,
@@ -118,7 +137,7 @@ for (const sample of golden.samples.filter((entry) => entry.level === 'B1' || en
     async () => {
       await call({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input: shared,
         schema: correctionOutputSchema,
@@ -144,6 +163,59 @@ for (const sample of golden.samples.filter((entry) => entry.level === 'B1' || en
   );
 }
 
+const corrections = { shown: 0, good: 0, found: 0, fixed: 0, falseAlarms: 0 };
+const correctable = textRules(language.targetLang).map(({ id, title }) => ({ id, title }));
+const correctableIds = new Set(correctable.map((rule) => rule.id));
+
+/** What the learner would see for one sentence, after the checks of the server. */
+async function shownCorrections(text: string) {
+  const data = await call({
+    promptId: 'correction.evaluate',
+    promptVersion: 6,
+    tier: 'fast',
+    input: { ...language, cefrLevel: 'B1', learnerText: text, rules: correctable },
+    schema: correctionOutputSchema,
+  });
+  return data ? acceptCorrections(text, data.corrections, correctableIds) : null;
+}
+
+for (const sample of correctionGolden.wrong) {
+  jobs.push(async () => {
+    const shown = await shownCorrections(sample.text);
+    if (!shown) return;
+    const start = sample.text.indexOf(sample.span);
+    const onTarget = shown.filter((entry) => {
+      const at = sample.text.indexOf(entry.span);
+      return (
+        sample.ruleIds.includes(entry.ruleId) &&
+        at < start + sample.span.length &&
+        at + entry.span.length > start
+      );
+    });
+    corrections.shown += shown.length;
+    corrections.good += onTarget.length;
+    if (onTarget.length > 0) corrections.found += 1;
+    const fixed = sample.text.replace(sample.span, sample.corrected);
+    const matches = onTarget.some(
+      (entry) => entry.corrected && sample.text.replace(entry.span, entry.corrected) === fixed,
+    );
+    if (matches) corrections.fixed += 1;
+    if (onTarget.length !== shown.length || onTarget.length === 0) {
+      const seen = shown.map((entry) => `${entry.span} -> ${entry.corrected} [${entry.ruleId}]`);
+      console.log(`  check "${sample.text}": ${seen.join('; ') || 'nothing shown'}`);
+    }
+  });
+}
+for (const text of correctionGolden.right) {
+  jobs.push(async () => {
+    const shown = await shownCorrections(text);
+    if (!shown || shown.length === 0) return;
+    corrections.falseAlarms += 1;
+    const seen = shown.map((entry) => `${entry.span} -> ${entry.corrected} [${entry.ruleId}]`);
+    console.log(`  false alarm "${text}": ${seen.join('; ')}`);
+  });
+}
+
 const queue = [...jobs];
 await Promise.all(
   Array.from({ length: CONCURRENCY }, async () => {
@@ -157,9 +229,24 @@ const valid = 1 - totals.failed / totals.calls;
 console.log(`calls ${totals.calls}, valid ${(valid * 100).toFixed(0)}%, repairs ${totals.repairs}`);
 console.log(`level exact ${levels.exact}/${levels.rated}, within one ${levels.near}/${levels.rated}`);
 console.log(`off-topic caught ${levels.offTopicCaught}/${levels.offTopic}, invented spans ${levels.badSpans}`);
+const wrongCount = correctionGolden.wrong.length;
+const rightCount = correctionGolden.right.length;
+const precision = corrections.good / Math.max(1, corrections.shown);
+const recall = corrections.found / wrongCount;
+const falseAlarms = corrections.falseAlarms / rightCount;
+console.log(
+  `corrections right ${corrections.good}/${corrections.shown}, errors found ${corrections.found}/${wrongCount}, ` +
+    `exact rewrite ${corrections.fixed}/${wrongCount}, false alarms ${corrections.falseAlarms}/${rightCount}`,
+);
 console.log(`latency p50 ${sorted[sorted.length >> 1] ?? 0} ms, max ${sorted.at(-1) ?? 0} ms, cost $${totals.usd.toFixed(4)}`);
 
-// Thresholds of docs/prompts/assessment.md.
-const passed = valid >= 0.99 && near >= 0.85 && levels.offTopicCaught === levels.offTopic;
+// Thresholds of docs/prompts/assessment.md and docs/prompts/correction.md.
+const passed =
+  valid >= 0.99 &&
+  near >= 0.85 &&
+  levels.offTopicCaught === levels.offTopic &&
+  precision >= 0.97 &&
+  recall >= 0.8 &&
+  falseAlarms <= 0.03;
 console.log(passed ? 'PASS' : 'FAIL');
 process.exit(passed ? 0 : 1);

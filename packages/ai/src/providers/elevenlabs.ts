@@ -5,11 +5,13 @@ export const ELEVENLABS_DEFAULT_LIVE_MODEL = 'eleven_flash_v2_5';
 const OUTPUT_FORMAT = 'mp3_44100_64';
 
 /**
- * Native-speaker premade voices per target language. Keys are target-language codes, so adding
- * a language is data, not code. Overridable per deployment through the synthesizer options.
+ * Native-speaker premade voices per target language, and per accent as <language>-<region>. Adding
+ * a language or an accent is data, not code. Overridable per deployment through the synthesizer options.
  */
 export const ELEVENLABS_DEFAULT_VOICES: Readonly<Record<string, string>> = {
   en: 'EXAVITQu4vr4xnSDxMaL',
+  'en-gb': 'JBFqnCBsd6RMkjVDRZzb',
+  'en-au': 'IKne3meq5aSn9XLyUdCD',
 };
 
 export type ElevenLabsErrorCode = 'quota_exceeded' | 'provider_error' | 'empty_audio' | 'timeout';
@@ -67,9 +69,11 @@ export class ElevenLabsSynthesizer {
     this.doFetch = options.fetchImpl ?? fetch;
   }
 
-  /** Voice id for a target language; null when the language has no native voice configured. */
-  resolveVoice(targetLang: string, _voice: string): string | null {
-    return this.voices[targetLang.trim().toLowerCase()] ?? null;
+  /** Voice id for a language or one of its accents; null when that one is not configured. */
+  resolveVoice(targetLang: string, voice: string): string | null {
+    const language = targetLang.trim().toLowerCase();
+    const key = voice === 'default' ? language : `${language}-${voice.trim().toLowerCase()}`;
+    return this.voices[key] ?? null;
   }
 
   async synthesize(input: {

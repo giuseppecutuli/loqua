@@ -1,6 +1,6 @@
 {
   "promptId": "production.evaluate",
-  "promptVersion": 2,
+  "promptVersion": 3,
   "input": {
     "targetLang": "en",
     "nativeLang": "it",
@@ -27,7 +27,7 @@
   },
   "responses": [
     {
-      "text": "{\"taskAchieved\":true,\"comment\":\"Good story with clear details! Check the past simple: went, ate.\",\"natural\":\"Last weekend I went to the seaside with my friends and we ate pizza. It was really fun.\",\"corrections\":[{\"span\":\"have went\",\"errorType\":\"tense\",\"ruleId\":\"en.gram.tense.present_perfect_vs_past_simple\",\"severity\":\"medium\",\"confidence\":0.95,\"explanation\":\"Last weekend is finished time: use the past simple, went.\"},{\"span\":\"eated\",\"errorType\":\"irregular verb\",\"ruleId\":\"en.gram.tense.past_simple\",\"severity\":\"medium\",\"confidence\":0.95,\"explanation\":\"Eat is irregular: the past is ate.\"},{\"span\":\"funny\",\"errorType\":\"word choice\",\"ruleId\":\"en.lex.false_friend.common\",\"severity\":\"low\",\"confidence\":0.85,\"explanation\":\"Funny means it makes you laugh; for a good time say fun.\"}]}",
+      "text": "{\"taskAchieved\":true,\"comment\":\"Good story with clear details! Check the past simple: went, ate.\",\"natural\":\"Last weekend I went to the seaside with my friends and we ate pizza. It was really fun.\",\"corrections\":[{\"span\":\"have went\",\"errorType\":\"tense\",\"ruleId\":\"en.gram.tense.present_perfect_vs_past_simple\",\"severity\":\"medium\",\"confidence\":0.95,\"explanation\":\"Last weekend is finished time: use the past simple, went.\",\"corrected\":\"went\"},{\"span\":\"eated\",\"errorType\":\"irregular verb\",\"ruleId\":\"en.gram.tense.past_simple\",\"severity\":\"medium\",\"confidence\":0.95,\"explanation\":\"Eat is irregular: the past is ate.\",\"corrected\":\"ate\"},{\"span\":\"funny\",\"errorType\":\"word choice\",\"ruleId\":\"en.lex.false_friend.common\",\"severity\":\"low\",\"confidence\":0.85,\"explanation\":\"Funny means it makes you laugh; for a good time say fun.\",\"corrected\":\"fun\"}]}",
       "tokensIn": 260,
       "tokensOut": 150
     }
