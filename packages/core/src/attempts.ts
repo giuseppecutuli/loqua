@@ -1,6 +1,10 @@
 import { updateEloEstimate, type SkillEstimate } from './assessment.js';
 
 export const CONCEPT_MASTERY_ALPHA = 0.3;
+/** Nothing is known yet about a new concept: neither mastered nor missing. */
+export const CONCEPT_MASTERY_SEED = 0.5;
+export const CONCEPT_KNOWN_MASTERY = 0.85;
+export const CONCEPT_KNOWN_EVIDENCE = 5;
 
 export interface ConceptState {
   readonly conceptId: string;
@@ -36,11 +40,16 @@ function clamp(value: number, min: number, max: number): number {
 export function createConceptState(conceptId: string): ConceptState {
   return {
     conceptId,
-    mastery: 0,
+    mastery: CONCEPT_MASTERY_SEED,
     evidenceCount: 0,
     lastErrorAt: null,
     lastSeenAt: null,
   };
+}
+
+/** A known concept brings no new questions; it only comes back in reviews. */
+export function isConceptKnown(state: Pick<ConceptState, 'mastery' | 'evidenceCount'>): boolean {
+  return state.mastery >= CONCEPT_KNOWN_MASTERY && state.evidenceCount >= CONCEPT_KNOWN_EVIDENCE;
 }
 
 export function applyAttempt(input: ApplyAttemptInput): ApplyAttemptResult {

@@ -74,6 +74,12 @@ export function cefrFromTheta(theta: number): CefrLevel {
   return 'C1';
 }
 
+/** The lowest ability of a level. */
+export function cefrCutScore(level: CefrLevel): number {
+  const index = CEFR_LEVELS.indexOf(level);
+  return CEFR_THETA_BOUNDARIES[index - 1]?.max ?? Number.NEGATIVE_INFINITY;
+}
+
 export function cefrRangeLabel(low: number, high: number): string {
   const from = cefrFromTheta(low);
   const to = cefrFromTheta(high);

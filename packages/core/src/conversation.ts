@@ -19,6 +19,8 @@ export const conversationViewSchema = z.object({
   goal: z.string().optional(),
   targetPhrases: z.array(z.string()).optional(),
   turns: z.array(conversationTurnViewSchema),
+  /** How confident the learner said to feel, when reopening a past conversation. */
+  confidence: z.number().int().min(1).max(5).nullable().optional(),
 });
 
 export const conversationReplySchema = z.object({
@@ -73,8 +75,22 @@ export const conversationReportSchema = z.object({
       severity: z.enum(['low', 'medium', 'high']),
       confidence: z.number().min(0.7).max(1),
       explanation: z.string().min(1).max(400),
+      /** The same words said right; missing from older reports. */
+      corrected: z.string().min(1).max(400).nullable().optional(),
+      ruleTitle: z.string().min(1).max(120).optional(),
     }),
   ),
+  /** What the learner already used right. */
+  strengths: z
+    .array(
+      z.object({
+        span: z.string().min(1).max(400),
+        ruleId: z.string().min(1).max(120),
+        ruleTitle: z.string().min(1).max(120),
+      }),
+    )
+    .max(5)
+    .default([]),
   focusPoints: z.array(z.string().min(1).max(300)).max(3),
   usefulPhrases: z.array(z.string().min(1).max(300)).max(8),
   rephrasings: z

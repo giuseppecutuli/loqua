@@ -16,13 +16,12 @@ describe('error practice', () => {
     difficultyB,
   });
 
-  it('alternates the most frequent topics, new and level-fit questions first', () => {
+  it('alternates the topics, new and level-fit questions first', () => {
     const practice = buildErrorPractice({
-      errors: [
-        { ruleId: null, errorType: 'articles' },
-        { ruleId: 'tense', errorType: 'grammar' },
-        { ruleId: 'tense', errorType: 'grammar' },
-        { ruleId: 'without-questions', errorType: 'x' },
+      topics: [
+        { conceptIds: ['tense'] },
+        { conceptIds: ['articles'] },
+        { conceptIds: ['without-questions'] },
       ],
       candidates: [
         item('t-seen', 'tense'),
@@ -37,10 +36,20 @@ describe('error practice', () => {
     expect(practice.map((entry) => entry.id)).toEqual(['t-fit', 'a-1', 't-hard', 't-seen']);
   });
 
+  it('draws from every concept of a topic', () => {
+    const practice = buildErrorPractice({
+      topics: [{ conceptIds: ['form', 'experience'] }],
+      candidates: [item('f', 'form', 1), item('e', 'experience', 0)],
+      seenItemIds: new Set(),
+      skillThetas: { skill: 0 },
+    });
+    expect(practice.map((entry) => entry.id)).toEqual(['e', 'f']);
+  });
+
   it('is empty without errors', () => {
     expect(
       buildErrorPractice({
-        errors: [],
+        topics: [],
         candidates: [item('a', 'b')],
         seenItemIds: new Set(),
         skillThetas: {},

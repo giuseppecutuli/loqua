@@ -30,6 +30,7 @@ export interface CurriculumPlan {
   readonly endDate: string;
   readonly targetLevel: CefrLevel;
   readonly weekFocus: readonly SkillDomain[];
+  readonly focusReason?: 'weak' | 'rotation';
   readonly days: readonly CurriculumDay[];
 }
 
@@ -40,6 +41,8 @@ export interface BuildCurriculumInput {
   readonly canDos: readonly CurriculumCanDo[];
   readonly weakSkills: readonly SkillDomain[];
   readonly knownConceptIds: readonly string[];
+  /** Concepts whose prerequisites are still missing: planned only when nothing else is left. */
+  readonly lockedConceptIds?: readonly string[];
   readonly now: Date;
   readonly days?: number;
 }
@@ -71,11 +74,13 @@ export function buildCurriculumPlan(input: BuildCurriculumInput): CurriculumPlan
     .filter((skill, index, values) => values.indexOf(skill) === index)
     .slice(0, 3);
 
-  const eligible = input.concepts
-    .filter(
-      (concept) =>
-        cefrRank(concept.level) <= targetRank && !known.has(concept.id),
-    )
+  const locked = new Set(input.lockedConceptIds ?? []);
+  const open = input.concepts.filter(
+    (concept) => cefrRank(concept.level) <= targetRank && !known.has(concept.id),
+  );
+  const unlocked = open.filter((concept) => !locked.has(concept.id));
+  const eligible = (unlocked.length > 0 ? unlocked : open)
+    .slice()
     .sort(
       (left, right) =>
         cefrRank(right.level) - cefrRank(left.level) ||
@@ -123,6 +128,7 @@ export function buildCurriculumPlan(input: BuildCurriculumInput): CurriculumPlan
     endDate: dateOnly(addDays(input.now, days - 1)),
     targetLevel: input.targetLevel,
     weekFocus: focus,
+    focusReason: input.weakSkills.length > 0 ? 'weak' : 'rotation',
     days: planDays,
   };
 }

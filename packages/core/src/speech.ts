@@ -27,20 +27,26 @@ function regionRank(voice: DeviceVoice, language: string): number {
   return index === -1 ? preferred.length : index;
 }
 
+function isRegion(voice: DeviceVoice, region: string | null): boolean {
+  return region !== null && (subtags(voice.language)[1] ?? '').toUpperCase() === region;
+}
+
 function qualityRank(voice: DeviceVoice): number {
   return voice.quality === 'Enhanced' || NATURAL_NAME.test(voice.name) ? 0 : 1;
 }
 
-/** Best installed voice that speaks the language, or null when the device has none. */
+/** Best installed voice for the language and accent, or null when the device has none. */
 export function pickDeviceVoice(
   voices: readonly DeviceVoice[],
   targetLang: string,
+  accent: string | null = null,
 ): DeviceVoice | null {
   const language = baseLanguage(targetLang);
   const [best] = voices
     .filter((voice) => baseLanguage(voice.language) === language)
     .sort(
       (a, b) =>
+        Number(isRegion(b, accent)) - Number(isRegion(a, accent)) ||
         qualityRank(a) - qualityRank(b) || regionRank(a, language) - regionRank(b, language),
     );
   return best ?? null;

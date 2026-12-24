@@ -38,6 +38,8 @@ export const curriculumPlanSchema = z.object({
   endDate: z.string().min(1),
   targetLevel: cefrLevelSchema,
   weekFocus: z.array(skillDomainSchema),
+  /** Why these skills: the learner's weakest, or a rotation while nothing is measured. */
+  focusReason: z.enum(['weak', 'rotation']).optional(),
   days: z.array(curriculumDaySchema),
 });
 
