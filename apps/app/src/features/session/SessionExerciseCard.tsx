@@ -5,6 +5,7 @@ import {
   type PlacementFeedback,
   type PlacementItem,
   type PlacementStart,
+  type Playback,
   type ProductionFeedback,
 } from '@loqua/core';
 import { colors, radii, spacing, typography } from '@loqua/ui';
@@ -16,6 +17,7 @@ import { Card } from '../../components/Card';
 import { LookupText, PromptText, type WordLookup } from '../../components/PromptText';
 import { speakText } from '../../lib/speech';
 import { useItemTranslation } from '../glossary/useItemTranslation';
+import { usePlayback } from '../listening/usePlayback';
 import { useOpenWord } from '../glossary/GlossaryProvider';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
@@ -26,6 +28,7 @@ import { ProductionExerciseCard } from './ProductionExerciseCard';
 
 export interface SessionExerciseCardProps {
   readonly item: PlacementItem;
+  readonly playback?: Playback;
   readonly progress: PlacementStart['progress'];
   readonly eyebrow: string;
   readonly selected: string | null;
@@ -52,6 +55,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
 
   const openWord = useOpenWord();
   const translation = useItemTranslation(item);
+  const listening = usePlayback(item, props.playback);
   const lookup: WordLookup | undefined = assisted
     ? {
         targetLang: item.targetLang,
@@ -118,6 +122,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         error={props.error}
         phraseSaved={props.phraseSaved}
         hints={hints}
+        listening={assisted ? listening : undefined}
         lookup={lookup}
         onChoose={(optionId) => onChoose({ optionId })}
         onAdvance={onAdvance}
@@ -161,9 +166,15 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         <Button
           label={t('item.listen')}
           variant="secondary"
-          onPress={() => speakText(item.audioText ?? '', item.targetLang, { recorded: true })}
+          onPress={() =>
+            speakText(item.audioText ?? '', item.targetLang, {
+              recorded: true,
+              ...(assisted ? { playback: listening.playback } : {}),
+            })
+          }
         />
       ) : null}
+      {item.audioText && assisted ? listening.controls : null}
 
       {isOrder ? (
         <>

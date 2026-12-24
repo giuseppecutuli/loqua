@@ -6,6 +6,8 @@ export interface ChipProps {
   readonly selected?: boolean;
   readonly onPress?: () => void;
   readonly disabled?: boolean;
+  /** On a card filled with the primary colour the two states swap, or the choice would vanish. */
+  readonly onPrimary?: boolean;
   readonly testID?: string;
 }
 
@@ -14,8 +16,11 @@ export function Chip({
   selected = false,
   onPress,
   disabled = false,
+  onPrimary = false,
   testID,
 }: ChipProps) {
+  const filled = onPrimary ? colors.primaryContrast : colors.primary;
+  const onFilled = onPrimary ? colors.primary : colors.primaryContrast;
   return (
     <Pressable
       testID={testID}
@@ -34,14 +39,14 @@ export function Chip({
         paddingVertical: spacing.sm,
         borderRadius: radii.pill,
         borderWidth: 1,
-        borderColor: selected ? colors.primary : colors.border,
-        backgroundColor: selected ? colors.primary : colors.surface,
+        borderColor: selected || onPrimary ? filled : colors.border,
+        backgroundColor: selected ? filled : onPrimary ? colors.primary : colors.surface,
         opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
       })}
     >
       <Text
         style={{
-          color: selected ? colors.primaryContrast : colors.text,
+          color: selected ? onFilled : onPrimary ? colors.primaryContrast : colors.text,
           fontSize: typography.caption.fontSize,
           lineHeight: typography.caption.lineHeight,
           fontWeight: '600',

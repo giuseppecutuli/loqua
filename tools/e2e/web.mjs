@@ -93,6 +93,9 @@ async function run(page) {
   await step("today's lesson matches what the home screen says", async () => {
     await page.goto(webUrl);
     await text('12 domande').waitFor();
+    await page.getByTestId('today-minutes-10').click();
+    await text('6 domande').waitFor();
+    await page.getByTestId('today-minutes-20').click();
     await page.getByTestId('today-start').click();
     await text('Domanda 1 di 12').waitFor();
   });
@@ -112,6 +115,16 @@ async function run(page) {
     );
   });
   await studyToday();
+  await step('the home screen names a difficulty to overcome', async () => {
+    await page.goto(webUrl);
+    await page.getByTestId('today-difficulty').waitFor();
+  });
+  await step('past sessions can be opened from Progress', async () => {
+    await page.goto(`${webUrl}/progress`);
+    await page.getByTestId('progress-history').click();
+    await page.getByTestId('history-lesson').first().click();
+    await page.getByTestId('review-answer').first().waitFor();
+  });
   await step('completed goals give their points', async () => {
     const { gamification } = await call('GET', '/gamification');
     const earned = gamification.quests.filter((quest) => quest.completed);

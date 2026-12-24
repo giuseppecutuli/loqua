@@ -15,8 +15,11 @@ export interface SessionAnswer {
   readonly hintUsed?: boolean;
 }
 
-export async function startSession(): Promise<SessionView> {
-  const body: unknown = await (await request('/v1/sessions', { method: 'POST' })).json();
+/** Resumes the lesson under way; `minutes` sets the length of a new one. */
+export async function startSession(minutes?: number): Promise<SessionView> {
+  const body: unknown = await (
+    await request('/v1/sessions', { method: 'POST', body: JSON.stringify({ minutes }) })
+  ).json();
   return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
 }
 

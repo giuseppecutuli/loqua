@@ -1,4 +1,5 @@
 import type {
+  CefrLevel,
   ExamAnswer,
   ExamLevel,
   PlacementFeedback,
@@ -45,6 +46,8 @@ export interface SessionController {
   readonly busy: boolean;
   readonly phraseSaved: boolean;
   readonly results: SessionResults;
+  /** The new level, when this lesson proved it. */
+  readonly promotedTo: CefrLevel | null;
   choose(answer: SessionAnswer): Promise<void>;
   skip(): Promise<void>;
   saveCurrentPhrase(text: string, sourceRef: string): Promise<void>;
@@ -71,6 +74,7 @@ export function useSession(
   const [busy, setBusy] = useState(false);
   const [phraseSaved, setPhraseSaved] = useState(false);
   const [results, setResults] = useState<SessionResults>(EMPTY_RESULTS);
+  const [promotedTo, setPromotedTo] = useState<CefrLevel | null>(null);
   const itemStartedAt = useRef(Date.now());
 
   const load = useCallback(async () => {
@@ -83,6 +87,7 @@ export function useSession(
     setPendingSession(null);
     setPhraseSaved(false);
     setResults(EMPTY_RESULTS);
+    setPromotedTo(null);
     try {
       setSession(
         await (examLevel
@@ -130,6 +135,7 @@ export function useSession(
           setFeedback(response.feedback);
           setProduction(response.production ?? null);
         }
+        setPromotedTo(response.promotedTo ?? null);
         const result = response.feedback;
         const answerText =
           result.correctAnswer ??
@@ -219,6 +225,7 @@ export function useSession(
     busy,
     phraseSaved,
     results,
+    promotedTo,
     choose,
     skip,
     saveCurrentPhrase,

@@ -79,11 +79,16 @@ export async function fetchConversation(id: string): Promise<ConversationView> {
   return parseEnvelope(body, 'session', conversationViewSchema, 'invalid_conversation');
 }
 
-export async function sendConversationTurn(id: string, text: string): Promise<ConversationReply> {
+/** `spoken` marks a live transcript: the report then counts it as speaking, not writing. */
+export async function sendConversationTurn(
+  id: string,
+  text: string,
+  spoken = false,
+): Promise<ConversationReply> {
   const body: unknown = await (
     await request(`/v1/conversations/${encodeURIComponent(id)}/turns`, {
       method: 'POST',
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, spoken }),
     })
   ).json();
   return parseConversationReply(body);
@@ -117,4 +122,11 @@ export async function completeConversation(id: string): Promise<ConversationView
     await request(`/v1/conversations/${encodeURIComponent(id)}/complete`, { method: 'POST' })
   ).json();
   return parseEnvelope(body, 'session', conversationViewSchema, 'invalid_conversation');
+}
+
+export async function saveConversationConfidence(id: string, confidence: number): Promise<void> {
+  await request(`/v1/conversations/${encodeURIComponent(id)}/confidence`, {
+    method: 'PUT',
+    body: JSON.stringify({ confidence }),
+  });
 }

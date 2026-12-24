@@ -30,6 +30,7 @@ function isRationale(value: string): value is SessionRationaleCode {
     case 'fallback_foundation':
     case 'error_drill':
     case 'exam':
+    case 'level_check':
       return true;
     default:
       return false;
@@ -44,6 +45,7 @@ const RATIONALE_LABELS: Record<SessionRationaleCode, TranslationKey> = {
   fallback_foundation: 'session.rationale.fallback_foundation',
   error_drill: 'session.rationale.error_drill',
   exam: 'session.rationale.exam',
+  level_check: 'session.rationale.level_check',
 };
 
 export default function SessionScreen() {
@@ -119,6 +121,7 @@ export default function SessionScreen() {
         <SessionSummaryCard
           exam={examLevel !== null}
           results={session.results}
+          promotedTo={session.promotedTo}
           total={session.session.total}
           onAnother={session.reload}
           onTalk={() => router.replace('/(tabs)/talk')}
@@ -152,6 +155,7 @@ export default function SessionScreen() {
     >
       <SessionExerciseCard
         item={current.item}
+        playback={current.playback}
         progress={{ answered: session.session.answered, target: session.session.total }}
         eyebrow={eyebrow}
         selected={session.selected}

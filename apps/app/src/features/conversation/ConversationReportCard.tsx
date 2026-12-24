@@ -40,7 +40,13 @@ export function ConversationReportCard({ report, conversationId }: ConversationR
           <Text style={styles.sectionTitle}>{t('talk.report.corrections')}</Text>
           {report.corrections.map((correction, index) => (
             <View key={`${correction.span}-${index}`} style={styles.row}>
+              {correction.ruleTitle ? (
+                <Text style={styles.meta}>{correction.ruleTitle}</Text>
+              ) : null}
               <Text style={styles.mistake}>{correction.span}</Text>
+              {correction.corrected ? (
+                <Text style={styles.fixed}>{correction.corrected}</Text>
+              ) : null}
               <Text style={styles.body}>{correction.explanation}</Text>
               <ReportProblem
                 targetType="correction"
@@ -50,6 +56,18 @@ export function ConversationReportCard({ report, conversationId }: ConversationR
           ))}
         </View>
       )}
+
+      {report.strengths.length > 0 ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t('talk.report.strengths')}</Text>
+          {report.strengths.map((strength) => (
+            <View key={strength.ruleId} style={styles.row}>
+              <Text style={styles.meta}>{strength.ruleTitle}</Text>
+              <Text style={styles.fixed}>{strength.span}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
 
       {report.rephrasings.length > 0 ? (
         <View style={styles.section}>
@@ -130,6 +148,12 @@ const styles = StyleSheet.create({
     lineHeight: typography.body.lineHeight,
     fontWeight: '600',
     textDecorationLine: 'line-through',
+  },
+  fixed: {
+    color: colors.success,
+    fontSize: typography.body.fontSize,
+    lineHeight: typography.body.lineHeight,
+    fontWeight: '600',
   },
   natural: {
     flex: 1,
