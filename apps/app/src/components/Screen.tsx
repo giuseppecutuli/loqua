@@ -1,9 +1,9 @@
 import { colors, layout, spacing, typography } from '@loqua/ui';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Pressable } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ScrollView, Text, YStack } from 'tamagui';
+import { Text, View } from '@tamagui/core';
 
 export interface ScreenProps {
   readonly title: string;
@@ -37,7 +37,7 @@ export function Screen({
   }, [followsEnd]);
 
   const content = (
-    <YStack
+    <View
       style={{
         width: '100%',
         maxWidth: layout.maxContentWidth,
@@ -46,7 +46,7 @@ export function Screen({
         gap: spacing.lg,
       }}
     >
-      <YStack gap={spacing.xs}>
+      <View gap={spacing.xs}>
         {close ? (
           <Pressable
             accessibilityRole="button"
@@ -82,9 +82,9 @@ export function Screen({
             {subtitle}
           </Text>
         ) : null}
-      </YStack>
+      </View>
       {children}
-    </YStack>
+    </View>
   );
 
   // Edge-to-edge Android draws the keyboard over the app, so the space must be made here.
@@ -100,7 +100,7 @@ export function Screen({
         {scroll ? (
           <ScrollView
             ref={scrollRef}
-            flex={1}
+            style={{ flex: 1 }}
             keyboardShouldPersistTaps="handled"
             onContentSizeChange={
               followsEnd ? () => scrollRef.current?.scrollToEnd({ animated: true }) : undefined
@@ -115,7 +115,7 @@ export function Screen({
             {content}
           </ScrollView>
         ) : (
-          <YStack
+          <View
             style={{
               flex: 1,
               paddingHorizontal: spacing.lg,
@@ -123,10 +123,10 @@ export function Screen({
             }}
           >
             {content}
-          </YStack>
+          </View>
         )}
         {footer ? (
-          <YStack
+          <View
             style={{
               padding: spacing.lg,
               borderTopWidth: 1,
@@ -135,7 +135,7 @@ export function Screen({
             }}
           >
             {footer}
-          </YStack>
+          </View>
         ) : null}
       </SafeAreaView>
     </KeyboardAvoidingView>

@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { SkillDomain } from '@loqua/core';
+import { sessionSizeFor, type SkillDomain } from '@loqua/core';
 import { colors, radii, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
@@ -23,12 +23,6 @@ const SKILL_KEYS: Record<SkillDomain, TranslationKey> = {
   reading: 'progress.skill.reading',
   writing: 'progress.skill.writing',
   pragmatics: 'progress.skill.pragmatics',
-};
-
-const BLOCK_KEYS: Record<string, TranslationKey> = {
-  review: 'session.block.review',
-  input: 'session.block.input',
-  production: 'session.block.production',
 };
 
 export default function TodayScreen() {
@@ -55,12 +49,7 @@ export default function TodayScreen() {
               {t('today.focus', { skill: t(SKILL_KEYS[planDay.focusSkill]) })}
             </Text>
             <Text style={styles.heroBody}>
-              {planDay.conceptIds.length + planDay.canDoIds.length > 0
-                ? `${t('today.planReady', {
-                    count: planDay.conceptIds.length + planDay.canDoIds.length,
-                  })} · `
-                : ''}
-              {t(BLOCK_KEYS[planDay.block] ?? 'session.block.input')}
+              {t('today.questions', { count: sessionSizeFor(planDay.minutes) })}
             </Text>
             <View style={styles.heroMeta}>
               <Ionicons name="time-outline" size={16} color={colors.primaryContrast} />

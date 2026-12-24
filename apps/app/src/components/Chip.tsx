@@ -1,5 +1,5 @@
 import { colors, radii, spacing, typography } from '@loqua/ui';
-import { Button, Text } from 'tamagui';
+import { Pressable, Text } from 'react-native';
 
 export interface ChipProps {
   readonly label: string;
@@ -9,34 +9,46 @@ export interface ChipProps {
   readonly testID?: string;
 }
 
-export function Chip({ label, selected = false, onPress, disabled, testID }: ChipProps) {
+export function Chip({
+  label,
+  selected = false,
+  onPress,
+  disabled = false,
+  testID,
+}: ChipProps) {
   return (
-    <Button
+    <Pressable
       testID={testID}
-      role="button"
-      aria-label={label}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected, disabled }}
       aria-pressed={selected}
-      aria-disabled={disabled === true}
       disabled={disabled}
       onPress={onPress}
-      height={36}
-      minHeight={36}
-      paddingHorizontal={spacing.md}
-      paddingVertical={spacing.sm}
-      borderRadius={radii.pill}
-      borderWidth={1}
-      borderColor={selected ? colors.primary : colors.border}
-      backgroundColor={selected ? colors.primary : colors.surface}
-      opacity={disabled ? 0.5 : 1}
+      hitSlop={spacing.xs}
+      style={({ pressed }) => ({
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: 36,
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.sm,
+        borderRadius: radii.pill,
+        borderWidth: 1,
+        borderColor: selected ? colors.primary : colors.border,
+        backgroundColor: selected ? colors.primary : colors.surface,
+        opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
+      })}
     >
       <Text
-        color={selected ? colors.primaryContrast : colors.text}
-        fontSize={typography.caption.fontSize}
-        lineHeight={`${typography.caption.lineHeight}px`}
-        fontWeight="600"
+        style={{
+          color: selected ? colors.primaryContrast : colors.text,
+          fontSize: typography.caption.fontSize,
+          lineHeight: typography.caption.lineHeight,
+          fontWeight: '600',
+        }}
       >
         {label}
       </Text>
-    </Button>
+    </Pressable>
   );
 }

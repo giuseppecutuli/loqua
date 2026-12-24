@@ -9,15 +9,20 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { TamaguiProvider } from 'tamagui';
+import { TamaguiProvider } from '@tamagui/core';
 
 import { completeAuthRedirect } from '../src/lib/auth-link';
 import { trackEvent } from '../src/features/events/api';
 import { GlossaryProvider } from '../src/features/glossary/GlossaryProvider';
 import { markNotificationSent } from '../src/features/notifications/api';
 import { ensureNotificationHandler } from '../src/lib/notifications';
+import { installTheme } from '../src/lib/theme';
 import { ProfileProvider } from '../src/providers/ProfileProvider';
 import { tamaguiConfig } from '../tamagui.config';
+
+installTheme();
+
+export { CrashScreen as ErrorBoundary } from '../src/components/CrashScreen';
 
 export default function RootLayout() {
   useEffect(() => {

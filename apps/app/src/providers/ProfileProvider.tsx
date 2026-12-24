@@ -4,6 +4,7 @@ import {
   createLearnerProfile,
   generateUuidV7,
   grantConsent,
+  hasActiveConsent,
   isOnboardingComplete,
   revokeConsent,
   updateLearnerProfile,
@@ -28,6 +29,7 @@ import {
 } from 'react';
 import { Platform } from 'react-native';
 
+import appConfig from '../../app.json';
 import {
   fetchConsents,
   fetchProfile,
@@ -36,7 +38,7 @@ import {
   saveConsents,
   saveProfile,
 } from '../features/account/api';
-import { trackEvent } from '../features/events/api';
+import { setAnalyticsAllowed, trackEvent } from '../features/events/api';
 import { getOrCreateDeviceId, loadOrCreateIdentity, type Identity } from '../lib/identity';
 import { supabase } from '../lib/supabase';
 
@@ -108,10 +110,11 @@ export function ProfileProvider({ children }: { readonly children: ReactNode }) 
       setIdentity(nextIdentity);
       setProfile(nextProfile);
       setConsents(nextConsents);
+      setAnalyticsAllowed(hasActiveConsent(nextConsents, 'analytics'));
       setDevice(nextDevice);
       if (!appOpenTracked) {
         appOpenTracked = true;
-        void trackEvent('app_open', { platform: Platform.OS, app_version: '0.1.0' });
+        void trackEvent('app_open', { platform: Platform.OS, app_version: appConfig.expo.version });
       }
     } catch {
       setAuthError(true);
@@ -123,6 +126,10 @@ export function ProfileProvider({ children }: { readonly children: ReactNode }) 
   useEffect(() => {
     void hydrate();
   }, [hydrate]);
+
+  useEffect(() => {
+    setAnalyticsAllowed(hasActiveConsent(consents, 'analytics'));
+  }, [consents]);
 
   useEffect(() => {
     const subscription = supabase?.auth.onAuthStateChange((event) => {

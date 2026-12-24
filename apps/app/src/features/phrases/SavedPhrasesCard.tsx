@@ -1,17 +1,22 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors, layout, spacing, typography } from '@loqua/ui';
+import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 import { usePhrases } from './usePhrases';
 
-const VISIBLE_PHRASES = 8;
+const VISIBLE_PHRASES = 4;
 
 export function SavedPhrasesCard() {
   const { t, profile } = useProfile();
   const phrases = usePhrases();
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? phrases.phrases : phrases.phrases.slice(0, VISIBLE_PHRASES);
   const language = profile?.targetLang ?? 'en';
 
   return (
@@ -30,7 +35,14 @@ export function SavedPhrasesCard() {
           <Text style={styles.muted}>
             {t('practice.phrases.hint', { count: phrases.phrases.length })}
           </Text>
-          {phrases.phrases.slice(0, VISIBLE_PHRASES).map((phrase) => (
+          {phrases.due > 0 ? (
+            <Button
+              testID="phrases-start"
+              label={t('phrases.start', { count: phrases.due })}
+              onPress={() => router.push('/phrases')}
+            />
+          ) : null}
+          {visible.map((phrase) => (
             <View key={phrase.id} style={styles.row}>
               <Pressable
                 accessibilityRole="button"
@@ -51,6 +63,18 @@ export function SavedPhrasesCard() {
               </Pressable>
             </View>
           ))}
+          {phrases.phrases.length > VISIBLE_PHRASES ? (
+            <Button
+              testID="phrases-toggle"
+              variant="ghost"
+              label={
+                showAll
+                  ? t('phrases.showLess')
+                  : t('phrases.showAll', { count: phrases.phrases.length })
+              }
+              onPress={() => setShowAll((current) => !current)}
+            />
+          ) : null}
         </>
       )}
     </Card>

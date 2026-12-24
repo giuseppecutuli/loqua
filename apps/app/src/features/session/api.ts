@@ -27,6 +27,11 @@ export async function startExam(level: ExamLevel): Promise<SessionView> {
   return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
 }
 
+export async function startErrorPractice(): Promise<SessionView> {
+  const body: unknown = await (await request('/v1/sessions/errors', { method: 'POST' })).json();
+  return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
+}
+
 export async function submitSessionAttempt(
   sessionId: string,
   sessionItemId: string,

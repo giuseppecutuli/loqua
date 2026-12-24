@@ -1,14 +1,15 @@
-import type { ProgressSummary, WeekInsights } from '@loqua/core';
+import type { GamificationBadge, ProgressSummary, WeekInsights } from '@loqua/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-import { fetchInsights, fetchProgress } from './api';
+import { fetchGamification, fetchInsights, fetchProgress } from './api';
 
 export interface ProgressController {
   readonly loading: boolean;
   readonly error: boolean;
   readonly progress: ProgressSummary | null;
   readonly insights: WeekInsights | null;
+  readonly badges: readonly GamificationBadge[];
   reload(): void;
 }
 
@@ -18,11 +19,17 @@ export function useProgress(): ProgressController {
   const [progress, setProgress] = useState<ProgressSummary | null>(null);
   const [insights, setInsights] = useState<WeekInsights | null>(null);
 
+  const [badges, setBadges] = useState<readonly GamificationBadge[]>([]);
+
   const load = useCallback(async () => {
-    setLoading(true);
     setError(false);
     try {
-      const [nextProgress, nextInsights] = await Promise.all([fetchProgress(), fetchInsights()]);
+      const [nextProgress, nextInsights, gamification] = await Promise.all([
+        fetchProgress(),
+        fetchInsights(),
+        fetchGamification(),
+      ]);
+      setBadges(gamification.badges);
       setProgress(nextProgress);
       setInsights(nextInsights);
     } catch {
@@ -43,6 +50,7 @@ export function useProgress(): ProgressController {
     error,
     progress,
     insights,
+    badges,
     reload: () => void load(),
   };
 }
