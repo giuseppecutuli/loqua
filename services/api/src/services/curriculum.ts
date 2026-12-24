@@ -1,6 +1,7 @@
-import { CAN_DO_STATEMENTS, CONCEPTS } from '@loqua/content';
+import { CAN_DO_STATEMENTS, CONCEPTS, lockedConceptIds } from '@loqua/content';
 import {
   buildCurriculumPlan,
+  isConceptKnown,
   type CurriculumPlan,
   type LearnerProfile,
   type SkillDomain,
@@ -16,7 +17,6 @@ export interface CurriculumDeps {
 }
 
 const WEAK_SKILLS = 3;
-const KNOWN_MASTERY = 0.85;
 
 /** The two-week plan: the home screen announces its first day and the lesson follows it. */
 export async function loadCurriculumPlan(
@@ -33,8 +33,10 @@ export async function loadCurriculumPlan(
     .sort((left, right) => left.mastery - right.mastery || left.skill.localeCompare(right.skill))
     .slice(0, WEAK_SKILLS)
     .map((skill) => skill.skill);
+  // The estimate moves with the lessons, the last placement does not.
+  const targetLevel = profile.proficiencyEstimate ?? progress.latest?.overallLevel ?? 'B1';
   return buildCurriculumPlan({
-    targetLevel: progress.latest?.overallLevel ?? profile.proficiencyEstimate ?? 'B1',
+    targetLevel,
     dailyMinutes: profile.dailyMinutes,
     concepts: CONCEPTS.map((concept) => ({
       id: concept.id,
@@ -48,9 +50,11 @@ export async function loadCurriculumPlan(
       conceptIds: canDo.conceptIds,
     })),
     weakSkills,
-    knownConceptIds: states
-      .filter((state) => state.mastery >= KNOWN_MASTERY)
-      .map((state) => state.conceptId),
+    knownConceptIds: states.filter(isConceptKnown).map((state) => state.conceptId),
+    lockedConceptIds: lockedConceptIds(
+      targetLevel,
+      Object.fromEntries(states.map((state) => [state.conceptId, state.mastery])),
+    ),
     now: deps.now(),
   });
 }

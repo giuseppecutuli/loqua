@@ -136,6 +136,10 @@ export class InMemoryAssessmentRepository implements AssessmentStore {
     this.conceptStates.push(...input.concepts);
   }
 
+  async addLevelEvent(event: LevelEventRecord): Promise<void> {
+    this.levelEvents.push(event);
+  }
+
   async getSkillState(userId: string, skillId: string): Promise<SkillStateRecord | null> {
     return (
       this.skillStates.find((state) => state.userId === userId && state.skillId === skillId) ?? null

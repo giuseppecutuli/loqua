@@ -1,5 +1,5 @@
-import type { ErrorHeatmapEntry } from '@loqua/core';
-import { colors, spacing, typography } from '@loqua/ui';
+import type { ErrorStage, ErrorTopic } from '@loqua/core';
+import { colors, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
@@ -7,34 +7,42 @@ import { Card } from '../../components/Card';
 import { useProfile } from '../../providers/ProfileProvider';
 import { openErrorPractice } from '../session/navigation';
 
-export interface ErrorHeatmapCardProps {
-  readonly errors: readonly ErrorHeatmapEntry[];
+const STAGE_LABELS: Record<ErrorStage, TranslationKey> = {
+  open: 'progress.error.open',
+  practising: 'progress.error.practising',
+  overcome: 'progress.error.overcome',
+};
+
+export interface ErrorTopicsCardProps {
+  readonly topics: readonly ErrorTopic[];
 }
 
-export function ErrorHeatmapCard({ errors }: ErrorHeatmapCardProps) {
+export function ErrorTopicsCard({ topics }: ErrorTopicsCardProps) {
   const { t } = useProfile();
 
   return (
     <Card>
       <Text style={styles.title}>{t('progress.errorHeatmap')}</Text>
-      {errors.length === 0 ? (
+      {topics.length === 0 ? (
         <Text style={styles.empty}>{t('progress.errorHeatmap.empty')}</Text>
       ) : (
-        errors.map((entry) => (
-          <View key={entry.key} style={styles.row}>
+        topics.map((entry) => (
+          <View key={entry.topic} style={styles.row}>
             <View style={styles.header}>
               <Text style={styles.label}>{entry.title ?? t('progress.error.unknownType')}</Text>
               <Text style={styles.count}>{t('progress.error.count', { count: entry.count })}</Text>
             </View>
             <Text style={styles.meta}>
+              {t(STAGE_LABELS[entry.stage], { done: entry.correctDays, needed: entry.neededDays })}
+              {' · '}
               {t('progress.error.lastSeen', {
-                date: t.formatDate(new Date(entry.lastSeenAt), { day: 'numeric', month: 'short' }),
+                date: t.formatDate(new Date(entry.lastErrorAt), { day: 'numeric', month: 'short' }),
               })}
             </Text>
           </View>
         ))
       )}
-      {errors.length > 0 ? (
+      {topics.some((entry) => entry.stage !== 'overcome') ? (
         <Button
           label={t('errorPractice.start')}
           variant="secondary"

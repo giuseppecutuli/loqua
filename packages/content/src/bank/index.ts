@@ -41,6 +41,7 @@ import { GRAMMAR_MORE_BANK, GRAMMAR_MORE_CONCEPTS } from './grammar-more.js';
 import { READING_MORE_BANK, READING_MORE_CONCEPTS } from './reading-more.js';
 import { LISTENING_LONG_BANK, LISTENING_LONG_CONCEPTS } from './listening-long.js';
 import { PRODUCTION_TOPICS_BANK, PRODUCTION_TOPICS_CONCEPTS } from './production-topics.js';
+import { RULE_GAPS_BANK, RULE_GAPS_CONCEPTS } from './rule-gaps.js';
 import { VOCABULARY_BANK } from './vocabulary.js';
 
 export {
@@ -93,6 +94,8 @@ export {
   VOCAB_TOPICS_B2C1_CONCEPTS,
   VOCAB_TOPICS_A2B1_BANK,
   VOCAB_TOPICS_A2B1_CONCEPTS,
+  RULE_GAPS_BANK,
+  RULE_GAPS_CONCEPTS,
 };
 
 export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
@@ -131,6 +134,7 @@ export const FOUNDATION_BANKS: readonly FoundationItemPack[] = [
   READING_MORE_BANK,
   LISTENING_LONG_BANK,
   PRODUCTION_TOPICS_BANK,
+  RULE_GAPS_BANK,
 ];
 
 const ALL_CONCEPTS_BY_ID = new Map(
@@ -151,6 +155,7 @@ const ALL_CONCEPTS_BY_ID = new Map(
     ...READING_MORE_CONCEPTS,
     ...LISTENING_LONG_CONCEPTS,
     ...PRODUCTION_TOPICS_CONCEPTS,
+    ...RULE_GAPS_CONCEPTS,
   ].map((concept) => [concept.id, concept]),
 );
 

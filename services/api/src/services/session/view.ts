@@ -1,8 +1,9 @@
-import type {
-  AssessmentItem,
-  SessionBlockKind,
-  SessionItemView,
-  SessionView,
+import {
+  playbackSchema,
+  type AssessmentItem,
+  type SessionBlockKind,
+  type SessionItemView,
+  type SessionView,
 } from '@loqua/core';
 
 import { toPracticeItem } from '../../items.js';
@@ -28,6 +29,7 @@ export function currentView(
   const pending = items.find((item) => item.status === 'pending');
   const item = pending ? itemsById.get(pending.itemId) : undefined;
   const block = pending ? narrowBlock(pending.block) : null;
+  const playback = playbackSchema.safeParse(pending?.rationale.playback);
   const exam = session.kind === 'assessment';
   const current: SessionItemView | null =
     pending && item && block
@@ -38,6 +40,7 @@ export function currentView(
           rationale: pending.rationaleCode,
           status: pending.status,
           item: exam ? { ...toPracticeItem(item), hints: undefined } : toPracticeItem(item),
+          ...(playback.success ? { playback: playback.data } : {}),
         }
       : null;
   return {

@@ -16,6 +16,7 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { SKILL_LABELS } from '../../lib/labels';
 import { speakText, stopSpeaking } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import type { PlaybackControls } from '../listening/usePlayback';
 import { TappableText } from '../glossary/TappableText';
 
 export interface PlacementQuestionCardProps {
@@ -30,6 +31,8 @@ export interface PlacementQuestionCardProps {
   /** Level check only: lets the learner skip a guess. */
   readonly allowUnknown?: boolean;
   readonly hints?: ReactNode;
+  /** Lessons only: accent and speed of the recording, with the controls to change them. */
+  readonly listening?: PlaybackControls;
   /** Lessons only: tapping a word shows its meaning. */
   readonly lookup?: WordLookup;
   onChoose(optionId: string): void;
@@ -48,6 +51,7 @@ export function PlacementQuestionCard({
   phraseSaved = false,
   allowUnknown = false,
   hints,
+  listening,
   lookup,
   onChoose,
   onAdvance,
@@ -73,6 +77,7 @@ export function PlacementQuestionCard({
     setSpeaking(true);
     speakText(item.audioText, item.targetLang, {
       recorded: true,
+      ...(listening ? { playback: listening.playback } : {}),
       onDone: () => setSpeaking(false),
     });
   }
@@ -108,6 +113,7 @@ export function PlacementQuestionCard({
           onPress={toggleAudio}
         />
       ) : null}
+      {item.audioText ? listening?.controls : null}
 
       <View style={styles.options}>
         {item.options.map((option) => {

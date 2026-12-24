@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { dayKey } from './gamification.js';
+import { errorTopicSchema } from './error-topics.js';
 import { buildErrorHeatmap, errorHeatmapEntrySchema } from './progress-views.js';
 
 export const insightDaySchema = z.object({
@@ -37,6 +38,8 @@ export const weekInsightsSchema = z.object({
   days: z.array(insightDaySchema).length(7),
   heatmap: z.array(insightDaySchema).length(28),
   errorHeatmap: z.array(errorHeatmapEntrySchema),
+  /** Difficulties with their progress, active ones first; missing from older servers. */
+  errorTopics: z.array(errorTopicSchema).optional(),
   /** Missing from servers that predate it. */
   review: weekReviewSchema.optional(),
 });

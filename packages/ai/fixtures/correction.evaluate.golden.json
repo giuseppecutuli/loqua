@@ -1,0 +1,312 @@
+{
+  "nativeLang": "it",
+  "targetLang": "en",
+  "wrong": [
+    {
+      "text": "I am agree with you about the price.",
+      "span": "am agree",
+      "corrected": "agree",
+      "ruleIds": [
+        "en.gram.verb.agree",
+        "en.gram.tense.stative"
+      ]
+    },
+    {
+      "text": "I depend of my manager for the schedule.",
+      "span": "depend of",
+      "corrected": "depend on",
+      "ruleIds": [
+        "en.gram.preposition.depend_on"
+      ]
+    },
+    {
+      "text": "She has 25 years and works in a bank.",
+      "span": "has 25 years",
+      "corrected": "is 25 years old",
+      "ruleIds": [
+        "en.gram.verb.be_have_age_states"
+      ]
+    },
+    {
+      "text": "I have seen him yesterday at the station.",
+      "span": "have seen",
+      "corrected": "saw",
+      "ruleIds": [
+        "en.gram.tense.present_perfect_vs_past_simple"
+      ]
+    },
+    {
+      "text": "Yesterday we goed to the beach.",
+      "span": "goed",
+      "corrected": "went",
+      "ruleIds": [
+        "en.gram.tense.past_simple"
+      ]
+    },
+    {
+      "text": "I have never ate sushi.",
+      "span": "ate",
+      "corrected": "eaten",
+      "ruleIds": [
+        "en.gram.tense.past_participle_irregular",
+        "en.gram.tense.present_perfect"
+      ]
+    },
+    {
+      "text": "He work in an office near the centre.",
+      "span": "work",
+      "corrected": "works",
+      "ruleIds": [
+        "en.gram.tense.present_simple"
+      ]
+    },
+    {
+      "text": "Look, it rains now.",
+      "span": "rains",
+      "corrected": "is raining",
+      "ruleIds": [
+        "en.gram.tense.present_continuous",
+        "en.gram.tense.present_simple"
+      ]
+    },
+    {
+      "text": "I am knowing the answer.",
+      "span": "am knowing",
+      "corrected": "know",
+      "ruleIds": [
+        "en.gram.tense.stative"
+      ]
+    },
+    {
+      "text": "If it will rain, we will stay at home.",
+      "span": "will rain",
+      "corrected": "rains",
+      "ruleIds": [
+        "en.gram.conditional.first"
+      ]
+    },
+    {
+      "text": "If I would have more money, I would travel a lot.",
+      "span": "would have",
+      "corrected": "had",
+      "ruleIds": [
+        "en.gram.conditional.second"
+      ]
+    },
+    {
+      "text": "The life is beautiful.",
+      "span": "The life",
+      "corrected": "Life",
+      "ruleIds": [
+        "en.gram.article.definite_general",
+        "en.gram.article.zero"
+      ]
+    },
+    {
+      "text": "My sister is doctor in Milan.",
+      "span": "is doctor",
+      "corrected": "is a doctor",
+      "ruleIds": [
+        "en.gram.article.a_an_jobs"
+      ]
+    },
+    {
+      "text": "The meeting is in Monday.",
+      "span": "in Monday",
+      "corrected": "on Monday",
+      "ruleIds": [
+        "en.gram.preposition.time"
+      ]
+    },
+    {
+      "text": "I have lived here since ten years.",
+      "span": "since",
+      "corrected": "for",
+      "ruleIds": [
+        "en.gram.preposition.for_since",
+        "en.gram.tense.present_perfect"
+      ]
+    },
+    {
+      "text": "We arrived in the airport at noon.",
+      "span": "in the airport",
+      "corrected": "at the airport",
+      "ruleIds": [
+        "en.gram.preposition.place",
+        "en.gram.preposition.depend_on"
+      ]
+    },
+    {
+      "text": "I like very much pizza.",
+      "span": "like very much pizza",
+      "corrected": "like pizza very much",
+      "ruleIds": [
+        "en.gram.word_order.adverb"
+      ]
+    },
+    {
+      "text": "Is raining a lot today.",
+      "span": "Is raining",
+      "corrected": "It is raining",
+      "ruleIds": [
+        "en.gram.syntax.subject"
+      ]
+    },
+    {
+      "text": "Where you live?",
+      "span": "you live",
+      "corrected": "do you live",
+      "ruleIds": [
+        "en.gram.question.do_support"
+      ]
+    },
+    {
+      "text": "Can you give me some informations about the course?",
+      "span": "informations",
+      "corrected": "information",
+      "ruleIds": [
+        "en.gram.noun.uncountable"
+      ]
+    },
+    {
+      "text": "The people is very friendly here.",
+      "span": "is",
+      "corrected": "are",
+      "ruleIds": [
+        "en.gram.noun.people_plural"
+      ]
+    },
+    {
+      "text": "I enjoy to cook for my friends.",
+      "span": "to cook",
+      "corrected": "cooking",
+      "ruleIds": [
+        "en.gram.verb_pattern.gerund_infinitive"
+      ]
+    },
+    {
+      "text": "This phone is more cheap than mine.",
+      "span": "more cheap",
+      "corrected": "cheaper",
+      "ruleIds": [
+        "en.gram.comparatives"
+      ]
+    },
+    {
+      "text": "I don't know nothing about it.",
+      "span": "nothing",
+      "corrected": "anything",
+      "ruleIds": [
+        "en.gram.negation.double"
+      ]
+    },
+    {
+      "text": "Can you tell me where is the station?",
+      "span": "is the station",
+      "corrected": "the station is",
+      "ruleIds": [
+        "en.gram.question.indirect"
+      ]
+    },
+    {
+      "text": "Marco called her wife this morning.",
+      "span": "her wife",
+      "corrected": "his wife",
+      "ruleIds": [
+        "en.gram.pronoun.possessive_gender"
+      ]
+    },
+    {
+      "text": "He said me that he was tired.",
+      "span": "said me",
+      "corrected": "told me",
+      "ruleIds": [
+        "en.lex.verb.say_tell"
+      ]
+    },
+    {
+      "text": "Every morning I make a shower.",
+      "span": "make a shower",
+      "corrected": "have a shower",
+      "ruleIds": [
+        "en.lex.collocation.have_take",
+        "en.lex.collocation.make_do"
+      ]
+    },
+    {
+      "text": "I need to do a decision soon.",
+      "span": "do a decision",
+      "corrected": "make a decision",
+      "ruleIds": [
+        "en.lex.collocation.make_do"
+      ]
+    },
+    {
+      "text": "The man which lives next door is a chef.",
+      "span": "which",
+      "corrected": "who",
+      "ruleIds": [
+        "en.gram.relative_clauses"
+      ]
+    },
+    {
+      "text": "In the past I was a teacher, but actually I am a nurse.",
+      "span": "actually",
+      "corrected": "currently",
+      "ruleIds": [
+        "en.lex.false_friend.actually",
+        "en.lex.false_friend.common"
+      ]
+    },
+    {
+      "text": "My parents are very sympathetic, everybody likes them because they are fun.",
+      "span": "sympathetic",
+      "corrected": "nice",
+      "ruleIds": [
+        "en.lex.false_friend.common"
+      ]
+    }
+  ],
+  "right": [
+    "I went to the cinema last night and really enjoyed the film.",
+    "I agree with you, but it depends on the price.",
+    "She has worked here since 2019.",
+    "Could I have a coffee, please?",
+    "If I had more time, I would learn to play the piano.",
+    "I've been to Spain twice, but I've never seen Madrid.",
+    "People are usually friendly in small towns.",
+    "Actually, I think the first option is better.",
+    "I'm gonna call you later, ok?",
+    "Can you tell me where the station is?",
+    "Yeah, sure. Sounds good to me.",
+    "He told me that he was tired.",
+    "My brother is an engineer and he lives with his girlfriend.",
+    "I used to play tennis, but now I prefer swimming.",
+    "For here, please. And a glass of water.",
+    "We didn't have to wait long, luckily.",
+    "I need to make a decision before Friday.",
+    "The information on the website was wrong.",
+    "Not bad, thanks. You?",
+    "I'd rather stay at home tonight if you don't mind.",
+    "What time does the shop close on Sundays?",
+    "She's been learning Spanish for three years.",
+    "I don't have any money with me.",
+    "We should have left earlier.",
+    "My daughter is ten and she's afraid of dogs.",
+    "Do you want to come with us?",
+    "I'm looking forward to seeing you next week.",
+    "It was the best meal I've ever had.",
+    "He doesn't like getting up early.",
+    "Sorry, I didn't catch that. Could you say it again?",
+    "If it rains tomorrow, we'll stay at home.",
+    "There were fewer people than last year.",
+    "The book I bought yesterday is really interesting.",
+    "Let me check with my boss and get back to you.",
+    "I was cooking when you called.",
+    "She might be at the office, but I'm not sure.",
+    "Life in the countryside is quieter.",
+    "Can I pay by card?",
+    "He asked me if I was free on Friday.",
+    "I've just finished, so we can go now."
+  ]
+}

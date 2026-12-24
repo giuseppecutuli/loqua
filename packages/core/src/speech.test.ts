@@ -49,3 +49,15 @@ describe('pickDeviceVoice', () => {
     expect(pickDeviceVoice(voices, 'en')?.name).toBe('first');
   });
 });
+
+describe('pickDeviceVoice with an accent', () => {
+  const voices = [
+    { identifier: 'us', name: 'Natural US', language: 'en-US', quality: 'Enhanced' },
+    { identifier: 'gb', name: 'Plain GB', language: 'en-GB' },
+  ];
+
+  it('prefers the accent over the quality, and any accent over silence', () => {
+    expect(pickDeviceVoice(voices, 'en', 'GB')?.identifier).toBe('gb');
+    expect(pickDeviceVoice(voices, 'en', 'AU')?.identifier).toBe('us');
+  });
+});

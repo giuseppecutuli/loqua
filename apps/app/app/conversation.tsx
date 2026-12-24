@@ -5,6 +5,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
+import { Chip } from '../src/components/Chip';
 import { IconButton } from '../src/components/IconButton';
 import { Screen } from '../src/components/Screen';
 import { StateCard } from '../src/components/StateCard';
@@ -15,6 +16,8 @@ import { useConversation } from '../src/features/conversation/useConversation';
 import { speakText } from '../src/lib/speech';
 import { isStreamingAudioSupported } from '../src/lib/streaming-audio';
 import { useProfile } from '../src/providers/ProfileProvider';
+
+const CONFIDENCE_SCALE = [1, 2, 3, 4, 5] as const;
 
 export default function ConversationScreen() {
   const { t, profile, aiAllowed, voiceAllowed, grant } = useProfile();
@@ -123,7 +126,7 @@ export default function ConversationScreen() {
                     onSend={(audioBase64, durationSec) =>
                       void conversation.sendVoice(audioBase64, durationSec)
                     }
-                    onText={(value) => void conversation.send(value)}
+                    onText={(value) => void conversation.send(value, true)}
                   />
                 )}
               </View>
@@ -217,6 +220,19 @@ export default function ConversationScreen() {
       {conversation.done ? (
         <Card>
           <Text style={styles.title}>{t('talk.done')}</Text>
+          <Text style={styles.body}>{t('talk.confidence')}</Text>
+          <View style={styles.scale}>
+            {CONFIDENCE_SCALE.map((value) => (
+              <Chip
+                key={value}
+                testID={`confidence-${value}`}
+                label={String(value)}
+                selected={conversation.confidence === value}
+                onPress={() => void conversation.rate(value)}
+              />
+            ))}
+          </View>
+          <Text style={styles.meta}>{t('talk.confidence.scale')}</Text>
           {!conversation.report ? (
             <Button label={t('talk.report.show')} onPress={() => void conversation.loadReport()} />
           ) : (
@@ -303,7 +319,8 @@ const styles = StyleSheet.create({
     fontSize: typography.caption.fontSize,
     lineHeight: typography.caption.lineHeight,
   },
-  report: {
+  scale: {
+    flexDirection: 'row',
     gap: spacing.sm,
   },
   error: {

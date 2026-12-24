@@ -243,6 +243,12 @@ try {
              '{"confidence":0.9}'::jsonb, now())`,
   );
   await client.query(
+    `INSERT INTO conversation_outcomes
+       (session_id, user_id, report_json, confidence, created_at, updated_at)
+     VALUES ('session-rls-a', $1, '{}'::jsonb, 4, now(), now())`,
+    [userA],
+  );
+  await client.query(
     `INSERT INTO scheduled_notifications
        (id, user_id, kind, fire_at, payload_json, status, created_at, updated_at)
      VALUES ('notification-rls-a', $1, 'plan_ready', now(), '{"deepLink":"/"}'::jsonb,
@@ -310,6 +316,10 @@ try {
   check('user A reads own srs cards', ownCards.rows[0].n === 1);
   const ownReviews = await client.query('SELECT count(*)::int AS n FROM srs_reviews');
   check('user A reads own srs reviews', ownReviews.rows[0].n === 1);
+  const ownOutcomes = await client.query(
+    'SELECT count(*)::int AS n FROM conversation_outcomes',
+  );
+  check('user A reads own conversation outcomes', ownOutcomes.rows[0].n === 1);
   const ownTurns = await client.query('SELECT count(*)::int AS n FROM session_turns');
   check('user A reads own session turns', ownTurns.rows[0].n === 1);
   const ownPhrases = await client.query('SELECT count(*)::int AS n FROM saved_phrases');
@@ -412,6 +422,12 @@ try {
   check('user B cannot read user A srs cards', otherCards.rows[0].n === 0);
   const otherReviews = await client.query('SELECT count(*)::int AS n FROM srs_reviews');
   check('user B cannot read user A srs reviews', otherReviews.rows[0].n === 0);
+  const otherOutcomes = await client.query(
+    'SELECT count(*)::int AS n FROM conversation_outcomes',
+  );
+  check('user B cannot read user A conversation outcomes', otherOutcomes.rows[0].n === 0);
+  const changedOutcomes = await client.query('UPDATE conversation_outcomes SET confidence = 1');
+  check('user B cannot change user A conversation outcomes', changedOutcomes.rowCount === 0);
   const otherTurns = await client.query('SELECT count(*)::int AS n FROM session_turns');
   check('user B cannot read user A session turns', otherTurns.rows[0].n === 0);
   const otherPhrases = await client.query('SELECT count(*)::int AS n FROM saved_phrases');
@@ -591,6 +607,13 @@ try {
      VALUES ('session-rls-b', $1, 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'en', 'lesson',
              'planned', now(), now())`,
     [userA],
+  );
+
+  await expectFailure(
+    'user B cannot write conversation outcomes for user A',
+    `INSERT INTO conversation_outcomes (session_id, user_id, confidence, created_at, updated_at)
+     VALUES ('session-rls-a', $1, 1, now(), now())`,
+    [userB],
   );
 
   await expectFailure(

@@ -34,6 +34,8 @@ determine pedagogical quality.
 - **FSRS**: ratings, intervals, card dedupe, recognition/production separation.
 - **Errors**: taxonomy, three-occurrence threshold, dedupe.
 - **Gamification**: valid day, grace, repair, anti-grinding, quests.
+- **Promotion**: enough evidence, one band at a time, never on one lesson.
+- **Listening**: accents and speed follow the level.
 - **Conversation**: level calibration, recast policy, correction filter.
 - **Property tests** with `fast-check`: no inconsistent state after N random events.
 
@@ -170,6 +172,8 @@ See `docs/06-ai-harness.md`. In short:
   safety expectations.
 - CI gate: pass rate below threshold = PR blocked.
 - Periodic calibration against human judgment on a sample.
+- `services/api/scripts/eval-live.ts` also measures `correction.evaluate` on 32 wrong and 40 right
+  sentences: precision ≥ 97%, recall ≥ 80%, false alarms ≤ 3%.
 - Every correction shown to the learner must pass: valid `span`, valid `rule_id`,
   `confidence ≥ 0.7`.
 

@@ -1,4 +1,10 @@
-import { baseLanguage, pickDeviceVoice, type DeviceVoice } from '@loqua/core';
+import {
+  accentsFor,
+  baseLanguage,
+  pickDeviceVoice,
+  type DeviceVoice,
+  type Playback,
+} from '@loqua/core';
 import { CryptoDigestAlgorithm, digestStringAsync } from 'expo-crypto';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -9,6 +15,8 @@ import { request, stringField } from './http';
 
 /** Past this wait the learner hears the device voice instead of waiting on the network. */
 const NEURAL_TIMEOUT_MS = 6000;
+/** Device voices tend to rush: everyday reading is a little slower than their normal speed. */
+const DEVICE_RATE = 0.9;
 /** Some browsers never answer when no voice is installed. */
 const VOICE_LIST_TIMEOUT_MS = 1500;
 
@@ -44,12 +52,13 @@ function speakWithDevice(
   text: string,
   language: string,
   voice: DeviceVoice | null,
+  rate: number,
   onDone: () => void,
 ): void {
   Speech.speak(text, {
     language: Platform.OS === 'android' ? baseLanguage(language) : (voice?.language ?? language),
     ...(voice ? { voice: voice.identifier } : {}),
-    rate: 0.9,
+    rate,
     onDone,
     onStopped: onDone,
     onError: onDone,
@@ -64,11 +73,15 @@ function releasePlayer(): void {
 async function toPlayableUri(
   text: string,
   language: string,
+  accent: string | null,
   audioBase64: string,
   contentType: string,
 ): Promise<string> {
   if (Platform.OS === 'web') return `data:${contentType};base64,${audioBase64}`;
-  const name = await digestStringAsync(CryptoDigestAlgorithm.SHA256, `${language}\u0000${text}`);
+  const name = await digestStringAsync(
+    CryptoDigestAlgorithm.SHA256,
+    `${language}\u0000${accent ?? ''}\u0000${text}`,
+  );
   const uri = `${FileSystem.cacheDirectory ?? ''}tts-${name}.mp3`;
   await FileSystem.writeAsStringAsync(uri, audioBase64, {
     encoding: FileSystem.EncodingType.Base64,
@@ -77,26 +90,32 @@ async function toPlayableUri(
 }
 
 /** Native-speaker audio from the API (cached server-side); throws when unavailable. */
-async function fetchNeuralSource(text: string, language: string): Promise<string | null> {
-  const cacheKey = `${language}\u0000${text}`;
+async function fetchNeuralSource(
+  text: string,
+  language: string,
+  accent: string | null,
+): Promise<string | null> {
+  const cacheKey = `${language}\u0000${accent ?? ''}\u0000${text}`;
   const cached = sourceCache.get(cacheKey);
   if (cached) return cached;
   const response = await request('/v1/tts', {
     method: 'POST',
-    body: JSON.stringify({ text, targetLang: language }),
+    body: JSON.stringify({ text, targetLang: language, ...(accent ? { voice: accent } : {}) }),
     signal: AbortSignal.timeout(NEURAL_TIMEOUT_MS),
   });
   const body: unknown = await response.json();
   const audioBase64 = stringField(body, 'audioBase64');
   if (!audioBase64) return null;
   const contentType = stringField(body, 'contentType') ?? 'audio/mpeg';
-  const uri = await toPlayableUri(text, language, audioBase64, contentType);
+  const uri = await toPlayableUri(text, language, accent, audioBase64, contentType);
   sourceCache.set(cacheKey, uri);
   return uri;
 }
 
-function playSource(uri: string, done: () => void): void {
+function playSource(uri: string, rate: number, done: () => void): void {
   const player = createAudioPlayer(uri);
+  player.shouldCorrectPitch = true;
+  player.setPlaybackRate(rate, 'high');
   activePlayer = player;
   player.addListener('playbackStatusUpdate', (status) => {
     if (!status.didJustFinish) return;
@@ -109,6 +128,7 @@ function playSource(uri: string, done: () => void): void {
 export interface SpeakOptions {
   /** Bank audio with a stored native recording; any other text is read by the device, for free. */
   readonly recorded?: boolean;
+  readonly playback?: Playback;
   onDone?(): void;
 }
 
@@ -120,7 +140,7 @@ export interface SpeakOptions {
 export function speakText(
   text: string,
   language: string,
-  { recorded = false, onDone }: SpeakOptions = {},
+  { recorded = false, playback, onDone }: SpeakOptions = {},
 ): void {
   stopSpeaking();
   const token = playToken;
@@ -132,12 +152,16 @@ export function speakText(
     return;
   }
 
+  const accent = playback?.accent ?? null;
+  // The first accent is the one of the stored recordings.
+  const recordedAccent = accent === accentsFor(language)[0] ? null : accent;
+
   async function playRecording(): Promise<boolean> {
-    const uri = await fetchNeuralSource(trimmed, language).catch(() => null);
+    const uri = await fetchNeuralSource(trimmed, language, recordedAccent).catch(() => null);
     if (token !== playToken) return true;
     if (!uri) return false;
     try {
-      playSource(uri, done);
+      playSource(uri, playback?.rate ?? 1, done);
       return true;
     } catch {
       releasePlayer();
@@ -148,9 +172,9 @@ export function speakText(
   async function playOnDevice(): Promise<boolean> {
     const voices = await deviceVoices();
     if (token !== playToken) return true;
-    const voice = pickDeviceVoice(voices, language);
+    const voice = pickDeviceVoice(voices, language, accent);
     if (!voice && voices.length > 0) return false;
-    speakWithDevice(trimmed, language, voice, done);
+    speakWithDevice(trimmed, language, voice, playback?.rate ?? DEVICE_RATE, done);
     return true;
   }
 

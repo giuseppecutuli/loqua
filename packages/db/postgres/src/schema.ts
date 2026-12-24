@@ -566,6 +566,30 @@ export const sessionTurns = pgTable(
   ],
 ).enableRLS();
 
+export const conversationOutcomes = pgTable(
+  'conversation_outcomes',
+  {
+    sessionId: text('session_id')
+      .primaryKey()
+      .references(() => sessions.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    reportJson: jsonb('report_json').$type<Record<string, unknown>>(),
+    /** How confident the learner felt, 1 to 5; never mixed with the measured skill. */
+    confidence: integer('confidence'),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull(),
+  },
+  (table) => [
+    index('idx_conversation_outcomes_user').on(table.userId, table.createdAt),
+    check(
+      'conversation_outcomes_confidence_check',
+      sql`${table.confidence} is null or ${table.confidence} between 1 and 5`,
+    ),
+  ],
+).enableRLS();
+
 export const attempts = pgTable(
   'attempts',
   {

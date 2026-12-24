@@ -1,6 +1,7 @@
 # correction.evaluate
 
-- **Version:** 5 (v5: `rule_bank` comes first in the user prompt, for the provider cache; v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
+- **Version:** 6 (v6: `corrected` on each correction, `demonstrated` for rules used well,
+  `recurringRuleIds` in the input, real errors only and shortest span; v5: `rule_bank` comes first in the user prompt, for the provider cache; v3: the input carries the target-language rule bank as `rules: {id, title}[]`;
   the server drops any correction whose `ruleId` is not in that list. v4: optional `natural`, a
   shorter and more direct rewrite of the learner text, shown as "More natural" in the report when
   it differs from the original, is at most 3 words longer and passes the safety filters)
@@ -10,7 +11,8 @@
 - **Cacheable:** yes (deterministic input)
 - **Input schema:** `CorrectionInput`
 - **Output schema:** `CorrectionResult`
-- **Golden set:** `correction.v1`
+- **Golden set:** `packages/ai/fixtures/correction.evaluate.golden.json` (32 wrong and 40 right
+  sentences), measured live by `services/api/scripts/eval-live.ts`
 
 ## Goal
 

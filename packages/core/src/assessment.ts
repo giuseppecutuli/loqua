@@ -331,18 +331,33 @@ export function createPlacementState(input: CreatePlacementStateInput): Placemen
   };
 }
 
+/** Uncertainty added by each day without practice. */
+export const SE_DECAY_PER_DAY = 0.02;
+/** Above this the level of a skill is a guess again: a lesson checks it. */
+export const SKILL_CHECK_SE = 0.5;
+
+/** Time makes an estimate less certain, never lower. */
+export function decayedSe(se: number, lastSeenAt: string | null, now: Date): number {
+  const seen = lastSeenAt === null ? Number.NaN : Date.parse(lastSeenAt);
+  if (!Number.isFinite(seen)) return se;
+  const days = Math.max(0, now.getTime() - seen) / 86_400_000;
+  return round(Math.max(se, Math.min(1, Math.hypot(se, SE_DECAY_PER_DAY * days))));
+}
+
 export function updateEloEstimate(
   estimate: SkillEstimate,
   difficultyB: number,
   correct: boolean,
 ): SkillEstimate {
   const expected = probabilityCorrect(estimate.theta, difficultyB);
-  const k = Math.max(0.12, 0.4 / (1 + estimate.nObs / 10));
-  const nObs = estimate.nObs + 1;
+  // An estimate that lost certainty over time moves as if it had fewer answers behind it.
+  const certainty = Math.max(0, Math.round(1 / estimate.se ** 2 - 1));
+  const evidence = Math.min(estimate.nObs, certainty);
+  const k = Math.max(0.12, 0.4 / (1 + evidence / 10));
   return {
     theta: round(estimate.theta + k * ((correct ? 1 : 0) - expected)),
-    se: round(Math.max(0.15, 1 / Math.sqrt(nObs + 1))),
-    nObs,
+    se: round(Math.max(0.15, 1 / Math.sqrt(evidence + 2))),
+    nObs: estimate.nObs + 1,
   };
 }
 

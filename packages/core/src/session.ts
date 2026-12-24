@@ -1,7 +1,7 @@
 import type { SkillDomain } from './skills.js';
 
 export const SESSION_DEFAULT_SIZE = 12;
-const SESSION_MIN_SIZE = 6;
+const SESSION_MIN_SIZE = 3;
 const SESSION_MAX_SIZE = 16;
 /** Reading the question, answering and going through the feedback takes well over a minute. */
 const SESSION_ITEMS_PER_MINUTE = 0.6;
@@ -31,6 +31,7 @@ export const SESSION_RATIONALE_CODES = [
   'fallback_foundation',
   'error_drill',
   'exam',
+  'level_check',
 ] as const;
 
 export type SessionRationaleCode = (typeof SESSION_RATIONALE_CODES)[number];
@@ -69,6 +70,9 @@ export interface SessionFocus {
 
 /** New questions on today's skill fill up to this share; the rest keeps the lesson varied. */
 export const SESSION_FOCUS_RATIO = 0.5;
+/** Questions that check an uncertain level: at most two, and never most of a short lesson. */
+export const SESSION_MAX_CHECKS = 2;
+const SESSION_QUESTIONS_PER_CHECK = 4;
 
 export interface DailySessionInput {
   readonly candidates: readonly SessionCandidate[];
@@ -78,6 +82,12 @@ export interface DailySessionInput {
   readonly weakSkillIds?: readonly string[];
   readonly learner?: SessionLearnerModel;
   readonly focus?: SessionFocus;
+  /** Skills whose level is uncertain, the most uncertain first: one question each. */
+  readonly checkSkillIds?: readonly string[];
+  /** Concepts with missing prerequisites: only to fill a lesson that would stay short. */
+  readonly lockedConceptIds?: readonly string[];
+  /** Too many reviews are waiting: they fill the lesson, new questions only take what is left. */
+  readonly reviewsFirst?: boolean;
 }
 
 // New items aim slightly above the learner (i+1); concepts studied but still below this mastery
@@ -264,8 +274,11 @@ export function buildDailySession(input: DailySessionInput): DailySession {
 
   const nowMs = input.now.getTime();
   const knownConcepts = new Set(input.knownConceptIds);
+  const lockedConcepts = new Set(input.lockedConceptIds ?? []);
   const weakSkillIds = new Set(input.weakSkillIds ?? []);
-  const quotas = allocateQuotas(size);
+  const quotas: Record<SessionBlockKind, number> = input.reviewsFirst
+    ? { review: size, input: 0, production: 0 }
+    : allocateQuotas(size);
   const seen = new Set(input.learner?.seenItemIds ?? []);
   const adaptive = input.learner !== undefined;
   const buckets: Record<SessionBlockKind, BucketedCandidate[]> = {
@@ -275,10 +288,13 @@ export function buildDailySession(input: DailySessionInput): DailySession {
   };
 
   for (const candidate of dedupeCandidates(input.candidates)) {
-    if (knownConcepts.has(candidate.conceptId)) continue;
+    // Known concepts bring no new questions, but what was learnt must still come back in time.
+    if (candidate.sourceType !== 'review' && knownConcepts.has(candidate.conceptId)) continue;
     if (!isDue(candidate, nowMs)) continue;
     const block = naturalBlock(candidate);
-    buckets[block].push({ ...candidate, block, ...adaptiveFields(candidate, input.learner, seen) });
+    const fields = adaptiveFields(candidate, input.learner, seen);
+    const locked = candidate.sourceType !== 'review' && lockedConcepts.has(candidate.conceptId);
+    buckets[block].push({ ...candidate, block, ...fields, tier: locked ? 2 : fields.tier });
   }
 
   const ordered: Record<SessionBlockKind, readonly BucketedCandidate[]> = {
@@ -297,7 +313,11 @@ export function buildDailySession(input: DailySessionInput): DailySession {
     return (conceptCounts.get(candidate.conceptId) ?? 0) < SESSION_MAX_ITEMS_PER_CONCEPT;
   };
 
-  const select = (candidate: BucketedCandidate, fallback: boolean): void => {
+  const select = (
+    candidate: BucketedCandidate,
+    fallback: boolean,
+    rationale = rationaleFor(candidate, weakSkillIds, fallback),
+  ): void => {
     usedItemIds.add(candidate.itemId);
     conceptCounts.set(candidate.conceptId, (conceptCounts.get(candidate.conceptId) ?? 0) + 1);
     if (fallback) fallbackCount += 1;
@@ -309,12 +329,26 @@ export function buildDailySession(input: DailySessionInput): DailySession {
       difficultyB: candidate.difficultyB,
       sourceType: candidate.sourceType,
       block: candidate.block,
-      rationale: rationaleFor(candidate, weakSkillIds, fallback),
+      rationale,
     });
   };
 
+  if (!input.reviewsFirst) {
+    const checks = Math.min(SESSION_MAX_CHECKS, Math.floor(size / SESSION_QUESTIONS_PER_CHECK));
+    for (const skillId of (input.checkSkillIds ?? []).slice(0, checks)) {
+      const check = [...ordered.input, ...ordered.production].find(
+        (candidate) =>
+          candidate.skillId === skillId &&
+          candidate.tier === 1 &&
+          selected.length < size &&
+          canSelect(candidate),
+      );
+      if (check) select(check, false, 'level_check');
+    }
+  }
+
   const { focus } = input;
-  if (focus) {
+  if (focus && !input.reviewsFirst) {
     const matching = [...ordered.input, ...ordered.production].filter(
       (candidate) => candidate.skill === focus.skill && candidate.tier <= 1,
     );

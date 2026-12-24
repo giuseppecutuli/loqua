@@ -181,6 +181,7 @@ export interface AssessmentStore {
   createAssessment(record: PlacementRecord): Promise<void>;
   updateAssessment(record: PlacementRecord): Promise<void>;
   completeAssessment(input: CompleteAssessmentInput): Promise<void>;
+  addLevelEvent(event: LevelEventRecord): Promise<void>;
   getSkillState(userId: string, skillId: string): Promise<SkillStateRecord | null>;
   getConceptState(userId: string, conceptId: string): Promise<ConceptStateRecord | null>;
   listConceptStates(userId: string): Promise<readonly ConceptStateRecord[]>;
@@ -558,6 +559,25 @@ function parseSkill(value: string | null): SkillDomain | null {
   return parsed.success ? parsed.data : null;
 }
 
+async function insertLevelEvent(client: PoolClient, event: LevelEventRecord): Promise<void> {
+  await client.query(
+    `INSERT INTO public.level_events
+       (id, user_id, profile_id, skill_id, from_level, to_level, reason, detail_json, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+    [
+      event.id,
+      event.userId,
+      event.profileId,
+      event.skillId,
+      event.fromLevel,
+      event.toLevel,
+      event.reason,
+      JSON.stringify(event.detail),
+      event.createdAt,
+    ],
+  );
+}
+
 function parseEventReason(value: string): LevelEventRecord['reason'] | null {
   switch (value) {
     case 'placement':
@@ -883,24 +903,7 @@ export class PostgresAssessmentStore implements AssessmentStore {
         );
       }
 
-      for (const levelEvent of levelEvents) {
-        await client.query(
-          `INSERT INTO public.level_events
-             (id, user_id, profile_id, skill_id, from_level, to_level, reason, detail_json, created_at)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-          [
-            levelEvent.id,
-            levelEvent.userId,
-            levelEvent.profileId,
-            levelEvent.skillId,
-            levelEvent.fromLevel,
-            levelEvent.toLevel,
-            levelEvent.reason,
-            JSON.stringify(levelEvent.detail),
-            levelEvent.createdAt,
-          ],
-        );
-      }
+      for (const levelEvent of levelEvents) await insertLevelEvent(client, levelEvent);
 
       for (const concept of concepts) {
         await client.query(
@@ -950,6 +953,10 @@ export class PostgresAssessmentStore implements AssessmentStore {
         );
       }
     });
+  }
+
+  async addLevelEvent(event: LevelEventRecord): Promise<void> {
+    await this.withUser(event.userId, (client) => insertLevelEvent(client, event));
   }
 
   async getSkillState(userId: string, skillId: string): Promise<SkillStateRecord | null> {

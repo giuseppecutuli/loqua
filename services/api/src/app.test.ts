@@ -711,7 +711,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -740,7 +740,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'conversation.turn',
-        promptVersion: 3,
+        promptVersion: 4,
         tier: 'fast',
         input: {},
       }),
@@ -757,7 +757,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input: { learnerText: 'x'.repeat(20_001) },
       }),
@@ -1200,7 +1200,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input: {
           targetLang: 'en',
@@ -1239,7 +1239,7 @@ describe('Hono API', () => {
       headers: authHeaders,
       body: JSON.stringify({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input: { learnerText: '' },
       }),
@@ -2571,5 +2571,210 @@ describe('daily session vs open tutor conversation', () => {
       .object({ session: z.object({ id: z.string() }).nullable() })
       .parse(await current.json());
     expect(currentBody.session?.id).toBe(lessonBody.session.id);
+  });
+});
+
+describe('conversation report', () => {
+  async function talk() {
+    const context = createTestApp({ items: placementItems(), withProfile: true });
+    const started = await context.app.request('/v1/conversations', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ scenarioId: 'en.scenario.cafe_order' }),
+    });
+    const { id } = z
+      .object({ session: z.object({ id: z.string() }) })
+      .parse(await started.json()).session;
+    const post = (path: string, body?: unknown, method = 'POST') =>
+      context.app.request(`/v1/conversations/${id}${path}`, {
+        method,
+        headers: authHeaders,
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      });
+    const turn = await post('/turns', { text: 'Last year I have went to Rome.', spoken: true });
+    expect(turn.status).toBe(200);
+    return { ...context, id, post };
+  }
+  const since = new Date(now.getTime() - 86_400_000).toISOString();
+
+  it('leaves no trace while the conversation is open', async () => {
+    const { id, post, sessions } = await talk();
+    expect((await post('/report')).status).toBe(200);
+    expect(await sessions.getConversationOutcome('user-1', id)).toBeNull();
+    expect(await sessions.listErrorEventsSince('user-1', since)).toHaveLength(0);
+  });
+
+  it('counts a finished conversation once, as speaking', async () => {
+    const { id, post, sessions, costs } = await talk();
+    await post('/turns', { text: 'Yesterday I have went to the museum.', spoken: true });
+    await post('/complete');
+    const first: unknown = await (await post('/report')).json();
+    const calls = costs.entries.length;
+    const second: unknown = await (await post('/report')).json();
+    expect(second).toEqual(first);
+    expect(costs.entries).toHaveLength(calls);
+    expect(first).toMatchObject({
+      report: { focusPoints: ['Present perfect'], corrections: [{ span: 'have went' }, {}] },
+    });
+    expect(await sessions.listErrorEventsSince('user-1', since)).not.toHaveLength(0);
+    expect(await sessions.getConversationOutcome('user-2', id)).toBeNull();
+    expect((await sessions.getSkillState('user-1', 'skill-en-speaking'))?.nObs).toBeGreaterThan(0);
+    expect(await sessions.getSkillState('user-1', 'skill-en-writing')).toBeNull();
+  });
+
+  it('keeps how confident the learner felt and shows it in the history', async () => {
+    const { id, post, app } = await talk();
+    await post('/complete');
+    expect((await post('/confidence', { confidence: 6 }, 'PUT')).status).toBe(400);
+    expect((await post('/confidence', { confidence: 4 }, 'PUT')).status).toBe(200);
+    await post('/report');
+    expect(await (await post('', undefined, 'GET')).json()).toMatchObject({
+      session: { id, confidence: 4 },
+    });
+    const history = await app.request('/v1/sessions/history', { headers: authHeaders });
+    expect(await history.json()).toMatchObject({
+      history: { sessions: [{ id, kind: 'conversation', completed: true, confidence: 4 }] },
+    });
+  });
+});
+
+describe('lesson length, history and review', () => {
+  const lessonSchema = z.object({
+    session: z.object({
+      id: z.string(),
+      total: z.number(),
+      current: z.object({ id: z.string(), item: z.object({ id: z.string() }) }).nullable(),
+    }),
+  });
+
+  async function start(app: ReturnType<typeof createTestApp>['app'], minutes?: number) {
+    const response = await app.request('/v1/sessions', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ minutes }),
+    });
+    return lessonSchema.parse(await response.json()).session;
+  }
+
+  it('follows the chosen length until the first answer', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const long = await start(app);
+    const short = await start(app, 5);
+    expect(short.total).toBeLessThan(long.total);
+    expect((await start(app)).id).toBe(short.id);
+
+    await app.request(`/v1/sessions/${short.id}/attempts`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ sessionItemId: short.current?.id, optionId: 'b' }),
+    });
+    expect((await start(app, 20)).id).toBe(short.id);
+  });
+
+  it('shows past answers with the right one', async () => {
+    const { app } = createTestApp({ items: placementItems(), withProfile: true });
+    const lesson = await start(app, 5);
+    await app.request(`/v1/sessions/${lesson.id}/attempts`, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ sessionItemId: lesson.current?.id, optionId: 'b' }),
+    });
+    const history = await app.request('/v1/sessions/history?limit=1', { headers: authHeaders });
+    expect(await history.json()).toMatchObject({
+      history: { sessions: [{ id: lesson.id, answered: 1, correct: 0, completed: false }] },
+    });
+    const review = await app.request(`/v1/sessions/${lesson.id}/review`, { headers: authHeaders });
+    expect(await review.json()).toMatchObject({
+      review: { answers: [{ correct: false, given: 'Wrong', expected: 'Correct' }] },
+    });
+    const missing = await app.request('/v1/sessions/none/review', { headers: authHeaders });
+    expect(missing.status).toBe(404);
+    const invalid = await app.request('/v1/sessions/history?limit=0', { headers: authHeaders });
+    expect(invalid.status).toBe(400);
+  });
+
+  it('says how to play listening questions, following the learner', async () => {
+    const items = placementItems().map((item) => ({
+      ...item,
+      skill: 'listening' as const,
+      skillId: 'skill-en-listening',
+      audioText: 'Hello there.',
+    }));
+    const { app } = createTestApp({ items, withProfile: true });
+    const response = await app.request('/v1/sessions', { method: 'POST', headers: authHeaders });
+    expect(await response.json()).toMatchObject({
+      session: { current: { playback: { rate: 1, accent: expect.any(String) } } },
+    });
+  });
+});
+
+describe('promotion', () => {
+  async function finishLesson(theta: number) {
+    const context = createTestApp({ items: placementItems(), withProfile: true });
+    const { app, account, sessions } = context;
+    const { profile } = await account.getLearner('user-1');
+    if (!profile) throw new Error('missing profile');
+    await account.upsertProfile({ ...profile, proficiencyEstimate: 'B1' });
+    const at = now.toISOString();
+    for (const domain of ['grammar', 'vocabulary', 'reading', 'listening']) {
+      await sessions.recordConversationReport({
+        sessionId: `seed-${domain}`,
+        userId: 'user-1',
+        report: {
+          corrections: [],
+          strengths: [],
+          focusPoints: [],
+          usefulPhrases: [],
+          rephrasings: [],
+        },
+        skillState: {
+          userId: 'user-1',
+          skillId: `skill-en-${domain}`,
+          theta,
+          se: 0.3,
+          nObs: 20,
+          mastery: 0.9,
+          lastSeenAt: at,
+          createdAt: at,
+          updatedAt: at,
+        },
+        conceptStates: [],
+        errorEvents: [],
+        at,
+      });
+    }
+    const viewSchema = z.object({
+      id: z.string(),
+      current: z.object({ id: z.string() }).nullable(),
+    });
+    const started = await app.request('/v1/sessions', {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({ minutes: 5 }),
+    });
+    let session = z.object({ session: viewSchema }).parse(await started.json()).session;
+    let promotedTo: string | undefined;
+    while (session.current) {
+      const answered = await app.request(`/v1/sessions/${session.id}/attempts`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ sessionItemId: session.current.id, optionId: 'a' }),
+      });
+      const body = z
+        .object({ session: viewSchema, promotedTo: z.string().optional() })
+        .parse(await answered.json());
+      session = body.session;
+      promotedTo = body.promotedTo ?? promotedTo;
+    }
+    const learner = await account.getLearner('user-1');
+    return { promotedTo, level: learner.profile?.proficiencyEstimate };
+  }
+
+  it('moves up one level when every skill already works there', async () => {
+    expect(await finishLesson(2.5)).toEqual({ promotedTo: 'B2', level: 'B2' });
+  });
+
+  it('keeps the level when the next one is not proved', async () => {
+    expect(await finishLesson(0)).toEqual({ promotedTo: undefined, level: 'B1' });
   });
 });

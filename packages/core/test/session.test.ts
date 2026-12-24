@@ -83,13 +83,13 @@ describe('daily session selection', () => {
     );
   });
 
-  it('never selects known concepts and never duplicates item IDs', () => {
+  it('never brings new questions on known concepts and never duplicates item IDs', () => {
     const candidates = reviewCandidates(8).concat(inputCandidates(8));
     const knownConceptIds = candidates.slice(0, 4).map((candidate) => candidate.conceptId);
     const session = buildDailySession({ candidates, knownConceptIds, now });
 
     for (const item of session.items) {
-      expect(knownConceptIds).not.toContain(item.conceptId);
+      if (item.sourceType !== 'review') expect(knownConceptIds).not.toContain(item.conceptId);
     }
     const itemIds = session.items.map((item) => item.itemId);
     expect(new Set(itemIds).size).toBe(itemIds.length);
@@ -133,7 +133,7 @@ describe('daily session selection', () => {
         session.items.length,
       );
       for (const item of session.items) {
-        expect(known).not.toContain(item.conceptId);
+        if (item.sourceType !== 'review') expect(known).not.toContain(item.conceptId);
         expect(candidates.some((candidate) => candidate.itemId === item.itemId)).toBe(true);
       }
     }
@@ -177,6 +177,43 @@ describe('daily session selection', () => {
     });
 
     expect(session.items.some((item) => item.itemId === notDue.itemId)).toBe(false);
+  });
+
+  it('keeps due reviews of known concepts, but no new questions on them', () => {
+    const review = makeCandidate(1, {
+      sourceType: 'review',
+      dueAt: new Date(now.getTime() - 60_000).toISOString(),
+      conceptId: 'known',
+    });
+    const fresh = makeCandidate(2, { conceptId: 'known' });
+    const session = buildDailySession({
+      candidates: [review, fresh, ...inputCandidates(3)],
+      knownConceptIds: ['known'],
+      now,
+    });
+    const ids = session.items.map((item) => item.itemId);
+    expect(ids).toContain(review.itemId);
+    expect(ids).not.toContain(fresh.itemId);
+  });
+
+  it('fills the lesson with reviews when too many are waiting, then with new questions', () => {
+    const many = buildDailySession({
+      candidates: [...reviewCandidates(20), ...inputCandidates(6)],
+      knownConceptIds: [],
+      now,
+      reviewsFirst: true,
+    });
+    expect(many.counts.review).toBe(SESSION_DEFAULT_SIZE);
+
+    const sameTopic = reviewCandidates(20).map((card) => ({ ...card, conceptId: 'one' }));
+    const mixed = buildDailySession({
+      candidates: [...sameTopic, ...inputCandidates(12)],
+      knownConceptIds: ['one'],
+      now,
+      reviewsFirst: true,
+    });
+    expect(mixed.counts.review).toBeGreaterThan(0);
+    expect(mixed.items).toHaveLength(SESSION_DEFAULT_SIZE);
   });
 
   it('returns an empty session for size zero', () => {
@@ -338,7 +375,7 @@ describe('adaptive selection with a learner model', () => {
   });
 
   it('sizes the lesson on the minutes chosen', () => {
-    expect([5, 10, 20, 60].map(sessionSizeFor)).toEqual([6, 6, 12, 16]);
+    expect([5, 10, 20, 60].map(sessionSizeFor)).toEqual([3, 6, 12, 16]);
   });
 
   it('uses the skill theta of each item', () => {
@@ -352,5 +389,51 @@ describe('adaptive selection with a learner model', () => {
       learner: learner({ skillThetas: { 'skill-grammar': 1.2, 'skill-vocabulary': -1 } }),
     });
     expect(session.items[0]?.itemId).toBe(easySkill.itemId);
+  });
+});
+
+describe('level checks and prerequisites', () => {
+  const learner = {
+    skillThetas: {},
+    defaultTheta: 0,
+    conceptMastery: {},
+    seenItemIds: [],
+    rotationSeed: 'seed',
+  };
+  const question = (index: number, skill: 'grammar' | 'listening', conceptId = `c-${index}`) => ({
+    itemId: `item-${index}`,
+    skillId: `skill-${skill}`,
+    skill,
+    conceptId,
+    difficultyB: 0,
+    sourceType: 'foundation' as const,
+  });
+  const base = { knownConceptIds: [], now: new Date('2026-11-01T10:00:00.000Z'), learner };
+
+  it('gives one question to a skill whose level is uncertain', () => {
+    const session = buildDailySession({
+      ...base,
+      candidates: [
+        ...Array.from({ length: 10 }, (_, index) => question(index, 'grammar')),
+        question(20, 'listening'),
+        question(21, 'listening'),
+      ],
+      size: 6,
+      focus: { skill: 'grammar', conceptIds: [] },
+      checkSkillIds: ['skill-listening'],
+    });
+    const checks = session.items.filter((item) => item.rationale === 'level_check');
+    expect(checks.map((item) => item.skill)).toEqual(['listening']);
+    expect(session.items).toHaveLength(6);
+  });
+
+  it('leaves concepts without their prerequisites for last', () => {
+    const candidates = [question(1, 'grammar', 'locked'), question(2, 'grammar', 'open')];
+    const lesson = (size: number) =>
+      buildDailySession({ ...base, candidates, size, lockedConceptIds: ['locked'] }).items.map(
+        (item) => item.conceptId,
+      );
+    expect(lesson(1)).toEqual(['open']);
+    expect(lesson(2)).toEqual(['open', 'locked']);
   });
 });

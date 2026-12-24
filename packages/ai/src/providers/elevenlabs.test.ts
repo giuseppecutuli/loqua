@@ -15,6 +15,8 @@ describe('ElevenLabsSynthesizer', () => {
     expect(tts.resolveVoice('en', 'default')).toBe(ELEVENLABS_DEFAULT_VOICES.en);
     expect(tts.resolveVoice('EN', 'default')).toBe(ELEVENLABS_DEFAULT_VOICES.en);
     expect(tts.resolveVoice('xx', 'default')).toBeNull();
+    expect(tts.resolveVoice('en', 'GB')).toBe(ELEVENLABS_DEFAULT_VOICES['en-gb']);
+    expect(tts.resolveVoice('en', 'ZZ')).toBeNull();
   });
 
   it('lets configuration override the voice for a language', () => {

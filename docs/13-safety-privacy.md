@@ -78,6 +78,7 @@ is optional in phase 2.
 | ------------------------------------- | ------------------------------ | -------------------------------------------- |
 | Raw audio                             | 24-48h                         | delete after transcription; never in backups |
 | Transcripts (`session_turns.content`) | 90 days                        | user can delete immediately                  |
+| Conversation reports (`report_json`)  | 90 days                        | cleared with the transcripts; confidence stays |
 | `prompt_calls`                        | 90 days                        | metadata only, no prompt text                |
 | `error_events`                        | until resolved + 12 months     | learning history                             |
 | `attempts`, `srs_reviews`             | account lifetime               | needed for progress                          |
@@ -91,7 +92,7 @@ The user can export everything (JSON) and delete audio, transcripts, taste data,
 Server deletion schedules a hard delete; clients sign out and refetch when online.
 
 Retention is enforced by `pnpm ops:retention` (dry-run by default, `--apply` to mutate):
-audio references are cleared after 48 h, conversation turns are deleted after 90 days, shown
+audio references are cleared after 48 h, conversation turns are deleted and report texts cleared after 90 days, shown
 media recommendations expire after 14 days, and private generated items are retired after
 their TTL. The cutoffs are pure functions in `packages/core/src/retention.ts` and are unit
 tested. Run the job daily and alert on a non-zero exit. Encryption at rest is provided by the

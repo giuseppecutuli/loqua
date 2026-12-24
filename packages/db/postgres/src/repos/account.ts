@@ -422,6 +422,10 @@ export class PostgresAccountStore implements AccountStore {
          WHERE s.user_id = $1 ORDER BY t.created_at`,
         [userId],
       );
+      const conversationOutcomes = await client.query(
+        'SELECT * FROM public.conversation_outcomes WHERE user_id = $1 ORDER BY created_at',
+        [userId],
+      );
       const attempts = await client.query(
         'SELECT * FROM public.attempts WHERE user_id = $1 ORDER BY created_at',
         [userId],
@@ -498,6 +502,7 @@ export class PostgresAccountStore implements AccountStore {
           sessions: sessions.rows,
           sessionItems: sessionItems.rows,
           sessionTurns: sessionTurns.rows,
+          conversationOutcomes: conversationOutcomes.rows,
           attempts: attempts.rows,
           errorEvents: errorEvents.rows,
           srsCards: srsCards.rows,

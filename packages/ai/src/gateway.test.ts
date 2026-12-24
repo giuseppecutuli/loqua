@@ -74,7 +74,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 5,
+      promptVersion: 6,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,
@@ -97,7 +97,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 5,
+      promptVersion: 6,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,
@@ -116,7 +116,7 @@ describe('AI gateway', () => {
     await expect(
       gateway.call({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input,
         schema: correctionOutputSchema,
@@ -134,7 +134,7 @@ describe('AI gateway', () => {
     await expect(
       gateway.call({
         promptId: 'correction.evaluate',
-        promptVersion: 5,
+        promptVersion: 6,
         tier: 'fast',
         input,
         schema: correctionOutputSchema,
@@ -149,7 +149,7 @@ describe('AI gateway', () => {
     const { gateway } = createTestGateway(provider);
     const request = {
       promptId: 'correction.evaluate',
-      promptVersion: 5,
+      promptVersion: 6,
       tier: 'fast' as const,
       input,
       schema: correctionOutputSchema,
@@ -169,7 +169,7 @@ describe('AI gateway', () => {
     const { gateway } = createTestGateway(provider);
     const request = {
       promptId: 'correction.evaluate',
-      promptVersion: 5,
+      promptVersion: 6,
       tier: 'fast' as const,
       input,
       schema: correctionOutputSchema,
@@ -198,7 +198,7 @@ describe('AI gateway', () => {
 
     const result = await gateway.call({
       promptId: 'correction.evaluate',
-      promptVersion: 5,
+      promptVersion: 6,
       tier: 'fast',
       input,
       schema: correctionOutputSchema,

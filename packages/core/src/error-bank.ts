@@ -13,13 +13,13 @@ export function shouldTriggerErrorDrill(previousOccurrences: number): boolean {
   return previousOccurrences + 1 >= ERROR_DRILL_THRESHOLD;
 }
 
-export const ERROR_PRACTICE_DAYS = 28;
 export const ERROR_PRACTICE_SIZE = 10;
 const ERROR_PRACTICE_TOPICS = 5;
 const ERROR_PRACTICE_PER_TOPIC = 3;
 
 export interface ErrorPracticeInput<Item extends ErrorPracticeCandidate> {
-  readonly errors: readonly { readonly ruleId: string | null; readonly errorType: string }[];
+  /** What to practise, the most important first, with the concepts that train it. */
+  readonly topics: readonly { readonly conceptIds: readonly string[] }[];
   readonly candidates: readonly Item[];
   readonly seenItemIds: ReadonlySet<string>;
   /** Ability per skill id, on the item difficulty scale. */
@@ -41,18 +41,12 @@ export interface ErrorPracticeCandidate {
 export function buildErrorPractice<Item extends ErrorPracticeCandidate>(
   input: ErrorPracticeInput<Item>,
 ): readonly Item[] {
-  const counts = new Map<string, number>();
-  for (const error of input.errors) {
-    const topic = error.ruleId ?? error.errorType;
-    counts.set(topic, (counts.get(topic) ?? 0) + 1);
-  }
   const distance = (item: Item) =>
     Math.abs(item.difficultyB - (input.skillThetas[item.skillId] ?? 0));
-  const byTopic = [...counts]
-    .sort(([topicA, a], [topicB, b]) => b - a || topicA.localeCompare(topicB))
-    .map(([topic]) =>
+  const byTopic = input.topics
+    .map(({ conceptIds }) =>
       input.candidates
-        .filter((item) => item.conceptId === topic)
+        .filter((item) => conceptIds.includes(item.conceptId))
         .sort(
           (a, b) =>
             Number(input.seenItemIds.has(a.id)) - Number(input.seenItemIds.has(b.id)) ||

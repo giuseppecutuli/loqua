@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
+  type CefrLevel,
   nextQuest,
   sessionEncouragement,
   splitPassage,
@@ -28,6 +29,7 @@ export interface SessionSummaryCardProps {
   readonly results: SessionResults;
   readonly total: number;
   readonly exam?: boolean;
+  readonly promotedTo?: CefrLevel | null;
   onAnother(): void;
   onTalk(): void;
   onDone(): void;
@@ -37,6 +39,7 @@ export function SessionSummaryCard({
   results,
   total,
   exam = false,
+  promotedTo = null,
   onAnother,
   onTalk,
   onDone,
@@ -75,6 +78,9 @@ export function SessionSummaryCard({
         <Text style={styles.heroTitle}>{t(exam ? 'exam.done' : 'session.summary.title')}</Text>
         <Text style={styles.score}>{t('session.summary.score', { correct, total: answered })}</Text>
         {exam ? null : <Text style={styles.heroBody}>{t(ENCOURAGEMENT_KEYS[encouragement])}</Text>}
+        {promotedTo ? (
+          <Text style={styles.heroBody}>{t('session.summary.promoted', { level: promotedTo })}</Text>
+        ) : null}
         {gamification ? (
           <View style={styles.heroStats}>
             <Text style={styles.heroStat}>{t('today.xp', { xp: gamification.xpToday })}</Text>

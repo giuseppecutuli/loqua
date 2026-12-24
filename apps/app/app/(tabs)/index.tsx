@@ -2,18 +2,24 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { sessionSizeFor, type SkillDomain } from '@loqua/core';
 import { colors, radii, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { router } from 'expo-router';
-import type { ComponentProps } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
+import { Chip } from '../../src/components/Chip';
+import { NavRow } from '../../src/components/NavRow';
 import { ProgressBar } from '../../src/components/ProgressBar';
 import { Screen } from '../../src/components/Screen';
 import { NotificationBanner } from '../../src/features/notifications/NotificationBanner';
+import { openErrorPractice } from '../../src/features/session/navigation';
 import { useToday } from '../../src/features/today/useToday';
 import { WordsCard } from '../../src/features/words/WordsCard';
 import { GOAL_LABELS, QUEST_LABELS } from '../../src/lib/labels';
 import { useProfile } from '../../src/providers/ProfileProvider';
+
+const LESSON_MINUTES = [5, 10, 20] as const;
+const DEFAULT_MINUTES = 20;
 
 const SKILL_KEYS: Record<SkillDomain, TranslationKey> = {
   grammar: 'progress.skill.grammar',
@@ -27,10 +33,14 @@ const SKILL_KEYS: Record<SkillDomain, TranslationKey> = {
 
 export default function TodayScreen() {
   const { t, profile } = useProfile();
-  const { gamification, planDay, busy, error, start } = useToday();
+  const { gamification, planDay, focusReason, difficulty, busy, error, start } = useToday();
+  const daily = profile?.dailyMinutes ?? DEFAULT_MINUTES;
+  const [chosen, setChosen] = useState<number | null>(null);
+  const minutes = chosen ?? daily;
+  const lengths = [...new Set([...LESSON_MINUTES, daily])].sort((left, right) => left - right);
 
   async function onStart() {
-    if (await start(profile?.dailyMinutes ?? null)) {
+    if (await start(minutes)) {
       router.push('/session');
     }
   }
@@ -49,11 +59,22 @@ export default function TodayScreen() {
               {t('today.focus', { skill: t(SKILL_KEYS[planDay.focusSkill]) })}
             </Text>
             <Text style={styles.heroBody}>
-              {t('today.questions', { count: sessionSizeFor(planDay.minutes) })}
+              {t('today.questions', { count: sessionSizeFor(minutes) })}
             </Text>
+            {focusReason === 'weak' ? (
+              <Text style={styles.heroMuted}>{t('today.reason.weak')}</Text>
+            ) : null}
             <View style={styles.heroMeta}>
-              <Ionicons name="time-outline" size={16} color={colors.primaryContrast} />
-              <Text style={styles.heroBody}>{t('common.minutes', { count: planDay.minutes })}</Text>
+              {lengths.map((count) => (
+                <Chip
+                  key={count}
+                  testID={`today-minutes-${count}`}
+                  label={t('common.minutes', { count })}
+                  onPrimary
+                  selected={count === minutes}
+                  onPress={() => setChosen(count)}
+                />
+              ))}
             </View>
           </>
         ) : (
@@ -90,6 +111,19 @@ export default function TodayScreen() {
             label={t('today.xp', { xp: gamification.xpToday })}
           />
         </View>
+      ) : null}
+
+      {difficulty ? (
+        <NavRow
+          testID="today-difficulty"
+          icon="refresh-outline"
+          title={t('today.difficulty', { topic: difficulty.title ?? '' })}
+          description={t(
+            difficulty.stage === 'practising' ? 'progress.error.practising' : 'today.difficulty.hint',
+            { done: difficulty.correctDays, needed: difficulty.neededDays, count: difficulty.count },
+          )}
+          onPress={openErrorPractice}
+        />
       ) : null}
 
       <WordsCard />
@@ -177,9 +211,9 @@ const styles = StyleSheet.create({
   },
   heroMeta: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    marginBottom: spacing.sm,
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+    marginVertical: spacing.sm,
   },
   stats: {
     flexDirection: 'row',

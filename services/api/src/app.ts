@@ -116,7 +116,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
 
   app.route(
     '/v1/progress',
-    createProgressRoutes({ account: deps.account, assessments: deps.assessments }),
+    createProgressRoutes({ account: deps.account, assessments: deps.assessments, now }),
   );
   app.route(
     '/v1/conversations',

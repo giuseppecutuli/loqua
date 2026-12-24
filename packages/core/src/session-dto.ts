@@ -1,7 +1,18 @@
 import { z } from 'zod';
 
 import { placementFeedbackSchema, placementItemSchema } from './assessment.js';
+import { playbackSchema } from './listening.js';
+import { cefrLevelSchema } from './schemas.js';
 import { SESSION_BLOCK_KINDS } from './session.js';
+
+export const SESSION_KINDS = [
+  'lesson',
+  'review',
+  'conversation',
+  'assessment',
+  'micro',
+  'immersive',
+] as const;
 
 export const sessionStatusSchema = z.enum(['planned', 'in_progress', 'completed', 'abandoned']);
 
@@ -12,6 +23,8 @@ export const sessionItemViewSchema = z.object({
   rationale: z.string().min(1),
   status: z.enum(['pending', 'answered', 'skipped']),
   item: placementItemSchema,
+  /** Listening questions of a lesson: accent and speed that fit the learner. */
+  playback: playbackSchema.optional(),
 });
 
 export const sessionViewSchema = z.object({
@@ -35,6 +48,8 @@ export const productionFeedbackSchema = z.object({
         ruleTitle: z.string().min(1).max(120),
         explanation: z.string().min(1).max(400),
         severity: z.enum(['low', 'medium', 'high']),
+        /** The same words said right; absent when there is no reliable rewrite. */
+        corrected: z.string().min(1).max(400).nullable().optional(),
       }),
     )
     .max(5),
@@ -46,6 +61,8 @@ export const sessionAttemptResponseSchema = z.object({
   session: sessionViewSchema,
   feedback: placementFeedbackSchema,
   production: productionFeedbackSchema.optional(),
+  /** The new level, when this answer closed the lesson that proved it. */
+  promotedTo: cefrLevelSchema.optional(),
 });
 
 export type SessionView = z.infer<typeof sessionViewSchema>;

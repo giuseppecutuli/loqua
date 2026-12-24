@@ -1,13 +1,13 @@
 {
   "promptId": "correction.evaluate",
-  "promptVersion": 5,
+  "promptVersion": 6,
   "input": {
     "targetLang": "en",
     "nativeLang": "it",
     "explanationMode": "target_simple",
     "proficiencyFramework": "CEFR",
     "cefrLevel": "B1",
-    "learnerText": "I have went to the store yesterday.",
+    "learnerText": "I have went to the store yesterday. I bought some bread.",
     "rules": [
       {
         "id": "en.gram.tense.present_perfect",
@@ -21,11 +21,14 @@
         "id": "en.gram.tense.past_simple",
         "title": "Past simple"
       }
+    ],
+    "recurringRuleIds": [
+      "en.gram.tense.present_perfect_vs_past_simple"
     ]
   },
   "responses": [
     {
-      "text": "{\"corrections\":[{\"span\":\"have went\",\"errorType\":\"tense\",\"ruleId\":\"en.gram.tense.present_perfect_vs_past_simple\",\"severity\":\"medium\",\"confidence\":0.95,\"explanation\":\"Use the simple past with a finished time like yesterday.\"}],\"natural\":\"I went to the store yesterday.\"}",
+      "text": "{\"corrections\":[{\"span\":\"have went\",\"errorType\":\"tense\",\"ruleId\":\"en.gram.tense.present_perfect_vs_past_simple\",\"severity\":\"medium\",\"confidence\":0.95,\"explanation\":\"Use the simple past with a finished time like yesterday.\",\"corrected\":\"went\"}],\"natural\":\"I went to the store yesterday and bought some bread.\",\"demonstrated\":[{\"span\":\"I bought\",\"ruleId\":\"en.gram.tense.past_simple\"}]}",
       "tokensIn": 120,
       "tokensOut": 48
     }

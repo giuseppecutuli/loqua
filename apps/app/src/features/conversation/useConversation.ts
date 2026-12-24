@@ -12,6 +12,7 @@ import {
   fetchConversation,
   fetchConversationReport,
   fetchStreamSession,
+  saveConversationConfidence,
   sendConversationTurn,
   sendConversationVoice,
 } from './api';
@@ -35,10 +36,12 @@ export interface ConversationController {
   readonly partialTranscript: string | null;
   readonly streaming: boolean;
   /** Resolves to false when the turn was not delivered. */
-  send(text: string): Promise<boolean>;
+  send(text: string, spoken?: boolean): Promise<boolean>;
   sendVoice(audioBase64: string, durationSec: number): Promise<void>;
   sendVoiceStreaming(): Promise<boolean>;
   stopVoiceStreaming(): void;
+  readonly confidence: number | null;
+  rate(confidence: number): Promise<void>;
   loadReport(): Promise<void>;
   end(): Promise<void>;
   reload(): void;
@@ -52,6 +55,7 @@ export function useConversation(id: string | null): ConversationController {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [report, setReport] = useState<ConversationReport | null>(null);
+  const [confidence, setConfidence] = useState<number | null>(null);
   const [partialTranscript, setPartialTranscript] = useState<string | null>(null);
   const [streaming, setStreaming] = useState(false);
   const captureRef = useRef<StreamingCapture | null>(null);
@@ -68,7 +72,8 @@ export function useConversation(id: string | null): ConversationController {
     try {
       const next = await fetchConversation(id);
       setConversation(next);
-      setDone(next.status === 'completed');
+      setConfidence(next.confidence ?? null);
+      setDone(next.status === 'completed' || next.status === 'abandoned');
     } catch {
       setError(true);
     } finally {
@@ -81,12 +86,12 @@ export function useConversation(id: string | null): ConversationController {
   }, [load]);
 
   const send = useCallback(
-    async (text: string): Promise<boolean> => {
+    async (text: string, spoken = false): Promise<boolean> => {
       if (!conversation || busy || done || text.trim().length === 0) return false;
       setBusy(true);
       setError(false);
       try {
-        const reply = await sendConversationTurn(conversation.id, text);
+        const reply = await sendConversationTurn(conversation.id, text, spoken);
         setConversation(reply.session);
         setHint(reply.hint);
         setDone(reply.done);
@@ -211,7 +216,7 @@ export function useConversation(id: string | null): ConversationController {
       if (activeSocket.readyState === WebSocket.OPEN) activeSocket.send(STREAMING_TERMINATE);
       setPartialTranscript(transcript);
       transcribed = true;
-      const reply = await sendConversationTurn(conversation.id, transcript);
+      const reply = await sendConversationTurn(conversation.id, transcript, true);
       setConversation(reply.session);
       setHint(reply.hint);
       setDone(reply.done);
@@ -249,6 +254,20 @@ export function useConversation(id: string | null): ConversationController {
     }
   }, [busy, conversation, done]);
 
+  const rate = useCallback(
+    async (value: number) => {
+      if (!conversation) return;
+      setConfidence(value);
+      try {
+        await saveConversationConfidence(conversation.id, value);
+      } catch {
+        setConfidence(null);
+        setError(true);
+      }
+    },
+    [conversation],
+  );
+
   const loadReport = useCallback(async () => {
     if (!conversation) return;
     try {
@@ -282,6 +301,8 @@ export function useConversation(id: string | null): ConversationController {
     done,
     partialTranscript,
     streaming,
+    confidence,
+    rate,
     loadReport,
     send,
     sendVoice,

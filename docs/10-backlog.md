@@ -68,7 +68,7 @@ Estimate: **S** ≤ 1 day, **M** 2-3 days, **L** 1 week, **XL** > 1 week.
 | E3-03 | IT->EN error taxonomy                                            | M    | M    | E3-02   | done |
 | E3-04 | Batch item generator + validation                                | M    | L    | E3-01   | done |
 | E3-05 | Two-week planner with deterministic validation                   | M    | L    | E3-01   | done |
-| E3-06 | Incremental plan patch from recurring errors                     | M    | M    | E3-03   | open |
+| E3-06 | Lesson choice from recurring errors and conversations (ADR-032)  | M    | M    | E3-03   | done |
 | E3-07 | Item bank: professional scenarios                                | S    | L    | E3-04   | done |
 | E3-08 | Item bank: everyday life and small talk                          | S    | L    | E3-04   | done |
 | E3-09 | Downloadable/updatable content packs                             | C    | M    | E3-04   | partial (server-side packs only) |

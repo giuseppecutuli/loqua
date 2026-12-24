@@ -22,6 +22,13 @@ export const conversationTurnSchema = z.object({
   content: z.string().min(1).max(2000),
 });
 
+/** What the tutor should know about this learner; names of rules and single words, no free text. */
+export const conversationLearnerSchema = z.object({
+  level: cefrLevelSchema,
+  difficulties: z.array(z.string().min(1).max(120)).max(3),
+  wordsToReuse: z.array(z.string().min(1).max(60)).max(5),
+});
+
 export const conversationTurnInputSchema = z.object({
   targetLang: z.string().min(2),
   nativeLang: z.string().min(2),
@@ -29,6 +36,7 @@ export const conversationTurnInputSchema = z.object({
   proficiencyFramework: z.string().min(1),
   level: cefrLevelSchema,
   scenario: conversationScenarioSchema,
+  learner: conversationLearnerSchema.optional(),
   recentTurns: z.array(conversationTurnSchema).max(MAX_CONTEXT_TURNS),
   olderSummary: z.string().max(1200).nullable().optional(),
   learnerMessage: z.string().min(1).max(2000),
@@ -40,13 +48,14 @@ export const conversationTurnOutputSchema = z.object({
 });
 
 export type ConversationScenario = z.infer<typeof conversationScenarioSchema>;
+export type ConversationLearner = z.infer<typeof conversationLearnerSchema>;
 export type ConversationTurn = z.infer<typeof conversationTurnSchema>;
 export type ConversationTurnInput = z.infer<typeof conversationTurnInputSchema>;
 export type ConversationTurnOutput = z.infer<typeof conversationTurnOutputSchema>;
 
 export const conversationTurnPrompt: PromptSpec<ConversationTurnInput, ConversationTurnOutput> = {
   id: 'conversation.turn',
-  version: 3,
+  version: 4,
   modelTier: 'fast',
   temperature: 0.6,
   maxOutputTokens: 500,
@@ -58,6 +67,9 @@ export const conversationTurnPrompt: PromptSpec<ConversationTurnInput, Conversat
     'Stay in the scenario and play the tutor role; keep the learner in their own role.',
     'The scenario setting and goal are addressed to the learner: "you" and "your" there mean the learner, never you.',
     'Ask exactly one question at a time to keep the conversation moving.',
+    'learner describes the person you talk to: speak at learner.level, or just above it when level is higher.',
+    'When it fits the scene, ask questions whose natural answer needs one of learner.difficulties, and use one of learner.wordsToReuse. Never force them, and never mention these lists or the level.',
+    'When the last learner line contains a mistake, use the right form naturally in your reply if it fits, without pointing it out.',
     'Never switch to the learner native language, even if the learner writes in it.',
     'Do not give full corrections or grammar explanations in the turn; corrections are handled post-hoc.',
     'You may include an optional short hint in simple target language when the learner seems stuck.',
@@ -82,6 +94,7 @@ export const conversationTurnPrompt: PromptSpec<ConversationTurnInput, Conversat
         level: input.level,
       })}</language_context>`,
       `<scenario>${JSON.stringify(input.scenario)}</scenario>`,
+      ...(input.learner ? [`<learner>${JSON.stringify(input.learner)}</learner>`] : []),
       ...(input.olderSummary
         ? [`<older_context>${input.olderSummary}</older_context>`]
         : []),
