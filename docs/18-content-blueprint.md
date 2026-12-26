@@ -164,8 +164,8 @@ low-stakes.
 
 The 60 core scenarios below are vertical slices (tasks + language focus). Conversation roleplay
 also draws on a generated bank of ~3,000 situations (A1 500, A2 650, B1 750, B2 600, C1 500)
-over 12 topics and 64 domains, generated offline with
-`pnpm scenario:batch`, validated, deduplicated and spot-checked before approval.
+over 12 topics and 64 domains, generated offline in 2026, validated, deduplicated and
+spot-checked before approval. New ones are written by the coding agent (ADR-033).
 The Talk tab never lists the whole bank: it shows ~12 daily suggestions fitted to the learner
 and a level/topic browser with paging.
 

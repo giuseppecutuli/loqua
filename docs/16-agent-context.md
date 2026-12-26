@@ -24,7 +24,7 @@ Authoritative details live in `docs/` and `AGENTS.md`.
 - Progress tab reads `GET /v1/progress`: overall level, per-skill theta/confidence/mastery,
   recent level events and placement priorities. No offline cache.
 - M2 content foundation: 76-concept knowledge graph, 28 can-dos, 33 rule-bank entries, and
-  the item bank (3,684 items by the end of 2026, 310 of them speaking or writing). `pnpm content:coverage:strict` and
+  the item bank (3,884 items by the end of 2026, 310 of them speaking or writing). `pnpm content:coverage:strict` and
   `pnpm content:review` are gates.
 - M3 foundation: sessions/session_items/attempts/error_events/saved_phrases/srs_cards/srs_reviews,
   FSRS-7 wrapper, deterministic 40/30/30 session planner, attempt updates, and a Today -> session
@@ -121,6 +121,8 @@ spoiler-free, with taste feedback.
 - ADR-017: A1-C1, test-out, promotion, remediation without demotion.
 - ADR-018: adaptive content, foundation-first, generation only on trigger.
 - ADR-020: DeepSeek-first cheap text routing; Gemini/OpenAI optional.
+- ADR-033: DeepSeek is for the app at runtime only; the coding agent writes and reviews shared
+  content. Theory lessons in `packages/content/theory`, exercise layout from `describeExercise`.
 - ADR-026: production is serverless; ADR-021 (Docker) is for local development.
 - Language is data (`target_lang`, `native_lang`, `ui_locale`, `explanation_mode`).
 - RLS on every user table; `users.id = auth.uid()`.
@@ -152,7 +154,7 @@ pnpm eval / eval:recorded / eval:media
 pnpm ops:events / ops:latency / ops:dashboard / ops:retention
 pnpm placement:timing
 pnpm content:promote
-pnpm content:batch plan|generate|review|approve|reject
+pnpm content:batch plan|review|approve|reject
 pnpm smoke:account / smoke:speaking:live / smoke:speaking:web / smoke:supabase / smoke:e2e / smoke:ai
 node tools/verify/verify.mjs --level=fast|core|full
 ```

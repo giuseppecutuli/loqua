@@ -46,7 +46,7 @@ packages/core       pure domain logic + Vitest tests (includes recommendation ra
 packages/db/postgres canonical Drizzle schema, migrations, repositories
 packages/ai         gateway, prompt registry, schemas, cost/token logging
 packages/ui         Tamagui wrappers + design tokens + i18n catalogs
-packages/content    item bank, media catalog, CEFR descriptors, rule-bank, glossary, translations, essential words
+packages/content    item bank, media catalog, CEFR descriptors, rule-bank, glossary, translations, theory lessons, essential words
 supabase/migrations Postgres migrations + RLS policies
 services/api        Hono API: user data, placement, AI gateway, export/delete (JWT-gated);
                     runs as the Supabase Edge Function `api` in production (ADR-026)
@@ -105,11 +105,10 @@ pnpm seed:demo             # local demo learner with history (--reset, --android
 pnpm content:coverage      # baseline item/level/skill coverage
 pnpm content:coverage:target # beta coverage gap report
 pnpm content:review           # 10% approved-item review sample
-pnpm content:audit            # offline AI review of the item bank (item.review); needs a key
 pnpm content:pack --apply=<manifest.json> | --rollback=<code> --to=<version>
 pnpm content:promote  # list/approve/reject pending generated items
-pnpm content:batch plan|generate|review|approve|reject # offline exercise.generate batches
-pnpm scenario:batch plan|generate|sample|approve|reject # offline conversation scenarios
+pnpm content:batch plan|review|approve|reject # coverage gaps and pending batches
+pnpm scenario:batch plan|sample|approve|reject # conversation scenarios
 pnpm placement:timing # placement duration model + measured p50/p95
 pnpm ops:latency     # conversation p95 gate
 pnpm ops:dashboard   # event/media/cost/latency snapshot
@@ -236,6 +235,10 @@ production, widening RLS, or adding a third-party service/telemetry.
 
 ## AI rules
 
+- DeepSeek works **only inside the app**, at runtime: tutor, corrections, evaluation, remediation,
+  private items for one learner, media guides. The coding agent writes and reviews the shared content
+  itself (exercises, translations, scenarios, theory): never call a provider for it, and do not run
+  the `generate` step of `content:batch` or `scenario:batch` (ADR-033).
 - Default text provider is DeepSeek (`deepseek-flash`, thinking only on the `reason` tier) for cost; Gemini
   and OpenAI are optional fallbacks. Keep the price table in `packages/ai/src/cost.ts`.
 - Every prompt lives in `docs/prompts/<id>.md` and `packages/ai/prompts/<id>.ts` with
@@ -248,7 +251,7 @@ production, widening RLS, or adding a third-party service/telemetry.
 - AI calls run in a JWT-gated Hono API; provider keys never reach the client.
 - Prompts receive `targetLang`, `nativeLang`, `explanationMode`, and (where relevant)
   `proficiencyFramework`; the system prompt must not name a specific language.
-- Pre-generate the foundation item bank in offline batches. On-demand generation is allowed
+- The foundation bank is written ahead by the coding agent, never live. On-demand generation is allowed
   only through `content.generate`, with a typed spec, validation, dedupe, cache, and caps.
   Real-time calls are reserved for conversation, correction, evaluation, remediation, and
   media guides.

@@ -51,7 +51,7 @@ packages/db/postgres      canonical Drizzle schema, migrations, repositories
 packages/ai               provider gateway, prompts, Zod schemas, cache, cost log
 packages/ui               Tamagui wrappers, design tokens, i18n catalogs
 packages/content          item bank, media catalog, CEFR descriptors, rule-bank, scenarios,
-                          learner glossary and item translations
+                          learner glossary, item translations and theory lessons
 supabase/migrations       Postgres migrations + RLS policies
 services/api              Hono API: AI gateway, export/delete, admin jobs (JWT-gated)
 services/api/src/services feature services: placement, session, notifications, events; no Hono

@@ -69,16 +69,25 @@ ContentPlanner -> foundation/cache -> if no fit -> ContentRequest
 - No free-text PII in specs; use typed interests/context.
 - Per-session/day caps; deterministic fallback on cap/timeout.
 
-### 2.2 Offline batch generation (foundation bank)
+### 2.2 Shared content is written by the coding agent
 
-`pnpm content:batch` grows the foundation bank towards the beta targets (practice 2400,
-assessment 600) with `exercise.generate`:
+The coding agent writes and reviews exercises, translations, scenarios and theory itself, and the
+maintainer spot-checks them (ADR-033). DeepSeek is for the app at runtime only. For every change:
+
+- read the exercise as the learner sees it: one sentence to work on, one thing to do, one right
+  answer, and a situation that makes sense; a typed gap names the verb in brackets when several fit;
+- correct an existing item in `packages/content/src/bank/revisions.json` (prompt, options, accepted
+  answers, explanation, recording) and its translation in `translations/<pair>.json`;
+- write theory in `packages/content/theory/<pair>.json`: one lesson for each group of concepts and
+  rules, with the rule, how it works, examples, typical mistakes and the comparison with the
+  learner's language. A new rule or grammar concept without a lesson fails the tests;
+- run `npx vitest run packages/content`.
+
+`pnpm content:batch` still shows what is missing and handles batches made before this rule:
 
 - `plan [--purpose=] [--level=] [--skill=] [--batches=20] [--per-concept=1]`: dry run. Fills each
   level's share of the target, emptiest concepts first, and prints calls, items and estimated cost.
-- `generate [same filters] [--max-usd=0.50]`: live DeepSeek through the gateway, with a hard cost
-  cap. It writes `packages/content/generated/<batch>.json` with every item `pending` and logs
-  the reason for each rejected draft.
+- `generate`: calls DeepSeek; no longer used for the shared bank.
 - `review [--batch=]`: prints pending items (prompt, options, answer, explanation).
 - `approve|reject --batch=<id> (--ids=a,b | --all)`: records the decision in the batch file and
   regenerates `packages/content/src/bank/generated.ts`. Then run `pnpm seed:content`.
