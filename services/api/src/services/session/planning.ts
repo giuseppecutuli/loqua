@@ -1,4 +1,4 @@
-import { lockedConceptIds, skillIdFor } from '@loqua/content';
+import { conceptsForTopic, lockedConceptIds, skillIdFor } from '@loqua/content';
 import {
   CEFR_THETA_CENTERS,
   SKILL_CHECK_SE,
@@ -17,6 +17,7 @@ import {
   type AssessmentItem,
   type CefrLevel,
   type ConsentRecord,
+  type ErrorPracticeInput,
   type ExamLevel,
   type ItemSummary,
   type LearnerProfile,
@@ -265,22 +266,52 @@ export async function startErrorPractice(
   profile: LearnerProfile,
   consents: readonly ConsentRecord[],
 ): Promise<ErrorPracticeResult> {
-  const active = await deps.sessions.findActiveSession(userId, profile.id);
-  if (active?.kind === 'micro') {
-    return { ok: true, loaded: await resumeSession(deps, userId, active) };
+  const active = await deps.sessions.findActiveSession(userId, profile.id, true);
+  const unfinished = active ? await resumeSession(deps, userId, active) : null;
+  if (unfinished?.items.every((item) => item.rationaleCode !== 'topic_practice')) {
+    return { ok: true, loaded: unfinished };
   }
   const topics = (await loadErrorTopics(deps, userId, profile.timezone)).filter(
     (topic) => topic.stage !== 'overcome',
   );
   if (topics.length === 0) return { ok: false, reason: 'no_errors' };
 
+  return createPractice(deps, userId, profile, consents, 'error_drill', {
+    topics: practiceTopics(topics),
+  });
+}
+
+const TOPIC_PRACTICE_SIZE = 8;
+
+/** Exercises on the topics of a theory lesson, whether or not the learner got them wrong. */
+export async function startTopicPractice(
+  deps: SessionDeps,
+  userId: string,
+  profile: LearnerProfile,
+  consents: readonly ConsentRecord[],
+  topics: readonly string[],
+): Promise<ErrorPracticeResult> {
+  return createPractice(deps, userId, profile, consents, 'topic_practice', {
+    topics: [{ conceptIds: topics.flatMap(conceptsForTopic) }],
+    perTopic: TOPIC_PRACTICE_SIZE,
+  });
+}
+
+async function createPractice(
+  deps: SessionDeps,
+  userId: string,
+  profile: LearnerProfile,
+  consents: readonly ConsentRecord[],
+  rationale: 'error_drill' | 'topic_practice',
+  practice: Pick<ErrorPracticeInput<ItemSummary>, 'topics' | 'perTopic'>,
+): Promise<ErrorPracticeResult> {
   const bank = await deps.assessments.listItemSummaries(userId, profile.targetLang);
   const [skillStates, seenItemIds] = await Promise.all([
     loadSkillStates(deps, userId, bank),
     deps.sessions.listAttemptedItemIds(userId),
   ]);
   const chosen = buildErrorPractice({
-    topics: practiceTopics(topics),
+    ...practice,
     candidates: bank.filter((item) => canServeItem(item, consents, deps.ai !== undefined)),
     seenItemIds: new Set(seenItemIds),
     skillThetas: thetasOf(skillStates),
@@ -292,7 +323,7 @@ export async function startErrorPractice(
     chosen.map((item) => ({
       itemId: item.id,
       block: 'review',
-      rationale: 'error_drill',
+      rationale,
       sourceType: 'foundation',
     })),
   );

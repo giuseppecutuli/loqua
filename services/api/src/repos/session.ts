@@ -59,7 +59,11 @@ export class InMemorySessionRepository implements SessionStore {
     this.sessions.set(record.id, record);
   }
 
-  async findActiveSession(userId: string, profileId: string): Promise<SessionRecord | null> {
+  async findActiveSession(
+    userId: string,
+    profileId: string,
+    practice = false,
+  ): Promise<SessionRecord | null> {
     const matches = [...this.sessions.values()]
       .filter(
         (session) =>
@@ -67,6 +71,7 @@ export class InMemorySessionRepository implements SessionStore {
           session.profileId === profileId &&
           session.kind !== 'conversation' &&
           session.kind !== 'assessment' &&
+          (session.kind === 'micro') === practice &&
           (session.status === 'planned' || session.status === 'in_progress') &&
           session.deletedAt === null,
       )
