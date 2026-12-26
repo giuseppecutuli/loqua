@@ -16,7 +16,7 @@ export default function TalkScreen() {
   const { t } = useProfile();
   const talk = useTalk();
   return (
-    <Screen title={t('talk.title')} subtitle={t('talk.subtitle')}>
+    <Screen title={t('screen.talk')} subtitle={t('talk.subtitle')}>
       <Section title={t('talk.forYou')} hint={t('talk.forYouHint')}>
         <ScenarioList talk={talk} firstShown={SUGGESTIONS_SHOWN} />
       </Section>

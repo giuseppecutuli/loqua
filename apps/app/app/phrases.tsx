@@ -23,7 +23,9 @@ export default function PhrasesScreen() {
 
   return (
     <Screen
-      title={t('phrases.title')}
+      title={t(
+        exercise ? 'screen.phrases' : practice.status === 'done' ? 'screen.done' : 'phrases.title',
+      )}
       revealEnd={review !== null}
       close={{ label: t('phrases.close'), onPress: leave }}
     >

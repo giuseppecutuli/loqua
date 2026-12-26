@@ -7,6 +7,8 @@ import { Card } from '../../components/Card';
 import { TypedAnswer } from '../../components/TypedAnswer';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { SentenceBox } from '../exercise/SentenceBox';
+import { Instruction } from '../exercise/TaskInstruction';
 
 export interface PhraseExerciseCardProps {
   readonly exercise: PhraseExercise;
@@ -23,8 +25,8 @@ export function PhraseExerciseCard(props: PhraseExerciseCardProps) {
   const listen = () => speakText(exercise.text, profile?.targetLang ?? '');
   return (
     <Card testID="phrase-exercise">
-      <Text style={styles.question}>{t('phrases.question')}</Text>
-      <Text style={styles.sentence}>{review ? exercise.text : exercise.sentence}</Text>
+      <Instruction icon="create-outline" label={t('phrases.question')} />
+      <SentenceBox sentence={exercise.sentence} filled={review?.answer ?? null} />
       <Button label={t('item.listen')} variant="secondary" onPress={listen} />
       <TypedAnswer
         testID="phrase-input"
@@ -58,13 +60,6 @@ const body = {
 } as const;
 
 const styles = StyleSheet.create({
-  question: { ...body, color: colors.textMuted },
-  sentence: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-  },
   feedback: { gap: spacing.sm },
   correct: { ...body, color: colors.success, fontWeight: '700' },
   wrong: { ...body, color: colors.danger, fontWeight: '700' },

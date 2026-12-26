@@ -71,7 +71,13 @@ export default function ProgressScreen() {
   }
 
   return (
-    <Screen title={t('progress.title')}>
+    <Screen
+      title={
+        progress.overallLevel
+          ? t('screen.progress', { level: progress.overallLevel })
+          : t('progress.title')
+      }
+    >
       <ProgressOverviewCard progress={progress} />
       {insights ? <WeekSummaryCard insights={insights} /> : null}
       {history}

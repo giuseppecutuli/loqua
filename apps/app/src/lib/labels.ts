@@ -18,6 +18,17 @@ export const GOAL_LABELS: Record<Goal, TranslationKey> = {
   exam: 'onboarding.goal.exam',
 };
 
+/** What the learner is doing now, as the title of the screen. It never gives the answer away. */
+export const SKILL_TITLES: Record<SkillDomain, TranslationKey> = {
+  grammar: 'screen.skill.grammar',
+  vocabulary: 'screen.skill.vocabulary',
+  listening: 'screen.skill.listening',
+  speaking: 'screen.skill.speaking',
+  reading: 'screen.skill.reading',
+  writing: 'screen.skill.writing',
+  pragmatics: 'screen.skill.pragmatics',
+};
+
 export const SKILL_LABELS: Record<SkillDomain, TranslationKey> = {
   grammar: 'progress.skill.grammar',
   vocabulary: 'progress.skill.vocabulary',

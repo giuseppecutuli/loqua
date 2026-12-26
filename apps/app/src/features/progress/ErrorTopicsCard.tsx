@@ -1,4 +1,4 @@
-import type { ErrorStage, ErrorTopic } from '@loqua/core';
+import { lessonForTopic, type ErrorStage, type ErrorTopic } from '@loqua/core';
 import { colors, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -6,6 +6,8 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useProfile } from '../../providers/ProfileProvider';
 import { openErrorPractice } from '../session/navigation';
+import { TheoryLink } from '../theory/TheoryLink';
+import { useTheory } from '../theory/useTheory';
 
 const STAGE_LABELS: Record<ErrorStage, TranslationKey> = {
   open: 'progress.error.open',
@@ -19,6 +21,7 @@ export interface ErrorTopicsCardProps {
 
 export function ErrorTopicsCard({ topics }: ErrorTopicsCardProps) {
   const { t } = useProfile();
+  const lessons = useTheory() ?? [];
 
   return (
     <Card>
@@ -29,7 +32,11 @@ export function ErrorTopicsCard({ topics }: ErrorTopicsCardProps) {
         topics.map((entry) => (
           <View key={entry.topic} style={styles.row}>
             <View style={styles.header}>
-              <Text style={styles.label}>{entry.title ?? t('progress.error.unknownType')}</Text>
+              <Text style={styles.label}>
+                {lessonForTopic(lessons, entry.topic)?.title ??
+                  entry.title ??
+                  t('progress.error.unknownType')}
+              </Text>
               <Text style={styles.count}>{t('progress.error.count', { count: entry.count })}</Text>
             </View>
             <Text style={styles.meta}>
@@ -39,6 +46,7 @@ export function ErrorTopicsCard({ topics }: ErrorTopicsCardProps) {
                 date: t.formatDate(new Date(entry.lastErrorAt), { day: 'numeric', month: 'short' }),
               })}
             </Text>
+            {entry.stage === 'overcome' ? null : <TheoryLink topic={entry.topic} />}
           </View>
         ))
       )}

@@ -20,6 +20,7 @@ import {
 } from './api';
 
 export interface MissedItem {
+  readonly conceptId: string;
   readonly prompt: string;
   readonly answer: string;
   readonly explanation: string;
@@ -55,14 +56,21 @@ export interface SessionController {
   reload(): void;
 }
 
+/** `topics` is a comma-separated list, as it travels in the address; null is the errors. */
+export interface SessionPractice {
+  readonly topics: string | null;
+}
+
 /**
  * With `examLevel` it runs a mock exam: every answer moves straight on, without feedback.
- * With `errorPractice` the questions are about the learner's recent errors.
+ * With `practice` the questions are about the learner's recent errors, or about some topics.
  */
 export function useSession(
   examLevel: ExamLevel | null = null,
-  errorPractice = false,
+  practice: SessionPractice | null = null,
 ): SessionController {
+  const practising = practice !== null;
+  const topics = practice?.topics ?? null;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [session, setSession] = useState<SessionView | null>(null);
@@ -92,8 +100,8 @@ export function useSession(
       setSession(
         await (examLevel
           ? startExam(examLevel)
-          : errorPractice
-            ? startErrorPractice()
+          : practising
+            ? startErrorPractice(topics?.split(','))
             : startSession()),
       );
     } catch (caught) {
@@ -102,7 +110,7 @@ export function useSession(
     } finally {
       setLoading(false);
     }
-  }, [errorPractice, examLevel]);
+  }, [examLevel, practising, topics]);
 
   useEffect(() => {
     void load();
@@ -150,6 +158,7 @@ export function useSession(
             : [
                 ...previous.missed,
                 {
+                  conceptId: current.item.conceptId,
                   prompt: current.item.prompt,
                   answer: answerText,
                   explanation: result.explanation,

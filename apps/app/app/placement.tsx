@@ -10,6 +10,7 @@ import { PlacementSpeakingCard } from '../src/features/placement/PlacementSpeaki
 import { PlacementResultCard } from '../src/features/placement/PlacementResultCard';
 import { PlacementWritingCard } from '../src/features/placement/PlacementWritingCard';
 import { usePlacement } from '../src/features/placement/usePlacement';
+import { SKILL_TITLES } from '../src/lib/labels';
 import { useProfile } from '../src/providers/ProfileProvider';
 
 export default function PlacementScreen() {
@@ -64,7 +65,7 @@ export default function PlacementScreen() {
 
   if (placement.session.stage === 'writing' && placement.session.writingTask) {
     return (
-      <Screen title={t('placement.title')} subtitle={t('placement.subtitle')}>
+      <Screen title={t(SKILL_TITLES.writing)} subtitle={t('placement.title')}>
         <PlacementWritingCard
           task={placement.session.writingTask}
           busy={placement.busy}
@@ -78,7 +79,7 @@ export default function PlacementScreen() {
 
   if (placement.session.stage === 'speaking' && placement.session.speakingTask) {
     return (
-      <Screen title={t('placement.title')} subtitle={t('placement.subtitle')}>
+      <Screen title={t(SKILL_TITLES.speaking)} subtitle={t('placement.title')}>
         <PlacementSpeakingCard
           task={placement.session.speakingTask}
           busy={placement.busy}
@@ -104,8 +105,8 @@ export default function PlacementScreen() {
 
   return (
     <Screen
-      title={t('placement.title')}
-      subtitle={t('placement.subtitle')}
+      title={t(SKILL_TITLES[placement.session.item.skill])}
+      subtitle={t('placement.title')}
       revealEnd={placement.feedback !== null}
     >
       <PlacementQuestionCard

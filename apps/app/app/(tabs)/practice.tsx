@@ -17,7 +17,7 @@ export default function PracticeScreen() {
   const current = useStartedTitles()[0];
 
   return (
-    <Screen title={t('practice.title')} subtitle={t('practice.subtitle')}>
+    <Screen title={t('screen.practice')} subtitle={t('practice.subtitle')}>
       <Section title={t('practice.group.exercises')}>
         <NavRow
           testID="errors-start"
@@ -25,6 +25,13 @@ export default function PracticeScreen() {
           title={t('errorPractice.title')}
           description={t('errorPractice.intro')}
           onPress={openErrorPractice}
+        />
+        <NavRow
+          testID="practice-theory"
+          icon="bulb-outline"
+          title={t('theory.title')}
+          description={t('theory.about')}
+          onPress={() => router.push('/theory')}
         />
         <NavRow
           testID="practice-phrases"

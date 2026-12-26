@@ -13,13 +13,14 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { IconButton } from '../../components/IconButton';
-import { LookupText, type WordLookup } from '../../components/PromptText';
-import { SKILL_LABELS } from '../../lib/labels';
+import type { WordLookup } from '../../components/LookupText';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { ExerciseTaskView } from '../exercise/ExerciseTaskView';
 import { TappableText } from '../glossary/TappableText';
 import { ConversationVoiceButton } from '../conversation/ConversationVoiceButton';
 import type { SessionAnswer } from './api';
+import { TheoryLink } from '../theory/TheoryLink';
 import { ExerciseHeader } from './ExerciseHeader';
 
 /** From here up the task was mostly done: the tone is "nearly", not "wrong". */
@@ -36,6 +37,8 @@ export interface ProductionExerciseCardProps {
   readonly errorCode: string | null;
   readonly phraseSaved: boolean;
   readonly hints?: ReactNode;
+  readonly translation?: string | null;
+  readonly theory?: ReactNode;
   readonly lookup?: WordLookup;
   onChoose(answer: SessionAnswer): void;
   onSkip(): void;
@@ -76,11 +79,8 @@ export function ProductionExerciseCard(props: ProductionExerciseCardProps) {
 
   return (
     <Card>
-      <ExerciseHeader eyebrow={props.eyebrow} progress={props.progress} />
-      <Text style={styles.skill}>
-        {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
-      </Text>
-      <LookupText text={item.prompt} style={styles.question} lookup={props.lookup} />
+      <ExerciseHeader eyebrow={props.eyebrow} level={item.cefrLevel} progress={props.progress} />
+      <ExerciseTaskView item={item} translation={props.translation} lookup={props.lookup} />
 
       {feedback && production ? (
         <ProductionResult
@@ -88,6 +88,7 @@ export function ProductionExerciseCard(props: ProductionExerciseCardProps) {
           production={production}
           phraseSaved={props.phraseSaved}
           language={item.targetLang}
+          theory={props.theory}
           onSavePhrase={props.onSavePhrase}
           onAdvance={props.onAdvance}
         />
@@ -144,6 +145,7 @@ interface ProductionResultProps {
   readonly production: ProductionFeedback;
   readonly phraseSaved: boolean;
   readonly language: string;
+  readonly theory?: ReactNode;
   onSavePhrase(text: string): void;
   onAdvance(): void;
 }
@@ -153,6 +155,7 @@ function ProductionResult({
   production,
   phraseSaved,
   language,
+  theory,
   onSavePhrase,
   onAdvance,
 }: ProductionResultProps) {
@@ -191,6 +194,7 @@ function ProductionResult({
               <Text style={styles.strike}>{correction.span}</Text>
               <Text style={styles.body}>{correction.explanation}</Text>
               <Text style={styles.meta}>{correction.ruleTitle}</Text>
+              <TheoryLink topic={correction.ruleId} readOnly />
             </View>
           ))}
         </View>
@@ -216,6 +220,7 @@ function ProductionResult({
         />
       ) : null}
 
+      {theory}
       <Button label={t('placement.next')} onPress={onAdvance} />
     </View>
   );
@@ -258,19 +263,6 @@ function PhraseRow({ title, text, language, saved, muted = false, onSave }: Phra
 }
 
 const styles = StyleSheet.create({
-  skill: {
-    color: colors.primary,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  question: {
-    color: colors.text,
-    fontSize: typography.subtitle.fontSize,
-    lineHeight: typography.subtitle.lineHeight,
-    fontWeight: typography.subtitle.fontWeight,
-  },
   answer: { gap: spacing.sm, marginTop: spacing.sm },
   hint: {
     color: colors.textMuted,

@@ -24,9 +24,15 @@ export default function WordsScreen() {
   useEffect(() => stopSpeaking, []);
 
   const left = t('words.left', { count: practice.remaining });
+  const title =
+    practice.status === 'done'
+      ? t('screen.words.done', { count: practice.practised })
+      : practice.status === 'practice' && step
+        ? t(step.kind === 'meet' ? 'screen.words.meet' : 'screen.words.practice')
+        : t('words.title');
   return (
     <Screen
-      title={t('words.title')}
+      title={title}
       revealEnd={answer !== null}
       close={{ label: t('words.close'), onPress: leave }}
     >

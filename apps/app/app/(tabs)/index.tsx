@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { sessionSizeFor, type SkillDomain } from '@loqua/core';
+import { lessonForTopic, sessionSizeFor, type SkillDomain } from '@loqua/core';
 import { colors, radii, spacing, typography, type TranslationKey } from '@loqua/ui';
 import { router } from 'expo-router';
 import { useState, type ComponentProps } from 'react';
@@ -13,6 +13,8 @@ import { ProgressBar } from '../../src/components/ProgressBar';
 import { Screen } from '../../src/components/Screen';
 import { NotificationBanner } from '../../src/features/notifications/NotificationBanner';
 import { openErrorPractice } from '../../src/features/session/navigation';
+import { openTheoryLesson } from '../../src/features/theory/navigation';
+import { useTheory } from '../../src/features/theory/useTheory';
 import { useToday } from '../../src/features/today/useToday';
 import { WordsCard } from '../../src/features/words/WordsCard';
 import { GOAL_LABELS, QUEST_LABELS } from '../../src/lib/labels';
@@ -31,9 +33,15 @@ const SKILL_KEYS: Record<SkillDomain, TranslationKey> = {
   pragmatics: 'progress.skill.pragmatics',
 };
 
+function greeting(hour: number): TranslationKey {
+  if (hour >= 5 && hour < 13) return 'screen.morning';
+  return hour >= 13 && hour < 18 ? 'screen.afternoon' : 'screen.evening';
+}
+
 export default function TodayScreen() {
   const { t, profile } = useProfile();
   const { gamification, planDay, focusReason, difficulty, busy, error, start } = useToday();
+  const lesson = lessonForTopic(useTheory() ?? [], difficulty?.topic ?? '');
   const daily = profile?.dailyMinutes ?? DEFAULT_MINUTES;
   const [chosen, setChosen] = useState<number | null>(null);
   const minutes = chosen ?? daily;
@@ -49,7 +57,7 @@ export default function TodayScreen() {
 
   return (
     <Screen
-      title={t('today.title')}
+      title={t(greeting(new Date().getHours()))}
       subtitle={t.formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}
     >
       <View style={styles.hero} testID="today-hero">
@@ -117,12 +125,12 @@ export default function TodayScreen() {
         <NavRow
           testID="today-difficulty"
           icon="refresh-outline"
-          title={t('today.difficulty', { topic: difficulty.title ?? '' })}
+          title={t('today.difficulty', { topic: lesson?.title ?? difficulty.title ?? '' })}
           description={t(
             difficulty.stage === 'practising' ? 'progress.error.practising' : 'today.difficulty.hint',
             { done: difficulty.correctDays, needed: difficulty.neededDays, count: difficulty.count },
           )}
-          onPress={openErrorPractice}
+          onPress={() => (lesson ? openTheoryLesson(lesson.id) : openErrorPractice())}
         />
       ) : null}
 
