@@ -101,6 +101,9 @@ Prompts marked "planned" must not be implemented without a doc, schema, and gold
 
 ## 4. Model routing
 
+This routing is for the app at runtime. Shared content is written and reviewed by the coding agent,
+without provider calls (ADR-033).
+
 DeepSeek is the default text provider (ADR-020). Gemini and OpenAI are optional fallbacks;
 they are not required to run the core loop.
 

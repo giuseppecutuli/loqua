@@ -3,7 +3,7 @@ import { colors, spacing, typography } from '@loqua/ui';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '../../components/Button';
-import { LookupText, type WordLookup } from '../../components/PromptText';
+import { LookupText, type WordLookup } from '../../components/LookupText';
 import { useProfile } from '../../providers/ProfileProvider';
 
 export interface HintLadderProps {

@@ -228,7 +228,12 @@ export interface ActivityHistory {
 export interface SessionStore {
   createSession(record: SessionRecord): Promise<void>;
   // The open practice session (lesson or micro); conversations and mock exams never are.
-  findActiveSession(userId: string, profileId: string): Promise<SessionRecord | null>;
+  /** The lesson under way or, with `practice`, the practice left halfway: neither hides the other. */
+  findActiveSession(
+    userId: string,
+    profileId: string,
+    practice?: boolean,
+  ): Promise<SessionRecord | null>;
   getSession(userId: string, id: string): Promise<SessionRecord | null>;
   getConversationSession(userId: string, id: string): Promise<SessionRecord | null>;
   updateSession(record: SessionRecord): Promise<void>;
@@ -848,17 +853,22 @@ export class PostgresSessionStore implements SessionStore {
     });
   }
 
-  async findActiveSession(userId: string, profileId: string): Promise<SessionRecord | null> {
+  async findActiveSession(
+    userId: string,
+    profileId: string,
+    practice = false,
+  ): Promise<SessionRecord | null> {
     return this.withUser(userId, async (client) => {
       const result = await client.query<SessionRow>(
         `SELECT * FROM public.sessions
          WHERE user_id = $1 AND profile_id = $2
            AND kind NOT IN ('conversation', 'assessment')
+           AND (kind = 'micro') = $3
            AND status IN ('planned', 'in_progress')
            AND deleted_at IS NULL
          ORDER BY created_at DESC
          LIMIT 1`,
-        [userId, profileId],
+        [userId, profileId, practice],
       );
       const row = result.rows[0];
       return row ? mapSession(row) : null;

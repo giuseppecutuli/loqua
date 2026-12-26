@@ -48,7 +48,7 @@ Adaptive assessment -> learner model -> generated and validated curriculum -> da
 | UI / explanations | Italian UI in phase 1; explanations in simple target language (default) or native, configurable                                         |
 | Languages         | English target + Italian native + Italian UI in phase 1; UI locale and target/native language are configuration, not code               |
 | Recommendations   | Movies, series, and books with taste onboarding, A1-C1 level fit, feedback loop, legal availability                                     |
-| Content           | 3,684 authored exercises and 250 media titles + deterministic selection + adaptive generation (not a fixed course)                      |
+| Content           | 3,884 authored exercises and 250 media titles + deterministic selection + adaptive generation (not a fixed course)                      |
 | Data path         | Hono for all user data and AI; the client uses Supabase only for Auth                                                                   |
 | Safety / privacy  | Untrusted AI input, moderation, consent gates (analytics included), retention, request limits                                           |
 | Gamification      | Streak with a grace day, XP, daily quests, badges. No hearts/energy                                                                     |

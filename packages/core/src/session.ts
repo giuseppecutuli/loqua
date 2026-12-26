@@ -30,6 +30,7 @@ export const SESSION_RATIONALE_CODES = [
   'production_practice',
   'fallback_foundation',
   'error_drill',
+  'topic_practice',
   'exam',
   'level_check',
 ] as const;

@@ -34,6 +34,6 @@ description: Use when working on the content planner, content.generate, personal
 - Planner: `packages/core/src/content`.
 - Prompt: `docs/prompts/adaptive-content.md`.
 - Tables: `content_requests`, `generation_jobs`, private `items`.
-- Ops: `docs/11-content-ops.md` §2.1; offline foundation batches §2.2 (`pnpm content:batch`,
-  `exercise.generate`, `packages/content/src/generation.ts`).
+- Ops: `docs/11-content-ops.md` §2.1; shared content §2.2, written and reviewed by the coding agent,
+  never by a provider (ADR-033); gates in `packages/content/src/generation.ts`.
 - Eval: `adaptive-content.v1` golden set.

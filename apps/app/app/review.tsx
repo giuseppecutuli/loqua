@@ -19,7 +19,14 @@ export default function ReviewScreen() {
 
   return (
     <Screen
-      title={t('history.review.title')}
+      title={
+        review?.answers.length
+          ? t('screen.score', {
+              correct: review.answers.filter((answer) => answer.correct).length,
+              total: review.answers.length,
+            })
+          : t('history.review.title')
+      }
       close={{ label: t('common.back'), onPress: () => leaveTo('/history') }}
     >
       {error ? (

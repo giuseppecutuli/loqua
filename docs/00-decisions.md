@@ -825,7 +825,7 @@ cap. Cost logs use cached tokens and the time of the call; budget checks assume 
 **Update 2026-12-22 (live eval).** Ratings no longer think: with the evidence asked for before the
 level, `assessment.evaluate` without thinking matched thinking on 22 synthetic answers (40/63 over three runs against
 14/21 exact, all within one level) at about a quarter of the cost and in 2 s instead of 7-25 s. Only the
-offline `item.review` still uses `reason`.
+offline `item.review` still used `reason`; ADR-033 removes it.
 
 ---
 
@@ -935,3 +935,30 @@ level moved only with a new placement.
 
 **Consequences.** The report quotes the learner, so its text follows the transcripts: 90 days. New
 accents are synthesized on first use and cost credits; only the default voice is pre-generated.
+
+## ADR-033 - Theory from the learner's gaps, readable exercises, content written by the agent
+
+**Context.** The app said what was wrong but never explained the rule. The request, the sentence and
+the question of an exercise were one block of English text. Some sentences had several right answers
+or made no sense, and an automatic review with DeepSeek did not find them reliably.
+
+**Decision.**
+
+- `packages/content/theory/<pair>.json` holds short lessons in the learner's language. Each covers
+  some concepts and rules; tests require one for every rule and for every concept that is not pure
+  vocabulary. They ship with the app: no AI, no cost, readable offline. 25 grammar topics that had
+  no exercises (plurals, question tags, reflexives, two objects...) got 8 each and their lesson;
+  they are not rules yet, so the tutor does not cite them in a conversation.
+- The Theory page puts first the lessons behind the learner's open difficulties. A lesson is also
+  linked from Today, the feedback after an answer, the summary, the difficulties and the corrections
+  of a conversation. Never before an answer, in the placement or in the mock exam.
+- `POST /v1/sessions/errors` accepts `topics`: up to 8 exercises on a lesson (`topic_practice`).
+  A practice left halfway no longer takes the place of today's lesson, nor the reverse.
+- `describeExercise` takes an exercise apart: what to do, the text, the sentence, the question, the
+  word to use. Every card shows them in the same places, the instruction in the learner's language.
+- DeepSeek works only inside the app. The coding agent writes and reviews shared content;
+  `item.review` and its scripts are gone, and `packages/content/audit` is only a record.
+- A revision can also replace the script of a listening exercise (`audioText`).
+
+**Consequences.** Corrected exercises reach learners only after `pnpm seed:content`, and practice on a
+topic needs the new API: an older one ignores `topics`. A changed script is synthesized again.

@@ -11,13 +11,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
-import { LookupText, PromptText, type WordLookup } from '../../components/PromptText';
-import { ProgressBar } from '../../components/ProgressBar';
-import { SKILL_LABELS } from '../../lib/labels';
+import { LookupText, type WordLookup } from '../../components/LookupText';
 import { speakText, stopSpeaking } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { AnswerLabel, ExerciseTaskView } from '../exercise/ExerciseTaskView';
 import type { PlaybackControls } from '../listening/usePlayback';
 import { TappableText } from '../glossary/TappableText';
+import { ExerciseHeader } from '../session/ExerciseHeader';
 
 export interface PlacementQuestionCardProps {
   readonly item: PlacementItem;
@@ -31,6 +31,10 @@ export interface PlacementQuestionCardProps {
   /** Level check only: lets the learner skip a guess. */
   readonly allowUnknown?: boolean;
   readonly hints?: ReactNode;
+  /** Lessons only: the exercise in the learner's language, to explain what is asked. */
+  readonly translation?: string | null;
+  /** Lessons only: the way to the rule, once the answer is in. */
+  readonly theory?: ReactNode;
   /** Lessons only: accent and speed of the recording, with the controls to change them. */
   readonly listening?: PlaybackControls;
   /** Lessons only: tapping a word shows its meaning. */
@@ -51,6 +55,8 @@ export function PlacementQuestionCard({
   phraseSaved = false,
   allowUnknown = false,
   hints,
+  translation,
+  theory,
   listening,
   lookup,
   onChoose,
@@ -59,6 +65,8 @@ export function PlacementQuestionCard({
 }: PlacementQuestionCardProps) {
   const { t } = useProfile();
   const [speaking, setSpeaking] = useState(false);
+  const rightOption =
+    item.options.find((option) => option.id === feedback?.correctOptionId)?.text ?? null;
   const unknown = selected === PLACEMENT_UNKNOWN_OPTION_ID;
 
   useEffect(() => {
@@ -84,36 +92,27 @@ export function PlacementQuestionCard({
 
   return (
     <Card>
-      {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
-      <Text style={styles.progress}>
-        {t('placement.progress', {
-          current: progress.answered + 1,
-          target: progress.target,
-        })}
-      </Text>
-      <View style={styles.progressBar}>
-        <ProgressBar
-          value={progress.answered}
-          max={progress.target}
-          label={t('placement.progress', {
-            current: progress.answered + 1,
-            target: progress.target,
-          })}
-        />
-      </View>
-      <Text style={styles.skill}>
-        {t(SKILL_LABELS[item.skill])} · {item.cefrLevel}
-      </Text>
-      <PromptText prompt={item.prompt} lookup={lookup} />
+      <ExerciseHeader eyebrow={eyebrow} level={item.cefrLevel} progress={progress} />
+      <ExerciseTaskView
+        item={item}
+        translation={translation}
+        filled={feedback ? rightOption : null}
+        lookup={lookup}
+        audio={
+          item.audioText ? (
+            <>
+              <Button
+                label={speaking ? t('item.stop') : t('item.listen')}
+                variant="secondary"
+                onPress={toggleAudio}
+              />
+              {listening?.controls}
+            </>
+          ) : null
+        }
+      />
 
-      {item.audioText ? (
-        <Button
-          label={speaking ? t('item.stop') : t('item.listen')}
-          variant="secondary"
-          onPress={toggleAudio}
-        />
-      ) : null}
-      {item.audioText ? listening?.controls : null}
+      <AnswerLabel />
 
       <View style={styles.options}>
         {item.options.map((option) => {
@@ -186,6 +185,7 @@ export function PlacementQuestionCard({
             )}
           </Text>
           <LookupText text={feedback.explanation} style={styles.body} lookup={lookup} />
+          {theory}
           {onSavePhrase ? (
             <Button
               label={phraseSaved ? t('session.savedPhrase') : t('session.savePhrase')}
@@ -204,33 +204,10 @@ export function PlacementQuestionCard({
 }
 
 const styles = StyleSheet.create({
-  progressBar: {
-    marginBottom: spacing.md,
-  },
-  eyebrow: {
-    color: colors.primary,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   body: {
     color: colors.text,
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
-  },
-  progress: {
-    color: colors.textMuted,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '600',
-  },
-  skill: {
-    color: colors.primary,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '700',
-    textTransform: 'uppercase',
   },
   options: {
     gap: spacing.sm,

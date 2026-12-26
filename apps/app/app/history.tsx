@@ -48,7 +48,7 @@ export default function HistoryScreen() {
 
   return (
     <Screen
-      title={t('history.title')}
+      title={t('screen.history')}
       subtitle={t('history.subtitle')}
       close={{ label: t('common.back'), onPress: () => leaveTo('/progress') }}
     >

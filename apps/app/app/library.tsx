@@ -32,7 +32,7 @@ export default function LibraryScreen() {
 
   return (
     <Screen
-      title={t('practice.media.section')}
+      title={t('screen.library')}
       subtitle={t('practice.media.subtitle')}
       close={{ label: t('practice.back'), onPress: () => leaveTo('/practice') }}
     >

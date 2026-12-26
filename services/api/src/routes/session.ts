@@ -10,6 +10,7 @@ import {
   loadItems,
   startErrorPractice,
   startExam,
+  startTopicPractice,
   type SessionDeps,
 } from '../services/session/planning.js';
 import { loadSessionHistory, loadSessionReview } from '../services/session/history.js';
@@ -23,6 +24,11 @@ const startSchema = z.object({ minutes: z.number().int().min(5).max(60).optional
 const historySchema = z.object({
   before: z.iso.datetime({ offset: false }).optional(),
   limit: z.coerce.number().int().min(1).max(50).default(20),
+});
+
+/** Without topics the practice is on the learner's own errors; older apps send no body at all. */
+const practiceSchema = z.object({
+  topics: z.array(z.string().min(1).max(120)).min(1).max(30).optional(),
 });
 
 const examSchema = z.object({ level: z.enum(EXAM_LEVELS) });
@@ -96,11 +102,18 @@ export function createSessionRoutes(deps: SessionRoutesDeps): Hono<AppEnv> {
 
   app.post('/errors', async (c) => {
     const user = c.get('user');
+    const parsed = practiceSchema.safeParse(await c.req.json().catch(() => ({})));
+    if (!parsed.success) {
+      return c.json(errorResponse('invalid_request', 'Invalid topics'), 400);
+    }
     const { profile, consents } = await deps.account.getLearner(user.id);
     if (!profile) {
       return c.json(errorResponse('profile_required', 'Complete onboarding first'), 409);
     }
-    const result = await startErrorPractice(deps, user.id, profile, consents);
+    const { topics } = parsed.data;
+    const result = topics
+      ? await startTopicPractice(deps, user.id, profile, consents, topics)
+      : await startErrorPractice(deps, user.id, profile, consents);
     if (!result.ok) {
       return c.json(errorResponse(result.reason, 'No recent errors to practise'), 404);
     }

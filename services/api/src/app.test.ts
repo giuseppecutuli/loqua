@@ -1915,6 +1915,39 @@ describe('placement assessment API', () => {
     expect(resumed.session.id).toBe(created.session.id);
   });
 
+  it('practises the topics of a theory lesson without any error on them', async () => {
+    const items = placementItems();
+    const { app } = createTestApp({ items, withProfile: true });
+    const start = (body: unknown) =>
+      app.request('/v1/sessions/errors', {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify(body),
+      });
+    const topic = items[0]?.conceptId ?? '';
+    const response = await start({ topics: [topic] });
+    expect(response.status).toBe(201);
+    const { session } = z
+      .object({
+        session: z.object({
+          id: z.string(),
+          current: z.object({ item: z.object({ conceptId: z.string() }) }),
+        }),
+      })
+      .parse(await response.json());
+    expect(session.current.item.conceptId).toBe(topic);
+    expect((await start({ topics: ['en.unknown'] })).status).toBe(404);
+    // Left halfway, it is neither today's lesson nor the practice on the learner's own errors.
+    expect((await start({})).status).toBe(404);
+    const lesson = await app.request('/v1/sessions', { method: 'POST', headers: authHeaders });
+    expect(
+      z.object({ session: z.object({ id: z.string() }) }).parse(await lesson.json()),
+    ).not.toEqual({
+      session: { id: session.id },
+    });
+    expect((await start({ topics: [] })).status).toBe(400);
+  });
+
   it('practises saved phrases, counts them once a day and keeps them out of lessons', async () => {
     const { app, sessions } = createTestApp({ withProfile: true });
     const text = 'Could you give me a hand?';

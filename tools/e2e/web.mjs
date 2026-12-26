@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Interface tests on the exported web app, with no Docker, keys or network: today's lesson, the
- * problem report, films and situations, the practice on mistakes and on saved phrases, progress and the dark theme.
+ * problem report, films and situations, the practice on mistakes and on saved phrases, the
+ * theory, progress and the dark theme.
  */
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
@@ -103,7 +104,8 @@ async function run(page) {
     const { session } = await call('POST', '/sessions');
     const { item } = session.current;
     assert.ok(item.options.length > 0, 'the first exercise has no options');
-    await page.getByText(item.options[0].text, { exact: true }).first().click();
+    await page.getByTestId('exercise-instruction').waitFor();
+    await page.getByText(item.options[0].text, { exact: true }).last().click();
     await page.getByTestId('report-open').click();
     await page.getByTestId('report-wrong').click();
     await page.getByTestId('report-send').click();
@@ -118,6 +120,15 @@ async function run(page) {
   await step('the home screen names a difficulty to overcome', async () => {
     await page.goto(webUrl);
     await page.getByTestId('today-difficulty').waitFor();
+  });
+  await step('the theory starts from the mistakes and leads to exercises on the rule', async () => {
+    await page.goto(`${webUrl}/practice`);
+    await page.getByTestId('practice-theory').click();
+    await page.getByTestId('theory-for-you').first().waitFor();
+    await page.getByTestId('theory-article_jobs').click();
+    await page.getByTestId('theory-rule').waitFor();
+    await page.getByTestId('theory-practise').click();
+    await text(/Domanda 1 di/).waitFor();
   });
   await step('past sessions can be opened from Progress', async () => {
     await page.goto(`${webUrl}/progress`);
@@ -178,9 +189,8 @@ async function run(page) {
     await page.goto(`${webUrl}/practice`);
     await page.getByTestId('practice-phrases').click();
     await page.getByTestId('phrases-start').click();
-    const sentence = await text(/___/).innerText();
-    const words = sentence.split(' ');
-    const missing = 'Take your time'.split(' ')[words.indexOf('___')];
+    const sentence = await page.getByTestId('exercise-sentence').innerText();
+    const missing = 'Take your time'.split(' ').find((word) => !sentence.includes(word));
     await page.getByTestId('phrase-input').fill(missing);
     await page.keyboard.press('Enter');
     await text('Corretto.').waitFor();

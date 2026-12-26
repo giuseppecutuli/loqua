@@ -8,6 +8,7 @@ import { IconButton } from '../../components/IconButton';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
 import { ReportProblem } from '../feedback/ReportProblem';
+import { TheoryLink } from '../theory/TheoryLink';
 import { savePhrase } from '../phrases/api';
 
 export interface ConversationReportCardProps {
@@ -48,6 +49,7 @@ export function ConversationReportCard({ report, conversationId }: ConversationR
                 <Text style={styles.fixed}>{correction.corrected}</Text>
               ) : null}
               <Text style={styles.body}>{correction.explanation}</Text>
+              {correction.ruleId ? <TheoryLink topic={correction.ruleId} /> : null}
               <ReportProblem
                 targetType="correction"
                 targetId={[conversationId, correction.ruleId].filter(Boolean).join(':')}

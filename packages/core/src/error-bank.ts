@@ -24,6 +24,8 @@ export interface ErrorPracticeInput<Item extends ErrorPracticeCandidate> {
   readonly seenItemIds: ReadonlySet<string>;
   /** Ability per skill id, on the item difficulty scale. */
   readonly skillThetas: Readonly<Record<string, number>>;
+  /** More than usual when the learner chose the topic themselves. */
+  readonly perTopic?: number;
 }
 
 export interface ErrorPracticeCandidate {
@@ -41,6 +43,7 @@ export interface ErrorPracticeCandidate {
 export function buildErrorPractice<Item extends ErrorPracticeCandidate>(
   input: ErrorPracticeInput<Item>,
 ): readonly Item[] {
+  const perTopic = input.perTopic ?? ERROR_PRACTICE_PER_TOPIC;
   const distance = (item: Item) =>
     Math.abs(item.difficultyB - (input.skillThetas[item.skillId] ?? 0));
   const byTopic = input.topics
@@ -53,11 +56,11 @@ export function buildErrorPractice<Item extends ErrorPracticeCandidate>(
             distance(a) - distance(b) ||
             a.id.localeCompare(b.id),
         )
-        .slice(0, ERROR_PRACTICE_PER_TOPIC),
+        .slice(0, perTopic),
     )
     .filter((items) => items.length > 0)
     .slice(0, ERROR_PRACTICE_TOPICS);
-  return Array.from({ length: ERROR_PRACTICE_PER_TOPIC }, (_, round) =>
+  return Array.from({ length: perTopic }, (_, round) =>
     byTopic.flatMap((items) => items.slice(round, round + 1)),
   )
     .flat()

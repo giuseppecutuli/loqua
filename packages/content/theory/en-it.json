@@ -1,0 +1,4638 @@
+{
+  "lessons": [
+    {
+      "id": "present_simple",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Present simple: abitudini e fatti",
+      "topics": ["en.gram.tense.present_simple", "concept-en-present-simple"],
+      "rule": "Si usa per ciò che è sempre vero o che si ripete. Con he, she e it il verbo prende la -s.",
+      "points": [
+        "I / you / we / they work, ma he / she / it works.",
+        "Dopo -s, -sh, -ch, -x, -o si aggiunge -es: she watches, he goes. Con consonante + y diventa -ies: he studies.",
+        "Nelle frasi negative e nelle domande la -s passa su does e il verbo torna alla forma base: she doesn't work."
+      ],
+      "examples": [
+        {
+          "text": "My sister works in a bank.",
+          "translation": "Mia sorella lavora in banca."
+        },
+        {
+          "text": "We don't eat meat.",
+          "translation": "Non mangiamo carne."
+        },
+        {
+          "text": "Does he speak English?",
+          "translation": "Lui parla inglese?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He don't like coffee.",
+          "right": "He doesn't like coffee.",
+          "why": "Con he, she e it si usa doesn't."
+        },
+        {
+          "wrong": "She doesn't works here.",
+          "right": "She doesn't work here.",
+          "why": "La -s è già in doesn't: il verbo resta alla forma base."
+        }
+      ],
+      "comparison": "In italiano «lavoro» vale sia per l'abitudine sia per adesso. In inglese l'abitudine è I work, adesso è I am working."
+    },
+    {
+      "id": "present_continuous",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Present continuous: adesso e in questo periodo",
+      "topics": ["en.gram.tense.present_continuous"],
+      "rule": "Si forma con am / is / are + verbo in -ing. Descrive ciò che succede ora o in questo periodo.",
+      "points": [
+        "Servono sempre tutti e due i pezzi: she is reading.",
+        "Negativa: aggiungi not. Domanda: metti am / is / are prima del soggetto.",
+        "Si usa anche per impegni futuri già presi: I'm seeing Anna tomorrow."
+      ],
+      "examples": [
+        {
+          "text": "I'm cooking dinner right now.",
+          "translation": "Sto preparando la cena proprio adesso."
+        },
+        {
+          "text": "Are they waiting for us?",
+          "translation": "Ci stanno aspettando?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She studying at the moment.",
+          "right": "She is studying at the moment.",
+          "why": "Senza is la frase è incompleta."
+        },
+        {
+          "wrong": "I am go to work now.",
+          "right": "I am going to work now.",
+          "why": "Dopo am, is e are il verbo va in -ing."
+        }
+      ],
+      "comparison": "Somiglia a «sto facendo», ma in inglese è obbligatorio quando l'azione è in corso: «Dove vai?» detto per strada è Where are you going?"
+    },
+    {
+      "id": "stative_verbs",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Verbi che non vogliono -ing",
+      "topics": ["en.gram.tense.stative"],
+      "rule": "I verbi di opinione, gusto, conoscenza e possesso di solito non si usano in -ing, neanche se parli di adesso.",
+      "points": [
+        "Gusto: like, love, hate, want, need, prefer.",
+        "Pensiero: know, believe, understand, remember, mean.",
+        "Possesso e apparenza: have, own, belong, seem.",
+        "Alcuni cambiano significato: I think it's good (opinione), I'm thinking about it (ci sto riflettendo)."
+      ],
+      "examples": [
+        {
+          "text": "I need some help now.",
+          "translation": "Adesso ho bisogno di aiuto."
+        },
+        {
+          "text": "I don't understand this word.",
+          "translation": "Non capisco questa parola."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I am liking this song.",
+          "right": "I like this song.",
+          "why": "Like esprime un gusto, non un'azione in corso."
+        },
+        {
+          "wrong": "I'm not knowing the answer.",
+          "right": "I don't know the answer.",
+          "why": "Know non si usa in -ing."
+        }
+      ]
+    },
+    {
+      "id": "past_simple",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Past simple: il passato finito",
+      "topics": ["en.gram.tense.past_simple", "concept-en-past-simple"],
+      "rule": "Si usa per un fatto concluso in un momento passato: yesterday, last week, in 2020, two days ago.",
+      "points": [
+        "Verbi regolari: + -ed (work, worked). I verbi irregolari vanno imparati: go, went; see, saw; buy, bought.",
+        "Negativa e domanda usano did, e il verbo torna alla forma base: I didn't go. Did you go?",
+        "Be fa eccezione: I was, you were, he wasn't, were you?"
+      ],
+      "examples": [
+        {
+          "text": "We went to the sea last summer.",
+          "translation": "L'estate scorsa siamo andati al mare."
+        },
+        {
+          "text": "Did you see the match?",
+          "translation": "Hai visto la partita?"
+        },
+        {
+          "text": "She didn't call me.",
+          "translation": "Non mi ha chiamato."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I didn't saw the film.",
+          "right": "I didn't see the film.",
+          "why": "Il passato è già in didn't."
+        },
+        {
+          "wrong": "I have seen him yesterday.",
+          "right": "I saw him yesterday.",
+          "why": "Con yesterday serve il past simple."
+        }
+      ],
+      "comparison": "«Ho visto» si traduce spesso con I saw, non con I have seen: conta se il momento è finito, non la forma italiana."
+    },
+    {
+      "id": "past_continuous",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Past continuous: l'azione che faceva da sfondo",
+      "topics": ["en.gram.tense.past_continuous"],
+      "rule": "Si forma con was / were + -ing. Descrive un'azione in corso in un momento del passato.",
+      "points": [
+        "L'azione lunga va al past continuous, quella breve che la interrompe al past simple.",
+        "When introduce di solito l'azione breve, while quella lunga."
+      ],
+      "examples": [
+        {
+          "text": "I was sleeping when you called.",
+          "translation": "Stavo dormendo quando hai chiamato."
+        },
+        {
+          "text": "What were you doing at eight?",
+          "translation": "Che cosa stavi facendo alle otto?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I walked home when I found a wallet.",
+          "right": "I was walking home when I found a wallet.",
+          "why": "Il cammino era in corso: serve was walking."
+        }
+      ],
+      "comparison": "Corrisponde a «stavo facendo» e spesso all'imperfetto. Ma per un'abitudine passata («da piccolo giocavo») si usa used to."
+    },
+    {
+      "id": "irregular_participle",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Il participio dei verbi irregolari",
+      "topics": ["en.gram.tense.past_participle_irregular"],
+      "rule": "Dopo have, has e had serve il participio passato, cioè la terza forma del verbo, non il passato semplice.",
+      "points": [
+        "Tre forme diverse: go, went, gone; see, saw, seen; write, wrote, written; eat, ate, eaten; take, took, taken.",
+        "Seconda e terza uguali: buy, bought, bought; lose, lost, lost; find, found, found.",
+        "Tutte uguali: put, put, put; cut, cut, cut."
+      ],
+      "examples": [
+        {
+          "text": "I have written three emails.",
+          "translation": "Ho scritto tre email."
+        },
+        {
+          "text": "Have you eaten?",
+          "translation": "Hai mangiato?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He has wrote the email.",
+          "right": "He has written the email.",
+          "why": "Wrote è il passato semplice, dopo has va written."
+        },
+        {
+          "wrong": "I have saw it.",
+          "right": "I have seen it.",
+          "why": "Il participio di see è seen."
+        }
+      ]
+    },
+    {
+      "id": "present_perfect",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Present perfect: passato che conta adesso",
+      "topics": [
+        "en.gram.tense.present_perfect",
+        "en.gram.tense.present_perfect_form",
+        "concept-en-present-perfect"
+      ],
+      "rule": "Si forma con have / has + participio. Collega il passato al presente: non dici quando è successo.",
+      "points": [
+        "Esperienze di vita: Have you ever been to London? I have never tried sushi.",
+        "Un risultato che si vede ora: I've lost my keys, quindi ora non le ho.",
+        "Con just (appena), already (già) e yet (già, nelle domande; ancora, nelle negative)."
+      ],
+      "examples": [
+        {
+          "text": "She has just arrived.",
+          "translation": "È appena arrivata."
+        },
+        {
+          "text": "I haven't finished yet.",
+          "translation": "Non ho ancora finito."
+        },
+        {
+          "text": "We have visited Rome twice.",
+          "translation": "Abbiamo visitato Roma due volte."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She have finished.",
+          "right": "She has finished.",
+          "why": "Con she si usa has."
+        },
+        {
+          "wrong": "I am arrived.",
+          "right": "I have arrived.",
+          "why": "In inglese l'ausiliare è sempre have, mai be."
+        }
+      ],
+      "comparison": "L'italiano dice «sono andato» e «ho mangiato». L'inglese usa have per tutti i verbi: I have gone, I have eaten."
+    },
+    {
+      "id": "present_perfect_vs_past",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Present perfect o past simple?",
+      "topics": ["en.gram.tense.present_perfect_vs_past_simple"],
+      "rule": "Chiediti: dico quando? Se il momento è indicato e finito usa il past simple, altrimenti il present perfect.",
+      "points": [
+        "Past simple con yesterday, last night, in 2019, two hours ago, When...?",
+        "Present perfect con ever, never, just, already, yet, this week (se non è finita), so far.",
+        "Di solito si apre con il present perfect e si passa al past simple per i dettagli."
+      ],
+      "examples": [
+        {
+          "text": "I've seen that film. I saw it on Monday.",
+          "translation": "Ho visto quel film. L'ho visto lunedì."
+        },
+        {
+          "text": "She lost her phone last night.",
+          "translation": "Ieri sera ha perso il telefono."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have met him last year.",
+          "right": "I met him last year.",
+          "why": "Last year è un momento finito."
+        },
+        {
+          "wrong": "When have you bought it?",
+          "right": "When did you buy it?",
+          "why": "When chiede un momento preciso: past simple."
+        }
+      ],
+      "comparison": "In italiano il passato prossimo copre tutti e due i casi, quindi non puoi tradurre parola per parola."
+    },
+    {
+      "id": "for_since",
+      "level": "B1",
+      "area": "grammar",
+      "title": "«Da» quanto tempo: for e since",
+      "topics": ["en.gram.preposition.for_since"],
+      "rule": "Se una situazione è cominciata nel passato e continua ancora, usa il present perfect con for o since.",
+      "points": [
+        "For + durata: for five years, for a long time.",
+        "Since + punto di inizio: since 2020, since Monday, since I was a child.",
+        "Per chiedere «da quanto»: How long have you lived here?"
+      ],
+      "examples": [
+        {
+          "text": "I have worked here for two years.",
+          "translation": "Lavoro qui da due anni."
+        },
+        {
+          "text": "She has been married since 2015.",
+          "translation": "È sposata dal 2015."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I live here since 2020.",
+          "right": "I have lived here since 2020.",
+          "why": "L'inizio è nel passato: serve il present perfect."
+        },
+        {
+          "wrong": "I've known him since ten years.",
+          "right": "I've known him for ten years.",
+          "why": "Ten years è una durata: for."
+        }
+      ],
+      "comparison": "L'italiano usa il presente («vivo qui da...»), l'inglese no. E «da» si divide in for e since."
+    },
+    {
+      "id": "present_perfect_continuous",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Present perfect continuous: da quanto lo stai facendo",
+      "topics": ["en.gram.tense.present_perfect_continuous"],
+      "rule": "Si forma con have / has been + -ing. Mette l'accento sull'attività che dura fino ad adesso.",
+      "points": [
+        "Attività ancora in corso: I've been studying for three hours.",
+        "Attività appena finita, di cui si vede l'effetto: You're wet! Have you been running?",
+        "Con i verbi di stato (know, have, be) si usa la forma semplice: I've known her for years."
+      ],
+      "examples": [
+        {
+          "text": "How long have you been waiting?",
+          "translation": "Da quanto stai aspettando?"
+        },
+        {
+          "text": "It has been raining since this morning.",
+          "translation": "Piove da stamattina."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I am waiting for an hour.",
+          "right": "I have been waiting for an hour.",
+          "why": "Con una durata che arriva a ora serve have been + -ing."
+        }
+      ],
+      "comparison": "«Sto studiando da tre ore» diventa I've been studying, non I'm studying."
+    },
+    {
+      "id": "past_perfect",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Past perfect: il passato prima del passato",
+      "topics": ["en.gram.tense.past_perfect"],
+      "rule": "Si forma con had + participio. Dice che un fatto era già successo prima di un altro fatto passato.",
+      "points": [
+        "Il fatto più vecchio va al past perfect, l'altro al past simple.",
+        "È frequente con when, because, after, already, by the time.",
+        "Se l'ordine è chiaro grazie ad after o before, basta anche il past simple."
+      ],
+      "examples": [
+        {
+          "text": "When we arrived, the film had started.",
+          "translation": "Quando siamo arrivati, il film era iniziato."
+        },
+        {
+          "text": "I was tired because I hadn't slept.",
+          "translation": "Ero stanco perché non avevo dormito."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "When I got home, they already left.",
+          "right": "When I got home, they had already left.",
+          "why": "Erano andati via prima: had left."
+        }
+      ],
+      "comparison": "Corrisponde al trapassato: «avevo visto», «era partito». L'ausiliare però è sempre had."
+    },
+    {
+      "id": "used_to",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Used to e be used to",
+      "topics": ["en.gram.used_to"],
+      "rule": "Used to + verbo parla di un'abitudine passata che ora non c'è più. Be used to + -ing vuol dire «essere abituato a».",
+      "points": [
+        "Passato: I used to smoke. Negativa e domanda: I didn't use to smoke. Did you use to smoke?",
+        "Abitudine acquisita: I'm used to getting up early.",
+        "Abituarsi: get used to. You'll get used to it."
+      ],
+      "examples": [
+        {
+          "text": "I used to live in Turin.",
+          "translation": "Una volta vivevo a Torino."
+        },
+        {
+          "text": "She's used to working at night.",
+          "translation": "È abituata a lavorare di notte."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm used to work at night.",
+          "right": "I'm used to working at night.",
+          "why": "Qui to è una preposizione: vuole -ing."
+        },
+        {
+          "wrong": "Did you used to play?",
+          "right": "Did you use to play?",
+          "why": "Dopo did si usa use, senza d."
+        }
+      ]
+    },
+    {
+      "id": "future_will_going_to",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Futuro: will o going to",
+      "topics": ["en.gram.future.will_going_to"],
+      "rule": "Going to per intenzioni già decise e per ciò che si vede arrivare. Will per decisioni prese ora, promesse e opinioni sul futuro.",
+      "points": [
+        "Intenzione: We're going to buy a car.",
+        "Previsione con un indizio: Look at the clouds, it's going to rain.",
+        "Decisione sul momento, offerta, promessa: I'll help you. I'll call you later.",
+        "Dopo when, if, as soon as si usa il presente: I'll call you when I arrive."
+      ],
+      "examples": [
+        {
+          "text": "I'm going to study medicine.",
+          "translation": "Studierò medicina: ho deciso."
+        },
+        {
+          "text": "The phone's ringing. I'll get it!",
+          "translation": "Squilla il telefono. Rispondo io!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I will to help you.",
+          "right": "I will help you.",
+          "why": "Dopo will il verbo va senza to."
+        },
+        {
+          "wrong": "I'll call you when I will arrive.",
+          "right": "I'll call you when I arrive.",
+          "why": "Dopo when si usa il presente."
+        }
+      ]
+    },
+    {
+      "id": "future_continuous_perfect",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Futuro in corso e futuro già concluso",
+      "topics": ["en.gram.future.continuous_perfect"],
+      "rule": "Will be + -ing: starò facendo. Will have + participio: avrò già fatto.",
+      "points": [
+        "Azione in corso in un momento futuro: At nine I'll be driving to work.",
+        "Azione finita entro un momento futuro, spesso con by: I'll have finished by Friday."
+      ],
+      "examples": [
+        {
+          "text": "This time tomorrow we'll be flying to Lisbon.",
+          "translation": "Domani a quest'ora staremo volando a Lisbona."
+        },
+        {
+          "text": "By June she'll have graduated.",
+          "translation": "Entro giugno si sarà laureata."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I will have finish by Friday.",
+          "right": "I will have finished by Friday.",
+          "why": "Dopo have serve il participio."
+        },
+        {
+          "wrong": "I'll finish until Friday.",
+          "right": "I'll have finished by Friday.",
+          "why": "«Entro» è by; until vuol dire «fino a»."
+        }
+      ]
+    },
+    {
+      "id": "conditional_first",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Primo periodo ipotetico: se succede",
+      "topics": ["en.gram.conditional.first", "concept-en-first-conditional"],
+      "rule": "Per una possibilità reale: if + present simple, poi will + verbo.",
+      "points": [
+        "Dopo if non si mette will, anche se si parla di futuro.",
+        "Al posto di will puoi usare can, may o un imperativo.",
+        "Unless vuol dire «se non»: Unless you hurry, you'll be late."
+      ],
+      "examples": [
+        {
+          "text": "If it rains, we'll stay at home.",
+          "translation": "Se piove, staremo a casa."
+        },
+        {
+          "text": "If you see Marco, tell him to call me.",
+          "translation": "Se vedi Marco, digli di chiamarmi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If it will rain, we'll stay in.",
+          "right": "If it rains, we'll stay in.",
+          "why": "Will va solo nell'altra parte della frase."
+        }
+      ],
+      "comparison": "L'italiano ammette «se pioverà», l'inglese no: dopo if si usa il presente."
+    },
+    {
+      "id": "conditional_second",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Secondo periodo ipotetico: se succedesse",
+      "topics": ["en.gram.conditional.second"],
+      "rule": "Per situazioni immaginarie o poco probabili: if + past simple, poi would + verbo.",
+      "points": [
+        "Il past simple qui non parla del passato: indica che è un'ipotesi.",
+        "Con be si preferisce were per tutte le persone: If I were you...",
+        "Al posto di would puoi usare could o might."
+      ],
+      "examples": [
+        {
+          "text": "If I had more time, I would learn Spanish.",
+          "translation": "Se avessi più tempo, imparerei lo spagnolo."
+        },
+        {
+          "text": "If I were you, I'd accept.",
+          "translation": "Se fossi in te, accetterei."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If I would have a car, I'd drive.",
+          "right": "If I had a car, I'd drive.",
+          "why": "Would non va dopo if."
+        }
+      ],
+      "comparison": "«Se avessi» diventa if I had, «farei» diventa I would do."
+    },
+    {
+      "id": "conditional_third",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Terzo periodo ipotetico: se fosse successo",
+      "topics": ["en.gram.conditional.third"],
+      "rule": "Per immaginare un passato diverso: if + had + participio, poi would have + participio.",
+      "points": [
+        "Il fatto reale è l'opposto: If I had studied vuol dire che non ho studiato.",
+        "Con could have e might have l'esito è solo possibile."
+      ],
+      "examples": [
+        {
+          "text": "If I had known, I would have come.",
+          "translation": "Se l'avessi saputo, sarei venuto."
+        },
+        {
+          "text": "We might have won if he had played.",
+          "translation": "Forse avremmo vinto se avesse giocato."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If you would have told me, I'd have come.",
+          "right": "If you had told me, I'd have come.",
+          "why": "Dopo if va had, non would have."
+        }
+      ],
+      "comparison": "Nel parlato italiano si dice «se lo sapevo, venivo». In inglese servono sempre le forme complete."
+    },
+    {
+      "id": "conditional_mixed",
+      "level": "C1",
+      "area": "grammar",
+      "title": "Periodo ipotetico misto",
+      "topics": ["en.gram.conditional.mixed"],
+      "rule": "Le due parti parlano di tempi diversi: spesso una condizione passata con un effetto presente, o il contrario.",
+      "points": [
+        "Passato, poi presente: If I had saved money, I wouldn't be poor now.",
+        "Presente, poi passato: If she weren't afraid of flying, she would have come.",
+        "Scegli la forma di ogni parte guardando il suo tempo, non quello dell'altra."
+      ],
+      "examples": [
+        {
+          "text": "If we had left earlier, we'd be there now.",
+          "translation": "Se fossimo partiti prima, ora saremmo lì."
+        },
+        {
+          "text": "If I spoke German, I would have got the job.",
+          "translation": "Se parlassi tedesco, avrei avuto il lavoro."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If I had studied law, I would have been a lawyer now.",
+          "right": "If I had studied law, I would be a lawyer now.",
+          "why": "L'effetto è adesso: would be."
+        }
+      ]
+    },
+    {
+      "id": "wish",
+      "level": "B2",
+      "area": "grammar",
+      "title": "I wish: vorrei che fosse diverso",
+      "topics": ["en.gram.wish"],
+      "rule": "Dopo wish il verbo fa un passo indietro nel tempo: passato per il presente, past perfect per il passato.",
+      "points": [
+        "Rammarico su adesso: I wish I had more time.",
+        "Rimpianto sul passato: I wish I hadn't sold my bike.",
+        "Fastidio per ciò che fa un altro: I wish you would listen.",
+        "If only è più forte: If only I knew!"
+      ],
+      "examples": [
+        {
+          "text": "I wish I could come.",
+          "translation": "Magari potessi venire."
+        },
+        {
+          "text": "I wish I had studied more.",
+          "translation": "Vorrei aver studiato di più."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I wish I have a car.",
+          "right": "I wish I had a car.",
+          "why": "Per il presente si usa il passato."
+        },
+        {
+          "wrong": "I wish I would be taller.",
+          "right": "I wish I were taller.",
+          "why": "Would non si usa per parlare di sé."
+        }
+      ]
+    },
+    {
+      "id": "passive_present",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Il passivo",
+      "topics": ["en.gram.passive.present", "concept-en-passive"],
+      "rule": "Si forma con be + participio. Si usa quando conta l'azione, non chi la fa.",
+      "points": [
+        "Il tempo sta in be: is made, was made, has been made, will be made.",
+        "Chi compie l'azione, se serve, è introdotto da by.",
+        "Il verbo be segue il soggetto: the forms are checked."
+      ],
+      "examples": [
+        {
+          "text": "Rice is grown in Asia.",
+          "translation": "Il riso si coltiva in Asia."
+        },
+        {
+          "text": "The bridge was built in 1900.",
+          "translation": "Il ponte è stato costruito nel 1900."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The forms is checked every day.",
+          "right": "The forms are checked every day.",
+          "why": "Forms è plurale: are."
+        },
+        {
+          "wrong": "The rooms clean every day.",
+          "right": "The rooms are cleaned every day.",
+          "why": "Le camere non puliscono: serve be + participio."
+        }
+      ],
+      "comparison": "Il «si» italiano («qui si parla inglese») spesso diventa un passivo: English is spoken here."
+    },
+    {
+      "id": "passive_reporting",
+      "level": "C1",
+      "area": "grammar",
+      "title": "«Si dice che»: il passivo per riferire opinioni",
+      "topics": ["en.gram.passive.reporting"],
+      "rule": "Per dire «si dice», «si pensa», «pare che»: It is said that... oppure soggetto + is said to + verbo.",
+      "points": [
+        "It is said that garlic is good for you = Garlic is said to be good for you.",
+        "Se il fatto è precedente: He is believed to have left the country.",
+        "Verbi tipici: say, think, believe, report, expect, know."
+      ],
+      "examples": [
+        {
+          "text": "She is thought to live abroad.",
+          "translation": "Si pensa che viva all'estero."
+        },
+        {
+          "text": "The minister is expected to resign.",
+          "translation": "Ci si aspetta che il ministro si dimetta."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It says that he is rich.",
+          "right": "It is said that he is rich.",
+          "why": "It says vale solo per un testo scritto."
+        }
+      ]
+    },
+    {
+      "id": "causative",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Have something done: farsi fare qualcosa",
+      "topics": ["en.gram.causative"],
+      "rule": "Quando qualcun altro fa un lavoro per te: have + oggetto + participio.",
+      "points": [
+        "L'ordine conta: have + la cosa + participio.",
+        "Get è più informale: I got my phone repaired.",
+        "Il tempo sta in have: I'm having the car fixed tomorrow."
+      ],
+      "examples": [
+        {
+          "text": "I had my hair cut yesterday.",
+          "translation": "Ieri mi sono tagliato i capelli dal parrucchiere."
+        },
+        {
+          "text": "We're having the kitchen painted.",
+          "translation": "Stiamo facendo imbiancare la cucina."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I cut my hair at the hairdresser's.",
+          "right": "I had my hair cut at the hairdresser's.",
+          "why": "I cut my hair vuol dire che l'hai fatto da solo."
+        }
+      ],
+      "comparison": "In italiano «mi sono tagliato i capelli» è ambiguo, in inglese no."
+    },
+    {
+      "id": "article_zero",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Quando non mettere l'articolo",
+      "topics": ["en.gram.article.zero", "en.gram.article.definite_general"],
+      "rule": "Se parli di qualcosa in generale, con i plurali e i non numerabili non si mette the.",
+      "points": [
+        "In generale: I like music. Dogs are friendly. Life is short.",
+        "In particolare serve the: I like the music in this bar.",
+        "Niente articolo con pasti, sport, lingue e molti luoghi abituali: have lunch, play tennis, speak French, go to school."
+      ],
+      "examples": [
+        {
+          "text": "Children need sleep.",
+          "translation": "I bambini hanno bisogno di dormire."
+        },
+        {
+          "text": "The coffee you made is great.",
+          "translation": "Il caffè che hai fatto è ottimo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I love the nature.",
+          "right": "I love nature.",
+          "why": "Parli della natura in generale."
+        },
+        {
+          "wrong": "I drink a water every morning.",
+          "right": "I drink water every morning.",
+          "why": "Water non si conta: niente a."
+        }
+      ],
+      "comparison": "L'italiano mette quasi sempre l'articolo («amo la musica»). In inglese chiediti prima: quale musica? Se è tutta, niente the."
+    },
+    {
+      "id": "article_jobs",
+      "level": "A1",
+      "area": "grammar",
+      "title": "A e an: con i mestieri e le cose singole",
+      "topics": ["en.gram.article.a_an_jobs"],
+      "rule": "Un nome singolare che si può contare non resta mai da solo: serve a o an. Vale anche per i mestieri.",
+      "points": [
+        "A prima di un suono consonante: a doctor, a university (si legge «iu»).",
+        "An prima di un suono vocale: an engineer, an hour (la h è muta).",
+        "Al plurale sparisce: they are doctors."
+      ],
+      "examples": [
+        {
+          "text": "My mother is a teacher.",
+          "translation": "Mia madre è insegnante."
+        },
+        {
+          "text": "He works as an electrician.",
+          "translation": "Lavora come elettricista."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My father is doctor.",
+          "right": "My father is a doctor.",
+          "why": "Con i mestieri serve a o an."
+        }
+      ],
+      "comparison": "«È medico» in italiano va senza articolo. In inglese no."
+    },
+    {
+      "id": "nouns_uncountable",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Nomi che non si contano",
+      "topics": ["en.gram.noun.uncountable"],
+      "rule": "Alcuni nomi, numerabili in italiano, in inglese non hanno plurale e non vogliono a / an.",
+      "points": [
+        "I più comuni: information, advice, furniture, homework, news, luggage, money, work, research.",
+        "Il verbo va al singolare: The news is good.",
+        "Per contarli usa a piece of: a piece of advice, two pieces of luggage."
+      ],
+      "examples": [
+        {
+          "text": "I need some information.",
+          "translation": "Mi servono delle informazioni."
+        },
+        {
+          "text": "He gave me a piece of advice.",
+          "translation": "Mi ha dato un consiglio."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We bought some furnitures.",
+          "right": "We bought some furniture.",
+          "why": "Furniture non ha plurale."
+        },
+        {
+          "wrong": "The news are bad.",
+          "right": "The news is bad.",
+          "why": "News finisce in -s ma è singolare."
+        }
+      ]
+    },
+    {
+      "id": "people_plural",
+      "level": "A2",
+      "area": "grammar",
+      "title": "People è plurale",
+      "topics": ["en.gram.noun.people_plural"],
+      "rule": "People vuol dire «la gente» o «le persone» e vuole sempre il verbo al plurale.",
+      "points": [
+        "People are, people have, people think.",
+        "Il singolare è person: one person, two people.",
+        "Con everyone, everybody e nobody il verbo è invece singolare: everyone is here."
+      ],
+      "examples": [
+        {
+          "text": "People here are very kind.",
+          "translation": "Qui la gente è molto gentile."
+        },
+        {
+          "text": "There were ten people in the room.",
+          "translation": "C'erano dieci persone nella stanza."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The people is nice.",
+          "right": "The people are nice.",
+          "why": "«La gente» è singolare, people no."
+        },
+        {
+          "wrong": "Everybody are happy.",
+          "right": "Everybody is happy.",
+          "why": "Everybody vuole il singolare."
+        }
+      ]
+    },
+    {
+      "id": "quantifiers",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Much, many, a lot of, enough",
+      "topics": ["en.gram.quantifiers"],
+      "rule": "Many con ciò che si conta, much con ciò che non si conta, a lot of con tutti e due.",
+      "points": [
+        "Much e many si usano soprattutto in domande e negative; nelle affermative si preferisce a lot of.",
+        "A few (alcuni) e a little (un po') sono positivi; few e little vogliono dire «pochi, poco».",
+        "Enough va prima del nome e dopo l'aggettivo: enough time, tall enough.",
+        "Too = troppo: too expensive, too much noise, too many people."
+      ],
+      "examples": [
+        {
+          "text": "I don't have much time.",
+          "translation": "Non ho molto tempo."
+        },
+        {
+          "text": "Is it warm enough?",
+          "translation": "È abbastanza caldo?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I don't have many money.",
+          "right": "I don't have much money.",
+          "why": "Money non si conta."
+        },
+        {
+          "wrong": "She isn't enough tall.",
+          "right": "She isn't tall enough.",
+          "why": "Enough segue l'aggettivo."
+        }
+      ]
+    },
+    {
+      "id": "comparatives",
+      "level": "A2",
+      "area": "grammar",
+      "title": "I comparativi: più ... di",
+      "topics": ["en.gram.comparatives"],
+      "rule": "Aggettivi brevi: + -er. Aggettivi lunghi: more prima. «Di» e «che» si dicono than.",
+      "points": [
+        "Cheap, cheaper; big, bigger; easy, easier; expensive, more expensive.",
+        "Irregolari: good, better; bad, worse; far, further.",
+        "Tanto quanto: as tall as. Non quanto: not as tall as.",
+        "Per rafforzare: much cheaper, a bit faster."
+      ],
+      "examples": [
+        {
+          "text": "This road is longer than that one.",
+          "translation": "Questa strada è più lunga di quella."
+        },
+        {
+          "text": "My new job is more interesting.",
+          "translation": "Il mio nuovo lavoro è più interessante."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She is taller of me.",
+          "right": "She is taller than me.",
+          "why": "Nei confronti «di» è than."
+        },
+        {
+          "wrong": "Today is more hotter.",
+          "right": "Today is hotter.",
+          "why": "O -er o more, mai insieme."
+        }
+      ]
+    },
+    {
+      "id": "superlatives",
+      "level": "A2",
+      "area": "grammar",
+      "title": "I superlativi: il più ... di tutti",
+      "topics": ["en.gram.superlatives"],
+      "rule": "Aggettivi brevi: the + -est. Aggettivi lunghi: the most prima dell'aggettivo.",
+      "points": [
+        "The cheapest, the biggest, the easiest, the most expensive.",
+        "Irregolari: the best, the worst, the furthest.",
+        "Con i luoghi si usa in: the tallest building in the city.",
+        "Spesso con il present perfect: the best film I've ever seen."
+      ],
+      "examples": [
+        {
+          "text": "It's the oldest church in town.",
+          "translation": "È la chiesa più antica della città."
+        },
+        {
+          "text": "This is the most difficult part.",
+          "translation": "Questa è la parte più difficile."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He is the most tall boy.",
+          "right": "He is the tallest boy.",
+          "why": "Tall è breve: -est."
+        },
+        {
+          "wrong": "The best of the world.",
+          "right": "The best in the world.",
+          "why": "Con i luoghi si usa in."
+        }
+      ]
+    },
+    {
+      "id": "preposition_time",
+      "level": "A1",
+      "area": "grammar",
+      "title": "In, on, at con il tempo",
+      "topics": ["en.gram.preposition.time"],
+      "rule": "At per le ore, on per i giorni e le date, in per periodi più lunghi.",
+      "points": [
+        "At six, at noon, at night, at the weekend.",
+        "On Monday, on 5 May, on my birthday, on Monday morning.",
+        "In July, in 2020, in summer, in the morning.",
+        "Niente preposizione con last, next, this, every: see you next Friday."
+      ],
+      "examples": [
+        {
+          "text": "The meeting is on Monday at nine.",
+          "translation": "La riunione è lunedì alle nove."
+        },
+        {
+          "text": "I was born in 1995.",
+          "translation": "Sono nato nel 1995."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We meet in Monday.",
+          "right": "We meet on Monday.",
+          "why": "Con i giorni si usa on."
+        },
+        {
+          "wrong": "See you on next week.",
+          "right": "See you next week.",
+          "why": "Con next non serve la preposizione."
+        }
+      ]
+    },
+    {
+      "id": "preposition_place",
+      "level": "A2",
+      "area": "grammar",
+      "title": "In, on, at e to con i luoghi",
+      "topics": ["en.gram.preposition.place"],
+      "rule": "In per ciò che sta dentro, on per una superficie, at per un punto o un luogo di attività. Per andare in un posto si usa to.",
+      "points": [
+        "In London, in the kitchen, in the car.",
+        "On the table, on the wall, on the bus, on the second floor.",
+        "At home, at work, at the station, at the party.",
+        "Movimento: go to Rome, come to the party. Arrive non vuole to: arrive in Rome, arrive at the station."
+      ],
+      "examples": [
+        {
+          "text": "She lives in Milan.",
+          "translation": "Vive a Milano."
+        },
+        {
+          "text": "I'm at work until five.",
+          "translation": "Sono al lavoro fino alle cinque."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We arrived to London late.",
+          "right": "We arrived in London late.",
+          "why": "Arrive in con le città, arrive at con i luoghi."
+        },
+        {
+          "wrong": "I go in England every year.",
+          "right": "I go to England every year.",
+          "why": "Per il movimento serve to."
+        }
+      ]
+    },
+    {
+      "id": "dependent_prepositions",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Verbi e aggettivi con la loro preposizione",
+      "topics": ["en.gram.preposition.depend_on"],
+      "rule": "Molti verbi e aggettivi vogliono una preposizione fissa, spesso diversa da quella italiana: vanno imparati insieme.",
+      "points": [
+        "Verbi: depend on, listen to, wait for, look at, apologise for, think about, belong to.",
+        "Aggettivi: good at, interested in, afraid of, married to, responsible for, different from.",
+        "Dopo una preposizione il verbo va in -ing: good at cooking."
+      ],
+      "examples": [
+        {
+          "text": "It depends on the weather.",
+          "translation": "Dipende dal tempo."
+        },
+        {
+          "text": "I'm waiting for the bus.",
+          "translation": "Sto aspettando l'autobus."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She depends of her sister.",
+          "right": "She depends on her sister.",
+          "why": "«Dipendere da» è depend on."
+        },
+        {
+          "wrong": "I listen music.",
+          "right": "I listen to music.",
+          "why": "Listen vuole to."
+        }
+      ]
+    },
+    {
+      "id": "word_order_adverb",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Dove mettere always, never, often, very",
+      "topics": ["en.gram.word_order.adverb"],
+      "rule": "Gli avverbi di frequenza vanno prima del verbo principale, ma dopo be e dopo il primo ausiliare.",
+      "points": [
+        "I always drink tea. She is always late. I have never been there.",
+        "Non separare il verbo dal suo oggetto: I speak English well.",
+        "«Mi piace molto» è I like it a lot o I really like it."
+      ],
+      "examples": [
+        {
+          "text": "We often eat out.",
+          "translation": "Mangiamo spesso fuori."
+        },
+        {
+          "text": "He is usually at home.",
+          "translation": "Di solito è a casa."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I very like this song.",
+          "right": "I really like this song.",
+          "why": "Very non sta davanti a un verbo."
+        },
+        {
+          "wrong": "He arrives always on time.",
+          "right": "He always arrives on time.",
+          "why": "Always va prima del verbo."
+        }
+      ]
+    },
+    {
+      "id": "subject_required",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Il soggetto c'è sempre",
+      "topics": ["en.gram.syntax.subject"],
+      "rule": "In inglese ogni frase ha un soggetto. Se non c'è una persona o una cosa, si usa it o there.",
+      "points": [
+        "It per tempo, ora, distanza e giudizi: it's late, it's raining, it's important to rest.",
+        "There is / there are per dire che qualcosa esiste: there's a bank near here.",
+        "Il soggetto si mette una volta sola: my brother works here, non my brother he works here."
+      ],
+      "examples": [
+        {
+          "text": "It's cold today.",
+          "translation": "Oggi fa freddo."
+        },
+        {
+          "text": "There are two problems.",
+          "translation": "Ci sono due problemi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Is very important.",
+          "right": "It is very important.",
+          "why": "Manca il soggetto it."
+        },
+        {
+          "wrong": "Arrives at eight.",
+          "right": "It arrives at eight.",
+          "why": "L'italiano può omettere il soggetto, l'inglese no."
+        }
+      ]
+    },
+    {
+      "id": "questions_do",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Fare domande: do, does, did",
+      "topics": ["en.gram.question.do_support"],
+      "rule": "Con quasi tutti i verbi la domanda si fa con do, does o did prima del soggetto. Il verbo resta alla forma base.",
+      "points": [
+        "(Parola interrogativa) + do / does / did + soggetto + verbo: Where do you live?",
+        "Con be, can, will, have (ausiliare) si inverte e basta: Are you ready? Can you swim?",
+        "Se who o what è il soggetto, do non serve: Who called you?"
+      ],
+      "examples": [
+        {
+          "text": "What does she want?",
+          "translation": "Che cosa vuole?"
+        },
+        {
+          "text": "Did you sleep well?",
+          "translation": "Hai dormito bene?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How much it cost?",
+          "right": "How much does it cost?",
+          "why": "Manca does."
+        },
+        {
+          "wrong": "Did you went out?",
+          "right": "Did you go out?",
+          "why": "Dopo did si usa la forma base."
+        }
+      ],
+      "comparison": "In italiano basta il tono di voce («Vivi qui?»). In inglese serve do: Do you live here?"
+    },
+    {
+      "id": "questions_indirect",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Domande indirette e gentili",
+      "topics": ["en.gram.question.indirect"],
+      "rule": "Dopo Do you know, Can you tell me, I wonder, la domanda torna in ordine normale: soggetto + verbo, senza do.",
+      "points": [
+        "Where is the bank? diventa Do you know where the bank is?",
+        "What time does it close? diventa Can you tell me what time it closes?",
+        "Se la risposta è sì o no, si usa if: Do you know if he's coming?"
+      ],
+      "examples": [
+        {
+          "text": "Could you tell me where the toilet is?",
+          "translation": "Mi sa dire dov'è il bagno?"
+        },
+        {
+          "text": "I don't know what she wants.",
+          "translation": "Non so che cosa vuole."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you know where is the bank?",
+          "right": "Do you know where the bank is?",
+          "why": "L'inversione resta solo nella prima parte."
+        },
+        {
+          "wrong": "Tell me what time does it close.",
+          "right": "Tell me what time it closes.",
+          "why": "Senza do, quindi closes con la -s."
+        }
+      ]
+    },
+    {
+      "id": "be_have",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Ho fame, ho 30 anni: be e non have",
+      "topics": ["en.gram.verb.be_have_age_states"],
+      "rule": "Età e sensazioni si dicono con be: I am 30, I'm hungry.",
+      "points": [
+        "Be + aggettivo: hungry, thirsty, cold, hot, tired, afraid, right, wrong, in a hurry.",
+        "Per chiedere l'età: How old are you?",
+        "Have resta per il possesso e i malanni: I have a car, I have a headache."
+      ],
+      "examples": [
+        {
+          "text": "I'm thirsty.",
+          "translation": "Ho sete."
+        },
+        {
+          "text": "She's twenty years old.",
+          "translation": "Ha vent'anni."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have 30 years.",
+          "right": "I am 30.",
+          "why": "L'età si dice con be."
+        },
+        {
+          "wrong": "You have reason.",
+          "right": "You are right.",
+          "why": "«Avere ragione» è be right."
+        }
+      ]
+    },
+    {
+      "id": "verb_agree",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Agree è già un verbo",
+      "topics": ["en.gram.verb.agree"],
+      "rule": "«Sono d'accordo» si dice I agree, senza am.",
+      "points": [
+        "Agree with una persona o un'idea: I agree with you.",
+        "Agree on una cosa da decidere: We agreed on a price.",
+        "Agree to + verbo: accettare di fare. She agreed to help.",
+        "Negativa e domanda con do: I don't agree. Do you agree?"
+      ],
+      "examples": [
+        {
+          "text": "I completely agree with you.",
+          "translation": "Sono del tutto d'accordo con te."
+        },
+        {
+          "text": "He doesn't agree.",
+          "translation": "Non è d'accordo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I am agree.",
+          "right": "I agree.",
+          "why": "Agree non è un aggettivo."
+        },
+        {
+          "wrong": "She is not agree with me.",
+          "right": "She doesn't agree with me.",
+          "why": "Come ogni verbo, vuole doesn't."
+        }
+      ]
+    },
+    {
+      "id": "possessives",
+      "level": "A1",
+      "area": "grammar",
+      "title": "His o her: conta di chi è",
+      "topics": ["en.gram.pronoun.possessive_gender"],
+      "rule": "His se la persona a cui appartiene è un uomo, her se è una donna. La cosa posseduta non conta.",
+      "points": [
+        "Marco loves his mother. Sara loves her father.",
+        "Its per cose e animali, their per più persone.",
+        "Niente articolo davanti: my car, non the my car."
+      ],
+      "examples": [
+        {
+          "text": "Anna called her brother.",
+          "translation": "Anna ha chiamato suo fratello."
+        },
+        {
+          "text": "Tom sold his house.",
+          "translation": "Tom ha venduto la sua casa."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Sara forgot his keys.",
+          "right": "Sara forgot her keys.",
+          "why": "Le chiavi sono di Sara: her."
+        }
+      ],
+      "comparison": "In italiano «suo» e «sua» concordano con la cosa. In inglese guarda il proprietario."
+    },
+    {
+      "id": "negation_double",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Una sola negazione per frase",
+      "topics": ["en.gram.negation.double"],
+      "rule": "Due parole negative nella stessa frase non vanno bene: o neghi il verbo o usi nothing, nobody, never.",
+      "points": [
+        "Con il verbo negativo si usano anything, anybody, anywhere, ever: I didn't see anybody.",
+        "Con nothing, nobody, never il verbo resta affermativo: Nobody called. I never drink."
+      ],
+      "examples": [
+        {
+          "text": "I don't want anything.",
+          "translation": "Non voglio niente."
+        },
+        {
+          "text": "Nobody knows.",
+          "translation": "Non lo sa nessuno."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I can't see nothing.",
+          "right": "I can't see anything.",
+          "why": "Can't è già negativo."
+        },
+        {
+          "wrong": "Nobody didn't come.",
+          "right": "Nobody came.",
+          "why": "Nobody contiene già la negazione."
+        }
+      ],
+      "comparison": "«Non vedo niente» ha due negazioni ed è giusto in italiano. In inglese una basta."
+    },
+    {
+      "id": "gerund_infinitive",
+      "level": "B1",
+      "area": "grammar",
+      "title": "To do o doing?",
+      "topics": ["en.gram.verb_pattern.gerund_infinitive"],
+      "rule": "Dopo alcuni verbi va to + verbo, dopo altri va -ing: dipende dal primo verbo.",
+      "points": [
+        "Con to: want, need, decide, hope, plan, agree, offer, learn, would like.",
+        "Con -ing: enjoy, finish, avoid, mind, suggest, keep, give up, look forward to.",
+        "Con tutti e due: like, love, start, begin.",
+        "Con significato diverso: stop smoking (smettere di fumare), stop to smoke (fermarsi per fumare)."
+      ],
+      "examples": [
+        {
+          "text": "I decided to stay.",
+          "translation": "Ho deciso di restare."
+        },
+        {
+          "text": "I enjoy cooking.",
+          "translation": "Mi piace cucinare."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She suggested to go out.",
+          "right": "She suggested going out.",
+          "why": "Suggest vuole -ing."
+        },
+        {
+          "wrong": "I want learning Spanish.",
+          "right": "I want to learn Spanish.",
+          "why": "Want vuole to."
+        }
+      ]
+    },
+    {
+      "id": "modals_obligation",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Must, have to, should",
+      "topics": ["en.gram.modals.obligation"],
+      "rule": "Must e have to: è obbligatorio. Should: è un consiglio. Don't have to: non è necessario. Mustn't: è vietato.",
+      "points": [
+        "Have to si coniuga come un verbo normale: she has to work, did you have to wait?",
+        "Must e should non cambiano mai e non vogliono to: he must go.",
+        "Al passato «ho dovuto» è had to."
+      ],
+      "examples": [
+        {
+          "text": "You don't have to come.",
+          "translation": "Non sei obbligato a venire."
+        },
+        {
+          "text": "You mustn't park here.",
+          "translation": "Qui è vietato parcheggiare."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You must to wear a helmet.",
+          "right": "You must wear a helmet.",
+          "why": "Dopo must niente to."
+        },
+        {
+          "wrong": "He have to leave.",
+          "right": "He has to leave.",
+          "why": "Con he si usa has to."
+        }
+      ],
+      "comparison": "«Non devi» ha due sensi in italiano. In inglese scegli: don't have to (non serve) o mustn't (è vietato)."
+    },
+    {
+      "id": "modals_deduction",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Must, might, can't: fare deduzioni",
+      "topics": ["en.gram.modals.deduction"],
+      "rule": "Must be: sicuramente è. Might / may / could be: forse è. Can't be: è impossibile che sia.",
+      "points": [
+        "Il contrario di must, nelle deduzioni, è can't e non mustn't.",
+        "Sul passato: must have, might have, can't have + participio."
+      ],
+      "examples": [
+        {
+          "text": "She must be at home: the lights are on.",
+          "translation": "Dev'essere a casa: le luci sono accese."
+        },
+        {
+          "text": "They can't have finished already.",
+          "translation": "Non possono aver già finito."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He must to be tired.",
+          "right": "He must be tired.",
+          "why": "Dopo un modale niente to."
+        },
+        {
+          "wrong": "It mustn't be true.",
+          "right": "It can't be true.",
+          "why": "Per dire «è impossibile» si usa can't."
+        }
+      ]
+    },
+    {
+      "id": "modals_past",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Should have, could have: il passato che non è stato",
+      "topics": ["en.gram.modals.past"],
+      "rule": "Modale + have + participio per parlare di ciò che si doveva o si poteva fare, e di solito non si è fatto.",
+      "points": [
+        "Should have: avrei dovuto. Shouldn't have: non avrei dovuto.",
+        "Could have: avrei potuto.",
+        "Needn't have: l'ho fatto, ma non serviva."
+      ],
+      "examples": [
+        {
+          "text": "You should have told me.",
+          "translation": "Avresti dovuto dirmelo."
+        },
+        {
+          "text": "We could have taken a taxi.",
+          "translation": "Avremmo potuto prendere un taxi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You should had called.",
+          "right": "You should have called.",
+          "why": "Dopo il modale va sempre have."
+        },
+        {
+          "wrong": "I would have should go.",
+          "right": "I should have gone.",
+          "why": "«Avrei dovuto» è should have + participio."
+        }
+      ],
+      "comparison": "L'italiano mette il condizionale su «dovere» e «potere». L'inglese lo mette nel verbo che segue: have + participio."
+    },
+    {
+      "id": "relative_clauses",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Who, which, that, whose",
+      "topics": ["en.gram.relative_clauses"],
+      "rule": "Who per le persone, which per le cose, that per tutte e due, whose per «il cui».",
+      "points": [
+        "Se il pronome non è il soggetto puoi toglierlo: the film (that) we saw.",
+        "Tra virgole l'informazione è in più: lì that non si usa e il pronome non si toglie.",
+        "Where per i luoghi: the town where I grew up."
+      ],
+      "examples": [
+        {
+          "text": "The man who called is my uncle.",
+          "translation": "L'uomo che ha chiamato è mio zio."
+        },
+        {
+          "text": "I have a friend whose sister is a pilot.",
+          "translation": "Ho un amico la cui sorella è pilota."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The girl which won is my friend.",
+          "right": "The girl who won is my friend.",
+          "why": "Con le persone si usa who."
+        },
+        {
+          "wrong": "My car, that is red, is old.",
+          "right": "My car, which is red, is old.",
+          "why": "Dopo la virgola serve which."
+        },
+        {
+          "wrong": "The film that I saw it was good.",
+          "right": "The film that I saw was good.",
+          "why": "That sostituisce già l'oggetto: niente it."
+        }
+      ]
+    },
+    {
+      "id": "participle_clauses",
+      "level": "C1",
+      "area": "grammar",
+      "title": "Accorciare le frasi con il participio",
+      "topics": ["en.gram.participle_clauses"],
+      "rule": "-ing sostituisce una frase attiva, il participio passato una passiva, having + participio ciò che è successo prima.",
+      "points": [
+        "The man standing there = the man who is standing there.",
+        "Built in 1900, the house... = the house, which was built in 1900...",
+        "Il soggetto sottinteso deve essere lo stesso della frase principale."
+      ],
+      "examples": [
+        {
+          "text": "Feeling tired, she went to bed.",
+          "translation": "Sentendosi stanca, è andata a letto."
+        },
+        {
+          "text": "Having finished the report, he left.",
+          "translation": "Finito il rapporto, è andato via."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Walking home, the rain started.",
+          "right": "Walking home, I got caught in the rain.",
+          "why": "Non è la pioggia che cammina."
+        }
+      ]
+    },
+    {
+      "id": "reported_speech",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Riferire ciò che ha detto qualcuno",
+      "topics": ["en.gram.reported_speech"],
+      "rule": "Se il verbo che riferisce è al passato, i tempi fanno un passo indietro e cambiano pronomi e parole di tempo.",
+      "points": [
+        "Is diventa was, will diventa would, can diventa could, have done e did diventano had done.",
+        "Tomorrow diventa the next day, here diventa there.",
+        "Domande: ordine normale e niente do. She asked where I lived.",
+        "Ordini e richieste: tell / ask + persona + to. He told me to wait."
+      ],
+      "examples": [
+        {
+          "text": "She said she was tired.",
+          "translation": "Ha detto che era stanca."
+        },
+        {
+          "text": "He asked if I could help.",
+          "translation": "Ha chiesto se potevo aiutare."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She said me that she was tired.",
+          "right": "She told me that she was tired.",
+          "why": "Con la persona si usa tell."
+        },
+        {
+          "wrong": "She asked me what time was it.",
+          "right": "She asked me what time it was.",
+          "why": "Nella domanda riferita niente inversione."
+        }
+      ]
+    },
+    {
+      "id": "reporting_verbs",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Suggest, deny, accuse: come si costruiscono",
+      "topics": ["en.gram.reporting_verbs"],
+      "rule": "Ogni verbo che riferisce ha la sua costruzione. Impararli a gruppi aiuta.",
+      "points": [
+        "Verbo + to: agree, offer, refuse, promise, threaten. He offered to help.",
+        "Verbo + persona + to: advise, warn, remind, encourage, persuade. She advised me to wait.",
+        "Verbo + -ing: suggest, deny, admit, recommend. He denied taking it.",
+        "Con preposizione: apologise for, insist on, accuse someone of, congratulate someone on."
+      ],
+      "examples": [
+        {
+          "text": "They accused him of lying.",
+          "translation": "Lo hanno accusato di mentire."
+        },
+        {
+          "text": "She reminded me to call.",
+          "translation": "Mi ha ricordato di telefonare."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He suggested to take a break.",
+          "right": "He suggested taking a break.",
+          "why": "Suggest vuole -ing o that."
+        },
+        {
+          "wrong": "He explained us the rules.",
+          "right": "He explained the rules to us.",
+          "why": "Explain vuole to davanti alla persona."
+        }
+      ]
+    },
+    {
+      "id": "linkers_contrast",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Although, despite, however",
+      "topics": ["en.gram.linkers.contrast"],
+      "rule": "Hanno un senso simile, ma dopo ognuno la frase si costruisce in modo diverso.",
+      "points": [
+        "Although / even though + soggetto e verbo: Although it was late, we stayed.",
+        "Despite / in spite of + nome o -ing: Despite the rain, we went out.",
+        "However apre una nuova frase ed è seguito da una virgola: It was late. However, we stayed."
+      ],
+      "examples": [
+        {
+          "text": "Although he's rich, he isn't happy.",
+          "translation": "Anche se è ricco, non è felice."
+        },
+        {
+          "text": "Despite feeling ill, she went to work.",
+          "translation": "Pur sentendosi male, è andata al lavoro."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Despite of the cold, we swam.",
+          "right": "Despite the cold, we swam.",
+          "why": "Of va solo con in spite of."
+        },
+        {
+          "wrong": "Despite it was cold, we swam.",
+          "right": "Although it was cold, we swam.",
+          "why": "Prima di soggetto e verbo serve although."
+        }
+      ]
+    },
+    {
+      "id": "inversion",
+      "level": "C1",
+      "area": "grammar",
+      "title": "Never have I...: l'inversione",
+      "topics": ["en.gram.inversion.negative", "concept-en-inversion"],
+      "rule": "Se un'espressione negativa o restrittiva apre la frase, dopo si usa l'ordine della domanda: ausiliare + soggetto.",
+      "points": [
+        "Tipiche: never, rarely, seldom, not only, little, under no circumstances, at no time, no sooner ... than, hardly ... when.",
+        "Se non c'è ausiliare si aggiunge do, does o did: Not only did he apologise...",
+        "Con only after, only when, not until l'inversione va nella seconda parte.",
+        "È uno stile formale o enfatico."
+      ],
+      "examples": [
+        {
+          "text": "Never have I seen such a mess.",
+          "translation": "Non ho mai visto un tale disordine."
+        },
+        {
+          "text": "Not only did she win, but she also broke the record.",
+          "translation": "Non solo ha vinto, ma ha anche battuto il record."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Not only he apologised, but he paid.",
+          "right": "Not only did he apologise, but he also paid.",
+          "why": "Serve did prima del soggetto."
+        },
+        {
+          "wrong": "Hardly had we sat down than it began.",
+          "right": "Hardly had we sat down when it began.",
+          "why": "Hardly va con when, no sooner con than."
+        }
+      ]
+    },
+    {
+      "id": "cleft",
+      "level": "C1",
+      "area": "grammar",
+      "title": "What I need is...: mettere in evidenza",
+      "topics": ["en.gram.cleft"],
+      "rule": "Per dare rilievo a una parte, si divide la frase in due: It was... who / that oppure What... is.",
+      "points": [
+        "It was Marco who broke it: lui, non un altro.",
+        "What I love is the silence: proprio quello.",
+        "All I want is to sleep: solo quello."
+      ],
+      "examples": [
+        {
+          "text": "What surprised me was the price.",
+          "translation": "Quello che mi ha sorpreso è stato il prezzo."
+        },
+        {
+          "text": "It was in Rome that they met.",
+          "translation": "È a Roma che si sono conosciuti."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What I need it's a holiday.",
+          "right": "What I need is a holiday.",
+          "why": "What I need è già il soggetto: niente it."
+        }
+      ],
+      "comparison": "L'italiano fa lo stesso: «è lui che...», «quello che mi serve è...»."
+    },
+    {
+      "id": "subjunctive",
+      "level": "C1",
+      "area": "grammar",
+      "title": "Suggest that he go: il congiuntivo",
+      "topics": ["en.gram.subjunctive"],
+      "rule": "Dopo verbi e aggettivi di richiesta formale, nella frase con that si usa la forma base per tutte le persone.",
+      "points": [
+        "Verbi: demand, insist, recommend, suggest, propose.",
+        "Aggettivi: essential, vital, important.",
+        "In inglese britannico è comune anche should: They demanded that she should leave.",
+        "Would rather + persona vuole il passato: I'd rather you didn't smoke."
+      ],
+      "examples": [
+        {
+          "text": "It is essential that he be informed.",
+          "translation": "È essenziale che venga informato."
+        },
+        {
+          "text": "I recommend that she see a doctor.",
+          "translation": "Consiglio che veda un medico."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "They demanded that she leaves.",
+          "right": "They demanded that she leave.",
+          "why": "Nel congiuntivo niente -s."
+        }
+      ]
+    },
+    {
+      "id": "say_tell",
+      "level": "A2",
+      "area": "words",
+      "title": "Say e tell",
+      "topics": ["en.lex.verb.say_tell"],
+      "rule": "Tell vuole la persona a cui parli, say no.",
+      "points": [
+        "Tell me, tell her a story, tell us the truth.",
+        "Say something, say hello. Se vuoi nominare la persona: say it to me.",
+        "Espressioni fisse: tell the truth, tell a lie, tell a joke, tell the time; say sorry, say yes."
+      ],
+      "examples": [
+        {
+          "text": "She told me the truth.",
+          "translation": "Mi ha detto la verità."
+        },
+        {
+          "text": "He said he was busy.",
+          "translation": "Ha detto che era occupato."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She said me the truth.",
+          "right": "She told me the truth.",
+          "why": "Con la persona si usa tell."
+        },
+        {
+          "wrong": "He told that he was late.",
+          "right": "He said that he was late.",
+          "why": "Senza persona si usa say."
+        }
+      ]
+    },
+    {
+      "id": "make_do",
+      "level": "A2",
+      "area": "words",
+      "title": "Make e do",
+      "topics": [
+        "en.lex.collocation.make_do",
+        "en.vocab.collocation.make_do",
+        "concept-en-make-do"
+      ],
+      "rule": "In generale make crea qualcosa, do svolge un compito. Ma molte coppie vanno imparate a memoria.",
+      "points": [
+        "Make: a cake, a mistake, a decision, a phone call, money, friends, noise, an effort, the bed.",
+        "Do: homework, the shopping, the dishes, the housework, a job, exercise, business, your best."
+      ],
+      "examples": [
+        {
+          "text": "I made a big mistake.",
+          "translation": "Ho fatto un grande errore."
+        },
+        {
+          "text": "Can you do the dishes?",
+          "translation": "Puoi lavare i piatti?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She did a mistake.",
+          "right": "She made a mistake.",
+          "why": "Gli errori si «creano»: make."
+        },
+        {
+          "wrong": "I have to make my homework.",
+          "right": "I have to do my homework.",
+          "why": "I compiti si svolgono: do."
+        }
+      ],
+      "comparison": "In italiano basta «fare». Impara il nome già insieme al suo verbo."
+    },
+    {
+      "id": "have_take",
+      "level": "A2",
+      "area": "words",
+      "title": "Have, take e il «fare» italiano",
+      "topics": ["en.lex.collocation.have_take"],
+      "rule": "Molte espressioni con «fare» o «prendere» in inglese usano have o take.",
+      "points": [
+        "Have: breakfast, a coffee, a shower, a good time, a party, a look.",
+        "Take: a photo, the bus, a break, an exam, a seat, your time.",
+        "Domande: ask a question. Una passeggiata: go for a walk."
+      ],
+      "examples": [
+        {
+          "text": "We had a great time.",
+          "translation": "Ci siamo divertiti molto."
+        },
+        {
+          "text": "Can you take a photo of us?",
+          "translation": "Ci fai una foto?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Did you make a good time?",
+          "right": "Did you have a good time?",
+          "why": "«Divertirsi» è have a good time."
+        },
+        {
+          "wrong": "Can you make us a photo?",
+          "right": "Can you take a photo of us?",
+          "why": "Le foto si «prendono»: take."
+        }
+      ]
+    },
+    {
+      "id": "false_friends",
+      "level": "A2",
+      "area": "words",
+      "title": "I falsi amici",
+      "topics": [
+        "en.lex.false_friend.common",
+        "en.lex.false_friend.actually",
+        "en.vocab.false_friend.actually"
+      ],
+      "rule": "Parole che somigliano a una italiana ma vogliono dire altro.",
+      "points": [
+        "Actually = in realtà. «Attualmente» è currently o at the moment.",
+        "Eventually = alla fine. «Eventualmente» è possibly o if necessary.",
+        "Sensible = ragionevole. «Sensibile» è sensitive.",
+        "Library = biblioteca (libreria: bookshop). Parents = genitori (parenti: relatives). Factory = fabbrica (fattoria: farm).",
+        "Assist = aiutare. «Assistere a» un evento è attend."
+      ],
+      "examples": [
+        {
+          "text": "Actually, I'm from Rome.",
+          "translation": "In realtà sono di Roma."
+        },
+        {
+          "text": "We eventually found the hotel.",
+          "translation": "Alla fine abbiamo trovato l'albergo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Actually I live in Turin. (per dire «ora»)",
+          "right": "I currently live in Turin.",
+          "why": "Actually non parla di tempo."
+        },
+        {
+          "wrong": "She's very sensible: she cries easily.",
+          "right": "She's very sensitive: she cries easily.",
+          "why": "Sensible vuol dire «di buon senso»."
+        }
+      ]
+    },
+    {
+      "id": "phrasal_verbs",
+      "level": "B1",
+      "area": "words",
+      "title": "I phrasal verb",
+      "topics": ["en.lex.phrasal.look_after", "en.vocab.phrasal.look_after"],
+      "rule": "Un verbo più una particella forma un verbo nuovo, con un significato suo. La particella cambia tutto.",
+      "points": [
+        "Look for = cercare, look after = prendersi cura, look forward to = non vedere l'ora di.",
+        "Put off = rimandare, turn down = rifiutare o abbassare, give up = rinunciare, find out = scoprire.",
+        "Se il verbo è separabile, il pronome va in mezzo: turn it down, put it off.",
+        "Se non è separabile, il pronome va dopo: look after her."
+      ],
+      "examples": [
+        {
+          "text": "Can you look after the kids?",
+          "translation": "Puoi badare ai bambini?"
+        },
+        {
+          "text": "They put off the meeting.",
+          "translation": "Hanno rimandato la riunione."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm looking after my keys: I lost them.",
+          "right": "I'm looking for my keys: I lost them.",
+          "why": "Cercare è look for."
+        },
+        {
+          "wrong": "Please turn down it.",
+          "right": "Please turn it down.",
+          "why": "Il pronome va prima della particella."
+        }
+      ]
+    },
+    {
+      "id": "idioms",
+      "level": "B2",
+      "area": "words",
+      "title": "I modi di dire",
+      "topics": ["en.lex.idiom.break_the_ice", "en.vocab.idioms"],
+      "rule": "Un modo di dire non si traduce parola per parola: si impara intero, con la situazione in cui si usa.",
+      "points": [
+        "Break the ice = rompere il ghiaccio. A piece of cake = facilissimo. Out of the blue = all'improvviso.",
+        "Cost an arm and a leg = costare un occhio della testa. Let the cat out of the bag = svelare un segreto.",
+        "Le parole sono fisse, il verbo invece si coniuga: she broke the ice."
+      ],
+      "examples": [
+        {
+          "text": "The exam was a piece of cake.",
+          "translation": "L'esame è stato una passeggiata."
+        },
+        {
+          "text": "He called me out of the blue.",
+          "translation": "Mi ha chiamato all'improvviso."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Keep an eye to the kids.",
+          "right": "Keep an eye on the kids.",
+          "why": "Le preposizioni di un modo di dire non cambiano."
+        }
+      ]
+    },
+    {
+      "id": "collocations",
+      "level": "B2",
+      "area": "words",
+      "title": "Parole che vanno insieme",
+      "topics": ["en.vocab.collocation.academic"],
+      "rule": "Alcune parole si usano sempre insieme. Capirle è facile; per parlare bene bisogna impararle in coppia.",
+      "points": [
+        "Conduct research, draw a conclusion, reach an agreement, raise a question, meet a deadline.",
+        "Heavy rain (non strong rain), strong coffee, a high price, highly unlikely.",
+        "Quando impari un nome, segnati anche il verbo che lo accompagna."
+      ],
+      "examples": [
+        {
+          "text": "We need to reach a decision.",
+          "translation": "Dobbiamo arrivare a una decisione."
+        },
+        {
+          "text": "The study raises important questions.",
+          "translation": "Lo studio solleva domande importanti."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "There was strong rain.",
+          "right": "There was heavy rain.",
+          "why": "La pioggia forte è heavy."
+        },
+        {
+          "wrong": "Make a research.",
+          "right": "Do some research.",
+          "why": "Research va con do o conduct e non si conta."
+        }
+      ]
+    },
+    {
+      "id": "word_families",
+      "level": "B2",
+      "area": "words",
+      "title": "Le famiglie di parole",
+      "topics": ["en.vocab.topic.word_families", "concept-en-responsibility"],
+      "rule": "Da una parola ne nascono altre cambiando la fine o l'inizio. Prima capisci se serve un nome, un verbo, un aggettivo o un avverbio.",
+      "points": [
+        "Nomi: -tion, -ment, -ness, -ity (decision, agreement, happiness, responsibility).",
+        "Aggettivi: -ful, -less, -able, -ous. Avverbi: aggettivo + -ly.",
+        "Contrari: un-, in-, im-, dis-, ir- (unhappy, impossible, irresponsible).",
+        "Dopo a, the o un possessivo spesso serve un nome; prima di un nome, un aggettivo."
+      ],
+      "examples": [
+        {
+          "text": "It was a difficult decision.",
+          "translation": "È stata una decisione difficile."
+        },
+        {
+          "text": "She works carefully.",
+          "translation": "Lavora con attenzione."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She does her job very responsible.",
+          "right": "She does her job very responsibly.",
+          "why": "Dopo il verbo, per dire «come», serve l'avverbio."
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "level": "B2",
+      "area": "words",
+      "title": "Formale o informale",
+      "topics": ["en.lex.register.formal_informal", "en.vocab.register.nuance"],
+      "rule": "La stessa idea cambia parole a seconda di chi ascolta. I verbi di origine latina sono di solito più formali.",
+      "points": [
+        "Informale e formale: get / obtain, ask for / request, help / assist, buy / purchase, need / require.",
+        "Nei testi formali evita forme contratte e parole come stuff, a lot of, kinda.",
+        "Attento alla sfumatura: slim è un complimento, skinny no; economical è positivo, stingy no."
+      ],
+      "examples": [
+        {
+          "text": "I'm writing to request further information.",
+          "translation": "Scrivo per chiedere ulteriori informazioni."
+        },
+        {
+          "text": "Can you help me out?",
+          "translation": "Mi dai una mano?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "(email formale) Hey, gimme the info.",
+          "right": "Could you send me the information, please?",
+          "why": "Hey e gimme vanno bene solo tra amici."
+        }
+      ]
+    },
+    {
+      "id": "opinions_debate",
+      "level": "B1",
+      "area": "words",
+      "title": "Dire cosa pensi",
+      "topics": ["en.vocab.conv.opinions", "en.vocab.topic.debate"],
+      "rule": "Non basta I think: scegli quanto vuoi sembrare sicuro e collega la tua idea a quella dell'altro.",
+      "points": [
+        "Dare un parere: I think, I feel that, in my opinion, as far as I'm concerned.",
+        "Essere cauti: I'd say, it seems to me, I'm not sure, but...",
+        "Chiedere: What do you think? How do you feel about it?",
+        "Concedere e ribattere: That's true, but... I see your point, although..."
+      ],
+      "examples": [
+        {
+          "text": "In my opinion, it's too expensive.",
+          "translation": "Secondo me è troppo caro."
+        },
+        {
+          "text": "I see what you mean, but I'm not convinced.",
+          "translation": "Capisco cosa intendi, ma non mi convince."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "For me it's expensive. (come opinione)",
+          "right": "I think it's expensive.",
+          "why": "For me suona come «nel mio caso»."
+        },
+        {
+          "wrong": "According to me, it's wrong.",
+          "right": "In my opinion, it's wrong.",
+          "why": "According to si usa per le opinioni degli altri."
+        }
+      ]
+    },
+    {
+      "id": "connectors",
+      "level": "B1",
+      "area": "words",
+      "title": "Collegare le frasi",
+      "topics": ["en.disc.connectors", "en.vocab.conv.connectors"],
+      "rule": "I connettivi dicono al lettore che rapporto c'è tra due idee: causa, effetto, aggiunta, contrasto.",
+      "points": [
+        "Causa: because + frase, because of + nome. Effetto: so, therefore.",
+        "Aggiunta: also, as well, moreover (formale). Contrasto: but, however.",
+        "Ordine: first, then, after that, finally."
+      ],
+      "examples": [
+        {
+          "text": "I was tired, so I went to bed.",
+          "translation": "Ero stanco, quindi sono andato a letto."
+        },
+        {
+          "text": "We stayed in because of the rain.",
+          "translation": "Siamo rimasti in casa per la pioggia."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We stayed in because of it was raining.",
+          "right": "We stayed in because it was raining.",
+          "why": "Prima di soggetto e verbo basta because."
+        },
+        {
+          "wrong": "Because I was tired, so I slept.",
+          "right": "I was tired, so I slept.",
+          "why": "O because o so, non tutti e due."
+        }
+      ]
+    },
+    {
+      "id": "cohesion",
+      "level": "B2",
+      "area": "words",
+      "title": "Evitare le ripetizioni",
+      "topics": ["en.disc.cohesion"],
+      "rule": "Invece di ripetere una parola o una frase intera, l'inglese usa this, those, one, so, do so.",
+      "points": [
+        "This riprende un'idea intera: Prices rose. This surprised everyone.",
+        "That of / those of riprendono un nome: Our prices are lower than those of our rivals.",
+        "One / ones per nomi che si contano: I prefer the red one.",
+        "So dopo think, hope, say: I think so. I hope so."
+      ],
+      "examples": [
+        {
+          "text": "He was asked to leave but refused to do so.",
+          "translation": "Gli hanno chiesto di andarsene, ma si è rifiutato di farlo."
+        },
+        {
+          "text": "Is she coming? I hope so.",
+          "translation": "Viene? Spero di sì."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I hope yes.",
+          "right": "I hope so.",
+          "why": "«Spero di sì» è I hope so, «spero di no» è I hope not."
+        },
+        {
+          "wrong": "I prefer the red.",
+          "right": "I prefer the red one.",
+          "why": "L'aggettivo da solo non basta: serve one."
+        }
+      ]
+    },
+    {
+      "id": "capital_letters",
+      "level": "A1",
+      "area": "words",
+      "title": "Le maiuscole",
+      "topics": ["en.disc.capital_letters"],
+      "rule": "In inglese vogliono la maiuscola più parole che in italiano.",
+      "points": [
+        "Il pronome I, sempre.",
+        "Giorni e mesi: Monday, July.",
+        "Lingue e nazionalità, anche come aggettivi: English, an Italian car.",
+        "Le stagioni invece no: summer, winter."
+      ],
+      "examples": [
+        {
+          "text": "I study English on Mondays.",
+          "translation": "Studio inglese il lunedì."
+        },
+        {
+          "text": "My birthday is in March.",
+          "translation": "Il mio compleanno è a marzo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She speaks french.",
+          "right": "She speaks French.",
+          "why": "Le lingue vogliono la maiuscola."
+        },
+        {
+          "wrong": "See you on friday.",
+          "right": "See you on Friday.",
+          "why": "Anche i giorni."
+        }
+      ]
+    },
+    {
+      "id": "greetings_introductions",
+      "level": "A1",
+      "area": "conversation",
+      "title": "Salutare e presentarsi",
+      "topics": ["en.prag.greetings", "en.speak.introductions"],
+      "rule": "Il saluto dipende dall'ora e dalla confidenza, e a How are you? si risponde brevemente.",
+      "points": [
+        "Good morning fino a mezzogiorno, good afternoon fino a sera, good evening la sera.",
+        "Good night si dice solo quando ci si lascia o si va a dormire.",
+        "Prima volta: Nice to meet you. Dalla seconda: Nice to see you.",
+        "How are you? Good, thanks. And you? Non serve raccontare tutto."
+      ],
+      "examples": [
+        {
+          "text": "Hi, I'm Anna. Nice to meet you.",
+          "translation": "Ciao, sono Anna. Piacere."
+        },
+        {
+          "text": "I'm from Italy and I work in a school.",
+          "translation": "Sono italiana e lavoro in una scuola."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "(entrando in un ristorante) Good night!",
+          "right": "Good evening!",
+          "why": "Good night è un saluto d'addio."
+        },
+        {
+          "wrong": "I'm Italian of Milan.",
+          "right": "I'm Italian, from Milan.",
+          "why": "La provenienza vuole from."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "level": "A2",
+      "area": "conversation",
+      "title": "Chiedere con gentilezza",
+      "topics": ["en.prag.requests", "en.speak.routine_transactions", "concept-en-polite-request"],
+      "rule": "Una frase diretta come I want suona brusca. Usa could, would o can con please.",
+      "points": [
+        "Can you...? va bene tra amici. Could you...? va bene con tutti.",
+        "Molto gentile: Would you mind + -ing? Si risponde Not at all per dire «certo».",
+        "Al bar o al ristorante: Can I have...? / I'd like..., please."
+      ],
+      "examples": [
+        {
+          "text": "Could you help me, please?",
+          "translation": "Mi può aiutare, per favore?"
+        },
+        {
+          "text": "Would you mind closing the door?",
+          "translation": "Le dispiacerebbe chiudere la porta?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I want a coffee.",
+          "right": "Can I have a coffee, please?",
+          "why": "I want è troppo diretto."
+        },
+        {
+          "wrong": "I want you send me the file.",
+          "right": "Could you send me the file?",
+          "why": "Dopo want servirebbe comunque you to send."
+        }
+      ]
+    },
+    {
+      "id": "apologies",
+      "level": "A2",
+      "area": "conversation",
+      "title": "Scusarsi",
+      "topics": ["en.prag.apologies"],
+      "rule": "Sorry basta per le piccole cose. Per quelle serie aggiungi il motivo e un rimedio.",
+      "points": [
+        "Sorry + frase: Sorry I'm late. Sorry for / about + nome o -ing: Sorry for being late.",
+        "Più formale: I apologise for the delay.",
+        "Excuse me serve per attirare l'attenzione o passare, non per chiedere scusa di un errore.",
+        "Per rispondere: No problem. Don't worry about it. That's OK."
+      ],
+      "examples": [
+        {
+          "text": "I'm so sorry I missed your call.",
+          "translation": "Scusami tanto se non ho risposto."
+        },
+        {
+          "text": "I apologise for the mistake.",
+          "translation": "Mi scuso per l'errore."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I apologise you for the delay.",
+          "right": "I apologise to you for the delay.",
+          "why": "Apologise to una persona, for una cosa."
+        },
+        {
+          "wrong": "Sorry for not answer.",
+          "right": "Sorry for not answering.",
+          "why": "Dopo for il verbo va in -ing."
+        }
+      ]
+    },
+    {
+      "id": "hedging",
+      "level": "B2",
+      "area": "conversation",
+      "title": "Essere cauti: maybe, I think, might",
+      "topics": ["en.prag.hedging", "concept-en-feedback"],
+      "rule": "In inglese un giudizio secco può sembrare aggressivo. Si attenua con verbi modali e formule di cautela.",
+      "points": [
+        "Modali: might, could, may. This might be a problem.",
+        "Formule: I think, it seems, I could be wrong, but...",
+        "Quantità ridotte: a bit, slightly, not quite. It's a bit long.",
+        "Per una critica: parti da ciò che va bene, poi proponi. It's clear; an example would help."
+      ],
+      "examples": [
+        {
+          "text": "I might be wrong, but the total looks high.",
+          "translation": "Potrei sbagliarmi, ma il totale sembra alto."
+        },
+        {
+          "text": "It could be a bit clearer.",
+          "translation": "Potrebbe essere un po' più chiaro."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Your report is bad.",
+          "right": "I think the report needs a bit more work.",
+          "why": "Meglio dire che cosa manca."
+        }
+      ]
+    },
+    {
+      "id": "disagreeing",
+      "level": "B1",
+      "area": "conversation",
+      "title": "Non essere d'accordo con garbo",
+      "topics": [
+        "en.prag.disagreeing_politely",
+        "en.speak.arguing_position",
+        "concept-en-disagree"
+      ],
+      "rule": "Prima mostra di aver capito, poi di' la tua, e se puoi proponi un'alternativa.",
+      "points": [
+        "Riconosci: I see your point, but... / That's true, although...",
+        "Dissenti: I'm not sure I agree. / I see it differently.",
+        "Proponi: What if we...? / Could we... instead?",
+        "Per sostenere una tesi: opinione, motivo, esempio."
+      ],
+      "examples": [
+        {
+          "text": "I see what you mean, but I'm not sure it would work.",
+          "translation": "Capisco cosa intendi, ma non so se funzionerebbe."
+        },
+        {
+          "text": "I'd rather wait. What do you think?",
+          "translation": "Preferirei aspettare. Tu che ne pensi?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You're wrong.",
+          "right": "I'm not sure that's right.",
+          "why": "Diretto in italiano, scortese in inglese."
+        }
+      ]
+    },
+    {
+      "id": "indirectness",
+      "level": "C1",
+      "area": "conversation",
+      "title": "Leggere tra le righe: ironia e frasi indirette",
+      "topics": ["en.prag.indirectness", "en.prag.indirectness_humor", "en.list.implicit_meaning"],
+      "rule": "Spesso chi parla non dice proprio ciò che pensa: conta la distanza tra le parole e la situazione.",
+      "points": [
+        "Una constatazione può essere una richiesta: It's cold in here = chiudi la finestra?",
+        "Una lode tiepida può essere una critica: It's certainly... interesting.",
+        "Not exactly, let's just say, of course spesso segnalano ironia.",
+        "Not bad vuol dire «bene», quite good può voler dire «così così»."
+      ],
+      "examples": [
+        {
+          "text": "He's not exactly punctual.",
+          "translation": "Non è proprio puntuale: arriva tardi."
+        },
+        {
+          "text": "Lovely weather! (sotto la pioggia)",
+          "translation": "Che bel tempo! (ironico)"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "— Do you mind if I sit here? — Yes, please.",
+          "right": "— Do you mind if I sit here? — No, not at all.",
+          "why": "Mind vuol dire «dà fastidio»: per dire di sì si risponde no."
+        }
+      ]
+    },
+    {
+      "id": "clarification",
+      "level": "A2",
+      "area": "conversation",
+      "title": "Se non hai capito",
+      "topics": ["en.prag.conv.clarification", "en.speak.solving_problems"],
+      "rule": "Chiedere di ripetere è normale. Di' che cosa non hai capito, così l'altro ti aiuta meglio.",
+      "points": [
+        "Ripetere: Sorry, could you say that again? / I didn't catch that.",
+        "Rallentare: Could you speak a bit more slowly?",
+        "Una parola: What does ... mean? / How do you say ... in English?",
+        "Controllare: So you mean...? / Do you mean on Monday?"
+      ],
+      "examples": [
+        {
+          "text": "Sorry, I didn't catch your name.",
+          "translation": "Scusa, non ho capito il tuo nome."
+        },
+        {
+          "text": "What does \"skint\" mean?",
+          "translation": "Che cosa vuol dire «skint»?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What means this word?",
+          "right": "What does this word mean?",
+          "why": "È una domanda normale: serve does."
+        },
+        {
+          "wrong": "How do you call this?",
+          "right": "What do you call this?",
+          "why": "«Come si chiama» è What... called."
+        }
+      ]
+    },
+    {
+      "id": "invitations",
+      "level": "A2",
+      "area": "conversation",
+      "title": "Invitare, accettare, rifiutare",
+      "topics": [
+        "en.prag.conv.invitations",
+        "en.prag.plain.social_chat",
+        "en.list.plain.social_chat"
+      ],
+      "rule": "Per invitare: Would you like to...? o, tra amici, Do you want to...? / Fancy...?",
+      "points": [
+        "Would you like to + verbo; Fancy + nome o -ing: Fancy a coffee? Fancy going out?",
+        "Accettare: I'd love to! / Sounds good.",
+        "Rifiutare: ringrazia, dai un motivo, proponi altro. I'd love to, but I'm working. How about Friday?"
+      ],
+      "examples": [
+        {
+          "text": "Would you like to join us?",
+          "translation": "Ti va di unirti a noi?"
+        },
+        {
+          "text": "Sounds great. What time?",
+          "translation": "Ottimo. A che ora?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you like to come tomorrow?",
+          "right": "Would you like to come tomorrow?",
+          "why": "Do you like chiede i gusti, non invita."
+        },
+        {
+          "wrong": "No, I can't.",
+          "right": "I'd love to, but I can't tonight.",
+          "why": "Un no secco sembra scortese."
+        }
+      ]
+    },
+    {
+      "id": "keep_talking",
+      "level": "B1",
+      "area": "conversation",
+      "title": "Tenere viva una conversazione",
+      "topics": ["en.prag.conv.keeping_going", "en.list.life.small_talk"],
+      "rule": "Reagisci, fai una domanda, aggiungi qualcosa di tuo: così la conversazione va avanti.",
+      "points": [
+        "Reagire: Really? / That sounds great. / Oh no, what happened?",
+        "Domande aperte: How was it? What was it like? How come?",
+        "Cambiare argomento: By the way... / Anyway...",
+        "Chiudere: Anyway, I should get going. It was nice talking to you."
+      ],
+      "examples": [
+        {
+          "text": "Oh, really? What was it like?",
+          "translation": "Ah, davvero? Com'era?"
+        },
+        {
+          "text": "Tell me about it!",
+          "translation": "A chi lo dici!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How was like the film?",
+          "right": "What was the film like?",
+          "why": "«Com'era?» è What was it like? oppure How was it?"
+        }
+      ]
+    },
+    {
+      "id": "plain_speech",
+      "level": "B1",
+      "area": "conversation",
+      "title": "Dirlo in modo semplice",
+      "topics": ["en.prag.plain.concise"],
+      "rule": "L'inglese parlato preferisce frasi corte e verbi comuni. Se puoi togliere una parola, toglila.",
+      "points": [
+        "I am in agreement with you → I agree.",
+        "At the present moment → now. In order to → to. Due to the fact that → because.",
+        "Un'idea per frase: spezza le frasi lunghe che in italiano uniresti con «che» e «il quale»."
+      ],
+      "examples": [
+        {
+          "text": "Can I ask you something?",
+          "translation": "Posso chiederti una cosa?"
+        },
+        {
+          "text": "I need to go.",
+          "translation": "Devo andare."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I would like to make you a question.",
+          "right": "Can I ask you a question?",
+          "why": "Le domande si «chiedono»: ask."
+        }
+      ]
+    },
+    {
+      "id": "telling_stories",
+      "level": "B1",
+      "area": "conversation",
+      "title": "Raccontare e spiegare",
+      "topics": ["en.speak.storytelling", "en.list.conv.plans_stories", "en.list.long.stories"],
+      "rule": "Un racconto chiaro ha una scena, un fatto, una fine. Una spiegazione ha un'idea e un perché.",
+      "points": [
+        "Scena al past continuous: I was waiting for the bus...",
+        "Fatti al past simple: ...when I saw him.",
+        "Tempo: first, then, suddenly, in the end.",
+        "Motivi: because, so, that's why. Descrizioni: It looks like..., it's a kind of..."
+      ],
+      "examples": [
+        {
+          "text": "I was cooking when the lights went out.",
+          "translation": "Stavo cucinando quando è andata via la luce."
+        },
+        {
+          "text": "It was late, so we took a taxi.",
+          "translation": "Era tardi, quindi abbiamo preso un taxi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "In the end of the story, she left.",
+          "right": "In the end, she left.",
+          "why": "«Alla fine» è in the end; at the end of indica il punto finale di qualcosa."
+        }
+      ]
+    },
+    {
+      "id": "connected_speech",
+      "level": "B1",
+      "area": "skills",
+      "title": "L'inglese veloce: gonna, wanna, dunno",
+      "topics": ["en.list.plain.connected_speech", "en.list.life.fast_speech"],
+      "rule": "Nel parlato le parole si uniscono e si accorciano. Se le riconosci, capisci molto di più.",
+      "points": [
+        "Gonna = going to, wanna = want to, gotta = have got to, gimme = give me, lemme = let me, dunno = don't know.",
+        "Should've e could've suonano come «shoulda», «coulda».",
+        "Le parole piccole (to, of, and, can) quasi spariscono: ascolta quelle forti, che portano il senso.",
+        "Queste forme si dicono, ma non si scrivono in un testo formale."
+      ],
+      "examples": [
+        {
+          "text": "I'm gonna be late. = I'm going to be late.",
+          "translation": "Farò tardi."
+        },
+        {
+          "text": "Whaddya think? = What do you think?",
+          "translation": "Che ne pensi?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I should of gone.",
+          "right": "I should have gone.",
+          "why": "Suona come of, ma è have."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "level": "A2",
+      "area": "skills",
+      "title": "Ascoltare meglio",
+      "topics": [
+        "en.list.classroom_instructions",
+        "en.list.routine_conversation",
+        "en.list.standard_speech_main_points",
+        "en.list.conv.everyday"
+      ],
+      "rule": "Leggi prima la domanda, così sai che cosa cercare. Non serve capire ogni parola.",
+      "points": [
+        "Al primo ascolto cerca chi parla, dove e perché. Al secondo cerca il dettaglio.",
+        "Attento alle correzioni: not at two, at three. Vale l'ultima informazione.",
+        "But, actually, instead annunciano la parte importante.",
+        "Numeri che si confondono: thirteen (accento alla fine) e thirty (accento all'inizio). Half past six è 6:30, a quarter to six è 5:45."
+      ],
+      "examples": [
+        {
+          "text": "It's now platform four, not platform two.",
+          "translation": "Ora è il binario quattro, non il due."
+        },
+        {
+          "text": "The bill comes to seven fifty.",
+          "translation": "Il conto è di 7,50."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Half six = 5:30",
+          "right": "Half six = 6:30",
+          "why": "In inglese britannico half six vuol dire half past six."
+        }
+      ]
+    },
+    {
+      "id": "sounds_vowels",
+      "level": "A2",
+      "area": "skills",
+      "title": "Suoni che si confondono",
+      "topics": ["en.list.sounds.minimal_pairs"],
+      "rule": "L'inglese ha più vocali dell'italiano: un suono più lungo o più aperto cambia la parola.",
+      "points": [
+        "Ship (i breve, rilassata) e sheep (i lunga). Full e fool. Live e leave.",
+        "Bad (bocca aperta) e bed. Cap, cup e cop.",
+        "Work e walk: nella prima la vocale è centrale, nella seconda è una «o» lunga e la l non si sente.",
+        "La consonante finale conta: price e prize, cap e cab."
+      ],
+      "examples": [
+        {
+          "text": "I live here. / I leave at six.",
+          "translation": "Vivo qui. / Parto alle sei."
+        },
+        {
+          "text": "It's a cheap ship.",
+          "translation": "È una nave economica."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Pronunciare «beach» con la i breve",
+          "right": "Allunga la i: beach",
+          "why": "Con la i breve diventa una parolaccia."
+        }
+      ]
+    },
+    {
+      "id": "word_stress",
+      "level": "B1",
+      "area": "skills",
+      "title": "L'accento nelle parole",
+      "topics": ["en.list.sounds.word_stress"],
+      "rule": "In ogni parola lunga una sola sillaba è forte. Le altre si accorciano e spesso perdono la vocale piena.",
+      "points": [
+        "Parole in -tion, -sion, -ic: accento sulla sillaba prima. informAtion, econOmic.",
+        "Parole in -ee, -eer, -ese: accento alla fine. enginEEr, JapanEse.",
+        "La stessa famiglia può spostarlo: PHOtograph, phoTOgrapher, photoGRAphic.",
+        "Attenzione a hoTEL, poLIce, deVElop, COMfortable, VEgetable."
+      ],
+      "examples": [
+        {
+          "text": "It's a very comfortable hotel. (COMF-ta-ble, ho-TEL)",
+          "translation": "È un albergo molto comodo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "HO-tel",
+          "right": "ho-TEL",
+          "why": "L'accento sbagliato rende la parola difficile da capire."
+        }
+      ]
+    },
+    {
+      "id": "sound_th",
+      "level": "A2",
+      "area": "skills",
+      "title": "Il suono th",
+      "topics": ["en.phon.th_sound"],
+      "rule": "Per dire th metti la punta della lingua tra i denti e soffia. In italiano questo suono non c'è.",
+      "points": [
+        "Sordo, solo aria: think, three, both, mouth.",
+        "Sonoro, con la voce: this, they, mother, the.",
+        "Se la lingua resta dietro i denti esce t, d, f o s, e la parola cambia: three e tree, think e sink."
+      ],
+      "examples": [
+        {
+          "text": "I think it's three o'clock.",
+          "translation": "Penso che siano le tre."
+        },
+        {
+          "text": "They are both there.",
+          "translation": "Sono tutti e due lì."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "«tree» per dire il numero 3",
+          "right": "three, con la lingua tra i denti",
+          "why": "Tree vuol dire «albero»."
+        }
+      ]
+    },
+    {
+      "id": "sound_h",
+      "level": "A2",
+      "area": "skills",
+      "title": "La h che si sente",
+      "topics": ["en.phon.h_sound"],
+      "rule": "In inglese la h iniziale quasi sempre si pronuncia: è un soffio leggero.",
+      "points": [
+        "Hair e air, hill e ill, heat e eat sono parole diverse.",
+        "È muta in poche parole: hour, honest, honour, heir.",
+        "Non aggiungerla dove non c'è: old, not hold."
+      ],
+      "examples": [
+        {
+          "text": "I hate the heat.",
+          "translation": "Odio il caldo."
+        },
+        {
+          "text": "He is an honest man.",
+          "translation": "È un uomo onesto. (h muta, quindi an)"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I am 'ungry.",
+          "right": "I am hungry.",
+          "why": "Senza h sembra angry, «arrabbiato»."
+        }
+      ]
+    },
+    {
+      "id": "reading_everyday",
+      "level": "A2",
+      "area": "skills",
+      "title": "Leggere avvisi e messaggi",
+      "topics": ["en.read.signs_labels", "en.read.practical_info"],
+      "rule": "In un avviso o in un messaggio cerca subito chi scrive, che cosa vuole e quando.",
+      "points": [
+        "Must, please, do not e no + -ing danno una regola: No smoking.",
+        "From ... to indica un periodo, until il termine, except l'eccezione.",
+        "Nei cartelli mancano spesso articoli e verbi: Closed Monday, Out of order."
+      ],
+      "examples": [
+        {
+          "text": "Out of order.",
+          "translation": "Guasto."
+        },
+        {
+          "text": "Open daily except Sunday.",
+          "translation": "Aperto tutti i giorni tranne la domenica."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Free entry until 6 = si entra solo dopo le 6",
+          "right": "L'ingresso è gratuito fino alle 6",
+          "why": "Until vuol dire «fino a»."
+        }
+      ]
+    },
+    {
+      "id": "reading_long",
+      "level": "B1",
+      "area": "skills",
+      "title": "Leggere testi più lunghi",
+      "topics": [
+        "en.read.factual_texts",
+        "en.read.long_articles",
+        "concept-en-reading-job",
+        "concept-en-reading-reason",
+        "concept-en-reading-benefit"
+      ],
+      "rule": "Leggi una volta per l'idea generale, poi la domanda, poi torna al punto del testo che risponde.",
+      "points": [
+        "La prima frase di ogni paragrafo di solito dice di che cosa parla.",
+        "However, but, although segnalano spesso la vera opinione di chi scrive.",
+        "Attento alle risposte che usano le stesse parole del testo ma dicono altro.",
+        "Due fatti insieme non sono causa ed effetto: is linked to non è causes."
+      ],
+      "examples": [
+        {
+          "text": "The plan sounds good. However, it is expensive.",
+          "translation": "Il piano sembra buono. Però è costoso."
+        },
+        {
+          "text": "The link does not prove a cause.",
+          "translation": "Il legame non dimostra una causa."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Scegliere una risposta perché ripete una parola del testo",
+          "right": "Controlla che la frase dica la stessa cosa",
+          "why": "Spesso la risposta giusta usa sinonimi."
+        }
+      ]
+    },
+    {
+      "id": "writing_messages",
+      "level": "A2",
+      "area": "skills",
+      "title": "Scrivere messaggi ed email",
+      "topics": ["en.write.personal_details", "en.write.connected_sentences"],
+      "rule": "Saluto, motivo, richiesta o proposta, chiusura: con questo schema scrivi quasi ogni messaggio.",
+      "points": [
+        "Informale: Hi Anna, ... See you soon / Best, Marco.",
+        "Di' subito perché scrivi: I'm writing to... / Just a quick message to...",
+        "Collega le frasi: and, but, because, so, then.",
+        "Rileggi cercando tre cose: soggetto in ogni frase, -s alla terza persona, tempi al passato."
+      ],
+      "examples": [
+        {
+          "text": "Hi Sam, thanks for dinner. It was great!",
+          "translation": "Ciao Sam, grazie per la cena. È stata fantastica!"
+        },
+        {
+          "text": "Let me know if you can come.",
+          "translation": "Fammi sapere se puoi venire."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I wait your answer.",
+          "right": "I look forward to hearing from you.",
+          "why": "«Aspetto una tua risposta» si dice con questa formula."
+        }
+      ]
+    },
+    {
+      "id": "writing_texts",
+      "level": "B2",
+      "area": "skills",
+      "title": "Scrivere testi lunghi",
+      "topics": ["en.write.detailed_texts", "en.write.stories_opinions"],
+      "rule": "Un paragrafo, un'idea: frase principale, spiegazione, esempio. Poi si passa alla successiva.",
+      "points": [
+        "Saggio: introduzione con il tema, un paragrafo per ogni lato, conclusione con la tua posizione.",
+        "Email formale: Dear Ms Rossi, ... Kind regards. Niente forme contratte.",
+        "Rapporto: prima i dati, poi il commento. The figure rose from 20% to 45%.",
+        "Varia i connettivi: in addition, on the other hand, as a result."
+      ],
+      "examples": [
+        {
+          "text": "On the other hand, public transport is cheaper.",
+          "translation": "D'altra parte, i mezzi pubblici costano meno."
+        },
+        {
+          "text": "The number of cyclists doubled.",
+          "translation": "Il numero di ciclisti è raddoppiato."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "In one hand ... in the other hand",
+          "right": "On the one hand ... on the other hand",
+          "why": "L'espressione vuole on."
+        }
+      ]
+    },
+    {
+      "id": "listening_numbers",
+      "level": "A2",
+      "area": "skills",
+      "title": "Capire numeri, prezzi e orari",
+      "topics": ["en.list.life.numbers_times"],
+      "rule": "I numeri passano in fretta: aspettali, e fai attenzione all'accento e alle ultime cifre.",
+      "points": [
+        "Thirteen ha l'accento alla fine, thirty all'inizio. Lo stesso vale per fourteen e forty.",
+        "Orari: half past six 6:30, a quarter to six 5:45, ten past six 6:10.",
+        "Prezzi: four fifty = 4,50. Anni: nineteen ninety = 1990.",
+        "Telefono: cifra per cifra, 0 si dice oh e 55 si dice double five."
+      ],
+      "examples": [
+        {
+          "text": "It's a quarter to nine.",
+          "translation": "Sono le nove meno un quarto."
+        },
+        {
+          "text": "My number is oh seven double four.",
+          "translation": "Il mio numero è 0744."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "A quarter to six = 6:15",
+          "right": "A quarter to six = 5:45",
+          "why": "To vuol dire che manca ancora un quarto d'ora."
+        }
+      ]
+    },
+    {
+      "id": "listening_transport",
+      "level": "A2",
+      "area": "skills",
+      "title": "Annunci e indicazioni stradali",
+      "topics": ["en.list.life.transport", "en.list.long.everyday"],
+      "rule": "Negli annunci conta che cosa è cambiato: binario, orario o fermata. Nelle indicazioni conta l'ordine.",
+      "points": [
+        "Parole chiave: platform (binario), gate (uscita), delayed (in ritardo), cancelled (cancellato), change at (cambiare a).",
+        "Indicazioni: go straight on, turn left, take the second right, it's opposite the bank.",
+        "L'informazione nuova spesso arriva dopo now o instead."
+      ],
+      "examples": [
+        {
+          "text": "The train now leaves from platform six.",
+          "translation": "Il treno ora parte dal binario sei."
+        },
+        {
+          "text": "Take the second street on the left.",
+          "translation": "Prenda la seconda strada a sinistra."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Opposite the bank = accanto alla banca",
+          "right": "Opposite the bank = di fronte alla banca",
+          "why": "«Accanto a» è next to."
+        }
+      ]
+    },
+    {
+      "id": "listening_messages",
+      "level": "A2",
+      "area": "skills",
+      "title": "Messaggi vocali e voci al lavoro",
+      "topics": ["en.list.life.messages", "en.list.life.work"],
+      "rule": "In un messaggio vocale cerca tre cose: chi parla, che cosa chiede e per quando.",
+      "points": [
+        "La richiesta è spesso alla fine: Can you call me back before five?",
+        "Formule: I'm calling about... (chiamo per), get back to me (fammi sapere), I'm running late (sono in ritardo).",
+        "Al lavoro: deadline (scadenza), put off (rimandare), go over (rivedere), by Friday (entro venerdì)."
+      ],
+      "examples": [
+        {
+          "text": "I'm calling about the flat.",
+          "translation": "Chiamo per l'appartamento."
+        },
+        {
+          "text": "Can you send it by Friday?",
+          "translation": "Puoi mandarlo entro venerdì?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "By Friday = fino a venerdì",
+          "right": "By Friday = entro venerdì",
+          "why": "«Fino a» è until."
+        }
+      ]
+    },
+    {
+      "id": "listening_opinions",
+      "level": "B1",
+      "area": "skills",
+      "title": "Capire se a qualcuno è piaciuto",
+      "topics": ["en.list.life.opinions"],
+      "rule": "Ascolta il tono e la parola but: quello che viene dopo è la vera opinione.",
+      "points": [
+        "Positivo: I loved it, it's worth it, I can't recommend it enough.",
+        "Negativo: it was a letdown, it's not for me, I wouldn't bother.",
+        "Così così: it was all right, not bad, a bit slow.",
+        "The food was nice, but... annuncia una critica."
+      ],
+      "examples": [
+        {
+          "text": "It's worth seeing.",
+          "translation": "Vale la pena vederlo."
+        },
+        {
+          "text": "It was a bit of a letdown.",
+          "translation": "È stato un po' una delusione."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I can't recommend it enough = non lo consiglio",
+          "right": "I can't recommend it enough = lo consiglio moltissimo",
+          "why": "Vuol dire che nessun elogio basterebbe."
+        }
+      ]
+    },
+    {
+      "id": "listening_radio",
+      "level": "B2",
+      "area": "skills",
+      "title": "Radio, podcast e interventi",
+      "topics": ["en.list.life.radio", "en.list.long.talks"],
+      "rule": "Chi parla a lungo ti guida con dei segnali: riconoscerli ti dice dove sei nel discorso.",
+      "points": [
+        "Tema: Today I want to talk about... Passaggio: Moving on to... Esempio: Take, for instance...",
+        "Punto importante: The key thing is... Conclusione: So, to sum up...",
+        "Se perdi una frase non fermarti: chi parla di solito ripete l'idea con altre parole."
+      ],
+      "examples": [
+        {
+          "text": "Let's move on to the results.",
+          "translation": "Passiamo ai risultati."
+        },
+        {
+          "text": "The point is that sleep matters.",
+          "translation": "Il punto è che il sonno conta."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Fermarsi a tradurre una parola sconosciuta",
+          "right": "Continuare ad ascoltare e capirla dal resto",
+          "why": "Mentre traduci perdi la frase dopo."
+        }
+      ]
+    },
+    {
+      "id": "phrasal_everyday",
+      "level": "A2",
+      "area": "words",
+      "title": "Phrasal verb di tutti i giorni",
+      "topics": ["en.vocab.conv.phrasal_everyday"],
+      "rule": "Pochi phrasal verb coprono la giornata: impara il verbo insieme alla particella.",
+      "points": [
+        "Mattina: wake up (svegliarsi), get up (alzarsi), put on (mettersi un vestito).",
+        "Casa: turn on / off (accendere, spegnere), pick up (raccogliere), throw away (buttare).",
+        "Fuori: get on / off (salire e scendere da un mezzo), come back (tornare), go out (uscire)."
+      ],
+      "examples": [
+        {
+          "text": "Turn off the lights, please.",
+          "translation": "Spegni le luci, per favore."
+        },
+        {
+          "text": "I get up at seven.",
+          "translation": "Mi alzo alle sette."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Open the light.",
+          "right": "Turn on the light.",
+          "why": "Le luci si accendono con turn on."
+        },
+        {
+          "wrong": "I put on the pyjamas off.",
+          "right": "I take off my pyjamas.",
+          "why": "«Togliersi» è take off."
+        }
+      ]
+    },
+    {
+      "id": "phrasal_social",
+      "level": "B1",
+      "area": "words",
+      "title": "Phrasal verb per parlare di persone",
+      "topics": ["en.vocab.conv.phrasal_social"],
+      "rule": "Amicizie, litigi e progetti si raccontano quasi sempre con un phrasal verb.",
+      "points": [
+        "Get on / along with = andare d'accordo. Fall out with = litigare. Make up = fare pace.",
+        "Ask out = invitare a uscire. Break up = lasciarsi. Catch up = aggiornarsi.",
+        "Let down = deludere. Bring up = tirare fuori un argomento. Hang out = passare il tempo insieme."
+      ],
+      "examples": [
+        {
+          "text": "I get on well with my sister.",
+          "translation": "Vado d'accordo con mia sorella."
+        },
+        {
+          "text": "Let's catch up over coffee.",
+          "translation": "Aggiorniamoci davanti a un caffè."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I broke up my boyfriend.",
+          "right": "I broke up with my boyfriend.",
+          "why": "La persona vuole with."
+        }
+      ]
+    },
+    {
+      "id": "phrasal_separable",
+      "level": "B1",
+      "area": "words",
+      "title": "Turn it down: i verbi che si separano",
+      "topics": ["concept-en-put-off", "concept-en-turn-down"],
+      "rule": "Con molti phrasal verb l'oggetto può stare in mezzo. Se è un pronome, deve stare in mezzo.",
+      "points": [
+        "Con un nome vanno bene tutti e due: turn down the offer, turn the offer down.",
+        "Con un pronome solo uno: turn it down.",
+        "Separabili: put off, turn down, pick up, fill in, call back, try on.",
+        "Non separabili: look after, look for, get over, run into. Look after him."
+      ],
+      "examples": [
+        {
+          "text": "They put it off until May.",
+          "translation": "L'hanno rimandato a maggio."
+        },
+        {
+          "text": "She turned the job down.",
+          "translation": "Ha rifiutato il lavoro."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Fill in it.",
+          "right": "Fill it in.",
+          "why": "Il pronome va in mezzo."
+        },
+        {
+          "wrong": "I looked my keys for.",
+          "right": "I looked for my keys.",
+          "why": "Look for non si separa."
+        }
+      ]
+    },
+    {
+      "id": "idioms_everyday",
+      "level": "B1",
+      "area": "words",
+      "title": "Modi di dire di tutti i giorni",
+      "topics": ["en.vocab.conv.idioms_everyday"],
+      "rule": "Questi li senti nelle chiacchiere: riconoscerli conta più che usarli tutti.",
+      "points": [
+        "Under the weather = non stare bene. On the same page = essere d'accordo. Call it a day = smettere per oggi.",
+        "Hit the sack = andare a letto. Keep someone posted = tenere aggiornato. In a nutshell = in breve.",
+        "Usane pochi e solo con persone che conosci: in un testo formale stonano."
+      ],
+      "examples": [
+        {
+          "text": "I'm feeling a bit under the weather.",
+          "translation": "Oggi non sto tanto bene."
+        },
+        {
+          "text": "Let's call it a day.",
+          "translation": "Per oggi basta così."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm under the weather of the exam.",
+          "right": "I'm worried about the exam.",
+          "why": "Under the weather parla di salute, non di preoccupazioni."
+        }
+      ]
+    },
+    {
+      "id": "collocations_everyday",
+      "level": "B1",
+      "area": "words",
+      "title": "Le coppie di parole di ogni giorno",
+      "topics": ["en.vocab.daily.collocations", "en.vocab.daily.key_verbs"],
+      "rule": "Il nome sceglie il suo verbo. Con get, have, take, make e go arrivi molto lontano.",
+      "points": [
+        "Get: get home, get ready, get married, get a job, get lost.",
+        "Go: go shopping, go home, go for a walk. Niente to davanti a home.",
+        "Catch a bus, miss a train, pay attention, save time, spend money.",
+        "Tell the truth, keep a promise, break a rule."
+      ],
+      "examples": [
+        {
+          "text": "I got lost on the way.",
+          "translation": "Mi sono perso per strada."
+        },
+        {
+          "text": "Pay attention, please.",
+          "translation": "Fate attenzione, per favore."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I lost the train.",
+          "right": "I missed the train.",
+          "why": "«Perdere» un mezzo è miss."
+        },
+        {
+          "wrong": "I go to home.",
+          "right": "I go home.",
+          "why": "Home non vuole to."
+        }
+      ]
+    },
+    {
+      "id": "abstract_topics",
+      "level": "B2",
+      "area": "words",
+      "title": "Parlare di idee: cause, effetti, dubbi",
+      "topics": ["en.vocab.abstract_topics"],
+      "rule": "Per discutere un'idea servono nomi precisi con la loro preposizione.",
+      "points": [
+        "Cause ed effetti: the cause of, the reason for, lead to, result in, have an impact on.",
+        "Problemi: tackle an issue (affrontare un problema), a solution to, a lack of (mancanza di).",
+        "Cambiamenti: an increase in, a rise in, a trend towards."
+      ],
+      "examples": [
+        {
+          "text": "Stress has an impact on health.",
+          "translation": "Lo stress ha un impatto sulla salute."
+        },
+        {
+          "text": "There is a lack of housing.",
+          "translation": "Mancano le case."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The reason of the delay",
+          "right": "The reason for the delay",
+          "why": "Reason vuole for, cause vuole of."
+        },
+        {
+          "wrong": "An increase of prices",
+          "right": "An increase in prices",
+          "why": "Ciò che aumenta è introdotto da in."
+        }
+      ]
+    },
+    {
+      "id": "reading_emails",
+      "level": "A2",
+      "area": "skills",
+      "title": "Leggere messaggi ed email",
+      "topics": ["en.read.short_messages", "en.read.everyday_messages"],
+      "rule": "In un'email chiediti: perché scrive, e che cosa devo fare io?",
+      "points": [
+        "Il motivo sta all'inizio: I'm writing to..., Just to let you know...",
+        "La richiesta contiene could you, please, by + giorno.",
+        "Attento ai cambi di programma: instead, unfortunately, I'm afraid.",
+        "Abbreviazioni: asap (prima possibile), PS, btw (a proposito)."
+      ],
+      "examples": [
+        {
+          "text": "I'm afraid I can't come on Friday.",
+          "translation": "Purtroppo venerdì non posso venire."
+        },
+        {
+          "text": "Let me know if that works.",
+          "translation": "Fammi sapere se va bene."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm afraid = ho paura",
+          "right": "I'm afraid I can't = purtroppo non posso",
+          "why": "Nelle email introduce una cattiva notizia."
+        }
+      ]
+    },
+    {
+      "id": "reading_stance",
+      "level": "C1",
+      "area": "skills",
+      "title": "Capire da che parte sta chi scrive",
+      "topics": [
+        "en.read.demanding_stance",
+        "en.read.opinion_articles",
+        "concept-en-reading-causation"
+      ],
+      "rule": "L'opinione di chi scrive raramente è dichiarata: si vede dalle parole che sceglie e da ciò che ammette.",
+      "points": [
+        "Distanza: supposedly, so-called, claim e allege dicono che l'autore non garantisce.",
+        "Cautela: may, appears to, tends to. Certezza: clearly, undoubtedly.",
+        "Concessione, poi tesi: Admittedly..., but... La tesi viene dopo but.",
+        "Distingui chi parla: Critics argue that... non è l'autore."
+      ],
+      "examples": [
+        {
+          "text": "Supporters claim the plan is cheap.",
+          "translation": "Chi lo sostiene afferma che il piano costa poco."
+        },
+        {
+          "text": "Admittedly, it is slow, but it works.",
+          "translation": "È lento, bisogna ammetterlo, ma funziona."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Is associated with = causa",
+          "right": "Is associated with = è legato a",
+          "why": "Un legame non dimostra una causa."
+        }
+      ]
+    },
+    {
+      "id": "reading_stories",
+      "level": "B1",
+      "area": "skills",
+      "title": "Leggere storie, blog e recensioni",
+      "topics": ["en.read.stories_blogs", "en.read.reviews"],
+      "rule": "In una storia segui l'ordine dei fatti, in una recensione il giudizio finale.",
+      "points": [
+        "Tempo: before, by the time, meanwhile, eventually. Had + participio indica un fatto precedente.",
+        "Sentimenti: spesso non sono detti, si capiscono da ciò che la persona fa.",
+        "Recensioni: cerca overall, however, worth, disappointing.",
+        "A chi è consigliato? Ideal for, not suitable for."
+      ],
+      "examples": [
+        {
+          "text": "Overall, it's good value for money.",
+          "translation": "Nel complesso ha un buon rapporto qualità-prezzo."
+        },
+        {
+          "text": "By the time he arrived, she had left.",
+          "translation": "Quando lui è arrivato, lei era già andata via."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Eventually = eventualmente",
+          "right": "Eventually = alla fine",
+          "why": "È un falso amico frequente nei racconti."
+        }
+      ]
+    },
+    {
+      "id": "writing_emails",
+      "level": "A2",
+      "area": "skills",
+      "title": "Scrivere un'email",
+      "topics": ["en.write.paragraphs_informal_email", "en.write.everyday_messages"],
+      "rule": "Un'idea per paragrafo e il tono giusto dall'inizio alla fine.",
+      "points": [
+        "A un amico: Hi Sam, How are things? ... Take care, / See you soon,",
+        "A chi non conosci: Dear Ms Rossi, I'm writing to ask about... Kind regards,",
+        "Per chiedere: Could you tell me...? Per allegare: I've attached...",
+        "Rispondi a tutte le domande che ti hanno fatto."
+      ],
+      "examples": [
+        {
+          "text": "Thanks for your email.",
+          "translation": "Grazie per la tua email."
+        },
+        {
+          "text": "I've attached my CV.",
+          "translation": "In allegato trova il mio CV."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Dear Mr Paul Smith Paul",
+          "right": "Dear Mr Smith",
+          "why": "Dopo Mr e Ms va solo il cognome."
+        },
+        {
+          "wrong": "I write you because...",
+          "right": "I'm writing to you because...",
+          "why": "Si usa am writing, e write to someone."
+        }
+      ]
+    },
+    {
+      "id": "writing_essays",
+      "level": "C1",
+      "area": "skills",
+      "title": "Scrivere saggi e relazioni",
+      "topics": ["en.write.professional_complex", "en.write.essays_reports"],
+      "rule": "Di' subito che cosa sostieni, poi dimostralo un paragrafo alla volta.",
+      "points": [
+        "Ogni paragrafo: idea, prova, conseguenza. Una sola idea.",
+        "Riconosci l'obiezione e rispondi: While some argue that..., the evidence suggests...",
+        "Tono impersonale: It is clear that..., The data show...",
+        "Relazione: scopo, risultati, raccomandazioni. We recommend that..."
+      ],
+      "examples": [
+        {
+          "text": "The evidence suggests a different view.",
+          "translation": "I dati suggeriscono una lettura diversa."
+        },
+        {
+          "text": "This report examines three options.",
+          "translation": "Questa relazione esamina tre opzioni."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "In my opinion I think that",
+          "right": "In my opinion,",
+          "why": "Le due espressioni dicono la stessa cosa: basta una."
+        }
+      ]
+    },
+    {
+      "id": "giving_reasons",
+      "level": "A2",
+      "area": "conversation",
+      "title": "Spiegare il perché",
+      "topics": ["en.speak.giving_reasons"],
+      "rule": "Una risposta con un motivo è già una buona risposta: di' la tua idea, poi because, poi un esempio.",
+      "points": [
+        "Motivo: because + frase. The main reason is that...",
+        "Conseguenza: so, that's why.",
+        "Esempio: for example, like, such as.",
+        "Se ti serve tempo: Let me think... / That's a good question."
+      ],
+      "examples": [
+        {
+          "text": "I like it because it's quiet.",
+          "translation": "Mi piace perché è tranquillo."
+        },
+        {
+          "text": "It's near work. That's why I chose it.",
+          "translation": "È vicino al lavoro. Per questo l'ho scelto."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like it why it's cheap.",
+          "right": "I like it because it's cheap.",
+          "why": "«Perché» nelle risposte è because, nelle domande è why."
+        }
+      ]
+    },
+    {
+      "id": "describing",
+      "level": "A2",
+      "area": "conversation",
+      "title": "Descrivere persone, luoghi e cose",
+      "topics": ["en.speak.describing"],
+      "rule": "Parti dall'insieme e vai verso i dettagli. Se ti manca una parola, spiegala con altre.",
+      "points": [
+        "Aspetto: She's tall, with short hair. She looks tired. She looks like her mother.",
+        "Carattere: What's he like? He's friendly.",
+        "Luoghi: There's a..., next to, in the middle, in the background.",
+        "Parola che manca: It's a thing you use to... / It's a kind of..."
+      ],
+      "examples": [
+        {
+          "text": "What's your boss like?",
+          "translation": "Com'è il tuo capo?"
+        },
+        {
+          "text": "It's a thing you use to open bottles.",
+          "translation": "È una cosa che si usa per aprire le bottiglie."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She looks like tired.",
+          "right": "She looks tired.",
+          "why": "Look like vuole un nome, look un aggettivo."
+        },
+        {
+          "wrong": "How is your sister? (per il carattere)",
+          "right": "What is your sister like?",
+          "why": "How is...? chiede come sta."
+        }
+      ]
+    },
+    {
+      "id": "natural_speech",
+      "level": "B2",
+      "area": "skills",
+      "title": "Seguire una conversazione a velocità normale",
+      "topics": ["en.list.conv.natural_speech", "en.list.natural_speed_discussion"],
+      "rule": "Due persone che parlano si interrompono, esitano e lasciano frasi a metà: segui le idee, non le parole.",
+      "points": [
+        "Riempitivi da ignorare: well, you know, I mean, kind of, like.",
+        "Accordo: exactly, tell me about it, good point. Disaccordo: hmm, I'm not so sure, well, maybe.",
+        "Un sì esitante spesso è un no: Yeah, I suppose... / It could work, I guess.",
+        "Per capire la posizione di ognuno, aspetta il momento in cui cambia la voce."
+      ],
+      "examples": [
+        {
+          "text": "Well, I suppose we could try.",
+          "translation": "Be', immagino che potremmo provare."
+        },
+        {
+          "text": "Tell me about it!",
+          "translation": "A chi lo dici!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Tell me about it! = raccontami",
+          "right": "Tell me about it! = a chi lo dici!",
+          "why": "Detto così, vuol dire che l'altro è d'accordo con te."
+        }
+      ]
+    },
+    {
+      "id": "precise_words",
+      "level": "C1",
+      "area": "words",
+      "title": "Scegliere la parola precisa",
+      "topics": ["en.vocab.topic.precise_verbs", "en.vocab.conv.nuance", "concept-en-specious"],
+      "rule": "Dire very e un verbo generico funziona sempre, ma una parola precisa dice di più.",
+      "points": [
+        "Very tired diventa exhausted, very small tiny, very angry furious. Con questi si usa absolutely, non very.",
+        "Say: claim (sostenere), admit (ammettere), hint (far capire). Look: glance (dare un'occhiata), stare (fissare).",
+        "Guarda se la parola porta un giudizio: specious vuol dire «che sembra giusto ma non lo è».",
+        "Controlla con che cosa si usa: una parola precisa nel posto sbagliato si nota molto."
+      ],
+      "examples": [
+        {
+          "text": "I was absolutely exhausted.",
+          "translation": "Ero sfinito."
+        },
+        {
+          "text": "She glanced at her watch.",
+          "translation": "Ha dato un'occhiata all'orologio."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm very exhausted.",
+          "right": "I'm absolutely exhausted.",
+          "why": "Exhausted vuol dire già «molto stanco»."
+        }
+      ]
+    },
+    {
+      "id": "small_talk",
+      "level": "A1",
+      "area": "conversation",
+      "title": "Le prime chiacchiere",
+      "topics": ["en.vocab.conv.small_talk", "en.prag.plain.native_chunks"],
+      "rule": "Con poche frasi pronte puoi parlare con chiunque del più e del meno.",
+      "points": [
+        "Aprire: How's it going? / Nice weather today! / Busy day?",
+        "Rispondere: Not bad, thanks. / Same here. / Me too.",
+        "Reagire: Really? / No way! / Good for you!",
+        "Chiudere: Anyway, I have to go. / See you later! / Have a good one!"
+      ],
+      "examples": [
+        {
+          "text": "How's it going? — Not bad, and you?",
+          "translation": "Come va? — Non male, e tu?"
+        },
+        {
+          "text": "Have a nice weekend!",
+          "translation": "Buon fine settimana!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How are you? — I'm going well.",
+          "right": "How are you? — I'm doing well.",
+          "why": "«Sto bene» è I'm good, I'm fine o I'm doing well."
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "level": "B1",
+      "area": "words",
+      "title": "Dire come ti senti",
+      "topics": ["en.vocab.conv.feelings"],
+      "rule": "Feel + aggettivo. Poi, se vuoi, il motivo: about per la situazione, because per la spiegazione.",
+      "points": [
+        "I feel happy / upset / nervous. Non è riflessivo: niente myself.",
+        "Con preposizione: worried about, proud of, angry with someone, excited about.",
+        "Intensità: a bit nervous, really happy, absolutely thrilled.",
+        "Per consolare: I'm sorry to hear that. / That must be hard."
+      ],
+      "examples": [
+        {
+          "text": "I'm a bit worried about tomorrow.",
+          "translation": "Sono un po' preoccupato per domani."
+        },
+        {
+          "text": "I'm so proud of you!",
+          "translation": "Sono così orgoglioso di te!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm proud for you.",
+          "right": "I'm proud of you.",
+          "why": "Proud vuole of."
+        },
+        {
+          "wrong": "I'm very nervous with my brother. (= arrabbiato)",
+          "right": "I'm very angry with my brother.",
+          "why": "Nervous vuol dire «teso, agitato»."
+        }
+      ]
+    },
+    {
+      "id": "present_perfect_experience",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Ever, never, been: raccontare esperienze",
+      "topics": ["en.gram.tense.present_perfect_experience"],
+      "rule": "Per le esperienze di vita, senza dire quando, si usa il present perfect con ever e never.",
+      "points": [
+        "Domanda: Have you ever eaten snails?",
+        "Negativa: I've never been to Japan. Never è già negativo.",
+        "Been to = andato e tornato. Gone to = andato e ancora lì.",
+        "Con il superlativo: It's the best film I've ever seen."
+      ],
+      "examples": [
+        {
+          "text": "Have you ever ridden a horse?",
+          "translation": "Sei mai andato a cavallo?"
+        },
+        {
+          "text": "She's gone to Paris.",
+          "translation": "È andata a Parigi: è ancora lì."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I haven't never tried it.",
+          "right": "I have never tried it.",
+          "why": "Never basta da solo."
+        },
+        {
+          "wrong": "I've gone to Rome twice.",
+          "right": "I've been to Rome twice.",
+          "why": "Sei tornato: been."
+        }
+      ]
+    },
+    {
+      "id": "fluent_emphasis",
+      "level": "C1",
+      "area": "conversation",
+      "title": "Usare la voce per dare importanza",
+      "topics": ["en.speak.fluent_adjusting_emphasis"],
+      "rule": "In inglese la parola che conta si dice più forte e più lunga: cambiando parola cambia il messaggio.",
+      "points": [
+        "I didn't say HE took it: qualcun altro. I didn't say he TOOK it: forse l'ha preso in prestito.",
+        "Fai una breve pausa prima del punto importante.",
+        "Per correggerti senza fermarti: or rather..., what I mean is...",
+        "Adatta il ritmo: più lento per spiegare, più veloce per ciò che è già noto."
+      ],
+      "examples": [
+        {
+          "text": "I ordered TEA, not coffee.",
+          "translation": "Ho ordinato un tè, non un caffè."
+        },
+        {
+          "text": "It's good, or rather, it's excellent.",
+          "translation": "È buono, anzi, è ottimo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Dire tutte le parole con la stessa forza",
+          "right": "Far risaltare una sola parola per frase",
+          "why": "Se tutto è importante, niente lo è."
+        }
+      ]
+    },
+    {
+      "id": "plurals",
+      "level": "A1",
+      "area": "grammar",
+      "title": "I plurali, anche irregolari",
+      "topics": ["en.gram.noun.plurals"],
+      "rule": "Il plurale si fa con -s, ma i nomi più comuni hanno spesso una forma tutta loro.",
+      "points": [
+        "Regola: car, cars. Dopo -s, -sh, -ch, -x si aggiunge -es: box, boxes. Consonante + y diventa -ies: city, cities.",
+        "Irregolari: man, men; woman, women; child, children; person, people; foot, feet; tooth, teeth; mouse, mice.",
+        "Molti nomi in -f o -fe fanno -ves: knife, knives; life, lives; leaf, leaves.",
+        "Alcuni non cambiano: one fish, two fish; one sheep, two sheep."
+      ],
+      "examples": [
+        {
+          "text": "We have two children.",
+          "translation": "Abbiamo due figli."
+        },
+        {
+          "text": "My feet are cold.",
+          "translation": "Ho i piedi freddi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have two childs.",
+          "right": "I have two children.",
+          "why": "Children è già plurale, senza -s."
+        },
+        {
+          "wrong": "The mans are here.",
+          "right": "The men are here.",
+          "why": "Man cambia la vocale: men."
+        }
+      ],
+      "comparison": "In italiano cambia la vocale finale. In inglese l'aggettivo invece non cambia mai: two red cars."
+    },
+    {
+      "id": "demonstratives",
+      "level": "A1",
+      "area": "grammar",
+      "title": "This, that, these, those",
+      "topics": ["en.gram.demonstratives"],
+      "rule": "This e these per ciò che è vicino, that e those per ciò che è lontano.",
+      "points": [
+        "Vicino: this (uno), these (più di uno). This book, these books.",
+        "Lontano: that (uno), those (più di uno). That house, those houses.",
+        "Al telefono: This is Marco. Per presentare qualcuno: This is my wife.",
+        "That riprende anche ciò che è appena stato detto: That's a good idea."
+      ],
+      "examples": [
+        {
+          "text": "These shoes are too small.",
+          "translation": "Queste scarpe sono troppo piccole."
+        },
+        {
+          "text": "Who is that man over there?",
+          "translation": "Chi è quell'uomo laggiù?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This shoes are new.",
+          "right": "These shoes are new.",
+          "why": "Shoes è plurale: these."
+        },
+        {
+          "wrong": "Look at that birds!",
+          "right": "Look at those birds!",
+          "why": "Con un plurale lontano si usa those."
+        }
+      ]
+    },
+    {
+      "id": "can_could",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Can e could: saper fare, potere",
+      "topics": ["en.gram.modals.can"],
+      "rule": "Can vuol dire «so fare» e «posso». Could è il suo passato e anche la forma più gentile per chiedere.",
+      "points": [
+        "È uguale per tutti: I can, she can. Il verbo dopo va senza to: she can swim.",
+        "Negativa e domanda senza do: I can't drive. Can you drive?",
+        "Passato: I could read when I was five.",
+        "Per chiedere: Can I sit here? Più gentile: Could I sit here?"
+      ],
+      "examples": [
+        {
+          "text": "She can speak three languages.",
+          "translation": "Sa parlare tre lingue."
+        },
+        {
+          "text": "Could you open the window?",
+          "translation": "Potresti aprire la finestra?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He cans play the piano.",
+          "right": "He can play the piano.",
+          "why": "Can non prende mai la -s."
+        },
+        {
+          "wrong": "I can to swim.",
+          "right": "I can swim.",
+          "why": "Dopo can niente to."
+        }
+      ],
+      "comparison": "«Sapere» davanti a un verbo si dice can: «so nuotare» è I can swim, non I know swim."
+    },
+    {
+      "id": "imperatives",
+      "level": "A1",
+      "area": "grammar",
+      "title": "L'imperativo: ordini, istruzioni, Let's",
+      "topics": ["en.gram.imperatives"],
+      "rule": "Per dire a qualcuno cosa fare si usa il verbo alla forma base, senza soggetto.",
+      "points": [
+        "Affermativo: Open the door. Turn left.",
+        "Negativo: Don't + verbo. Don't touch it.",
+        "Per proporre qualcosa insieme: Let's + verbo. Let's go! Negativo: Let's not go.",
+        "Please lo rende più gentile: Please sit down."
+      ],
+      "examples": [
+        {
+          "text": "Turn right at the bank.",
+          "translation": "Gira a destra alla banca."
+        },
+        {
+          "text": "Don't worry.",
+          "translation": "Non preoccuparti."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Not touch that!",
+          "right": "Don't touch that!",
+          "why": "Il negativo vuole don't."
+        },
+        {
+          "wrong": "Let's to eat.",
+          "right": "Let's eat.",
+          "why": "Dopo let's niente to."
+        }
+      ],
+      "comparison": "È uguale per «tu» e per «Lei»: per essere cortesi con chi non conosci, meglio Could you...?"
+    },
+    {
+      "id": "object_pronouns",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Me, him, her, them: i pronomi dopo il verbo",
+      "topics": ["en.gram.pronoun.object"],
+      "rule": "Prima del verbo si usa I, he, she, we, they. Dopo il verbo o una preposizione: me, him, her, us, them.",
+      "points": [
+        "Le coppie: I / me, he / him, she / her, we / us, they / them. You e it non cambiano.",
+        "Dopo una preposizione: with me, for him, to them.",
+        "Il pronome va sempre dopo il verbo: I know him."
+      ],
+      "examples": [
+        {
+          "text": "I love her.",
+          "translation": "La amo."
+        },
+        {
+          "text": "Come with us!",
+          "translation": "Vieni con noi!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I see he every day.",
+          "right": "I see him every day.",
+          "why": "Dopo il verbo serve him."
+        },
+        {
+          "wrong": "I her know.",
+          "right": "I know her.",
+          "why": "Il pronome segue il verbo, non lo precede."
+        }
+      ],
+      "comparison": "L'italiano mette il pronome prima («lo vedo»), l'inglese dopo: I see him. E non si può omettere: «Ti piace?» «Sì, mi piace» è Yes, I like it."
+    },
+    {
+      "id": "possessive_s",
+      "level": "A1",
+      "area": "grammar",
+      "title": "Marco's car: il genitivo con 's",
+      "topics": ["en.gram.possessive_s"],
+      "rule": "Per dire di chi è una cosa: proprietario + 's + cosa. Marco's car è la macchina di Marco.",
+      "points": [
+        "L'ordine è il contrario dell'italiano: my sister's room.",
+        "Plurale in -s: basta l'apostrofo. My parents' house.",
+        "Plurale irregolare: 's. The children's toys.",
+        "Con le cose di solito si usa of: the end of the film."
+      ],
+      "examples": [
+        {
+          "text": "This is my brother's bike.",
+          "translation": "Questa è la bici di mio fratello."
+        },
+        {
+          "text": "My parents' house is big.",
+          "translation": "La casa dei miei genitori è grande."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The car of Marco is red.",
+          "right": "Marco's car is red.",
+          "why": "Con le persone si usa 's."
+        },
+        {
+          "wrong": "The Marco's car is red.",
+          "right": "Marco's car is red.",
+          "why": "Davanti a un nome proprio niente the."
+        }
+      ]
+    },
+    {
+      "id": "possessive_pronouns",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Mine, yours, hers: il mio, il tuo, il suo",
+      "topics": ["en.gram.pronoun.possessive"],
+      "rule": "My, your, her vogliono un nome dopo. Mine, yours, hers stanno da soli.",
+      "points": [
+        "Le coppie: my / mine, your / yours, his / his, her / hers, our / ours, their / theirs.",
+        "Niente articolo e niente apostrofo: it's mine, it's hers.",
+        "«Un mio amico» si dice a friend of mine."
+      ],
+      "examples": [
+        {
+          "text": "This coat is mine. Where's yours?",
+          "translation": "Questo cappotto è mio. Dov'è il tuo?"
+        },
+        {
+          "text": "She's a friend of mine.",
+          "translation": "È una mia amica."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This is the mine.",
+          "right": "This is mine.",
+          "why": "Niente articolo."
+        },
+        {
+          "wrong": "That bag is her.",
+          "right": "That bag is hers.",
+          "why": "Senza un nome dopo serve hers."
+        }
+      ],
+      "comparison": "In italiano «mio» vale nei due casi. In inglese prima guarda se dopo c'è un nome."
+    },
+    {
+      "id": "some_any",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Some e any",
+      "topics": ["en.gram.quantifiers.some_any"],
+      "rule": "Some nelle frasi affermative, any in quelle negative e nelle domande. Per offrire e chiedere si usa some.",
+      "points": [
+        "Affermativa: I have some milk.",
+        "Negativa: I don't have any milk. Oppure: I have no milk.",
+        "Domanda: Do you have any milk?",
+        "Offerta o richiesta: Would you like some tea? Can I have some water?",
+        "Any in un'affermativa vuol dire «qualsiasi»: Take any seat."
+      ],
+      "examples": [
+        {
+          "text": "There are some eggs in the fridge.",
+          "translation": "Ci sono delle uova in frigo."
+        },
+        {
+          "text": "We don't have any bread.",
+          "translation": "Non abbiamo pane."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I don't have some money.",
+          "right": "I don't have any money.",
+          "why": "In negativa si usa any."
+        },
+        {
+          "wrong": "Would you like any coffee?",
+          "right": "Would you like some coffee?",
+          "why": "Per offrire si usa some."
+        }
+      ]
+    },
+    {
+      "id": "continuous_future",
+      "level": "A2",
+      "area": "grammar",
+      "title": "I'm seeing Anna tomorrow: impegni già presi",
+      "topics": ["en.gram.future.present_continuous"],
+      "rule": "Per un impegno futuro già fissato si usa il present continuous con un'espressione di tempo.",
+      "points": [
+        "Accordo già preso o prenotazione: We're flying to Paris on Friday.",
+        "Be going to è un'intenzione, non ancora organizzata: I'm going to learn Spanish.",
+        "Orari di treni, film, lezioni: present simple. The train leaves at six.",
+        "Will è una decisione presa ora: OK, I'll call him."
+      ],
+      "examples": [
+        {
+          "text": "I'm meeting Luca at eight.",
+          "translation": "Mi vedo con Luca alle otto."
+        },
+        {
+          "text": "What are you doing tonight?",
+          "translation": "Che fai stasera?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I see the dentist tomorrow at ten.",
+          "right": "I'm seeing the dentist tomorrow at ten.",
+          "why": "È un appuntamento fissato: present continuous."
+        },
+        {
+          "wrong": "What do you do tonight?",
+          "right": "What are you doing tonight?",
+          "why": "Chiedi un programma, non un'abitudine."
+        }
+      ],
+      "comparison": "In italiano basta il presente: «domani vedo Anna». In inglese I see Anna tomorrow suona sbagliato."
+    },
+    {
+      "id": "other_another",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Other, another, others",
+      "topics": ["en.gram.determiners.other"],
+      "rule": "Another + singolare = un altro. Other + plurale = altri. The other = l'altro, quando è l'ultimo rimasto.",
+      "points": [
+        "Another cup, another day: una parola sola, perché contiene già an.",
+        "Other people, other books: other non prende la -s davanti a un nome.",
+        "Senza nome: others. Some like tea, others like coffee.",
+        "The other one: l'altro dei due. The others: tutti gli altri."
+      ],
+      "examples": [
+        {
+          "text": "Can I have another coffee?",
+          "translation": "Posso avere un altro caffè?"
+        },
+        {
+          "text": "Where are the others?",
+          "translation": "Dove sono gli altri?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need an other pen.",
+          "right": "I need another pen.",
+          "why": "Another si scrive unito."
+        },
+        {
+          "wrong": "The others people left.",
+          "right": "The other people left.",
+          "why": "Davanti a un nome other non ha la -s."
+        }
+      ]
+    },
+    {
+      "id": "adverbs_manner",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Good o well? Gli avverbi in -ly",
+      "topics": ["en.gram.adverbs.manner"],
+      "rule": "L'aggettivo descrive una cosa, l'avverbio descrive come si fa un'azione. Di solito è aggettivo + -ly.",
+      "points": [
+        "Slow, slowly; careful, carefully; easy, easily.",
+        "Irregolari: good, well; fast, fast; hard, hard; early, early.",
+        "Dopo be, look, feel, sound, taste, smell si usa l'aggettivo: it looks good.",
+        "Hardly non vuol dire «duramente» ma «quasi per niente»."
+      ],
+      "examples": [
+        {
+          "text": "She drives carefully.",
+          "translation": "Guida con prudenza."
+        },
+        {
+          "text": "He speaks English well.",
+          "translation": "Parla bene inglese."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He plays good.",
+          "right": "He plays well.",
+          "why": "L'avverbio di good è well."
+        },
+        {
+          "wrong": "I work hardly.",
+          "right": "I work hard.",
+          "why": "Hardly vuol dire «quasi per niente»."
+        }
+      ]
+    },
+    {
+      "id": "question_words",
+      "level": "A2",
+      "area": "grammar",
+      "title": "Chi, quale, quanto: le parole per chiedere",
+      "topics": ["en.gram.question.words"],
+      "rule": "La parola interrogativa dipende dalla risposta che cerchi. How si unisce ad altre parole: how long, how often, how far.",
+      "points": [
+        "Who (persona), what (cosa), which (scelta fra poche), whose (di chi), why (motivo).",
+        "How long: durata. How often: ogni quanto. How far: distanza. How much / many: quantità.",
+        "La preposizione va in fondo: Who are you talking to? Where are you from?",
+        "Se la parola è il soggetto niente do: Who lives here?"
+      ],
+      "examples": [
+        {
+          "text": "How long does it take?",
+          "translation": "Quanto ci vuole?"
+        },
+        {
+          "text": "What are you looking for?",
+          "translation": "Che cosa stai cercando?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "For who is this?",
+          "right": "Who is this for?",
+          "why": "Nel parlato la preposizione va in fondo."
+        },
+        {
+          "wrong": "Who did call?",
+          "right": "Who called?",
+          "why": "Who è il soggetto: niente did."
+        }
+      ]
+    },
+    {
+      "id": "question_tags",
+      "level": "B1",
+      "area": "grammar",
+      "title": "..., isn't it? Le domande in coda",
+      "topics": ["en.gram.question.tags"],
+      "rule": "Per dire «vero?» o «no?» si ripete l'ausiliare con il pronome. Frase positiva, coda negativa; frase negativa, coda positiva.",
+      "points": [
+        "Con be: It's cold, isn't it?",
+        "Con un verbo normale: do, does, did. You like fish, don't you?",
+        "Con un ausiliare o un modale: She can drive, can't she? You haven't eaten, have you?",
+        "Eccezioni: I'm late, aren't I? Let's go, shall we?"
+      ],
+      "examples": [
+        {
+          "text": "You're Italian, aren't you?",
+          "translation": "Sei italiano, vero?"
+        },
+        {
+          "text": "He didn't call, did he?",
+          "translation": "Non ha chiamato, vero?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You live here, isn't it?",
+          "right": "You live here, don't you?",
+          "why": "La coda cambia con il verbo."
+        },
+        {
+          "wrong": "She isn't ready, isn't she?",
+          "right": "She isn't ready, is she?",
+          "why": "Frase negativa, coda positiva."
+        }
+      ],
+      "comparison": "«Vero?» e «no?» non cambiano mai. In inglese la coda dipende dal verbo e dal soggetto."
+    },
+    {
+      "id": "so_such",
+      "level": "B1",
+      "area": "grammar",
+      "title": "So bello, such a bel film",
+      "topics": ["en.gram.so_such"],
+      "rule": "So va davanti a un aggettivo o un avverbio da soli. Such va quando dopo c'è un nome.",
+      "points": [
+        "So + aggettivo: It's so cold.",
+        "Such + a / an + aggettivo + nome: It's such a cold day. Plurali e non numerabili senza a: such nice people.",
+        "Con quantità: so much time, so many people.",
+        "Con una conseguenza: so ... that, such ... that."
+      ],
+      "examples": [
+        {
+          "text": "The film was so good!",
+          "translation": "Il film era così bello!"
+        },
+        {
+          "text": "It was such a good film!",
+          "translation": "Era un film così bello!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It was a so nice day.",
+          "right": "It was such a nice day.",
+          "why": "C'è un nome dopo: such a."
+        },
+        {
+          "wrong": "They are so kind people.",
+          "right": "They are such kind people.",
+          "why": "Con un nome serve such."
+        }
+      ]
+    },
+    {
+      "id": "reflexives",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Myself, yourself: quando servono e quando no",
+      "topics": ["en.gram.pronoun.reflexive"],
+      "rule": "Myself, yourself, himself si usano quando chi fa l'azione e chi la riceve sono la stessa persona.",
+      "points": [
+        "Forme: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves.",
+        "Molti verbi riflessivi in italiano non lo sono in inglese: wake up, get dressed, relax, feel, remember, sit down.",
+        "By myself = da solo. I did it myself = l'ho fatto io, di persona.",
+        "«L'un l'altro» è each other: They love each other."
+      ],
+      "examples": [
+        {
+          "text": "She cut herself.",
+          "translation": "Si è tagliata."
+        },
+        {
+          "text": "I live by myself.",
+          "translation": "Vivo da solo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I feel myself tired.",
+          "right": "I feel tired.",
+          "why": "Feel non è riflessivo."
+        },
+        {
+          "wrong": "We met ourselves in 2010.",
+          "right": "We met each other in 2010.",
+          "why": "Fra due persone si usa each other."
+        }
+      ],
+      "comparison": "«Mi sveglio, mi vesto, mi rilasso» si dicono senza myself: I wake up, I get dressed, I relax."
+    },
+    {
+      "id": "both_either",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Both, either, neither: parlando di due",
+      "topics": ["en.gram.determiners.both"],
+      "rule": "Quando le cose sono due: both = tutti e due, either = uno o l'altro, neither = nessuno dei due.",
+      "points": [
+        "In coppia: both ... and, either ... or, neither ... nor.",
+        "Both vuole il plurale: both films are good. Either e neither vogliono il nome singolare: either day is fine.",
+        "Neither è già negativo: neither of them came.",
+        "Se sono più di due: all, any, none."
+      ],
+      "examples": [
+        {
+          "text": "Both my brothers are tall.",
+          "translation": "Tutti e due i miei fratelli sono alti."
+        },
+        {
+          "text": "You can pay either in cash or by card.",
+          "translation": "Puoi pagare in contanti o con la carta."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Neither of them didn't come.",
+          "right": "Neither of them came.",
+          "why": "Neither contiene già la negazione."
+        },
+        {
+          "wrong": "Both the film is good.",
+          "right": "Both films are good.",
+          "why": "Both vuole il plurale."
+        }
+      ]
+    },
+    {
+      "id": "ed_ing",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Bored o boring?",
+      "topics": ["en.gram.adjectives.ed_ing"],
+      "rule": "-ed dice come si sente una persona, -ing dice che effetto fa una cosa.",
+      "points": [
+        "I'm bored: mi annoio. The film is boring: il film è noioso.",
+        "Coppie utili: tired / tiring, interested / interesting, excited / exciting, surprised / surprising, worried / worrying.",
+        "Anche una persona può essere -ing: He's boring vuol dire che annoia gli altri."
+      ],
+      "examples": [
+        {
+          "text": "I'm interested in history.",
+          "translation": "Mi interessa la storia."
+        },
+        {
+          "text": "It was a tiring day.",
+          "translation": "È stata una giornata stancante."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm boring: let's go out.",
+          "right": "I'm bored: let's go out.",
+          "why": "I'm boring vuol dire «sono una persona noiosa»."
+        },
+        {
+          "wrong": "The news was very surprised.",
+          "right": "The news was very surprising.",
+          "why": "La notizia causa la sorpresa: -ing."
+        }
+      ]
+    },
+    {
+      "id": "adjective_order",
+      "level": "B1",
+      "area": "grammar",
+      "title": "L'ordine degli aggettivi",
+      "topics": ["en.gram.adjectives.order"],
+      "rule": "Gli aggettivi vanno prima del nome e hanno un ordine: opinione, dimensione, età, colore, origine, materiale.",
+      "points": [
+        "A beautiful old house: prima l'opinione, poi l'età.",
+        "A small black leather bag: dimensione, colore, materiale.",
+        "Di solito bastano due o tre aggettivi.",
+        "Dopo be si uniscono con and: The house is old and beautiful."
+      ],
+      "examples": [
+        {
+          "text": "She bought a nice red dress.",
+          "translation": "Ha comprato un bel vestito rosso."
+        },
+        {
+          "text": "It's a big round wooden table.",
+          "translation": "È un grande tavolo rotondo di legno."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "A leather black bag.",
+          "right": "A black leather bag.",
+          "why": "Il materiale sta più vicino al nome."
+        },
+        {
+          "wrong": "A car red.",
+          "right": "A red car.",
+          "why": "L'aggettivo va prima del nome."
+        }
+      ],
+      "comparison": "In italiano gli aggettivi stanno spesso dopo il nome. In inglese tutti prima."
+    },
+    {
+      "id": "two_objects",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Give me the book, give it to me",
+      "topics": ["en.gram.verb_pattern.two_objects"],
+      "rule": "Con give, send, show, tell, buy: verbo + persona + cosa, oppure verbo + cosa + to / for + persona.",
+      "points": [
+        "Give me the book = Give the book to me.",
+        "To con give, send, show, lend, tell. For con buy, make, cook, find: I bought a gift for her.",
+        "Se la cosa è un pronome, va prima: give it to me.",
+        "Explain, describe, suggest e say vogliono solo to: explain it to me."
+      ],
+      "examples": [
+        {
+          "text": "I sent her a message.",
+          "translation": "Le ho mandato un messaggio."
+        },
+        {
+          "text": "Can you show it to us?",
+          "translation": "Ce lo puoi mostrare?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Give to me the keys.",
+          "right": "Give me the keys.",
+          "why": "Persona prima della cosa: niente to."
+        },
+        {
+          "wrong": "Explain me the problem.",
+          "right": "Explain the problem to me.",
+          "why": "Explain non accetta la persona subito dopo."
+        }
+      ],
+      "comparison": "«Me lo dai?» si costruisce al contrario: Can you give it to me?"
+    },
+    {
+      "id": "object_infinitive",
+      "level": "B1",
+      "area": "grammar",
+      "title": "I want you to..., let me..., make him...",
+      "topics": ["en.gram.verb_pattern.object_infinitive"],
+      "rule": "«Voglio che tu venga» si dice I want you to come: verbo + persona + to + verbo.",
+      "points": [
+        "Con to: want, would like, ask, tell, expect, help, allow, invite.",
+        "Senza to: let (lasciare) e make (costringere). Let me go. She made me laugh.",
+        "Dopo il verbo va il pronome oggetto: me, him, them.",
+        "Negativo: She told me not to worry."
+      ],
+      "examples": [
+        {
+          "text": "I want you to listen.",
+          "translation": "Voglio che tu ascolti."
+        },
+        {
+          "text": "My parents let me stay out late.",
+          "translation": "I miei mi lasciano stare fuori fino a tardi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I want that you come.",
+          "right": "I want you to come.",
+          "why": "Dopo want niente that."
+        },
+        {
+          "wrong": "She let me to go.",
+          "right": "She let me go.",
+          "why": "Dopo let niente to."
+        }
+      ],
+      "comparison": "L'italiano usa «che» + congiuntivo. L'inglese usa la persona seguita dall'infinito."
+    },
+    {
+      "id": "so_do_i",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Anch'io, neanch'io: So do I, Neither do I",
+      "topics": ["en.gram.short_agreement"],
+      "rule": "Anch'io: So + ausiliare + soggetto. Neanch'io: Neither + ausiliare + soggetto.",
+      "points": [
+        "L'ausiliare è quello della frase che senti: I'm tired. So am I. I like it. So do I.",
+        "Dopo una frase negativa: I can't swim. Neither can I.",
+        "Se non sei d'accordo: I like it. I don't. / I don't like it. I do.",
+        "Più informale: Me too. / Me neither."
+      ],
+      "examples": [
+        {
+          "text": "\"I love this song.\" \"So do I.\"",
+          "translation": "«Adoro questa canzone.» «Anch'io.»"
+        },
+        {
+          "text": "\"I haven't eaten.\" \"Neither have I.\"",
+          "translation": "«Non ho mangiato.» «Neanch'io.»"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "\"I'm hungry.\" \"So do I.\"",
+          "right": "\"I'm hungry.\" \"So am I.\"",
+          "why": "Nella frase c'è be: am."
+        },
+        {
+          "wrong": "\"I don't smoke.\" \"So do I.\"",
+          "right": "\"I don't smoke.\" \"Neither do I.\"",
+          "why": "Dopo una negazione serve neither."
+        }
+      ]
+    },
+    {
+      "id": "purpose",
+      "level": "B1",
+      "area": "grammar",
+      "title": "Per fare: to, for, so that",
+      "topics": ["en.gram.purpose"],
+      "rule": "«Per» + verbo si dice to, non for. Con un nome si usa for, con una frase intera so that.",
+      "points": [
+        "To + verbo: I went out to buy milk.",
+        "For + nome: We stopped for a coffee.",
+        "So that + soggetto + can / could / will / would: I wrote it down so that I wouldn't forget.",
+        "For + -ing solo per dire a cosa serve un oggetto: a knife for cutting bread."
+      ],
+      "examples": [
+        {
+          "text": "She called to say hello.",
+          "translation": "Ha chiamato per salutare."
+        },
+        {
+          "text": "Speak up so that everyone can hear.",
+          "translation": "Parla più forte, così ti sentono tutti."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I came here for to study.",
+          "right": "I came here to study.",
+          "why": "«Per» + verbo è solo to."
+        },
+        {
+          "wrong": "I'm saving money for buy a car.",
+          "right": "I'm saving money to buy a car.",
+          "why": "Davanti a un verbo si usa to."
+        }
+      ]
+    },
+    {
+      "id": "passive_tenses",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Il passivo in tutti i tempi",
+      "topics": ["en.gram.passive.tenses"],
+      "rule": "Il participio non cambia mai: cambia solo be, che prende il tempo della frase.",
+      "points": [
+        "Presente: is made. In corso: is being made. Passato: was made.",
+        "Present perfect: has been made. Futuro: will be made. Con i modali: can be made, must be made.",
+        "Il passivo progressivo dice che il lavoro è in corso: The road is being repaired.",
+        "Con due oggetti la persona può diventare soggetto: I was given a watch."
+      ],
+      "examples": [
+        {
+          "text": "The results have been published.",
+          "translation": "I risultati sono stati pubblicati."
+        },
+        {
+          "text": "Our flat is being painted.",
+          "translation": "Stanno imbiancando il nostro appartamento."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The letter has sent.",
+          "right": "The letter has been sent.",
+          "why": "Manca been."
+        },
+        {
+          "wrong": "The work must finished today.",
+          "right": "The work must be finished today.",
+          "why": "Dopo un modale serve be."
+        }
+      ]
+    },
+    {
+      "id": "emphatic_do",
+      "level": "B2",
+      "area": "grammar",
+      "title": "I do like it! Dare forza con do e did",
+      "topics": ["en.gram.emphatic_do"],
+      "rule": "In una frase affermativa do, does o did davanti al verbo danno forza: «sì che», «davvero».",
+      "points": [
+        "Per contraddire: You didn't call me. I did call you!",
+        "Per insistere o rassicurare: I do understand your problem.",
+        "Il verbo torna alla forma base: she does work hard.",
+        "Con be e gli altri ausiliari si alza solo la voce: I AM listening.",
+        "Negli inviti è caloroso: Do come in!"
+      ],
+      "examples": [
+        {
+          "text": "I do like your new flat!",
+          "translation": "Mi piace davvero la tua nuova casa!"
+        },
+        {
+          "text": "He did tell us, but we forgot.",
+          "translation": "Ce l'aveva detto, eccome, ma l'abbiamo dimenticato."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She does works hard.",
+          "right": "She does work hard.",
+          "why": "La -s è già in does."
+        },
+        {
+          "wrong": "I did called you.",
+          "right": "I did call you.",
+          "why": "Dopo did va la forma base."
+        }
+      ]
+    },
+    {
+      "id": "preferences",
+      "level": "B2",
+      "area": "grammar",
+      "title": "Would rather, had better: preferire e consigliare",
+      "topics": ["en.gram.modals.preference"],
+      "rule": "Would rather = preferirei. Had better = faresti meglio a. Dopo tutti e due il verbo va senza to.",
+      "points": [
+        "I'd rather stay in. Negativo: I'd rather not go.",
+        "Con than: I'd rather walk than drive.",
+        "Se il soggetto cambia, passato: I'd rather you stayed.",
+        "You'd better leave now: un consiglio forte, quasi un avvertimento. Negativo: You'd better not.",
+        "Prefer vuole to o -ing: I prefer walking to driving."
+      ],
+      "examples": [
+        {
+          "text": "I'd rather have tea.",
+          "translation": "Preferirei un tè."
+        },
+        {
+          "text": "We'd better hurry.",
+          "translation": "Faremmo meglio a sbrigarci."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'd rather to stay.",
+          "right": "I'd rather stay.",
+          "why": "Dopo would rather niente to."
+        },
+        {
+          "wrong": "You'd better to go.",
+          "right": "You'd better go.",
+          "why": "Dopo had better niente to."
+        }
+      ]
+    }
+  ]
+}

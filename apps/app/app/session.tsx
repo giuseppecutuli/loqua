@@ -1,4 +1,4 @@
-import { examReport, isExamLevel, type SessionRationaleCode } from '@loqua/core';
+import { examReport, isExamLevel, lessonForTopic, type SessionRationaleCode } from '@loqua/core';
 import { colors, typography, type TranslationKey } from '@loqua/ui';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
@@ -12,7 +12,9 @@ import { ExamReportCard } from '../src/features/session/ExamReportCard';
 import { SessionExerciseCard } from '../src/features/session/SessionExerciseCard';
 import { SessionSummaryCard } from '../src/features/session/SessionSummaryCard';
 import { useSession } from '../src/features/session/useSession';
+import { useTheory } from '../src/features/theory/useTheory';
 import { trackEvent } from '../src/features/events/api';
+import { SKILL_TITLES } from '../src/lib/labels';
 import { useProfile } from '../src/providers/ProfileProvider';
 
 const BLOCK_LABELS: Record<'review' | 'input' | 'production', TranslationKey> = {
@@ -29,6 +31,7 @@ function isRationale(value: string): value is SessionRationaleCode {
     case 'production_practice':
     case 'fallback_foundation':
     case 'error_drill':
+    case 'topic_practice':
     case 'exam':
     case 'level_check':
       return true;
@@ -44,19 +47,34 @@ const RATIONALE_LABELS: Record<SessionRationaleCode, TranslationKey> = {
   production_practice: 'session.rationale.production_practice',
   fallback_foundation: 'session.rationale.fallback_foundation',
   error_drill: 'session.rationale.error_drill',
+  topic_practice: 'session.rationale.topic_practice',
   exam: 'session.rationale.exam',
   level_check: 'session.rationale.level_check',
 };
 
 export default function SessionScreen() {
   const { t } = useProfile();
-  const params = useLocalSearchParams<{ exam?: string; practice?: string }>();
+  const params = useLocalSearchParams<{ exam?: string; practice?: string; topics?: string }>();
   const examLevel = isExamLevel(params.exam) ? params.exam : null;
-  const errorPractice = params.practice === 'errors';
+  const topicPractice = params.practice === 'topic' && params.topics ? params.topics : null;
+  const practising = topicPractice !== null || params.practice === 'errors';
+  const session = useSession(examLevel, practising ? { topics: topicPractice } : null);
+  const lesson = lessonForTopic(useTheory() ?? [], topicPractice?.split(',')[0] ?? '');
+  const skill = session.session?.current?.item.skill;
+  // The topic of a question would give its answer away: only a rule chosen by the learner is named.
   const title = examLevel
     ? t('exam.screenTitle', { level: examLevel })
-    : t(errorPractice ? 'errorPractice.title' : 'session.title');
-  const session = useSession(examLevel, errorPractice);
+    : topicPractice
+      ? (lesson?.title ?? t('theory.practice'))
+      : practising
+        ? t('screen.errors')
+        : t(
+            session.session?.status === 'completed'
+              ? 'screen.done'
+              : skill
+                ? SKILL_TITLES[skill]
+                : 'session.title',
+          );
   const completedSessionId = useRef<string | null>(null);
 
   useEffect(() => {
@@ -83,7 +101,7 @@ export default function SessionScreen() {
     return (
       <Screen title={title}>
         <StateCard
-          message={t('errorPractice.empty')}
+          message={t(topicPractice ? 'theory.noExercises' : 'errorPractice.empty')}
           actionLabel={t('phrases.back')}
           onAction={() => router.replace('/(tabs)/practice')}
         />

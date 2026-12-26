@@ -4,10 +4,10 @@ import { ALL_CONCEPTS, FOUNDATION_ITEMS, FOUNDATION_BANKS } from '../src/bank/in
 import { validateFoundationItems } from '../src/item-bank.js';
 
 describe('foundation bank integration', () => {
-  it('contains 3684 uniquely identified items across thirty-six packs', () => {
-    expect(FOUNDATION_BANKS).toHaveLength(36);
-    expect(FOUNDATION_ITEMS).toHaveLength(3684);
-    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(3684);
+  it('contains 3884 uniquely identified items across thirty-eight packs', () => {
+    expect(FOUNDATION_BANKS).toHaveLength(38);
+    expect(FOUNDATION_ITEMS).toHaveLength(3884);
+    expect(new Set(FOUNDATION_ITEMS.map((item) => item.id)).size).toBe(3884);
   });
 
   it('validates every item against the concept graph', () => {
@@ -28,9 +28,9 @@ describe('foundation bank integration', () => {
       expect(assessment.filter((item) => item.cefrLevel === level)).toHaveLength(count);
     }
     const practice = FOUNDATION_ITEMS.filter((item) => !item.tags.includes('assessment'));
-    expect(practice).toHaveLength(3118);
+    expect(practice).toHaveLength(3318);
     const covered = new Set(practice.map((item) => item.conceptId));
-    expect(covered.size).toBe(189);
+    expect(covered.size).toBe(214);
     for (const conceptId of covered) {
       expect(practice.filter((item) => item.conceptId === conceptId).length).toBeGreaterThanOrEqual(
         4,

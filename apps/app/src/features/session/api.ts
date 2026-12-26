@@ -30,8 +30,11 @@ export async function startExam(level: ExamLevel): Promise<SessionView> {
   return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
 }
 
-export async function startErrorPractice(): Promise<SessionView> {
-  const body: unknown = await (await request('/v1/sessions/errors', { method: 'POST' })).json();
+/** Without topics the exercises are on the learner's own errors. */
+export async function startErrorPractice(topics?: readonly string[]): Promise<SessionView> {
+  const body: unknown = await (
+    await request('/v1/sessions/errors', { method: 'POST', body: JSON.stringify({ topics }) })
+  ).json();
   return parseEnvelope(body, 'session', sessionViewSchema, 'invalid_session');
 }
 

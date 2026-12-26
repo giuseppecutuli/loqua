@@ -14,13 +14,15 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
-import { LookupText, PromptText, type WordLookup } from '../../components/PromptText';
+import { LookupText, type WordLookup } from '../../components/LookupText';
 import { speakText } from '../../lib/speech';
+import { AnswerLabel, ExerciseTaskView } from '../exercise/ExerciseTaskView';
 import { useItemTranslation } from '../glossary/useItemTranslation';
 import { usePlayback } from '../listening/usePlayback';
 import { useOpenWord } from '../glossary/GlossaryProvider';
 import { PlacementQuestionCard } from '../placement/PlacementQuestionCard';
 import { useProfile } from '../../providers/ProfileProvider';
+import { TheoryLink } from '../theory/TheoryLink';
 import type { SessionAnswer } from './api';
 import { ExerciseHeader } from './ExerciseHeader';
 import { HintLadder } from './HintLadder';
@@ -81,6 +83,9 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
     />
   ) : null;
 
+  const brief = assisted ? translation : null;
+  const theory = assisted ? <TheoryLink topic={item.conceptId} readOnly /> : null;
+
   useEffect(() => {
     setHintsShown(0);
     setAnsweredHints(0);
@@ -101,6 +106,8 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         errorCode={props.errorCode}
         phraseSaved={props.phraseSaved}
         hints={hints}
+        translation={brief}
+        theory={theory}
         lookup={lookup}
         onChoose={onChoose}
         onSkip={props.onSkip}
@@ -122,6 +129,8 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
         error={props.error}
         phraseSaved={props.phraseSaved}
         hints={hints}
+        translation={brief}
+        theory={theory}
         listening={assisted ? listening : undefined}
         lookup={lookup}
         onChoose={(optionId) => onChoose({ optionId })}
@@ -156,25 +165,32 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
 
   return (
     <Card>
-      <ExerciseHeader eyebrow={props.eyebrow} progress={props.progress} />
-      <Text style={styles.skill}>
-        {t('session.exercise.title')} - {item.cefrLevel}
-      </Text>
-      <PromptText prompt={item.prompt} lookup={lookup} />
+      <ExerciseHeader eyebrow={props.eyebrow} level={item.cefrLevel} progress={props.progress} />
+      <ExerciseTaskView
+        item={item}
+        translation={brief}
+        filled={feedback?.correct ? answerText : feedback?.correctAnswer}
+        lookup={lookup}
+        audio={
+          item.audioText ? (
+            <>
+              <Button
+                label={t('item.listen')}
+                variant="secondary"
+                onPress={() =>
+                  speakText(item.audioText ?? '', item.targetLang, {
+                    recorded: true,
+                    ...(assisted ? { playback: listening.playback } : {}),
+                  })
+                }
+              />
+              {assisted ? listening.controls : null}
+            </>
+          ) : null
+        }
+      />
 
-      {item.audioText ? (
-        <Button
-          label={t('item.listen')}
-          variant="secondary"
-          onPress={() =>
-            speakText(item.audioText ?? '', item.targetLang, {
-              recorded: true,
-              ...(assisted ? { playback: listening.playback } : {}),
-            })
-          }
-        />
-      ) : null}
-      {item.audioText && assisted ? listening.controls : null}
+      <AnswerLabel />
 
       {isOrder ? (
         <>
@@ -240,6 +256,7 @@ export function SessionExerciseCard(props: SessionExerciseCardProps) {
             </Text>
           ) : null}
           <LookupText text={feedback.explanation} style={styles.body} lookup={lookup} />
+          {theory}
           <Button
             label={props.phraseSaved ? t('session.savedPhrase') : t('session.savePhrase')}
             variant="secondary"
@@ -282,13 +299,6 @@ function WordToken({
 }
 
 const styles = StyleSheet.create({
-  skill: {
-    color: colors.primary,
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   body: {
     color: colors.text,
     fontSize: typography.body.fontSize,

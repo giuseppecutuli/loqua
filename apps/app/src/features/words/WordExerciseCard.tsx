@@ -8,9 +8,18 @@ import { Card } from '../../components/Card';
 import { TypedAnswer } from '../../components/TypedAnswer';
 import { speakText } from '../../lib/speech';
 import { useProfile } from '../../providers/ProfileProvider';
+import { SentenceBox } from '../exercise/SentenceBox';
+import { Instruction } from '../exercise/TaskInstruction';
 import { SenseView } from '../glossary/SenseView';
 import type { WordAnswer } from './useWordPractice';
 import { WordHeading } from './WordHeading';
+
+const ICONS = {
+  meaning: 'help-circle-outline',
+  gap: 'ellipsis-horizontal-circle-outline',
+  listen: 'headset-outline',
+  recall: 'create-outline',
+} as const satisfies Record<WordExerciseKind, string>;
 
 const QUESTIONS: Record<WordExerciseKind, TranslationKey> = {
   meaning: 'words.kind.meaning',
@@ -40,7 +49,7 @@ export function WordExerciseCard(props: WordExerciseCardProps) {
 
   return (
     <Card testID={`word-${kind}`}>
-      <Text style={styles.question}>{t(QUESTIONS[kind])}</Text>
+      <Instruction icon={ICONS[kind]} label={t(QUESTIONS[kind])} />
       {kind === 'listen' ? (
         <Button
           label={t('item.listen')}
@@ -49,7 +58,9 @@ export function WordExerciseCard(props: WordExerciseCardProps) {
         />
       ) : (
         <View style={styles.clue}>
-          {exercise.sentence ? <Text style={styles.sentence}>{exercise.sentence}</Text> : null}
+          {exercise.sentence ? (
+            <SentenceBox sentence={exercise.sentence} filled={answer ? word : null} />
+          ) : null}
           <Text style={styles.translation}>{sense.translation}</Text>
           {exercise.sentence ? null : <Text style={styles.body}>{exercise.clue}</Text>}
         </View>
@@ -129,9 +140,7 @@ const strong = {
 } as const;
 
 const styles = StyleSheet.create({
-  question: { ...body, color: colors.textMuted },
-  clue: { gap: spacing.xs },
-  sentence: { ...strong, color: colors.text },
+  clue: { gap: spacing.sm },
   translation: { ...strong, color: colors.primary },
   body,
   option: {

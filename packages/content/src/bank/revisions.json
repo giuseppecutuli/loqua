@@ -331,7 +331,8 @@
     "clue": "Is music countable here, or are we talking about music in general?"
   },
   "bank.missing.zero_article.2": {
-    "clue": "Are we talking about all books in general, or about specific books we already know?"
+    "issues": ["no_context"],
+    "prompt": "___ books are a good present for anyone who likes stories."
   },
   "bank.missing.zero_article.3": {
     "clue": "Check which noun cannot be counted."
@@ -358,12 +359,16 @@
     "clue": "Which answer fits only an offer, not a thank you?"
   },
   "bank.missing.irregular_participle.1": {
-    "clue": "Use the third form of the verb after 'have'.",
-    "typed": ["seen", "witnessed", "observed", "beheld"]
+    "typed": ["seen"],
+    "issues": ["no_context"],
+    "prompt": "I have never ___ such a beautiful sunset. (see)",
+    "correct": "seen"
   },
   "bank.missing.irregular_participle.2": {
-    "clue": "Use the third form of the verb after 'has'.",
-    "typed": ["lost", "misplaced", "mislaid", "forgotten"]
+    "typed": ["lost"],
+    "issues": ["no_context"],
+    "prompt": "She has ___ her keys again. (lose)",
+    "correct": "lost"
   },
   "bank.missing.irregular_participle.3": {
     "clue": "Check the verb form after 'has' or 'have' in each sentence."
@@ -423,12 +428,16 @@
     "clue": "Think about which sentence talks about life experience, not a specific finished time."
   },
   "bank.missing.pp_vs_past.1": {
-    "clue": "The action happened at a specific finished time: yesterday.",
-    "typed": ["lost"]
+    "typed": ["lost"],
+    "issues": ["no_context"],
+    "prompt": "I ___ my keys yesterday. (lose)",
+    "correct": "lost"
   },
   "bank.missing.pp_vs_past.2": {
-    "clue": "The action started in 2020 and continues now.",
-    "typed": ["has lived", "has been living"]
+    "typed": ["has lived", "has been living", "'s lived"],
+    "issues": ["no_context"],
+    "prompt": "She ___ in London since 2020. (live)",
+    "correct": "has lived"
   },
   "bank.missing.pp_vs_past.3": {
     "clue": "Look for a sentence that puts a finished past time with the wrong tense."
@@ -445,15 +454,17 @@
     "clue": "Your passport is lost, so you want to find it."
   },
   "bank.missing.idioms.1": {
-    "clue": "Think of a common idiom for something very easy. It uses a sweet food we often eat at birthdays.",
-    "typed": ["cake"]
+    "typed": ["cake"],
+    "issues": ["no_context"],
+    "prompt": "The test was a piece of ___: I finished it in ten minutes."
   },
   "bank.missing.idioms.2": {
     "clue": "She is describing how difficult the meeting was, not what food was there."
   },
   "bank.missing.idioms.3": {
-    "clue": "This idiom means telling a secret by accident. Think of the thing you carry shopping home in.",
-    "typed": ["bag"]
+    "typed": ["bag"],
+    "issues": ["no_context"],
+    "prompt": "She let the cat out of the ___, so now everyone knows about the surprise party."
   },
   "bank.missing.negative_inversion.1": {
     "clue": "After 'never' at the start of a sentence, an auxiliary comes before the subject 'I'.",
@@ -515,7 +526,8 @@
     "clue": "Breakfast is the first meal of the day."
   },
   "bank.assessment.a1a2.13": {
-    "clue": "This family member is a man."
+    "issues": ["no_context"],
+    "prompt": "My mother has a brother called Paul. He is my ___."
   },
   "bank.assessment.a1a2.14": {
     "clue": "This person is a woman in your family."
@@ -1234,8 +1246,10 @@
     "clue": "Check how a present simple question with 'your sister' is formed."
   },
   "bank.depth.grammar.a1a2.8": {
-    "clue": "Look at the time word 'yesterday' — the action is finished.",
-    "typed": ["lost"]
+    "typed": ["lost"],
+    "issues": ["no_context"],
+    "prompt": "He ___ his phone at the airport yesterday. (lose)",
+    "correct": "lost"
   },
   "bank.depth.grammar.a1a2.9": {
     "clue": "The concert was last night, so think about the past.",
@@ -1245,8 +1259,10 @@
     "clue": "Look carefully at the verb after 'didn't'."
   },
   "bank.depth.grammar.a1a2.11": {
-    "clue": "This happened this morning, so it is a finished past event.",
-    "typed": ["arrived"]
+    "typed": ["arrived"],
+    "issues": ["no_context"],
+    "prompt": "The train ___ ten minutes late this morning. (arrive)",
+    "correct": "arrived"
   },
   "bank.depth.grammar.a1a2.12": {
     "clue": "Look at the verb form after 'did not'."
@@ -1279,8 +1295,10 @@
     "clue": "Which time word usually needs the past simple?"
   },
   "bank.depth.grammar.b1c1.8": {
-    "clue": "Ask about an experience at any time in someone's life.",
-    "typed": ["Have / ridden", "Did / ride"]
+    "typed": ["ridden"],
+    "issues": ["no_context"],
+    "prompt": "Have you ever ___ a horse? (ride)",
+    "correct": "ridden"
   },
   "bank.depth.grammar.b1c1.9": {
     "clue": "This is an unreal situation in the present, not a real possibility."
@@ -1362,8 +1380,10 @@
     "clue": "Look for the sentence with missing inversion after the negative phrase."
   },
   "bank.depth.grammar.b1c1.34": {
-    "clue": "Use the past perfect, with the auxiliary before the subject.",
-    "typed": ["had I closed", "had I shut"]
+    "typed": ["had I closed", "had I shut"],
+    "issues": ["no_context"],
+    "prompt": "Hardly ___ the door when the phone rang. (I / close)",
+    "correct": "had I closed"
   },
   "bank.depth.grammar.b1c1.35": {
     "clue": "Put the modal before the subject after the negative phrase."
@@ -1724,16 +1744,22 @@
     "typed": ["have", "eat"]
   },
   "bank.depth.legacy.past.1": {
-    "clue": "It is a finished past event, and the keys are missing now.",
-    "typed": ["lost", "mislaid", "misplaced", "dropped"]
+    "typed": ["lost"],
+    "issues": ["no_context"],
+    "prompt": "I ___ my keys on the way home yesterday. (lose)",
+    "correct": "lost"
   },
   "bank.depth.legacy.past.2": {
-    "clue": "She changed her home to Madrid in a finished year.",
-    "typed": ["moved", "relocated", "emigrated", "immigrated", "migrated"]
+    "typed": ["moved"],
+    "issues": ["no_context"],
+    "prompt": "She ___ to Madrid in 2024. (move)",
+    "correct": "moved"
   },
   "bank.depth.legacy.past.3": {
-    "clue": "Use the past verb for looking at a film.",
-    "typed": ["watched", "saw", "viewed", "streamed", "caught"]
+    "typed": ["watched"],
+    "issues": ["no_context"],
+    "prompt": "They ___ the film last night. (watch)",
+    "correct": "watched"
   },
   "bank.depth.legacy.past.4": {
     "issues": ["second_answer", "bad_explanation"],
@@ -1783,8 +1809,10 @@
     "clue": "Check the third form of the verb."
   },
   "bank.m2.practice.a.13": {
-    "clue": "Use the visible evidence to make a prediction.",
-    "typed": ["is going to"]
+    "typed": ["is going to", "'s going to"],
+    "issues": ["no_context"],
+    "prompt": "Look at those clouds! It ___ rain. (be going to)",
+    "correct": "is going to"
   },
   "bank.m2.practice.a.14": {
     "clue": "You decide to help at this moment.",
@@ -1794,14 +1822,17 @@
     "clue": "Check the verb form after the future phrase."
   },
   "bank.m2.practice.a.16": {
-    "clue": "Think about the verb form after 'if' for a real future.",
-    "typed": ["rains"]
+    "typed": ["rains"],
+    "issues": ["no_context"],
+    "prompt": "If it ___ heavily tomorrow, we will cancel the picnic. (rain)",
+    "correct": "rains"
   },
   "bank.m2.practice.a.17": {
     "clue": "Look at the verb after 'if'."
   },
   "bank.m2.practice.a.18": {
-    "clue": "Think if the milk is general or specific."
+    "issues": ["no_context"],
+    "prompt": "You make pancakes with ___ milk, eggs and flour."
   },
   "bank.m2.practice.a.19": {
     "clue": "Think about clock times.",
@@ -1903,12 +1934,16 @@
     "clue": "Look carefully at the verb form right after 'If I'."
   },
   "bank.m2.practice.b.10": {
-    "clue": "'Every Friday' shows a routine. Who receives the action?",
-    "typed": ["is sent"]
+    "typed": ["is sent"],
+    "issues": ["no_context"],
+    "prompt": "The weekly report ___ every Friday by the analyst. (send)",
+    "correct": "is sent"
   },
   "bank.m2.practice.b.11": {
-    "clue": "The employees receive the briefing; they do not do the action.",
-    "typed": ["are given", "receive", "get", "are provided with"]
+    "typed": ["are given"],
+    "issues": ["no_context"],
+    "prompt": "New employees ___ a security briefing on their first day. (give)",
+    "correct": "are given"
   },
   "bank.m2.practice.b.12": {
     "clue": "Check if the subject is singular or plural."
@@ -1922,8 +1957,10 @@
     "typed": ["for"]
   },
   "bank.m2.practice.b.15": {
-    "clue": "Think about typical word order with frequency adverbs and a main verb.",
-    "typed": ["always", "usually", "often", "normally", "generally"]
+    "typed": ["always"],
+    "issues": ["no_context"],
+    "prompt": "He never forgets: he ___ checks his email before the morning meeting.",
+    "correct": "always"
   },
   "bank.m2.practice.b.20": {
     "others": ["can't", "mustn't", "shouldn't"]
@@ -2089,44 +2126,63 @@
     "clue": "The most polite reply disagrees with the idea, not the person."
   },
   "bank.m2.practice.c.1": {
-    "clue": "The sentence begins with a negative adverb. In this pattern, the auxiliary comes before the subject.",
-    "typed": ["have I seen", "had I seen"]
+    "typed": ["have I seen", "had I seen", "do I see", "did I see"],
+    "issues": ["no_context"],
+    "prompt": "Seldom ___ such meticulous notes during a workshop. (I / see)",
+    "correct": "have I seen"
   },
   "bank.m2.practice.c.2": {
-    "clue": "'Little' at the start makes the sentence emphatic, so the word order changes: auxiliary before subject.",
-    "typed": ["did the team realise", "did the team realize"]
+    "typed": ["did the team realise", "did the team realize"],
+    "issues": ["no_context"],
+    "prompt": "Little ___ that the client had already approved the earlier draft. (the team / realise)",
+    "correct": "did the team realise"
   },
   "bank.m2.practice.c.3": {
-    "clue": "A negative phrase at the start makes the sentence formal: the verb comes before the subject.",
-    "typed": ["is there", "was there"]
+    "typed": ["is there", "was there"],
+    "issues": ["no_context"],
+    "prompt": "Nowhere in the contract ___ any mention of a penalty for late delivery. (there / be)",
+    "correct": "is there"
   },
   "bank.m2.practice.c.4": {
-    "clue": "This pattern with 'when' uses the past perfect, and the auxiliary comes before the subject.",
-    "typed": ["had she begun", "had she started"]
+    "typed": ["had she begun"],
+    "issues": ["no_context"],
+    "prompt": "Hardly ___ the presentation when the projector failed. (she / begin)",
+    "correct": "had she begun"
   },
   "bank.m2.practice.c.5": {
-    "clue": "The negative phrase introduces the first clause; the second clause is inverted in the past.",
-    "typed": ["did we understand", "did we realise", "did we realize"]
+    "typed": ["did we understand"],
+    "issues": ["no_context"],
+    "prompt": "Not until the audit was complete ___ the extent of the error. (we / understand)",
+    "correct": "did we understand"
   },
   "bank.m2.practice.c.6": {
-    "clue": "The sentence starts with a negative phrase, so put the auxiliary before the subject.",
-    "typed": ["did the manager admit", "did the manager acknowledge"]
+    "typed": ["did the manager admit"],
+    "issues": ["no_context"],
+    "prompt": "At no point ___ that the deadline might be unrealistic. (the manager / admit)",
+    "correct": "did the manager admit"
   },
   "bank.m2.practice.c.7": {
-    "clue": "The sentence begins with a negative word, and stepping in happened before the lights went out.",
-    "typed": ["had we stepped"]
+    "typed": ["had we stepped"],
+    "issues": ["no_context"],
+    "prompt": "Scarcely ___ into the auditorium when the lights went out. (we / step)",
+    "correct": "had we stepped"
   },
   "bank.m2.practice.c.8": {
-    "clue": "The sentence begins with 'Only by + -ing', so the main clause needs question-like word order.",
-    "typed": ["could the reviewers verify", "could the reviewers confirm"]
+    "typed": ["could the reviewers verify"],
+    "issues": ["no_context"],
+    "prompt": "Only by sharing the raw data ___ the conclusion independently. (the reviewers / can / verify)",
+    "correct": "could the reviewers verify"
   },
   "bank.m2.practice.c.9": {
-    "clue": "Check the word order after the fronted negative time expression, and remember the empty subject.",
-    "typed": ["is it"]
+    "typed": ["is it"],
+    "issues": ["no_context"],
+    "prompt": "No longer ___ acceptable to ignore accessibility in public software. (it / be)",
+    "correct": "is it"
   },
   "bank.m2.practice.c.10": {
-    "clue": "Which verb means the supplier said it was not true, and is followed by 'having + past participle'?",
-    "typed": ["denied"]
+    "typed": ["denied"],
+    "issues": ["no_context"],
+    "prompt": "The supplier ___ having received the revised specifications, although we had proof of delivery."
   },
   "bank.m2.practice.c.11": {
     "clue": "The researcher is admitting a limitation of the study. Choose a verb followed directly by 'that'.",
@@ -2141,8 +2197,10 @@
     "typed": ["warned", "cautioned", "advised"]
   },
   "bank.m2.practice.c.14": {
-    "clue": "The authors did not say this themselves; other people claim it. You need a passive reporting structure.",
-    "typed": ["are alleged", "are said", "are reported", "are believed", "are thought"]
+    "typed": ["are alleged"],
+    "issues": ["no_context"],
+    "prompt": "The authors ___ to have relied on a questionable statistical method. (allege)",
+    "correct": "are alleged"
   },
   "bank.m2.practice.c.15": {
     "clue": "You need a verb that means 'said yes, it was my fault' and can be followed by 'having + past participle'.",
@@ -2161,20 +2219,28 @@
     "typed": ["declined", "refused", "hesitated"]
   },
   "bank.m2.practice.c.19": {
-    "clue": "Which noun means a difference or contrast you can point out between two things?",
-    "typed": ["distinction", "connection", "link", "comparison", "parallel"]
+    "typed": ["distinction", "contrast"],
+    "issues": ["no_context"],
+    "prompt": "The report draws a clear ___ between staff turnover, which is falling, and absenteeism, which is rising.",
+    "correct": "distinction"
   },
   "bank.m2.practice.c.20": {
-    "clue": "You need an adjective meaning 'covering everything in detail', not one meaning 'easy to understand'.",
-    "typed": ["comprehensive", "thorough", "systematic", "detailed", "extensive"]
+    "typed": ["comprehensive", "thorough", "systematic", "complete", "exhaustive"],
+    "issues": ["no_context"],
+    "prompt": "The researchers conducted a ___ review of the literature, covering every study published since 1990.",
+    "correct": "comprehensive"
   },
   "bank.m2.practice.c.21": {
-    "clue": "You need an adjective about amount or strength, not one describing someone's kind character.",
-    "typed": ["considerable", "strong", "significant", "substantial", "further"]
+    "typed": ["considerable"],
+    "issues": ["no_context"],
+    "prompt": "The findings lend ___ support to the hypothesis. (consider)",
+    "correct": "considerable"
   },
   "bank.m2.practice.c.22": {
-    "clue": "You need an adjective before 'account' describing how full and precise it is.",
-    "typed": ["detailed", "thorough", "comprehensive", "clear", "vivid"]
+    "typed": ["detailed", "thorough", "comprehensive", "complete", "full"],
+    "issues": ["no_context"],
+    "prompt": "The paper offers a ___ account of the historical context, leaving out no important event.",
+    "correct": "detailed"
   },
   "bank.m2.practice.c.31": {
     "clue": "After 'too' you need a word that describes the style of 'kids' in a report.",
@@ -2193,8 +2259,10 @@
     "typed": ["politely", "courteously", "graciously", "tactfully", "respectfully"]
   },
   "bank.m2.practice.c.35": {
-    "clue": "The missing word tells us the writer chose this tone on purpose, and it comes before 'neutral'.",
-    "typed": ["deliberately", "intentionally", "consciously", "purposefully", "studiously"]
+    "typed": ["deliberately"],
+    "issues": ["no_context"],
+    "prompt": "The report's tone is ___ neutral, avoiding emotional language. (deliberate)",
+    "correct": "deliberately"
   },
   "bank.m2.practice.c.36": {
     "issues": ["giveaway"],
@@ -2449,7 +2517,11 @@
     "clue": "Listen carefully for the time and the third-person verb ending."
   },
   "bank.mode.reuse.work.1": {
-    "clue": "Think about the last day for finishing a piece of work."
+    "issues": ["unclear"],
+    "prompt": "We must send the report by Friday. Friday is the ___.",
+    "correct": "deadline",
+    "typed": ["deadline"],
+    "explanation": "A deadline is the last day or time when something must be finished."
   },
   "bank.production.transformation.present_simple.1": {
     "clue": "Think about the present simple negative helper for this subject."
@@ -2461,7 +2533,10 @@
     "clue": "Start a present simple question with the correct helper."
   },
   "bank.production.transformation.past_simple.1": {
-    "clue": "Use the regular past form and a finished time expression."
+    "issues": ["no_context"],
+    "prompt": "Rewrite in the past simple: \"We visit Rome every summer.\"",
+    "correct": "We visited Rome every summer.",
+    "typed": ["We visited Rome every summer."]
   },
   "bank.production.transformation.past_simple.2": {
     "clue": "Use the past simple question helper and the base verb."
@@ -2481,7 +2556,8 @@
     "clue": "Start with what receives the action and use be + past participle."
   },
   "bank.production.transformation.present_perfect_vs_past.1": {
-    "clue": "Talk about the experience, not the finished time."
+    "issues": ["no_context"],
+    "prompt": "Rewrite with the present perfect, without \"yesterday\": \"I saw that film yesterday.\""
   },
   "bank.production.transformation.relative_clauses.1": {
     "clue": "Use a linking word for a person to join the two sentences."
@@ -2493,7 +2569,8 @@
     "clue": "Put the negative word first and change the verb order."
   },
   "bank.production.transformation.reporting_verbs.1": {
-    "clue": "Use a verb that shows the report is arguing, not just saying."
+    "issues": ["no_context"],
+    "prompt": "Rewrite with the verb \"claim\": \"The report says the plan will fail.\""
   },
   "bank.production.word_order.present_simple.1": {
     "clue": "Think about a daily routine: start with the person, then the action, then the time."
@@ -3123,7 +3200,8 @@
   },
   "bank.err.uncountable.2": {
     "clue": "This noun cannot take a or an; you need a phrase for one unit of it.",
-    "typed": ["a piece of", "a bit of", "a word of"]
+    "typed": ["a piece of", "some", "a bit of", "a word of"],
+    "prompt": "Let me give you ___ advice: book early."
   },
   "bank.err.uncountable.3": {
     "clue": "Think of the word for bags you take on a trip; it has no plural form.",
@@ -3270,16 +3348,22 @@
     "clue": "Think about where a building sits on a street corner."
   },
   "bank.err.gerund_infinitive.1": {
-    "clue": "Think about the verb form that follows 'enjoy'.",
-    "typed": ["visiting", "seeing", "exploring", "discovering"]
+    "typed": ["visiting"],
+    "issues": ["no_context"],
+    "prompt": "I really enjoy ___ new places. (visit)",
+    "correct": "visiting"
   },
   "bank.err.gerund_infinitive.2": {
-    "clue": "Think about the verb form after 'decide'.",
-    "typed": ["to take", "to get", "to call", "to hail", "to catch"]
+    "typed": ["to take"],
+    "issues": ["no_context"],
+    "prompt": "We decided ___ a taxi because it was late. (take)",
+    "correct": "to take"
   },
   "bank.err.gerund_infinitive.3": {
-    "clue": "Use the form of the verb that follows 'mind'.",
-    "typed": ["opening", "closing", "shutting"]
+    "typed": ["opening"],
+    "issues": ["no_context"],
+    "prompt": "Would you mind ___ the window? (open)",
+    "correct": "opening"
   },
   "bank.err.gerund_infinitive.4": {
     "clue": "In 'look forward to', 'to' is a preposition; use the verb form that follows prepositions."
@@ -3295,16 +3379,20 @@
     "clue": "Start with a question form, and after the verb that means 'complete', use the -ing form."
   },
   "bank.err.comparatives.1": {
-    "clue": "Short adjectives usually form the comparative with -er.",
-    "typed": ["faster", "quicker", "speedier"]
+    "typed": ["faster"],
+    "issues": ["no_context"],
+    "prompt": "The train is ___ than the bus. (fast)",
+    "correct": "faster"
   },
   "bank.err.comparatives.2": {
     "clue": "You are comparing two hotels. Which small word comes after 'more expensive'?",
     "typed": ["than"]
   },
   "bank.err.comparatives.3": {
-    "clue": "The word 'good' is irregular. Think of its special comparative form.",
-    "typed": ["better"]
+    "typed": ["better"],
+    "issues": ["no_context"],
+    "prompt": "My new job is ___ than my old one. (good)",
+    "correct": "better"
   },
   "bank.err.comparatives.4": {
     "clue": "Big and cheap are short adjectives. Use only one ending, never two."
@@ -3319,12 +3407,14 @@
     "clue": "Think: how do we make the comparative of a long adverb like 'slowly'?"
   },
   "bank.err.double_negative.1": {
-    "clue": "'Didn't' is already negative, so use a word that goes with negative sentences.",
-    "typed": ["anything"]
+    "typed": ["anything"],
+    "issues": ["no_context"],
+    "prompt": "I didn't buy ___ at the market. I came home with an empty bag."
   },
   "bank.err.double_negative.2": {
-    "clue": "There is no 'not' in this sentence, so you need one negative word only.",
-    "typed": ["nobody", "no one"]
+    "typed": ["nobody", "no one"],
+    "issues": ["no_context"],
+    "prompt": "There was ___ at the office when I arrived. I was completely alone."
   },
   "bank.err.double_negative.3": {
     "clue": "You already have one negative word, so don't add another."
@@ -4554,7 +4644,7 @@
     "clue": "Listen for why the taxi is late."
   },
   "bank.listen2.transport.11": {
-    "issues": ["second_answer", "giveaway", "bad_explanation"],
+    "issues": ["unclear"],
     "prompt": "On the train: what does the announcement tell passengers for Ely to do?",
     "correct": "Use the front four carriages",
     "others": [
@@ -4563,7 +4653,8 @@
       "Move to the rear carriages"
     ],
     "explanation": "The announcement asks passengers for Ely to use the front four carriages.",
-    "clue": "Listen for the part of the train in the message."
+    "clue": "Listen for the part of the train in the message.",
+    "audioText": "This train will divide at Cambridge. Passengers for Ely, please use the front four carriages."
   },
   "bank.listen2.transport.12": {
     "clue": "Listen for how many tickets and when the customer comes back."
@@ -4826,8 +4917,7 @@
     "clue": "Are you talking about all buses, or about some specific buses?"
   },
   "gen.gram_article_definite_general.3ce622e9": {
-    "clue": "Is this about the activity in general, or about one specific swim?",
-    "typed": ["swimming"]
+    "clue": "Is this about the activity in general, or about one specific swim?"
   },
   "gen.gram_article_definite_general.478c3a5d": {
     "clue": "Are you talking about people in general, not a specific group?"
@@ -4867,31 +4957,30 @@
   },
   "gen.gram_article_zero.298ff452": {
     "clue": "Is it one thing, or many things in general?",
-    "typed": ["plants", "some plants"]
+    "issues": ["second_answer"],
+    "others": ["a plants", "plant", "an plants"]
   },
   "gen.gram_article_zero.2b31ab28": {
-    "clue": "You are talking about a drink in general, not one cup.",
-    "typed": ["coffee"]
+    "clue": "You are talking about a drink in general, not one cup."
   },
   "gen.gram_article_zero.7815c6c4": {
     "clue": "Start with 'We', then the verb, then the food. Finish with 'at home'."
   },
   "gen.gram_article_zero.7f5f9451": {
-    "typed": ["coffee"]
+    "issues": ["unclear"],
+    "prompt": "At the office, we drink ___ in the morning."
   },
   "gen.gram_article_zero.8a33a4f4": {
     "clue": "It is an activity in general, not one single time."
   },
   "gen.gram_article_zero.9b6c2048": {
-    "clue": "It is an activity in general, not one particular trip.",
-    "typed": ["hiking", "going hiking"]
+    "clue": "It is an activity in general, not one particular trip."
   },
   "gen.gram_article_zero.c01a7022": {
-    "typed": ["carrots", "some carrots"]
+    "issues": ["second_answer"],
+    "others": ["a carrots", "a carrot", "an carrots"]
   },
-  "gen.gram_article_zero.c7115110": {
-    "typed": ["snacks", "some snacks"]
-  },
+  "gen.gram_article_zero.c7115110": {},
   "gen.gram_article_zero.cae3cb1d": {
     "issues": ["second_answer"],
     "others": [
@@ -4955,8 +5044,10 @@
     "clue": "Look at the verb after 'if' and the verb in the second part of the sentence."
   },
   "gen.gram_conditional_first.3a7f6ee1": {
-    "clue": "This is a real plan for the future. What tense do we use after 'if'?",
-    "typed": ["approves", "okays", "signs off on"]
+    "typed": ["approves"],
+    "issues": ["no_context"],
+    "prompt": "If my manager ___ the report, I will send it to the client. (approve)",
+    "correct": "approves"
   },
   "gen.gram_conditional_first.57a5390a": {
     "clue": "Put the condition first and the result second."
@@ -5105,7 +5196,7 @@
     "issues": ["second_answer"],
     "others": ["can", "had", "were"],
     "clue": "Look at the past tense in the first sentence; you need a past form after the opening phrase.",
-    "typed": ["could"]
+    "typed": ["could", "did"]
   },
   "gen.gram_inversion_negative.bdf270d6": {
     "clue": "Look at the word order after a negative phrase at the start of the sentence."
@@ -5126,8 +5217,12 @@
     "issues": ["prompt and answer meant the opposite"]
   },
   "gen.gram_inversion_negative.e6a50585": {
-    "clue": "You need a word that pairs with 'nor' later in the sentence.",
-    "typed": ["neither"]
+    "clue": "You need one negative word that adds a second negative fact and changes the word order.",
+    "typed": ["nor", "neither"],
+    "prompt": "We couldn't fit a table in the kitchen, ___ could we open the oven door fully.",
+    "correct": "nor",
+    "others": ["either", "not", "or"],
+    "explanation": "'Nor' adds a second negative fact and causes inversion: 'nor could we open'."
   },
   "gen.gram_inversion_negative.fa9c372b": {
     "clue": "Which word pairs with 'when' to show two quick events?"
@@ -5171,8 +5266,9 @@
     "clue": "Use a negative modal to show you are certain something is impossible."
   },
   "gen.gram_modals_deduction.8eb02362": {
-    "clue": "The full gym is strong evidence. Which modal shows you are almost sure?",
-    "typed": ["must", "has to"]
+    "typed": ["must", "has to"],
+    "issues": ["no_context"],
+    "prompt": "The new yoga class is always full and has a long waiting list. It ___ be very popular."
   },
   "gen.gram_modals_deduction.9783f1df": {
     "clue": "Use the negative modal that shows certainty that something is impossible."
@@ -5584,9 +5680,8 @@
     "clue": "It is about the past. Check the verb form after the helper verb."
   },
   "gen.gram_question_do_support.511fd090": {
-    "issues": ["second_answer"],
-    "prompt": "How much ___ your new phone cost now?",
-    "clue": "The word 'now' shows present time, and 'your phone' is one thing."
+    "issues": ["no_context"],
+    "prompt": "How much ___ this phone cost now that the sales have started?"
   },
   "gen.gram_question_do_support.670b6b63": {
     "clue": "Look at the time phrase at the end of the question.",
@@ -5887,7 +5982,7 @@
     "others": ["suggested", "claimed", "argued"],
     "explanation": "“Insist on doing something” is the correct pattern here: the chef firmly wanted more salt. The other verbs are not followed by “on” + “-ing”.",
     "clue": "Which verb means saying firmly that something must happen? Look at what comes after it.",
-    "typed": ["insisted", "kept on", "went on"]
+    "typed": ["insisted", "kept", "went"]
   },
   "gen.gram_syntax_subject.0fe70eaa": {
     "clue": "You are talking about the temperature in the fridge, not about the milk."
@@ -5959,8 +6054,10 @@
     "clue": "Make the action sound like it is in progress at this moment."
   },
   "gen.gram_tense_present_continuous.7606c255": {
-    "clue": "The soup is changing at this moment; use a form for an action in progress.",
-    "typed": ["is getting"]
+    "typed": ["is getting", "'s getting"],
+    "issues": ["no_context"],
+    "prompt": "In the kitchen: Be careful, the soup ___ hot very quickly! (get)",
+    "correct": "is getting"
   },
   "gen.gram_tense_present_continuous.96b7b440": {
     "clue": "Show that the action is happening at this moment."
@@ -5980,8 +6077,10 @@
     "clue": "The card is paid now, and we don't say exactly when."
   },
   "gen.gram_tense_present_perfect_experience.92115dcc": {
-    "clue": "This is about your whole life until now, not a finished past time.",
-    "typed": ["have never lost", "'ve never lost", "haven't ever lost", "have not ever lost"]
+    "typed": ["have never lost", "'ve never lost"],
+    "issues": ["no_context"],
+    "prompt": "I ___ my grandmother's old watch, because I always keep it in the same drawer. (never / lose)",
+    "correct": "have never lost"
   },
   "gen.gram_tense_present_perfect_experience.9ef53879": {
     "issues": ["second_answer"],
@@ -5992,8 +6091,10 @@
     "clue": "Start with the subject and 'have', then put the negative word after it."
   },
   "gen.gram_tense_present_perfect_experience.b317071e": {
-    "clue": "It started when she was sixteen and it is still true now.",
-    "typed": ["has had", "'s had"]
+    "typed": ["has had", "'s had"],
+    "issues": ["no_context"],
+    "prompt": "My sister ___ a bank account since she was sixteen. (have)",
+    "correct": "has had"
   },
   "gen.gram_tense_present_perfect_experience.b8623e47": {
     "prompt": "Rewrite the sentence using the present perfect: \"This is my first time with a smartwatch.\" (never / before)",
@@ -6081,15 +6182,16 @@
     "clue": "Frequency adverbs usually go before the main verb, not after it or inside a phrase."
   },
   "gen.gram_word_order_adverb.cdd84d08": {
-    "clue": "He spoke more than was good or possible, so you could not take notes.",
-    "typed": ["too"]
+    "clue": "He spoke more than was good or possible, so you could not take notes."
   },
   "gen.gram_word_order_adverb.d95f886f": {
     "clue": "Two words together mean 'almost never', and they come before the main verb."
   },
   "gen.gram_word_order_adverb.ef96b5e4": {
-    "clue": "With the verb 'be', adverbs like this usually come after it.",
-    "typed": ["was definitely", "was certainly", "was clearly", "was undoubtedly", "was surely"]
+    "typed": ["was definitely", "definitely was"],
+    "issues": ["no_context"],
+    "prompt": "At the airport, the gate agent told us that our flight ___ delayed because of the storm. (definitely / be)",
+    "correct": "was definitely"
   },
   "gen.lex_collocation_have_take.3eba1107": {
     "others": [
@@ -6242,7 +6344,11 @@
     "clue": "Listen for what the speaker plans to do after work."
   },
   "gen.list_conv_plans_stories.b25a1188": {
-    "clue": "Listen to where the phone came from."
+    "clue": "Listen to where the phone came from.",
+    "issues": ["unclear"],
+    "prompt": "How did the speaker get their phone?",
+    "correct": "Their brother gave it to them.",
+    "others": ["They bought it new.", "They found it at work.", "They won it in a competition."]
   },
   "gen.list_implicit_meaning.04fcd60b": {
     "clue": "Notice the contrast between the idea and what happened in practice."
@@ -6270,7 +6376,9 @@
     "clue": "Notice the repeated idea of agreeing and meeting again."
   },
   "gen.list_implicit_meaning.aee7da5a": {
-    "clue": "Focus on the speaker's feeling in the last sentence."
+    "clue": "Focus on the speaker's feeling in the last sentence.",
+    "issues": ["unclear"],
+    "prompt": "What does the speaker imply about Tom's offers?"
   },
   "gen.list_implicit_meaning.b63b96f2": {
     "clue": "Notice the joke about retirement."
@@ -6308,7 +6416,9 @@
     "clue": "Notice what the speaker does with money each month and what the goal is."
   },
   "gen.list_life_fast_speech.a4036454": {
-    "clue": "Notice the phrase about how she has been recently and what everyone is doing for her."
+    "clue": "Notice the phrase about how she has been recently and what everyone is doing for her.",
+    "issues": ["unclear"],
+    "prompt": "What does the speaker say about the person they are helping?"
   },
   "gen.list_life_fast_speech.c2ece75e": {
     "retire": true,
@@ -6369,7 +6479,9 @@
     "issues": ["duplicate"]
   },
   "gen.prag_indirectness_humor.4be13a4b": {
-    "others": ["in", "over", "out"]
+    "others": ["in", "over", "out"],
+    "issues": ["no_context"],
+    "prompt": "Your friend asks if you can help them move house on Saturday. You'd rather not, so you say, \"I'd love to, but I'm ___ to my eyes in work this weekend.\""
   },
   "gen.prag_indirectness_humor.62332737": {
     "retire": true,
@@ -6830,5 +6942,166 @@
   "gen.gram_verb_be_have_age_states.65fbc884": {
     "prompt": "Put the words in order: talking about the weather in the city.",
     "issues": ["context did not fit the answer"]
+  },
+  "gen.vocab_collocation_make_do.d1cbf3e1": {
+    "issues": ["no_context"],
+    "prompt": "I've got a terrible toothache, so I need to ___ an appointment with the dentist."
+  },
+  "gen.vocab_conv_idioms_everyday.6096e470": {
+    "issues": ["no_context"],
+    "prompt": "After a long walk in the cold, the hot soup really ___ the spot."
+  },
+  "gen.vocab_daily_food.ce9a3df0": {
+    "issues": ["no_context"],
+    "prompt": "I don't put milk in my coffee. I drink it ___.",
+    "explanation": "Black coffee is coffee without milk."
+  },
+  "gen.vocab_family.440a0340": {
+    "issues": ["no_context"],
+    "prompt": "My mother got married again last year. Her new husband is my ___."
+  },
+  "gen.vocab_register_nuance.7aade50c": {
+    "issues": ["no_context"],
+    "prompt": "The council's plan to close the local library caused a public ___.",
+    "others": ["outcome", "outlook", "outlay"],
+    "explanation": "A public outcry is a strong protest by many people. An outcome is a result, an outlook is a view of the future and an outlay is money spent."
+  },
+  "gen.prag_indirectness_humor.77f49d1f": {
+    "issues": ["no_context"],
+    "prompt": "The shop assistant was very pushy and kept suggesting expensive items. I finally said, \"I'm just ___, thanks.\""
+  },
+  "gen.vocab_conv_small_talk.ae2f15a9": {
+    "issues": ["no_context"],
+    "prompt": "You are leaving a friend's house after dinner. You say: \"Bye! See you ___!\""
+  },
+  "gen.prag_conv_keeping_going.fe6368b3": {
+    "issues": ["no_context"],
+    "prompt": "At the gym, your friend says: \"I've started running every morning before work.\" To keep the conversation going, you say: \"That's great! ___ do you run?\""
+  },
+  "bank.prod.speak_routine.9": {
+    "issues": ["no_context"],
+    "prompt": "Say it out loud: ask for the bill at the end of dinner and ask if you can pay by card."
+  },
+  "bank.topic.learning.1": {
+    "typed": ["revise", "study"]
+  },
+  "bank.topic.relationships.20": {
+    "typed": ["argue", "shout", "fight", "row"]
+  },
+  "gen.prag_indirectness_humor.5aca67bf": {
+    "issues": ["second_answer"],
+    "others": ["able", "fit", "ready"]
+  },
+  "gen.vocab_register_nuance.4efea812": {
+    "issues": ["second_answer"],
+    "prompt": "The doctor was ___ optimistic about the new treatment, but she wanted to see more results.",
+    "correct": "cautiously",
+    "others": ["hesitantly", "reluctantly", "unwillingly"],
+    "explanation": "Cautiously optimistic is a fixed expression: you are hopeful, but careful. The other words mean that a person does not really want to do something."
+  },
+  "bank.listening.7": {
+    "issues": ["unclear"],
+    "audioText": "Can you pick up some milk on your way home? We also need bread, but don't buy any coffee: there is a lot in the cupboard."
+  },
+  "gen.list_implicit_meaning.70b8603f": {
+    "issues": ["unclear"],
+    "prompt": "What does the speaker suggest about their friend?"
+  },
+  "gen.list_life_fast_speech.f23b9a89": {
+    "issues": ["unclear"],
+    "prompt": "What does the speaker think about the woman's situation?"
+  },
+  "gen.list_life_small_talk.40fbafe2": {
+    "issues": ["unclear"],
+    "prompt": "What is the speaker doing in this short exchange?"
+  },
+  "gen.list_plain_social_chat.0128f55b": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker mean about the laptop?"
+  },
+  "gen.list_plain_social_chat.04a1a1a8": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker mean?"
+  },
+  "gen.list_plain_social_chat.1dc53dd3": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker mean by this reply?"
+  },
+  "gen.list_plain_social_chat.47341566": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker mean about the money he lent?"
+  },
+  "gen.list_plain_social_chat.535bb098": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker mean about the app?"
+  },
+  "gen.list_plain_social_chat.653c74f3": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker mean about his brother?"
+  },
+  "gen.list_plain_social_chat.915df041": {
+    "issues": ["unclear"],
+    "prompt": "What happened to the second speaker's flight?"
+  },
+  "gen.list_plain_social_chat.9a14bdcc": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker think of her new colleague?"
+  },
+  "gen.list_plain_social_chat.a9774b06": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker think of the new café?"
+  },
+  "gen.list_plain_social_chat.a9caf9cd": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker think of his sister's new job?"
+  },
+  "gen.list_plain_social_chat.b4227140": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker think of the hotel?"
+  },
+  "gen.list_plain_social_chat.c1b936d7": {
+    "issues": ["unclear"],
+    "prompt": "What does the second speaker think of the new phone?"
+  },
+  "gen.prag_indirectness_humor.420dad7b": {
+    "issues": ["unclear"],
+    "others": ["get rid of", "get away with", "get over"]
+  },
+  "gen.prag_indirectness_humor.3fccab16": {
+    "issues": ["unclear"],
+    "prompt": "At the restaurant, the service was slow and the soup was cold. My friend smiled and said, \"Well, that was an evening to remember!\" My friend was ___.",
+    "correct": "being ironic",
+    "others": ["praising the food", "making a complaint to the waiter", "planning to come back"],
+    "explanation": "The evening went badly, so the praise means the opposite: this is irony."
+  },
+  "gen.vocab_conv_nuance.05fd3d76": {
+    "issues": ["unclear"],
+    "prompt": "My parents keep telling me which area to buy a house in, but that's ___: I can't even afford the deposit.",
+    "explanation": "'Beside the point' means not relevant to the real issue. The real issue is the money, not the area."
+  },
+  "bank.topic.housing.20": {
+    "issues": ["unclear"],
+    "others": ["pile", "field", "crowd"]
+  },
+  "bank.topic.science.14": {
+    "issues": ["unclear"],
+    "others": ["edible", "invisible", "disposable"]
+  },
+  "bank.daily.food.3": {
+    "issues": ["unclear"],
+    "others": ["frozen", "sharp", "sweet"],
+    "prompt": "Is this dish ___? I can't eat hot chillies."
+  },
+  "bank.assessment.b1.31": {
+    "issues": ["unclear"],
+    "prompt": "She stood in front of the painting and ___ it for a long time."
+  },
+  "bank.topic.weather.9": {
+    "issues": ["unclear"],
+    "typed": ["hill", "mountain"]
+  },
+  "bank.topic.weather.5": {
+    "issues": ["unclear"],
+    "typed": ["cloudy", "overcast"]
   }
 }

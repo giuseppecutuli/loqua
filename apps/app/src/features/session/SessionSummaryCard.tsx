@@ -17,6 +17,7 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { QUEST_LABELS } from '../../lib/labels';
 import { useProfile } from '../../providers/ProfileProvider';
 import { fetchGamification } from '../progress/api';
+import { TheoryLink } from '../theory/TheoryLink';
 import type { SessionResults } from './useSession';
 
 const ENCOURAGEMENT_KEYS: Record<SessionEncouragement, TranslationKey> = {
@@ -135,6 +136,7 @@ export function SessionSummaryCard({
                 {t('session.summary.correctAnswer', { answer: item.answer })}
               </Text>
               <Text style={styles.muted}>{item.explanation}</Text>
+              <TheoryLink topic={item.conceptId} />
             </View>
           ))}
         </Card>
