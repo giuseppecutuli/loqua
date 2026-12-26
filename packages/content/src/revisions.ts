@@ -12,6 +12,8 @@ export interface ItemRevision {
   readonly others?: readonly string[];
   readonly explanation?: string;
   readonly clue?: string;
+  /** What the learner hears, for a listening item whose recording made no sense. */
+  readonly audioText?: string;
   /** Turns a gap from multiple choice into typing: every answer accepted in the gap. */
   readonly typed?: readonly string[];
 }
@@ -48,6 +50,7 @@ export function reviseItem(item: FoundationItem, revision: ItemRevision): Founda
     explanation: revision.explanation ?? item.explanation,
     options,
     ...(revision.clue ? { clue: revision.clue } : {}),
+    ...(revision.audioText ? { audioText: revision.audioText } : {}),
   };
   if (item.answerMode === 'text') {
     return { ...revised, correctOptionId: 'a', options: acceptedAnswers(item, revision) };
